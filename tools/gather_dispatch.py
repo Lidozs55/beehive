@@ -42,11 +42,16 @@ def main(pid):
     # 2 写作卡（chapters/写作卡/ 每章一卡优先；chapters/ 与 arcs/ 兜底）
     card = None
     cardfile = None
-    card_files = (sorted((ROOT / "chapters" / "写作卡").glob("*.md"))
-                  + sorted((ROOT / "chapters").glob("*.md"))
-                  + sorted((ROOT / "arcs").glob("*.md")))
+    v2_card = ROOT / "chapters" / "写作卡" / f"{pid}.md"
+    card_files = ([v2_card] if v2_card.exists() else []) + (
+        sorted((ROOT / "chapters" / "写作卡").glob("*.md"))
+        + sorted((ROOT / "chapters").glob("*.md"))
+        + sorted((ROOT / "arcs").glob("*.md")))
     for f in card_files:
         text = f.read_text(encoding="utf-8")
+        if f == v2_card:
+            card, cardfile = text.strip(), f.name
+            break
         m = re.search(rf"(?ms)^##\s*{pid}\b.*?(?=^##\s|\Z)", text)
         if m:
             card, cardfile = m.group(0).strip(), f.name

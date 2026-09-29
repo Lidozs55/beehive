@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the v2 planning baseline and its document boundaries."""
+"""Validate the v2 writing-phase workspace and its document boundaries."""
 import json
 import re
 import sys
@@ -20,9 +20,16 @@ def main():
     check("publish_plan", len(publishing) == 351)
 
     cards = sorted((ROOT / "chapters/写作卡").glob("P*.md"))
-    check("no_legacy_cards", not cards, "v2 重启前不应存在旧 P 卡")
-    bodies = sorted((ROOT / "正文").glob("*.md"))
-    check("no_legacy_prose", not bodies, "v2 重启前不应存在旧正文")
+    check("cards_full_set", len(cards) == 351,
+          f"v2 写作卡应为 351 张，实际 {len(cards)}")
+    if cards:
+        nums = [re.match(r"P(\d{3})\.md", c.name) for c in cards]
+        check("cards_numbered_contiguous",
+              all(nums) and [int(n.group(1)) for n in nums] == list(range(1, 352)),
+              "写作卡应从 P001 连续编号到 P351")
+
+    bodies = sorted((ROOT / "正文").glob("P*.md"))
+    check("prose_exists", bool(bodies), "v2 正文应已有交付")
 
     for path in [
         "00-项目总览与文档职能.md",
@@ -41,12 +48,38 @@ def main():
         check(f"required_{path}", (ROOT / path).exists())
 
     handoff = (ROOT / "state/handoff.md").read_text(encoding="utf-8")
-    check("dispatch_paused", "v2_dispatch: paused" in handoff)
+    check("dispatch_open", "v2_dispatch: open" in handoff,
+          "写作阶段 handoff 应为 v2_dispatch: open")
+    check("dispatch_flag_unique",
+          len(re.findall(r"v2_dispatch:\s*\w+", handoff)) == 1,
+          "v2_dispatch 标记只应出现一次")
     for name in ("established-facts.md", "character-state.md", "timeline-log.md", "next-hook.md"):
         text = (ROOT / "state" / name).read_text(encoding="utf-8")
-        check(f"empty_{name}", "当前没有 v2" in text)
+        check(f"nonempty_{name}", "当前没有 v2" not in text and len(text.strip()) > 100)
 
-    report = {"scope": "v2 restart baseline", "checks": checks,
+    # 派发指针与正文文件一致性
+    m = re.search(r"下一可派发章节：(P\d{3})", handoff)
+    if m:
+        nxt = m.group(1)
+        nxt_num = int(nxt[1:])
+        written = {int(re.match(r"P(\d{3})", b.name).group(1)) for b in bodies if re.match(r"P(\d{3})", b.name)}
+        check("next_dispatch_consistent",
+              nxt_num - 1 in written and nxt_num not in written,
+              f"{nxt} 的前一章应已交付、本章不应已有正文（写完未回收的断点在回收后自愈）")
+        if nxt_num - 1 in written:
+            prev = f"P{nxt_num - 1:03d}"
+            check("handoff_recovered_prev",
+                  prev in (ROOT / "state/established-facts.md").read_text(encoding="utf-8"),
+                  f"handoff 指向 {nxt} 时，{prev} 应已回收进 established-facts")
+
+    # 重复小节标题检查（历史出现过 "## 开放中" 重复）
+    for name in ("next-hook.md", "handoff.md"):
+        text = (ROOT / "state" / name).read_text(encoding="utf-8")
+        headers = re.findall(r"^## .+$", text, flags=re.M)
+        dup = {h for h in headers if headers.count(h) > 1}
+        check(f"no_duplicate_headers_{name}", not dup, f"重复小节标题: {sorted(dup)}")
+
+    report = {"scope": "v2 writing phase", "checks": checks,
               "passed": sum(x["passed"] for x in checks), "total": len(checks)}
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["passed"] == report["total"] else 1
