@@ -34,8 +34,8 @@
 
 ### 历史工作摘要（明细已归档）
 
-- 正文进度：P001–P071 全部写完并完成主代理回收（逐章事实见 state/established-facts.md 各章节区；卷级摘要见 state/summaries-上卷.md）。
-- 下一可派发章节：P072（P071已写完并完成主代理回收——含"渲染控制权"降语裁决（U24无渲染层知识，正文落"实物控制权"）、P070"号是金店柜上留的"修正接通；facts/character-state/timeline/next-hook/summaries/inventory六处回收、publishing P071→written、plan.json进度注；第7轮整十审查同批落地：正文修复11处+state同步15处，详见audits/2026-10-01两报告裁决节；下一可派发以本行为准）。**P072派发提示注意：①加"全角引号"硬约束（B12发现新写章半角引号回流）②体能封顶挂账由P072处理（U19钩）③四人碰面=沈知薇与贺、姜"第一次正式认识"。**
+- 正文进度：P001–P072 全部写完并完成主代理回收（逐章事实见 state/established-facts.md 各章节区；卷级摘要见 state/summaries-上卷.md）。
+- 下一可派发章节：P073（P072已写完并完成主代理回收——含开场白知情边界修正（"镜城那回挑毛病的就是你"→"听陆沉念叨过你"，沈未参与镜城）、四人网络成立+第四种记号+通信拓扑新边（姜黎→沈直连）、封顶转四人共享"待复核的异常"并立"不上明面问"纪律、系统编号章末钩；facts/character-state/timeline/next-hook/summaries五处回收、publishing P072→written、plan.json进度注；下一可派发以本行为准）。**下一轮整十审查随P081派发（P061-P080：文风补P071-P080；设定冲突全窗P061-P080）。新章派发提示持续含"全角引号"硬约束。**
 - 历轮审计与裁决入口：audits/ 目录（历轮整十审查、语言复查、体系审查报告）；meta/04-重大裁决与审阅顺序.md（K01–K36 裁决台账）；state/foreshadows.md / state/foreshadows.json（伏笔登记）。
 - 历史明细归档：state/archive/handoff-历史台账-截至2026-09-30.md（仅供追溯，不作为当前事实源）。
 
