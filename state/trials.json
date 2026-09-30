@@ -2,6 +2,7 @@
   "upper": [
     {
       "name": "生日快乐",
+      "status": "written",
       "roster": [
         "陆沉",
         "沈知薇",
@@ -25,6 +26,7 @@
     },
     {
       "name": "蜜城",
+      "status": "written",
       "roster": [
         "陆沉",
         "赵成章",
@@ -51,6 +53,7 @@
     },
     {
       "name": "镜城",
+      "status": "written",
       "roster": [
         "陆沉",
         "贺骁",
@@ -77,6 +80,7 @@
     },
     {
       "name": "无声之城",
+      "status": "written",
       "roster": [
         "陆沉",
         "姜黎",
@@ -103,6 +107,7 @@
     },
     {
       "name": "零点列车",
+      "status": "planned",
       "roster": [
         "陆沉",
         "沈知薇",
@@ -125,6 +130,7 @@
     },
     {
       "name": "三号场",
+      "status": "planned",
       "roster": [
         "陆沉",
         "韩庭",
@@ -149,6 +155,7 @@
   "middle": [
     {
       "name": "预算听证",
+      "status": "planned",
       "file": "bible/试炼世界/08-预算听证.md",
       "roster": [
         "陆沉",
@@ -188,6 +195,7 @@
     },
     {
       "name": "余温船坞",
+      "status": "planned",
       "file": "bible/试炼世界/09-余温船坞.md",
       "roster": [
         "陆沉",
@@ -227,6 +235,7 @@
     },
     {
       "name": "无人接诊",
+      "status": "planned",
       "file": "bible/试炼世界/10-无人接诊.md",
       "roster": [
         "陆沉",
@@ -266,6 +275,7 @@
     },
     {
       "name": "备份市场",
+      "status": "planned",
       "file": "bible/试炼世界/11-备份市场.md",
       "roster": [
         "陆沉",
@@ -305,6 +315,7 @@
     },
     {
       "name": "返还馆",
+      "status": "planned",
       "file": "bible/试炼世界/12-返还馆.md",
       "roster": [
         "陆沉",
@@ -344,6 +355,7 @@
     },
     {
       "name": "保全庭",
+      "status": "planned",
       "file": "bible/试炼世界/13-保全庭.md",
       "roster": [
         "陆沉",
@@ -383,6 +395,7 @@
     }
   ],
   "terminal": {
+    "status": "planned",
     "groups": [
       [
         "陆沉",
