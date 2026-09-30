@@ -34,8 +34,8 @@
 
 ### 历史工作摘要（明细已归档）
 
-- 正文进度：P001–P068 全部写完并完成主代理回收（逐章事实见 state/established-facts.md 各章节区；卷级摘要见 state/summaries-上卷.md）。
-- 下一可派发章节：P070（P069已写完并完成主代理回收——含九天→十一天×4、"再往后三天"、facts P067/P068剧情日锚点修正（第十日/第十一日）、遗物行C类口径修正；下一可派发以本行为准）。
+- 正文进度：P001–P070 全部写完并完成主代理回收（逐章事实见 state/established-facts.md 各章节区；卷级摘要见 state/summaries-上卷.md）。
+- 下一可派发章节：P071（P070已写完并完成主代理回收——含正文计数修正"四条线"→"三条线"×1、facts/character-state/timeline/next-hook/summaries-上卷（新增U24节）五处回收、publishing P070→written、plan.json进度注、新增钩：贺骁在校记录挂账（U33用）/姜黎免费序列两笔/灰色删除渠道机制/三线加密；下一可派发以本行为准）。
 - 历轮审计与裁决入口：audits/ 目录（历轮整十审查、语言复查、体系审查报告）；meta/04-重大裁决与审阅顺序.md（K01–K36 裁决台账）；state/foreshadows.md / state/foreshadows.json（伏笔登记）。
 - 历史明细归档：state/archive/handoff-历史台账-截至2026-09-30.md（仅供追溯，不作为当前事实源）。
 
