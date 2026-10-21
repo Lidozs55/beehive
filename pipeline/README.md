@@ -82,3 +82,38 @@ python pipeline/kedaya.py send --pack-dir pipeline/runs/xxx --max-tokens 4096 --
 ## 探测工具
 
 `pipeline/probe_len.py`:测端点能吞多大内容(复述开头N字判 arrival)。支持 `--ladder 20000,60000` 与 `--channel user|system|both|multi`。上游行为变化时重跑一遍即可复核上限。
+
+
+## 2026-10-22 新增基建（治理轮后）
+
+### 督察摘录器 `pipeline/extract.py`
+
+从写作卡"来源"锚点自动抽取本章相关设定/状态节选（确定性规则，不调模型）：
+来源路径+括号锚点→目标文件内命中的节（单块≤3500字截断）；卡内 F 编号→foreshadows 对应行；卡内人物名→人物档案头部；恒定带上一章 summaries 条目+character-state 末节+timeline 末3行。软上限 12000 字符，超限按优先级截断。
+
+```bash
+python pipeline/extract.py --chapter 146          # 产出 runs/<ts>-P146-extract/relevant.md
+python pipeline/build_pack.py --chapter 146 --profile micro --relevant-file <上述目录>/relevant.md
+```
+
+micro+摘录 实测 ~20K 字符（估 ≤18K tokens，真实 ≤14K）——**kedaya 20K 硬限下的标准写作包**。
+
+### 通用会话客户端 `pipeline/ask.py`
+
+不走上下文包的一次性问答（大纲批判分批、双盲评审、世界观问答）：
+```bash
+python pipeline/ask.py --tag <标签> --context a.md --context b.md --prompt-file q.md --max-tokens 5000
+```
+产物 `pipeline/runs/ask-<tag>-<ts>/`。
+
+### 端点时效特性（2026-10-22 实测补充）
+
+- **Cloudflare ~100s 网关窗**：上游整体处理（含生成）超窗即 504。探针结论：15K字符输入+微输出 OK；1.6K输入+1862 tokens 输出 OK；**大输入+长输出组合（17-20K字符输入+3500+ tokens 输出）在过载时段会 504**。
+- kedaya.py 重试已覆盖 5xx 网关错；过载时段大包写作建议：拆输出（正文与状态建议分两次发）或避开高峰重试。
+- 真实 token 比：中文约 0.31-0.79 token/字（文本重复度影响大），build_pack 估算按 1.08/字保守系数仍然安全。
+
+### 双盲评测协议（pipeline/eval/）
+
+- 两侧写作者按同一写作卡各产一稿（本地 subagent 一臂 / kedaya 一臂）→ 匿名重排为 稿1/稿2（映射只记在 eval/key.json）。
+- 评委：本地 subagent ×2 + claude 会话（ask.py）×2，各自独立双盲，材料包=文风节选+基线样章+P145 尾+写作卡+评分规则（rubric-P146.md，四维100分：卡片兑现30/文风契合30/连续性20/文学20）。
+- 文风基线契合是独立维度（B 维 30 分），评分必须引原句证据、不许打平手。
