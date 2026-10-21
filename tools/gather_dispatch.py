@@ -39,7 +39,7 @@ def main(pid):
     else:
         out.append(f"- [WARN] {pid} 不在 publishing-plan.json！")
 
-    # 2 写作卡（chapters/写作卡/ 每章一卡优先；chapters/ 与 arcs/ 兜底）
+    # 2 写作卡（chapters/写作卡/ 每章一卡优先；chapters/ 与  兜底）
     card = None
     cardfile = None
     v2_card = ROOT / "chapters" / "写作卡" / f"{pid}.md"
@@ -117,7 +117,7 @@ def main(pid):
         out.append("- [WARN] summaries 无本章也无上一章节点")
 
     # 6 到期钩子（next-hook 命中行，逐字引用）
-    nh = read("state/next-hook.md").splitlines()
+    nh = read("state/foreshadows.md").splitlines()
     hrows = [(i + 1, l.strip()) for i, l in enumerate(nh) if pid in l and l.strip().startswith("|")]
     if hrows:
         rows = "；".join(f"L{i}:{l}" for i, l in hrows)

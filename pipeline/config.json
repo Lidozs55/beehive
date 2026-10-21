@@ -82,14 +82,6 @@
           "path": "state/inventory.md"
         },
         {
-          "path": "state/foreshadows.md",
-          "window": {
-            "mode": "tail_chars",
-            "value": 20000
-          },
-          "_note": "2026-10-22治理：next-hook并入foreshadows总账；窗口模式建议tail_chars"
-        },
-        {
           "path": "state/handoff.md",
           "window": {
             "mode": "tail_chars",
@@ -178,10 +170,6 @@
         },
         {
           "path": "state/inventory.md"
-        },
-        {
-          "path": "state/foreshadows.md",
-          "_note": "2026-10-22治理：next-hook并入foreshadows总账；窗口模式建议tail_chars"
         },
         {
           "path": "state/handoff.md",
