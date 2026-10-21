@@ -1,0 +1,11 @@
+# 密钥与环境
+.env
+
+# 管线运行产物
+pipeline/runs/
+pipeline/__pycache__/
+
+# 临时与缓存
+.zcode-tmp-*
+*.pyc
+__pycache__/
