@@ -40,7 +40,7 @@ def main():
         "state/established-facts.md",
         "state/character-state.md",
         "state/timeline-log.md",
-        "state/next-hook.md",
+        "state/foreshadows.md",
         "state/summaries-上卷.md",
         "state/summaries-中卷.md",
         "state/summaries-下卷.md",
@@ -53,9 +53,20 @@ def main():
     check("dispatch_flag_unique",
           len(re.findall(r"v2_dispatch:\s*\w+", handoff)) == 1,
           "v2_dispatch 标记只应出现一次")
-    for name in ("established-facts.md", "character-state.md", "timeline-log.md", "next-hook.md"):
+    for name in ("established-facts.md", "character-state.md", "timeline-log.md", "foreshadows.md"):
         text = (ROOT / "state" / name).read_text(encoding="utf-8")
         check(f"nonempty_{name}", "当前没有 v2" not in text and len(text.strip()) > 100)
+
+    # 拆分表与 JSON 单源一致（A2：05 是生成物）
+    split = (ROOT / "chapters/05-发布章节拆分.md").read_text(encoding="utf-8")
+    check("split_is_generated", "由 state/publishing-plan.json 生成" in split,
+          "05 表头应注明由 publishing-plan.json 生成")
+    mismatch = sum(
+        1
+        for e in publishing
+        if f"| {e['id']} | {e['unit']}-{e['part']} | {e['event'].replace('|', chr(92) + '|')} | {e['target_chars']} |" not in split
+    )
+    check("split_in_sync", mismatch == 0, f"05 表与 publishing-plan.json 有 {mismatch} 行不同步，运行 tools/export_split.py")
 
     # 派发指针与正文文件一致性
     m = re.search(r"下一可派发章节：(P\d{3})", handoff)
@@ -68,12 +79,13 @@ def main():
               f"{nxt} 的前一章应已交付、本章不应已有正文（写完未回收的断点在回收后自愈）")
         if nxt_num - 1 in written:
             prev = f"P{nxt_num - 1:03d}"
+            summaries = (ROOT / "state/summaries-中卷.md").read_text(encoding="utf-8")
             check("handoff_recovered_prev",
-                  prev in (ROOT / "state/established-facts.md").read_text(encoding="utf-8"),
-                  f"handoff 指向 {nxt} 时，{prev} 应已回收进 established-facts")
+                  prev in summaries,
+                  f"handoff 指向 {nxt} 时，{prev} 应已回收进 summaries-中卷")
 
     # 重复小节标题检查（历史出现过 "## 开放中" 重复）
-    for name in ("next-hook.md", "handoff.md"):
+    for name in ("foreshadows.md", "handoff.md"):
         text = (ROOT / "state" / name).read_text(encoding="utf-8")
         headers = re.findall(r"^## .+$", text, flags=re.M)
         dup = {h for h in headers if headers.count(h) > 1}
