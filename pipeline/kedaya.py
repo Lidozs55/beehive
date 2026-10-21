@@ -150,8 +150,12 @@ def request_with_retry(url, body, key, timeout, stream, retries=4, base_delay=30
         ok, text, usage, stop, err = request_once(url, body, key, timeout, stream)
         if ok:
             return ok, text, usage, stop, err
-        retryable = err and ("429" in err[:9] or "529" in err[:9] or "RATE_LIMITED" in err
-                             or "overloaded" in err.lower() or ": 5" in err[:9])
+        retryable = err and (
+            "429" in err[:9]
+            or (err.startswith("HTTP 5") and "500" not in err[:9])  # 502/503/504/529 等网关/过载
+            or "RATE_LIMITED" in err
+            or "overloaded" in err.lower()
+        )
         if retryable and attempt <= retries:
             delay = base_delay * (2 ** (attempt - 1))
             log(f"  端点限流/过载({str(err)[:80]}),{delay:.0f}s后第{attempt}/{retries}次重试…")

@@ -95,7 +95,8 @@ def find_chapter_files(num: int, back: int) -> list[Path]:
     return out
 
 
-def build_profile(profile: dict, num: int, facts_tail_chars: int | None, task_file: Path | None):
+def build_profile(profile: dict, num: int, facts_tail_chars: int | None, task_file: Path | None,
+                  relevant_file: Path | None = None):
     blocks = {"system": [], "stable": [], "state": []}
     manifest_files = []
     for block_name in ("system", "stable", "state"):
@@ -116,6 +117,14 @@ def build_profile(profile: dict, num: int, facts_tail_chars: int | None, task_fi
                                "files": ["state/established-facts.md"],
                                "chars": len(tail), "est_tokens": est_tokens(tail),
                                "note": f"尾部{facts_tail_chars}字符窗口(该文件止于P120,已过时,仅供参考)"})
+
+    if relevant_file:
+        rel_text = relevant_file.read_text(encoding="utf-8")
+        rel_path = relevant_file.relative_to(ROOT).as_posix() if relevant_file.is_relative_to(ROOT) else str(relevant_file)
+        blocks["state"].append((rel_path + "(督察摘录)", rel_text))
+        manifest_files.append({"block": "state", "path": rel_path, "files": [rel_path],
+                               "chars": len(rel_text), "est_tokens": est_tokens(rel_text),
+                               "note": "督察摘录器产出(pipeline/extract.py)"})
 
     prev_files = find_chapter_files(num, int(profile.get("prev_chapters", 1)))
     card_path = ROOT / "chapters" / "写作卡" / f"P{num:03d}.md"
@@ -163,6 +172,8 @@ def main():
     ap.add_argument("--task-file", type=Path, default=None, help="附加任务文本(如大纲重写指令),追加在写作卡之后")
     ap.add_argument("--facts-tail-chars", type=int, default=None,
                     help="可选:把 established-facts.md 尾部N字符作为窗口带入(默认排除该文件)")
+    ap.add_argument("--relevant-file", type=Path, default=None,
+                    help="督察摘录器(pipeline/extract.py)产出的 relevant.md,注入 state 块")
     ap.add_argument("--out", type=Path, default=None, help="指定输出目录(默认按时间戳新建)")
     args = ap.parse_args()
 
@@ -170,7 +181,7 @@ def main():
     profile = config["profiles"][args.profile]
 
     system_md, stable_md, dynamic_md, manifest_files = build_profile(
-        profile, args.chapter, args.facts_tail_chars, args.task_file)
+        profile, args.chapter, args.facts_tail_chars, args.task_file, args.relevant_file)
 
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
     out_dir = args.out or (ROOT / "pipeline" / "runs" / f"{stamp}-P{args.chapter:03d}-{args.profile}")
