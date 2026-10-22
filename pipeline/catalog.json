@@ -1,0 +1,33 @@
+{
+  "_说明": "gather 自选材料轮的可取用文档目录。给模型看的一句话说明+体量（K字）。文件路径相对仓库根。anchor 可填节名或关键词。",
+  "docs": [
+    {"file": "bible/00-总纲.md", "what": "世界观总纲：蜂巢体系、阶段与死亡、三币、临接位", "size": "5K"},
+    {"file": "bible/01-历史年表.md", "what": "真实世界编年史与灾难前后", "size": "4K"},
+    {"file": "bible/02-空间与位移约束.md", "what": "城市/机构/居所的空间正典", "size": "3K"},
+    {"file": "bible/宇宙法则/力量体系.md", "what": "能力、符文、双轨伤害（记忆抑制口径所在）", "size": "6K"},
+    {"file": "bible/宇宙法则/符文系统.md", "what": "三符资源链与装置", "size": "4K"},
+    {"file": "bible/工蜂体系/周制与筛选.md", "what": "工蜂周制、筛选与晋级", "size": "4K"},
+    {"file": "bible/工蜂体系/面板与论坛.md", "what": "面板/论坛/商店机制与可见性规则", "size": "5K"},
+    {"file": "bible/模拟世界/经济与货币.md", "what": "信用点/蜂巢币/能量点三币流通", "size": "4K"},
+    {"file": "bible/模拟世界/终端网络.md", "what": "终端、门禁、访客登记、纸面边界判定", "size": "6K"},
+    {"file": "bible/模拟世界/城市与教育.md", "what": "学校、课堂、考试、学制（P042跨城住校在此）", "size": "5K"},
+    {"file": "bible/模拟世界/肉体与生死.md", "what": "记忆、生死、时间账口径", "size": "5K"},
+    {"file": "bible/模拟世界/档案与0号实验室.md", "what": "身世、0号实验室、断链、散热", "size": "5K"},
+    {"file": "bible/真实世界/任务样本与资源曲线.md", "what": "V/R场次样本与资源、结算口径（R2在此）", "size": "5K"},
+    {"file": "bible/装备体系/00-装备与道具总则.md", "what": "装备触点写法总则", "size": "4K"},
+    {"file": "bible/试炼世界/00-试炼总则.md", "what": "试炼场通用规则、道具、线索、出口；具体场次另见本目录01-14号文件（如需请在need里写全名）", "size": "5K"},
+    {"file": "bible/真实世界/蜂巢本体.md", "what": "蜂巢本体、蜂后与支持仓", "size": "5K"},
+    {"file": "characters/01-主角-陆沉.md", "what": "主角档案", "size": "5K"},
+    {"file": "characters/03-女一-沈知薇.md", "what": "沈知薇档案", "size": "4K"},
+    {"file": "characters/05-男二-贺骁.md", "what": "贺骁档案", "size": "3K"},
+    {"file": "characters/06-女二-姜黎.md", "what": "姜黎档案", "size": "3K"},
+    {"file": "characters/08-周衡与文青.md", "what": "周衡、文青档案", "size": "4K"},
+    {"file": "chapters/02-中卷-世界之外.md", "what": "中卷卷纲（当前卷，单元拍节）", "size": "10K"},
+    {"file": "chapters/00-总大纲.md", "what": "全书大纲方向", "size": "6K"},
+    {"file": "state/summaries-中卷.md", "what": "中卷逐章事实摘要", "size": "长，只取锚点节"},
+    {"file": "state/foreshadows.md", "what": "伏笔与开放钩子总账", "size": "长，只取F编号行"},
+    {"file": "state/established-facts.md", "what": "硬口径表（逐字口径/易错数字）", "size": "长，只取相关行"},
+    {"file": "state/character-state.md", "what": "人物状态窗口", "size": "长，只取末节"},
+    {"file": "state/inventory.md", "what": "道具与资源实况", "size": "长，只取相关行"}
+  ]
+}

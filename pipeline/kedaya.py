@@ -254,7 +254,7 @@ def main():
     p = sub.add_parser("send")
     p.add_argument("--pack-dir", required=True)
     p.add_argument("--max-tokens", type=int, default=8192)
-    p.add_argument("--stream", action="store_true", help="用SSE流式接收(长正文建议开)")
+    p.add_argument("--stream", action="store_true", help="用SSE流式接收(该端点流式通道不稳,2026-10-23实测返回空内容;默认关)")
     p.add_argument("--cache-system", action="store_true", help="system与stable块加cache_control断点(端点若不支持会400)")
     p.add_argument("--temperature", type=float, default=None)
     p.add_argument("--timeout", type=int, default=600)
