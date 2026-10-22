@@ -149,6 +149,8 @@ def send(cfg, system: str, user: str, max_tokens: int, stream: bool, timeout: in
 
 def parse_envelope(text: str) -> str | None:
     m = re.search(r"<<<CHAPTER_START>>>\s*(.*?)\s*<<<CHAPTER_END>>>", text, re.S)
+    if not m:  # 备用信封：模型偶发自创 【正文】…【正文完】
+        m = re.search(r"【正文】\s*(.*?)\s*【正文完】", text, re.S)
     return m.group(1).strip() if m else None
 
 
