@@ -6,12 +6,14 @@
 
 ## 数据源实时统计
 - 决策记录（ADR）：**10** 条
-- 核心角色卡：**2** 份｜试炼配角池：**4** 人
-- 试炼模板：**1** 场｜时间线事件：**3** 条｜伏笔链：**4** 条
-- 实体库：道具 `4` / 技能 `5` / 符文 `5` / 装具 `3` / 物种 `2` / Build `1` / 场内临时件 `2`
+- 核心角色卡：**27** 份｜试炼配角池：**55** 人
+- 试炼模板：**13** 场｜时间线事件：**18** 条｜伏笔链：**21** 条
+- 实体库：道具 `120` / 技能 `66` / 符文 `69` / 装具 `36` / 物种 `42` / Build `31` / 场内临时件 `24`
 - 宏观稳态自检：总供能 `2.03 GW` vs 总耗能 `1.84 GW`（裕度 `+0.19 GW`）｜官翻稳态比 `0.976`｜健康状态：`PASS`
 
 ## 分层阅读目录
 - **L0 头卡**：`docs/01-BASELINE-CARD.md`
 - **L1 领域总览**：`docs/overview/adr-decisions.md`、`docs/overview/economy-steady-state.md`、`docs/overview/character-matrix.md`、`docs/overview/foreshadowing-board.md`
 - **L2 分类目录**：`docs/catalog/items-and-skills.md`、`docs/catalog/runes-and-gear.md`、`docs/catalog/trials.md`
+- **散文世界观与写作规范（SSOT）**：`data/lore/sim-world-society.md`、`data/lore/real-world-and-history.md`、`data/lore/writing-guide.md`
+- **全书大纲（1,024 章）**：`outlines/00-全书总纲.md`、`outlines/01-上卷大纲.md`、`outlines/02-中卷大纲.md`、`outlines/03-下卷大纲.md`

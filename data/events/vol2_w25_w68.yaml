@@ -1,0 +1,140 @@
+# 中卷统一事件溯源与账本流（Ch 257–704 · W25–W77）
+
+- id: EV-V2-001
+  title: R1 灰砾场首趟真实外勤与 V1《双钟孤城：冬至》
+  volume: 2
+  chapter_start: 257
+  chapter_end: 318
+  week: W25-W32
+  realm: real
+  event_type: mission
+  trial_id: T12_winter_solstice
+  location_id: LOC-REAL-T1-GRAVEL
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI]
+  foreshadowing_refs: [F-7-6]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: energy_point, amount: 340, reason: "R1 灰砾场首趟采晶 1.7 kg 入库（1 kg = 200 点）" }
+        - { currency: hive_coin, amount: 800, reason: "V1《双钟孤城：冬至》A/S 级结算" }
+    - character_id: CHR-SHEN-ZHIWEI
+      currencies:
+        - { currency: energy_point, amount: 320, reason: "R1 真实外勤首趟采晶入库" }
+  summary: "陆沉在 1.15 g 重力下完成真实界首战并建立三本账物理隔离认知，随后通关 V1《双钟孤城：冬至》。"
+
+- id: EV-V2-002
+  title: R2 霜线双人合勤（120 点组队卡 + 周期向前对齐）与周衡登场
+  volume: 2
+  chapter_start: 319
+  chapter_end: 402
+  week: W33-W44
+  realm: real
+  event_type: mission
+  trial_id: T08_no_shadow_corridor
+  location_id: LOC-REAL-T5-FROSTLINE
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-ZHOU-HENG, CHR-WEN-QING]
+  foreshadowing_refs: [F-REAL-1, F-7-7]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: energy_point, amount: -60, reason: "R2 两人真实界组队卡分摊（总价 120 点）" }
+        - { currency: energy_point, amount: 460, reason: "R2 霜线采晶与类猿残片回购入库" }
+        - { currency: hive_coin, amount: 900, reason: "V2《无影回廊》结算" }
+      team_card_used: real
+      phase_align_week: 33
+    - character_id: CHR-SHEN-ZHIWEI
+      currencies:
+        - { currency: energy_point, amount: -60, reason: "R2 两人真实界组队卡分摊（总价 120 点）" }
+        - { currency: energy_point, amount: 440, reason: "R2 霜线采晶入库" }
+      team_card_used: real
+      phase_align_week: 33
+    - character_id: CHR-ZHOU-HENG
+      set_phase: 2
+    - character_id: CHR-WEN-QING
+      set_phase: 2
+  summary: "沈知薇借双人卡实行周期向前对齐（ADR-005）并入 W33 与陆沉合勤霜线，发现非晶态隐藏回购线索；日常②中周衡与文青正式入伙。"
+
+- id: EV-V2-003
+  title: V3《静默产线七昼夜》揭开 F-SYS-0 与 R4 峡谷改刻 RN-011
+  volume: 2
+  chapter_start: 403
+  chapter_end: 494
+  week: W45-W56
+  realm: real
+  event_type: mission
+  trial_id: T13_silent_production_line
+  location_id: LOC-REAL-T3-CANYON
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-HE-XIAO, CHR-JIANG-LI]
+  foreshadowing_refs: [F-SYS-0, F-7-8, F-7-9]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: energy_point, amount: 520, reason: "R4 峡谷采晶与遗迹回收" }
+        - { currency: energy_point, amount: -420, reason: "购入 TG-08 便携双通道验板仪" }
+      add_gear: [TG-08]
+      rune_changes:
+        - { rune_id: RN-011, action: acquire, integrity_after: 0.88, notes: "遗迹回收旧符文·高等精神核心板（非孤品）" }
+        - { rune_id: RN-011, action: modify, integrity_after: 0.86, notes: "陆沉借验板仪完成逆向解析与低应力重契改刻" }
+  summary: "V3 揭晓《生日快乐》残缺索引票真相（F-SYS-0）；R4 峡谷陆沉完成 RN-011 逆向解析与旧板改刻，随后全队打穿 V4《沉箱天平》。"
+
+- id: EV-V2-004
+  title: R5 母树潮滩自造 RN-CUSTOM-01、V5《焚档塔》与 R6 主力换装
+  volume: 2
+  chapter_start: 495
+  chapter_end: 590
+  week: W57-W68
+  realm: real
+  event_type: mission
+  trial_id: T10_archive_burning_tower
+  location_id: LOC-REAL-T4-TIDAL
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING]
+  foreshadowing_refs: [F-7-10, F-7-11, F-7-12, F-7-13]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: energy_point, amount: 1110, reason: "R5/R6 高纯矿区采晶与委托改板收益" }
+        - { currency: energy_point, amount: -320, reason: "购入 TG-07 六通道快换插槽护腕" }
+        - { currency: energy_point, amount: -215, reason: "蜂后官翻线购入 RN-059 散热鳞片符文板" }
+        - { currency: energy_point, amount: -250, reason: "自造低功耗组织维持器 RN-CUSTOM-01 耗材" }
+      add_gear: [TG-07]
+      rune_changes:
+        - { rune_id: RN-059, action: acquire, integrity_after: 0.92, notes: "蜂后自动化退火官翻板（67% 官翻价）" }
+        - { rune_id: RN-CUSTOM-01, action: acquire, integrity_after: 0.95, notes: "陆沉自造低功耗专用维持小板并挂单回笼口碑" }
+    - character_id: CHR-HE-XIAO
+      currencies:
+        - { currency: energy_point, amount: 900, reason: "R5/R6 采晶入库" }
+        - { currency: energy_point, amount: -580, reason: "购入 TG-03 轻型外骨骼助力架" }
+      add_gear: [TG-03]
+  summary: "陆沉自造 RN-CUSTOM-01 确立符文工程师口碑，单兵打穿 6 人高压《焚档塔》抢出核心孤证，R6 完成全队主力装具与官翻板换装。"
+
+- id: EV-V2-005
+  title: V6《红榜复核庭》、R7 6 人满编卡死战锈针坞与 V7《逆潮站》终期考核
+  volume: 2
+  chapter_start: 591
+  chapter_end: 704
+  week: W69-W77
+  realm: trial
+  event_type: trial
+  trial_id: T11_counter_tide
+  location_id: LOC-TRIAL-STATION
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-QI-JI]
+  foreshadowing_refs: [F-7-14]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: energy_point, amount: -220, reason: "R7 六人真实界组队卡分摊（总价 1,280 点）" }
+        - { currency: energy_point, amount: 680, reason: "R7 6 人卡 3.4–3.6 kg 梯度封顶采晶入库（ADR-006）" }
+      team_card_used: real
+      phase_align_week: 73
+      set_phase: 3
+    - character_id: CHR-SHEN-ZHIWEI
+      set_phase: 3
+    - character_id: CHR-HE-XIAO
+      set_phase: 3
+    - character_id: CHR-JIANG-LI
+      set_phase: 3
+    - character_id: CHR-ZHOU-HENG
+      set_phase: 3
+    - character_id: CHR-WEN-QING
+      set_phase: 3
+  summary: "六人满编卡激活高纯边缘矿区与编队信道，R7 战后休整 4 章切入 72 人《逆潮站》终期考核，全员正式步入 Phase 3。"

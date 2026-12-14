@@ -1,0 +1,239 @@
+# 中卷（Phase 2）六场模拟试炼配角池（下卷前哨落点唯一登记处）
+# 已按 PR #26 统一口径更新中卷场次名（V1 双钟孤城：冬至 / V2 无影回廊 / V3 静默产线七昼夜 /
+# V4 沉箱天平 / V5 零点零一秒的和平·焚档塔 / V6 红榜复核庭·旧日赎回街）。
+# 阶段性竞争者（严恪/莫轻/钟律/裴坤/靳燃）另见 data/characters/rivals/。
+
+# ---------------------------------------------------------------------------
+# T07_twin_clock_winter · V1 《双钟孤城：冬至》（W29）
+# ---------------------------------------------------------------------------
+- id: NPC-GUAN-ZE
+  name: 管泽
+  role: "机械维修员"
+  debut_trial: T07_twin_clock_winter
+  fate: "顶住质疑坚持拆检外表崭新的核心锅炉夹层，揭破热焓假象；通关。"
+  hooks: "习惯反复用手背试探壳体真实温度；偏盲手拆装与结构拆解实操。"
+
+- id: NPC-WEN-KE
+  name: 温珂
+  role: "仓管员"
+  debut_trial: T07_twin_clock_winter
+  fate: "拿出历次复位后仍持续下降的热耗记录，证明热量流失非人为偷窃；通关。"
+  hooks: "从不扔掉底舱历次封存的旧封条。"
+
+- id: NPC-PU-HE
+  name: 蒲禾
+  role: "技校毕业生"
+  debut_trial: T07_twin_clock_winter
+  fate: "坦承先前误读温差并协助重做防冻分时接线；通关。"
+  hooks: "给每把防冻工具都刻上使用日期。"
+
+- id: NPC-LIANG-YAN
+  name: 梁砚
+  role: "港口绞车工"
+  debut_trial: T07_twin_clock_winter
+  fate: "顶着严寒守住冰桥绞车与保温软管阀门，按低频分段节奏精准开合避开掠食体；通关。"
+  hooks: "最怕极夜低温把闸门绞车冻死卡壳。"
+
+- id: NPC-SHI-YE
+  name: 石野
+  role: "配额经纪"
+  debut_trial: T07_twin_clock_winter
+  fate: "拒绝散热损失实测证据，迷信造假电子结算单强推不可启动路线致失温，虚拟失败转 Phase 3；下卷与顾汀同批同队，后期拒绝加入数据共享网。"
+  hooks: "只信漂亮的电子结算单；注意与零点列车石铮区分。"
+
+- id: NPC-GU-TING
+  name: 顾汀
+  role: "运输员"
+  debut_trial: T07_twin_clock_winter
+  fate: "极夜彻底冷却前强行单线抢闸判断错误失温，虚拟失败转 Phase 3；下卷与石野同批同队，遗迹勘查中被周衡从偏离线路找回。"
+  hooks: "最怕延误班期欠运费；注意与零点列车顾环区分。"
+
+# ---------------------------------------------------------------------------
+# T08_shadowless_corridor · V2 《无影回廊》（W37，零熟人 6 人密室）
+# ---------------------------------------------------------------------------
+- id: NPC-LIN-SHU
+  name: 林漱
+  role: "康复助理"
+  debut_trial: T08_shadowless_corridor
+  fate: "坚持逐项唤醒并向六名模拟患者说明治疗与转诊后果，守住知情同意底线；通关。"
+  hooks: "在无影灯阵下开口前先问病人自己愿不愿意；偏战地体征初筛习惯。"
+
+- id: NPC-CEN-SHUO
+  name: 岑朔
+  role: "统计员"
+  debut_trial: T08_shadowless_corridor
+  fate: "在无影灯规则对质下承认“缺失记录不等于零风险”，补齐完整照护账；通关。"
+  hooks: "习惯在分诊表上把边缘异常样本直接剔除。"
+
+- id: NPC-YE-MIN
+  name: 叶旻
+  role: "设备检修员"
+  debut_trial: T08_shadowless_corridor
+  fate: "为保主转诊供电支路冒险带电抢修，遭无影灯高能过载致仿真体死亡，虚拟失败转 Phase 3；下卷散热危机中在散热检修线出勤重逢。"
+  hooks: "随身带着一只走不准的坏秒表；注意与旧日赎回街叶翡区分。"
+
+- id: NPC-SONG-XU
+  name: 宋栩
+  role: "厂务"
+  debut_trial: T08_shadowless_corridor
+  fate: "未经授权代签边缘患者让渡书，警报后未在时限内获有效同意，虚拟失败转 Phase 3；下卷公约试行期按新程序第一次有效拒绝代签顶班（试行制度验收节点，不计入常规重逢配额）。"
+  hooks: "嘴上总说“为了效率我可以替他签”。"
+
+- id: NPC-LUO-ZHI
+  name: 罗芷
+  role: "药房助手"
+  debut_trial: T08_shadowless_corridor
+  fate: "拦截高耗能错配用药，坚持“有药不等于适合这个人”；通关。"
+  hooks: "把禁忌证清单夹在配药柜价格表最前面；注意与蜜城罗芹区分。"
+
+# ---------------------------------------------------------------------------
+# T09_silent_line_seven_days · V3 《静默产线七昼夜》（W45，12 人双线沙盘）
+# ---------------------------------------------------------------------------
+- id: NPC-WU-ZE
+  name: 吴择
+  role: "继承业务员"
+  debut_trial: T09_silent_line_seven_days
+  fate: "执意将同源分叉的两份责任合并销账，触发清算反噬，虚拟失败转 Phase 3；下卷前期以旧继承业务经验到场遗产听证。"
+  hooks: "习惯用“同名”抹平账面冲突。"
+
+- id: NPC-RUAN-LING
+  name: 阮铃
+  role: "影像整理员"
+  debut_trial: T09_silent_line_seven_days
+  fate: "保住放映暗室被剪掉的废镜头，锁定同源双生记录开始分叉的精确帧位；通关。"
+  hooks: "专爱翻找被剪掉的废镜头；偏信息来源分级与核验实操。"
+
+- id: NPC-YAN-KE
+  name: 颜克
+  role: "旧货商"
+  debut_trial: T09_silent_line_seven_days
+  fate: "在账册对质下交出最初故意略掉的原始来源单；通关。"
+  hooks: "怕卖出去的东西带着旧账找回来；注意与效率派对手严恪（CHR-YAN-KE）同名同音区分。"
+
+- id: NPC-YU-XING
+  name: 俞星
+  role: "儿童用品修理员"
+  debut_trial: T09_silent_line_seven_days
+  fate: "用两件同款旧物的相反磨损层当场证伪“两人仍是同一主体”；通关。"
+  hooks: "一眼就能认出童年信物的握持磨损方向。"
+
+- id: NPC-FENG-YI
+  name: 冯伊
+  role: "调度员"
+  debut_trial: T09_silent_line_seven_days
+  fate: "强行删除争议对象的账目而非解决归属，触发账目链断裂反噬，虚拟失败转 Phase 3；下卷公约期账目公开听证时到场。"
+  hooks: "不愿听细节解释，迷信一刀切省事。"
+
+# ---------------------------------------------------------------------------
+# T10_caisson_balance · V4 《沉箱天平》（W53，12 人深海双联沉箱）
+# ---------------------------------------------------------------------------
+- id: NPC-TANG-RONG
+  name: 唐嵘
+  role: "预算员"
+  debut_trial: T10_caisson_balance
+  fate: "先主张砍掉边缘供氧支路，后在中央平衡管瞬压异动时自愿顶住最低供氧阀致密封圈爆裂失压死亡，虚拟失败转 Phase 3；下卷矿界争议时在程砺“铆钉队”再见。"
+  hooks: "擅长合并小项、厌恶无法量化的例外，盯着配重总表反复心算；注意与旧日赎回街唐陌区分。"
+
+- id: NPC-LING-SUI
+  name: 凌穗
+  role: "配送员"
+  debut_trial: T10_caisson_balance
+  fate: "主动让出个人冗余氧气配额，保住最弱舱段呼吸线；通关。"
+  hooks: "随身记着高危舱室换气与送药时刻。"
+
+- id: NPC-ZHENG-DUO
+  name: 郑铎
+  role: "资料录入员"
+  debut_trial: T10_caisson_balance
+  fate: "利用重复登记虚报减压配额，被陆沉当场核出后退回多领份额、补齐原始账；通关（投机者可在窗口内补救生还）。"
+  hooks: "把阀门编号与压舱码抄得极整齐。"
+
+- id: NPC-KE-QING
+  name: 柯晴
+  role: "教师"
+  debut_trial: T10_caisson_balance
+  fate: "坚持公开甲乙两舱各自真实耗氧而非只报合计数；通关。"
+  hooks: "先确认每个舱位有没有人被漏算。"
+
+- id: NPC-SUI-JIA
+  name: 隋嘉
+  role: "店员"
+  debut_trial: T10_caisson_balance
+  fate: "顶住同舱猜忌，隔耐压窗替乙舱核对脉冲敲击信号与真实诉求；通关。"
+  hooks: "善于隔着耐压观察窗捕捉对向细微动作。"
+
+# ---------------------------------------------------------------------------
+# T11_archive_tower · V5 《零点零一秒的和平 · 焚档塔》（W61，6 人高压熔断塔）
+# ---------------------------------------------------------------------------
+- id: NPC-TAN-ZHI
+  name: 谭致
+  role: "民事调解员"
+  debut_trial: T11_archive_tower
+  fate: "清零执行官逼近时坚持按程序先暂停不可逆销毁操作；通关。"
+  hooks: "在热浪与警报中仍习惯把收据整齐对折。"
+
+- id: NPC-SU-MIN
+  name: 苏敏
+  role: "档案助理"
+  debut_trial: T11_archive_tower
+  fate: "冒着底层焚毁热浪守住原始版本与完整签名链，为塔顶核验提供孤证；通关。"
+  hooks: "爱给所有撤销件留碳纸副本；偏信息来源核验实操。"
+
+- id: NPC-KANG-YU
+  name: 康予
+  role: "物流申诉员"
+  debut_trial: T11_archive_tower
+  fate: "为避免受害者隐私随卷宗公开而先销毁原件、跳过封存移交，导致本人核验链断裂，虚拟失败转 Phase 3（动机可理解，程序代价仍在）。"
+  hooks: "总是着急在倒计时前得到一个痛快结论。"
+
+- id: NPC-ZHU-HENG
+  name: 祝衡
+  role: "设备销售"
+  debut_trial: T11_archive_tower
+  fate: "初时主张只保有利证据，被陆沉指出逻辑矛盾后折返火区取回不利原件并补签；通关（不要求认同陆沉全部主张）。"
+  hooks: "最讨厌退款与承认自己算错。"
+
+- id: NPC-AI-NING
+  name: 艾宁
+  role: "数据抄录员"
+  debut_trial: T11_archive_tower
+  fate: "被纠正后顶住清零执行官追剿，重新建立起三时间戳完整时序；通关。"
+  hooks: "早期容易混淆原始登记与裁定签发日期。"
+
+# ---------------------------------------------------------------------------
+# T12_redemption_street · V6 《红榜复核庭 · 旧日赎回街》（W69，18 人三方混战）
+# ---------------------------------------------------------------------------
+- id: NPC-YE-FEI
+  name: 叶翡
+  role: "礼品包装员"
+  debut_trial: T12_redemption_street
+  fate: "凭借空盒氧化折痕拒绝把万象当铺新复制的旧礼物当成丢失原物；通关。"
+  hooks: "习惯保留所有旧包装空盒与内衬折痕；注意与无影回廊叶旻区分。"
+
+- id: NPC-XIE-WEN
+  name: 谢闻
+  role: "照护员"
+  debut_trial: T12_redemption_street
+  fate: "坦然接受合法的复制纪念物，但不谎称亲人复活；通关。"
+  hooks: "熟知家人日常细微习惯与语音癖好。"
+
+- id: NPC-BAI-CHENG
+  name: 白澄
+  role: "修表匠"
+  debut_trial: T12_redemption_street
+  fate: "用显微老化比对拆穿万象当铺的高精仿品与时间造假；通关。"
+  hooks: "坚信金属与表盘的材料老化损耗不会说谎；注意与逆潮站白启区分。"
+
+- id: NPC-WEI-JIA
+  name: 卫嘉
+  role: "园艺工"
+  debut_trial: T12_redemption_street
+  fate: "坦诚承认只是想再听一次熟悉的话，拒绝把愿望写成验收物证；通关。"
+  hooks: "随身带着一截枯萎干根穿过霓虹雨夜。"
+
+- id: NPC-TANG-MO
+  name: 唐陌
+  role: "广告审核（丙队·红灯队）"
+  debut_trial: T12_redemption_street
+  fate: "故意忽略万象当铺全息契约的不可返还注脚，企图用永生抵押换取直接通关权反被永久交易锁死；虚拟失败转 Phase 3。"
+  hooks: "最讨厌看契约底端密密麻麻的小字注脚；注意与沉箱天平唐嵘区分。"

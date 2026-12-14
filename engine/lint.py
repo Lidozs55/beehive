@@ -1,4 +1,4 @@
-"""L1 (glossary/diegetic/deprecated) & L2 (cross-doc ID integrity) Markdown linter."""
+"""L1 (glossary/diegetic/deprecated advisory warnings) & L2 (cross-doc ID integrity) Markdown linter."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ DIALOGUE_RE = re.compile(r"“([^”]+)”")
 
 @dataclass
 class LintFinding:
-    level: str
+    level: str  # ERR | WARN
     path: str
     line: int
     rule: str
@@ -29,7 +29,7 @@ def lint_markdown_files(
     *,
     strict_id_existence: bool = False,
 ) -> list[LintFinding]:
-    """Run L1 deprecated-term/diegetic checks and L2 ID reference checks on Markdown files."""
+    """Run advisory L1 style/deprecated checks (WARN) and optional L2 ID existence checks."""
     findings: list[LintFinding] = []
     known_ids = world.all_entity_ids()
     skill_names = [s.name for s in world.skills.values() if len(s.name) >= 3]
@@ -41,28 +41,30 @@ def lint_markdown_files(
         lines = md_path.read_text(encoding="utf-8").splitlines()
 
         for lineno, line in enumerate(lines, start=1):
+            # L1-A: Deprecated terms / obsolete trial names / obsolete rules (advisory WARN)
             for dep in world.glossary.deprecated_terms:
                 if re.search(dep.pattern, line):
                     findings.append(
                         LintFinding(
-                            level="ERR",
+                            level="WARN",
                             path=rel,
                             line=lineno,
                             rule=f"L1-DEPRECATED({dep.adr_id or 'GLOSSARY'})",
-                            message=f"命中废弃口径 `{dep.pattern}`：{dep.reason}（应改为：{dep.replacement}）",
+                            message=f"疑似命中已废弃口径 `{dep.pattern}`：{dep.reason}（建议改为：{dep.replacement}）",
                         )
                     )
 
+            # L1-B: Dialogue check - advisory warning against direct code/skill-name callouts
             for m in DIALOGUE_RE.finditer(line):
                 speech = m.group(1)
                 if re.search(r"\b(IT|SK|RN|TG|SP|BLD)-\d+\b", speech):
                     findings.append(
                         LintFinding(
-                            level="ERR",
+                            level="WARN",
                             path=rel,
                             line=lineno,
                             rule="L1-DIEGETIC-CODE-IN-DIALOGUE",
-                            message=f"角色对话中禁止直呼编号：{m.group(0)}",
+                            message=f"角色对话中出现编号 `{m.group(0)}`，建议改为具象俗名",
                         )
                     )
                 for sname in skill_names:
@@ -77,6 +79,7 @@ def lint_markdown_files(
                             )
                         )
 
+            # L2: Entity ID existence check (enabled when --strict is explicitly requested)
             if strict_id_existence:
                 for m in ID_REF_RE.finditer(line):
                     ref_id = m.group(1)

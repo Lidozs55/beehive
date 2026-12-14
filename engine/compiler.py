@@ -21,6 +21,9 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     docs_dir = root / "docs"
     written: list[Path] = []
 
+    # ------------------------------------------------------------------
+    # L0: 00-INDEX.md & 01-BASELINE-CARD.md
+    # ------------------------------------------------------------------
     macro = evaluate_macro_steady_state(world.constants)
     index_lines = [
         "# 《蜂巢》世界观引擎总导航（L0）",
@@ -38,11 +41,14 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         "- **L0 头卡**：`docs/01-BASELINE-CARD.md`",
         "- **L1 领域总览**：`docs/overview/adr-decisions.md`、`docs/overview/economy-steady-state.md`、`docs/overview/character-matrix.md`、`docs/overview/foreshadowing-board.md`",
         "- **L2 分类目录**：`docs/catalog/items-and-skills.md`、`docs/catalog/runes-and-gear.md`、`docs/catalog/trials.md`",
+        "- **散文世界观与写作规范（SSOT）**：`data/lore/sim-world-society.md`、`data/lore/real-world-and-history.md`、`data/lore/writing-guide.md`",
+        "- **全书大纲（1,024 章）**：`outlines/00-全书总纲.md`、`outlines/01-上卷大纲.md`、`outlines/02-中卷大纲.md`、`outlines/03-下卷大纲.md`",
     ]
     p_index = docs_dir / "00-INDEX.md"
     _write(p_index, "\n".join(index_lines))
     written.append(p_index)
 
+    # L0: Baseline Card
     base_lines = [
         "# 《蜂巢》世界观基线卡（自动编译版）",
         "",
@@ -64,6 +70,9 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     _write(p_base, "\n".join(base_lines))
     written.append(p_base)
 
+    # ------------------------------------------------------------------
+    # L1: ADR Decisions
+    # ------------------------------------------------------------------
     adr_lines = ["# 设计决策日志（ADR）", ""]
     for adr in world.decisions.values():
         adr_lines.append(f"## `{adr.id}`｜{adr.title}（`{adr.status}` · {adr.date}）")
@@ -79,6 +88,9 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     _write(p_adr, "\n".join(adr_lines))
     written.append(p_adr)
 
+    # ------------------------------------------------------------------
+    # L1: Economy & Rune Steady-State Overview
+    # ------------------------------------------------------------------
     econ_lines = [
         "# 经济公式与符文近稳态总览（L1）",
         "",
@@ -103,6 +115,9 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     _write(p_econ, "\n".join(econ_lines))
     written.append(p_econ)
 
+    # ------------------------------------------------------------------
+    # L1: Character Matrix (Multi-Source Aggregated via graph.py)
+    # ------------------------------------------------------------------
     char_lines = [
         "# 全角色多源汇总矩阵（L1）",
         "",
@@ -119,6 +134,9 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     _write(p_char, "\n".join(char_lines))
     written.append(p_char)
 
+    # ------------------------------------------------------------------
+    # L1: Foreshadowing Board
+    # ------------------------------------------------------------------
     fs_lines = [
         "# 伏笔状态看板（L1 · 作者视角全览）",
         "",
@@ -133,6 +151,9 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     _write(p_fs, "\n".join(fs_lines))
     written.append(p_fs)
 
+    # ------------------------------------------------------------------
+    # L2: Catalogs (Items+Skills, Runes+Gear, Trials)
+    # ------------------------------------------------------------------
     is_lines = [
         "# 道具与技能预演模板目录（L2）",
         "",
