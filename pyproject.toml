@@ -1,0 +1,18 @@
+[project]
+name = "beehive-world-engine"
+version = "0.1.0"
+description = "Data-driven SSOT worldbuilding, economy simulation, event-sourcing, and Markdown compilation engine for the novel Beehive."
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
