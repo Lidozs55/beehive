@@ -1,11 +1,11 @@
-# 中卷统一事件溯源与账本流（Ch 257–704 · W25–W77）
+# 中卷统一事件溯源与账本流（Ch 257–704 · W30–W82；保留文件名以维持仓库整洁）
 
 - id: EV-V2-001
   title: R1 灰砾场首趟真实外勤与 V1《双钟孤城：冬至》
   volume: 2
   chapter_start: 257
   chapter_end: 318
-  week: W25-W32
+  week: W30-W37
   realm: real
   event_type: mission
   trial_id: T12_winter_solstice
@@ -27,7 +27,7 @@
   volume: 2
   chapter_start: 319
   chapter_end: 402
-  week: W33-W44
+  week: W38-W49
   realm: real
   event_type: mission
   trial_id: T08_no_shadow_corridor
@@ -43,31 +43,31 @@
         - { currency: energy_point, amount: 480, reason: "R3 返舱触发 R2 非晶态高价值残片延迟回购暴击" }
         - { currency: hive_coin, amount: 900, reason: "V2《无影回廊》结算" }
       team_card_used: real
-      phase_align_week: 33
+      phase_align_week: 38
     - character_id: CHR-SHEN-ZHIWEI
       currencies:
         - { currency: energy_point, amount: -60, reason: "R2 两人真实界组队卡分摊（总价 120 点）" }
         - { currency: energy_point, amount: 440, reason: "R2 霜线采晶入库" }
       team_card_used: real
-      phase_align_week: 33
+      phase_align_week: 38
     - character_id: CHR-ZHOU-HENG
       set_phase: 2
     - character_id: CHR-WEN-QING
       set_phase: 2
-  summary: "沈知薇借双人卡实行周期向前对齐（ADR-005）并入 W33 与陆沉合勤霜线，发现非晶态隐藏回购线索；日常②中周衡与文青正式入伙。"
+  summary: "沈知薇借双人卡实行周期向前对齐（ADR-005）并入 W38 与陆沉合勤霜线，发现非晶态隐藏回购线索；日常②中周衡与文青正式入伙。"
 
 - id: EV-V2-003
   title: V3《静默产线七昼夜》揭开 F-SYS-0 与 R4 峡谷改刻 RN-011
   volume: 2
   chapter_start: 403
   chapter_end: 494
-  week: W45-W56
+  week: W50-W61
   realm: real
   event_type: mission
   trial_id: T13_silent_production_line
   location_id: LOC-REAL-T3-CANYON
   participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-HE-XIAO, CHR-JIANG-LI, CHR-MO-QING]
-  foreshadowing_refs: [F-SYS-0, F-7-8]
+  foreshadowing_refs: [F-SYS-0, F-CLK-1, F-7-8]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
@@ -88,7 +88,7 @@
   volume: 2
   chapter_start: 495
   chapter_end: 590
-  week: W57-W68
+  week: W62-W73
   realm: real
   event_type: mission
   trial_id: T10_archive_burning_tower
@@ -119,7 +119,7 @@
   volume: 2
   chapter_start: 591
   chapter_end: 704
-  week: W69-W77
+  week: W74-W82
   realm: trial
   event_type: trial
   trial_id: T11_counter_tide
@@ -132,7 +132,7 @@
         - { currency: energy_point, amount: -220, reason: "R7 六人真实界组队卡分摊（总价 1,280 点）" }
         - { currency: energy_point, amount: 680, reason: "R7 6 人卡 3.4–3.6 kg 梯度封顶采晶入库（ADR-006）" }
       team_card_used: real
-      phase_align_week: 73
+      phase_align_week: 78
       set_phase: 3
     - character_id: CHR-SHEN-ZHIWEI
       set_phase: 3

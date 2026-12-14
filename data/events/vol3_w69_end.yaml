@@ -1,11 +1,11 @@
-# 下卷统一事件溯源与里程碑流（Ch 705–1024 · Phase 3 真实界与终局 A+B 开放基线）
+# 下卷统一事件溯源与里程碑流（Ch 705–1024 · W83–W109 · Phase 3 真实界与终局 A+B 开放基线；保留文件名以维持仓库整洁）
 
 - id: EV-V3-001
   title: 72 小时真实界矿道考核、急救破口与灰槽栈改机
   volume: 3
   chapter_start: 705
   chapter_end: 774
-  week: W78-W84
+  week: W83-W89
   realm: real
   event_type: mission
   location_id: LOC-REAL-T3-ASHSLOT
@@ -18,7 +18,7 @@
   volume: 3
   chapter_start: 775
   chapter_end: 844
-  week: W85-W92
+  week: W90-W97
   realm: real
   event_type: mission
   location_id: LOC-REAL-T6-HOLYCITY
@@ -36,12 +36,12 @@
   volume: 3
   chapter_start: 845
   chapter_end: 936
-  week: W93-W98
+  week: W98-W103
   realm: real
   event_type: hearing
   location_id: LOC-REAL-OUTPOST-DEEP
   participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-XIE-CHENG, CHR-QUEEN]
-  foreshadowing_refs: [F-7-13, F-7-14, F-7-15]
+  foreshadowing_refs: [F-CLK-1, F-7-13, F-7-14, F-7-15]
   effects:
     - character_id: CHR-LU-ZHAO
       set_phase: 3
@@ -53,7 +53,7 @@
   volume: 3
   chapter_start: 937
   chapter_end: 996
-  week: W99-W102
+  week: W104-W107
   realm: real
   event_type: plot
   location_id: LOC-REAL-OUTPOST-DEEP
@@ -71,7 +71,7 @@
   volume: 3
   chapter_start: 997
   chapter_end: 1024
-  week: W103-W104
+  week: W108-W109
   realm: real
   event_type: hearing
   location_id: LOC-REAL-OUTPOST

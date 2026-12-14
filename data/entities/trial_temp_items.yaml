@@ -165,3 +165,17 @@
   tier: R1
   consumable: true
   summary: "《静默产线七昼夜》甲线后台截获的异常调度帧头，与 W0 残缺索引票（F-SYS-0）交叉解码后揭破分布式真人众包沙盘真相。"
+
+- id: TTI-025
+  name: 十三钟楼实测压力图谱
+  trial_id: T14_salt_rime_council
+  tier: R0
+  consumable: true
+  summary: "《盐霜议会·十三钟楼》由调钟人行会首席学徒林小凿夜盗出的未篡改热卤管压原始图谱，与钟摆频谱反演互证上城暗廊私抽 14 单位热流。"
+
+- id: TTI-026
+  name: 十三钟回水总压机械联锁宪章
+  trial_id: T14_salt_rime_council
+  tier: R1
+  consumable: true
+  summary: "《盐霜议会·十三钟楼》陆沉主导起草并物理落地的联锁协议：将十三钟回水总压与上城盐票金库机械互锁，确保三号老井重启与十三钟齐鸣。"
