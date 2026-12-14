@@ -14,13 +14,37 @@
     to_ch: 429
     belief: 一张无法在常规商城核销的异常结算凭证，说明试炼系统背后存在非神明的人工维护层。
   status: open
+- id: F-CLK-1
+  title: 168h 空白冻结周缝隙与跨周试炼不对称阶梯函数推导（孤例启发＋论坛多样本验证）
+  evidence_tier: E2
+  planted_event: EV-V1-006B
+  reinforced_events:
+  - EV-V2-003
+  payoff_event: EV-V3-003
+  truth_revealed_ch: 560
+  resolved_event: EV-V3-003
+  truth_author_only: 蜂巢为将一亿载体脑平均功耗压至 7W（运行周 12W 与冻结周 2W 交替），每运行 168h 即全体冻结 168h，故试炼窗口容积呈不对称阶梯函数：0~168h（≤7天）占1个冻结周蒸发0周；168~504h（7<T≤21天，无论10/14/21天）跨1运行周+前后2冻结周蒸发1周；504~840h（21<T≤35天）跨2运行周+3冻结周蒸发2周（每多跨1运行周容积+336h）。中卷 V3 产线日志与湖畔推演印证时间倍率，下卷听证与深层核查彻底闭环回收。
+  character_beliefs:
+  - character_id: CHR-LU-CHEN
+    from_ch: 150
+    to_ch: 559
+    belief: 由自身 21天（504h）蒸发1周孤例触发猜想，随即翻查论坛历年跨周试炼汇报帖绘出 (场内时长T, 现实蒸发周数n) 阶梯图，发现断崖跳阶：0~168h(≤7天)→0周，168~504h(7<T≤21天，无论10/14/21天)→1周，504~840h(21<T≤35天)→2周，首级宽168h而次级起每多蒸发1周上限暴涨+336h且全锚死周一04:00；由此高置信推出每两个168h运行周间必夹1个168h冻结缝隙（多1运行周=+168h运行+168h冻结=+336h容积）——一亿人的日常有一半时间是被关掉电源的；尚不知晓真实界或物理供能真相。
+  - character_id: CHR-SHEN-ZHIWEI
+    from_ch: 152
+    to_ch: 559
+    belief: 从两栏册里凌晨两点带着标准句号的托管回复“收到，已核。”核实陆沉在 W17 整周由系统无缝代管，与陆沉交叉确认运行周之间存在未知停顿缝隙。
+  - character_id: CHR-LU-CHEN
+    from_ch: 560
+    to_ch: 1024
+    belief: 结合湖畔双界推演与真实界 1:2 时间流速，彻底确认 168h 空白缝隙正是载体脑为节能实行的周期性低功耗冻结周。
+  status: open
 - id: F-LAB0-1
   title: 0号实验室封存索引与陆沉十年失眠身世线
   evidence_tier: E2
   planted_event: EV-V1-001
   last_reinforced_ch: 615
   reinforced_chs:
-  - 159
+  - 155
   - 615
   payoff_event: EV-V3-004
   truth_revealed_ch: 987
@@ -29,21 +53,21 @@
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 1
-    to_ch: 155
+    to_ch: 154
     belief: 自八岁迁移当晚起长期睡不实、账全在脑内，尚不知失眠与某种系统级历史档案相关。
   - character_id: CHR-LU-CHEN
-    from_ch: 156
+    from_ch: 155
     to_ch: 986
     belief: 查到0号实验室采购年份错位与“基因污染”例外冲突，确信自己八岁迁移背后有被封存的筛选项目。
   - character_id: CHR-SHEN-ZHIWEI
-    from_ch: 156
+    from_ch: 155
     to_ch: 986
     belief: 与陆沉交叉核对封存卡片目录与载体适配冲突，判断0号实验室涉及非公开生物载体适配筛选。
   status: open
 - id: F-SYS-1
   title: 论坛 Phase 2 老号沉寂断层与“公民接入停止 ≠ 生命支持停止”
   evidence_tier: E2
-  planted_ch: 62
+  planted_ch: 48
   last_reinforced_ch: 562
   payoff_event: EV-V2-005
   truth_revealed_ch: 700
@@ -51,7 +75,7 @@
   truth_author_only: Phase 2 虚拟死亡（含终期考核失利）不会销毁载体脑，而是切断模拟世界公民接入并在真实前哨的同一副真实躯体中醒来，职业转任进入 Phase 3（约 2,800 人常驻生产社会）。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 62
+    from_ch: 48
     to_ch: 555
     belief: 论坛资深 Phase 2 账号存在无法用意外率解释的成批沉寂断层，稳态后段藏着未知黑洞，但具体形态无从预知。
   - character_id: CHR-LU-CHEN
@@ -75,7 +99,7 @@
   payoff_event: EV-V2-005
   truth_revealed_ch: 564
   resolved_event: EV-V2-005
-  truth_author_only: 陆沉早于 V11 春节返乡时便通过双界账本与老号断层推演到模拟层随时可能被迫永久断联，提前办妥弹性休学/封闭科研预备案与家人自动续期，至 W77 逆潮站切断公民身份时彻底生效。
+  truth_author_only: 陆沉早于 V11 春节返乡时便通过双界账本与老号断层推演到模拟层随时可能被迫永久断联，提前办妥弹性休学/封闭科研预备案与家人自动续期，至 W82 逆潮站切断公民身份时彻底生效。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 400
@@ -128,7 +152,7 @@
 - id: F-7-2
   title: 《镜城》指路 NPC 亚毫秒触感错拍与边缘单帧重影
   evidence_tier: E0
-  planted_ch: 82
+  planted_ch: 68
   last_reinforced_ch: 390
   target_payoff_ch: 915
   truth_revealed_ch: 915
@@ -136,14 +160,14 @@
   truth_author_only: 真实载体脑—接口耦合在模拟采样层渗入的微弱路径残差（锚点 A-01 亚毫秒相位滑移 / A-04 视觉边缘静态单帧重影），绝非 NPC 代码觉醒；陆沉仅记录顺序未神化，待中卷磁岩排错与下卷独立复验。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 82
+    from_ch: 68
     to_ch: 390
     belief: 动作已结束却出现极短暂触感迟后与视场边缘静态重影，可能是渲染帧率误差或个人视疲劳，先默记顺序不妄下定论。
   status: open
 - id: F-7-3
   title: 《无声之城》界面切换瞬间的无源低频余振
   evidence_tier: E0
-  planted_ch: 148
+  planted_ch: 106
   last_reinforced_ch: 515
   target_payoff_ch: 520
   truth_revealed_ch: 520
@@ -151,14 +175,14 @@
   truth_author_only: 静默规则场中界面切换瞬间残留的微弱低频余振（锚点 A-03），仅属接口残差余波，绝不提供哑兽或敌方方位信息；中卷排除普通声学后于母树潮滩补齐对照。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 148
+    from_ch: 106
     to_ch: 519
     belief: 对比持与不持声核，余振仅在界面切换后出现且无任何定位信息，疑似接口滤波器的常规余波。
   status: open
 - id: F-7-4
   title: 《零点列车》撤销虚假终点后的本体感觉延迟回退
   evidence_tier: E0
-  planted_ch: 195
+  planted_ch: 190
   last_reinforced_ch: 390
   target_payoff_ch: 520
   truth_revealed_ch: 520
@@ -166,7 +190,7 @@
   truth_author_only: “第七终点站”只是剧本设定而非第七空间；撤销目的地指令时地图已清除而陆沉空间朝向与肌肉张力滞后 1–2 秒回退（锚点 A-06），属接口撤销态路径残差，中卷明确将剧本意象与物理残差两类线索剥离，绝不强行合并。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 195
+    from_ch: 190
     to_ch: 390
     belief: 指令已清除却仍有 1–2 秒本体感觉滞后，不能把它和剧本里的“第七站”混为一谈。
   status: open
