@@ -183,9 +183,12 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         "| ID | 伏笔名称 | 证据级 | 埋设章 | 目标回收章 | 真相揭晓章 | 状态 |",
         "|---|---|---|---:|---:|---:|---|",
     ]
+    ev_map = world.events_by_id()
     for f in world.foreshadowing.values():
+        planted_ch = f.resolve_planted_ch(ev_map)
+        payoff_ch = f.resolve_payoff_ch(ev_map)
         fs_lines.append(
-            f"| `{f.id}` | {f.title} | `{f.evidence_tier}` | {f.planted_ch} | {f.target_payoff_ch or '-'} | {f.truth_revealed_ch or '-'} | `{f.status}` |"
+            f"| `{f.id}` | {f.title} | `{f.evidence_tier}` | {planted_ch} | {payoff_ch or '-'} | {f.truth_revealed_ch or '-'} | `{f.status}` |"
         )
     p_fs = docs_dir / "overview" / "foreshadowing-board.md"
     _write(p_fs, "\n".join(fs_lines))
