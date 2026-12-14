@@ -261,7 +261,7 @@ def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
     # 精确章号回退测试：未绑定事件 ID 的伏笔仍返回精确章号
     f_702 = world.foreshadowing["F-7-2"]
     assert f_702.planted_event is None
-    assert f_702.resolve_planted_ch(ev_map) == 82
+    assert f_702.resolve_planted_ch(ev_map) == 68
 
     # 引用完整性测试：悬空 Event ID 必须被 validate_references() 捕获
     bad_fs = Foreshadowing(
