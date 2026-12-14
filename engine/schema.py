@@ -40,6 +40,7 @@ class DecisionRecord(BaseModel):
     id: str
     title: str
     status: Literal["locked", "provisional", "deprecated"]
+    scope: Literal["global", "sim", "real", "trial", "meta"] = "global"
     date: str
     rationale: str
     rejected_alternatives: list[str] = Field(default_factory=list)
@@ -72,7 +73,7 @@ class Location(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Entities Catalog (IT / SK / RN / TG / SP / BLD / TrialTempItem)
+# Entities Catalog (IT / SK / RN / TG / SP / BLD / TrialTempItem / StoryArtifact)
 # ---------------------------------------------------------------------------
 
 class Item(BaseModel):
@@ -85,6 +86,27 @@ class Item(BaseModel):
     consumable: bool = False
     unlock_rule: str = ""
     real_world_equivalent: str | None = None
+    summary: str = ""
+    rationale: str = ""
+
+    @field_validator("name")
+    @classmethod
+    def no_singleton_shop_item(cls, v: str) -> str:
+        if "孤本" in v:
+            raise ValueError(
+                f"ADR-001/ADR-011 violation: shop item '{v}' cannot be a unique singleton ('孤本')."
+            )
+        return v
+
+
+class StoryArtifact(BaseModel):
+    """Non-purchasable plot-critical hardware/relics; strictly segregated from shops."""
+
+    id: str
+    name: str
+    diegetic_alias: str
+    realm: Literal["real", "sim", "dual"]
+    origin: str
     summary: str = ""
     rationale: str = ""
 
@@ -259,6 +281,7 @@ class WorldEvent(BaseModel):
     trial_id: str | None = None
     location_id: str | None = None
     participants: list[str] = Field(default_factory=list)
+    entry_effects: list[EventEffect] = Field(default_factory=list)
     effects: list[EventEffect] = Field(default_factory=list)
     foreshadowing_refs: list[str] = Field(default_factory=list)
     summary: str = ""
@@ -287,11 +310,22 @@ class Foreshadowing(BaseModel):
     evidence_tier: Literal["E0", "E1", "E2"]
     planted_ch: int
     last_reinforced_ch: int | None = None
+    reinforced_chs: list[int] = Field(default_factory=list)
     target_payoff_ch: int | None = None
     truth_revealed_ch: int | None = None
     truth_author_only: str
     character_beliefs: list[CharacterBelief] = Field(default_factory=list)
     status: Literal["open", "partial", "resolved", "intentionally_open"] = "open"
+
+    def last_touch_at(self, at_ch: int) -> int:
+        """Return the latest reinforcement chapter <= at_ch (or planted_ch)."""
+        candidates = [self.planted_ch]
+        for ch in self.reinforced_chs:
+            if ch <= at_ch:
+                candidates.append(ch)
+        if self.last_reinforced_ch is not None and self.last_reinforced_ch <= at_ch:
+            candidates.append(self.last_reinforced_ch)
+        return max(candidates)
 
 
 # ---------------------------------------------------------------------------
@@ -304,6 +338,7 @@ class WorldData(BaseModel):
     glossary: GlossaryData
     locations: dict[str, Location]
     items: dict[str, Item]
+    story_artifacts: dict[str, StoryArtifact] = Field(default_factory=dict)
     skills: dict[str, Skill]
     runes: dict[str, Rune]
     trial_temp_items: dict[str, TrialTempItem]
@@ -322,6 +357,7 @@ class WorldData(BaseModel):
     def all_entity_ids(self) -> set[str]:
         return (
             set(self.items.keys())
+            | set(self.story_artifacts.keys())
             | set(self.skills.keys())
             | set(self.runes.keys())
             | set(self.trial_temp_items.keys())
@@ -338,6 +374,12 @@ class WorldData(BaseModel):
         econ = self.constants.get("economy", {})
         if "energy_to_hive_rate" in econ or "monthly_energy_to_hive_cap" in econ:
             errors.append("ADR-003 violation: cross-ledger energy_to_hive rate found in constants.yaml")
+
+        for it in self.items.values():
+            if "Phase 3" in it.unlock_rule:
+                errors.append(
+                    f"ADR-011 violation: shop item {it.id} ({it.name}) references Phase 3/story relic unlock_rule"
+                )
 
         for r in self.runes.values():
             if r.parent_rune_id and r.parent_rune_id not in self.runes:
@@ -380,7 +422,7 @@ class WorldData(BaseModel):
             for fid in ev.foreshadowing_refs:
                 if fid not in self.foreshadowing:
                     errors.append(f"Event {ev.id} references unknown foreshadowing {fid}")
-            for eff in ev.effects:
+            for eff in ev.entry_effects + ev.effects:
                 if eff.character_id not in char_ids:
                     errors.append(f"Event {ev.id} effect references unknown character {eff.character_id}")
                 for iid in eff.add_items + eff.remove_items:
@@ -427,6 +469,7 @@ def load_world(root: Path) -> WorldData:
 
     ent_dir = data_dir / "entities"
     items = _load_list_by_id(ent_dir / "items.yaml", Item)
+    story_artifacts = _load_list_by_id(ent_dir / "story_artifacts.yaml", StoryArtifact)
     skills = _load_list_by_id(ent_dir / "skills.yaml", Skill)
     runes = _load_list_by_id(ent_dir / "runes.yaml", Rune)
     trial_temp_items = _load_list_by_id(ent_dir / "trial_temp_items.yaml", TrialTempItem)
@@ -484,6 +527,7 @@ def load_world(root: Path) -> WorldData:
         glossary=glossary,
         locations=locations,
         items=items,
+        story_artifacts=story_artifacts,
         skills=skills,
         runes=runes,
         trial_temp_items=trial_temp_items,
