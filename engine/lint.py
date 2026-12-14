@@ -6,13 +6,15 @@ from dataclasses import dataclass
 from pathlib import Path
 import re
 
+import yaml
+
 from engine.schema import WorldData
 
 
 ID_REF_RE = re.compile(
     r"(?<![A-Za-z0-9_-])(IT-\d{3}|SK-\d{3}|RN-CUSTOM-\d{2}|RN-\d{3}|TG-\d{2}|SP-\d{2}|BLD-[A-Z0-9-]+|TTI-\d{3}|ART-\d{2})(?![A-Za-z0-9_-])"
 )
-DIALOGUE_RE = re.compile(r"“([^”]+)”|「([^」]+)」")
+DIALOGUE_RE = re.compile(r"“([^”]+)”|「([^」]+)」|『([^』]+)』|\"([^\"]+)\"")
 
 
 @dataclass
@@ -41,19 +43,24 @@ def lint_markdown_files(
         for dep_name in t.deprecated_names
         if dep_name
     ]
-    forbidden_speech = [
-        (c.name, pat)
+    # Only exact keyword patterns (forbidden_keywords) are matched literally in dialogue;
+    # narrative anti-tropes stay in forbidden_speech_patterns for context-pack / LLM review.
+    forbidden_keywords = [
+        (c.name, kw)
         for c in world.characters.values()
-        for pat in c.forbidden_speech_patterns
-        if pat
+        for kw in c.forbidden_keywords
+        if kw
     ]
 
     for md_path in paths:
         if not md_path.exists() or md_path.is_dir():
             continue
         rel = str(md_path.relative_to(root)) if md_path.is_relative_to(root) else str(md_path)
-        lines = md_path.read_text(encoding="utf-8").splitlines()
+        raw_text = md_path.read_text(encoding="utf-8")
+        lines = raw_text.splitlines()
         in_frontmatter = False
+        fm_lines: list[str] = []
+        fm_meta: dict[str, object] = {}
 
         for lineno, line in enumerate(lines, start=1):
             if lineno == 1 and line.strip() == "---":
@@ -62,6 +69,12 @@ def lint_markdown_files(
             if in_frontmatter:
                 if line.strip() == "---":
                     in_frontmatter = False
+                    try:
+                        fm_meta = yaml.safe_load("\n".join(fm_lines)) or {}
+                    except yaml.YAMLError:
+                        fm_meta = {}
+                else:
+                    fm_lines.append(line)
                 continue
 
             # L1-A: Deprecated terms / obsolete rules (advisory WARN)
@@ -90,9 +103,23 @@ def lint_markdown_files(
                         )
                     )
 
+            # L1-A3: Real-realm chapter check (simulated items IT-* do not function in real world)
+            if fm_meta.get("realm") == "real" and rel.startswith("chapters/"):
+                sim_it = re.search(r"(?<![A-Za-z0-9_-])(IT-\d{3})(?![A-Za-z0-9_-])", line)
+                if sim_it:
+                    findings.append(
+                        LintFinding(
+                            level="WARN",
+                            path=rel,
+                            line=lineno,
+                            rule="L1-REAL-REALM-SIM-ITEM",
+                            message=f"真实世界章节出现模拟道具编号 `{sim_it.group(1)}`，模拟道具在真实世界失效，请改用对应 TG-* 实体装具",
+                        )
+                    )
+
             # L1-B: Dialogue check - advisory warning against direct code/skill-name/forbidden callouts
             for m in DIALOGUE_RE.finditer(line):
-                speech = m.group(1) if m.group(1) is not None else m.group(2)
+                speech = next(g for g in m.groups() if g is not None)
                 code_m = ID_REF_RE.search(speech)
                 if code_m:
                     findings.append(
@@ -115,15 +142,15 @@ def lint_markdown_files(
                                 message=f"角色对话疑似直呼技能全称 `{sname}`，建议改为动作化俗名表达",
                             )
                         )
-                for cname, pat in forbidden_speech:
-                    if pat in speech:
+                for cname, kw in forbidden_keywords:
+                    if re.search(kw, speech):
                         findings.append(
                             LintFinding(
                                 level="WARN",
                                 path=rel,
                                 line=lineno,
                                 rule="L1-FORBIDDEN-SPEECH",
-                                message=f"对话疑似命中角色 {cname} 的禁语 `{pat}`",
+                                message=f"对话疑似命中角色 {cname} 的禁词 `{kw}`",
                             )
                         )
 

@@ -92,3 +92,59 @@ def test_spoiler_free_context_pack_mechanism():
 
     after_brief = build_context_pack(world, chapter=sample.truth_revealed_ch + 1, root=ROOT)
     assert sample.truth_author_only in after_brief
+
+
+def test_adr_never_injected_into_context_pack():
+    """User rule #1: ADRs are author-only reference and must never be injected into writing context packs."""
+    world = load_world(ROOT)
+    pack = build_context_pack(world, chapter=120, root=ROOT)
+    assert "ADR-001" not in pack
+    assert "ADR-011" not in pack
+    assert "适用铁律（ADR）" not in pack
+
+
+def test_context_pack_pov_filter_and_no_ongoing_spoiler():
+    """POV filter limits belief cards, and ongoing events must not leak post-settlement ev.summary."""
+    world = load_world(ROOT)
+    # Chapter 120 is inside T14 (115-150); ongoing event summary must not leak its ending
+    pack = build_context_pack(world, chapter=120, pov="CHR-LU-CHEN", root=ROOT)
+    ev_t14 = next(ev for ev in world.events if ev.trial_id == "T14_salt_rime_council")
+    assert ev_t14.summary not in pack
+    assert "POV `CHR-LU-CHEN`" in pack
+
+
+def test_builds_dual_realm_separation_and_no_artifacts():
+    """User rule #8: sim_loadout allows IT/SK/RN; real_loadout allows only TG/RN; zero ART-* in any build."""
+    world = load_world(ROOT)
+    assert len(world.builds) >= 30
+    for b in world.builds.values():
+        assert b.realm_note.strip() != "", f"Build {b.id} missing realm_note"
+        for eid in b.core_entities + b.sim_loadout + b.real_loadout:
+            assert eid not in world.story_artifacts, f"Build {b.id} illegally equips artifact {eid}"
+        for eid in b.sim_loadout:
+            assert eid.startswith(("IT-", "SK-", "RN-")), f"Build {b.id} invalid sim_loadout entity {eid}"
+        for eid in b.real_loadout:
+            assert eid.startswith(("TG-", "RN-")), f"Build {b.id} invalid real_loadout entity {eid}"
+
+
+def test_lu_chen_self_owned_rune_stock_by_ch844():
+    """User rule #7: Lu Chen self-acquires 21+ physical rune plates (incl. multi-instance) by Ch 844 without borrowing."""
+    world = load_world(ROOT)
+    snap = replay_until(world, until_ch=844)
+    assert snap.causal_errors == []
+    lc = snap.characters["CHR-LU-CHEN"]
+    assert lc.total_active_runes() >= 21, f"Expected >=21 active runes, got {lc.total_active_runes()}"
+    assert len(lc.active_rune_instances("RN-002")) >= 2
+    assert len(lc.active_rune_instances("RN-014")) >= 2
+    assert len(lc.active_rune_instances("RN-023")) >= 2
+    for high_id in ("RN-011", "RN-022", "RN-033"):
+        assert len(lc.active_rune_instances(high_id)) >= 1
+
+
+def test_outlines_synced_from_trials():
+    """User rule #11: Master & Volume outlines must stay cleanly synced with data/trials/*.md."""
+    from engine.compiler import sync_outlines_from_trials
+
+    world = load_world(ROOT)
+    stale = sync_outlines_from_trials(world, ROOT, check_only=True)
+    assert stale == [], f"Outlines out of sync with data/trials/: {stale}"

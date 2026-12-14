@@ -120,11 +120,13 @@ class CellSpec:
 class HoneycombBoard:
     """七区蜂巢符文板几何定义（默认 L=3，每区 19 格，总计 133 格）。"""
 
-    def __init__(self, side_len: int = 3, max_central_intakes_per_sector: int = 3) -> None:
+    def __init__(self, side_len: int = 3, max_central_intakes_per_sector: int | None = None) -> None:
         if side_len < 2:
             raise ValueError("side_len 必须 >= 2")
         self.side_len = side_len
-        self.max_central_intakes_per_sector = max_central_intakes_per_sector
+        self.max_central_intakes_per_sector = (
+            side_len if max_central_intakes_per_sector is None else max_central_intakes_per_sector
+        )
         self.center_cells: Set[Coord] = hex_disk((0, 0), side_len)
 
         # Eisenstein 手性无缝密铺基向量：u = (2L-1, -(L-1))
@@ -402,6 +404,15 @@ def simulate_board(
                         nb_in = opposite_dir(out_d)
                         if nb_in in sector_runes[nb].ports:
                             proposed_edges.append((c, out_d, nb))
+                    elif nb in by_coord and by_coord[nb].channel != ch:
+                        nb_in = opposite_dir(out_d)
+                        if nb_in in by_coord[nb].ports:
+                            res.errors.append(
+                                f"跨扇区对向端口短接/引流冲突: {sector_runes[c].rune_id}@{c}({ch}) "
+                                f"与 {by_coord[nb].rune_id}@{nb}({by_coord[nb].channel}) 禁止跨扇区对口引流"
+                            )
+                            res.valid = False
+                            continue
 
             for src, out_d, dst in proposed_edges:
                 nb_in = opposite_dir(out_d)

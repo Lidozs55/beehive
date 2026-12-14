@@ -1,4 +1,4 @@
-# 下卷统一事件溯源与里程碑流（Ch 705–1024 · W83–W109 · Phase 3 真实界与终局 A+B 开放基线；保留文件名以维持仓库整洁）
+# 下卷统一事件溯源与里程碑流（Ch 705–1024 · W83–W109 · Phase 3 真实界与终局 A+B 开放基线）
 
 - id: EV-V3-001
   title: 72 小时真实界矿道考核、急救破口与灰槽栈改机
@@ -9,10 +9,66 @@
   realm: real
   event_type: mission
   location_id: LOC-REAL-T3-ASHSLOT
-  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-YAN-KE]
-  foreshadowing_refs: [F-7-5]
-  summary: "下卷开篇即入 72 小时真实界矿道生存考核；沈知薇借急救大厅遗体衰变时间戳撕开制度破口，主角团在灰槽栈完成非标改机并反杀定向伏击。"
-
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-YAN-KE
+  foreshadowing_refs:
+  - F-7-5
+  summary: 下卷开篇即入 72 小时真实界矿道生存考核；沈知薇借急救大厅遗体衰变时间戳撕开制度破口，主角团在灰槽栈完成非标改机并反杀定向伏击。
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 1860
+      reason: Phase 3 首批 3 趟高纯外勤采晶与灰槽栈反杀伏击战利品折现
+    - currency: energy_point
+      amount: -180
+      reason: 自造 RN-CUSTOM-02 双路相变散热微板耗材
+    - currency: energy_point
+      amount: -520
+      reason: 黑市裸板购入 RN-019 培养舱维稳板（中等繁育·邻）并灰槽栈自洗
+    - currency: energy_point
+      amount: -410
+      reason: 黑市裸板购入 RN-029 冲击吸收板（中等力量·邻）并灰槽栈自洗
+    - currency: energy_point
+      amount: -180
+      reason: 黑市裸板购入 RN-015 催芽促根签（初等繁育·对）
+    - currency: energy_point
+      amount: -180
+      reason: 黑市裸板购入 RN-026 后坐分散片（初等力量·间）
+    - currency: energy_point
+      amount: -180
+      reason: 黑市裸板购入 RN-027 缓降制动符（初等力量·对）
+    rune_changes:
+    - rune_id: RN-CUSTOM-02
+      action: acquire
+      integrity_after: 0.95
+      notes: 基于 RN-059 与磁暴散热瓣改刻的微通道导热板
+    - rune_id: RN-019
+      action: acquire
+      integrity_after: 0.84
+      notes: 灰槽栈自洗重契，繁育扇区中等相干主干
+    - rune_id: RN-029
+      action: acquire
+      integrity_after: 0.85
+      notes: 灰槽栈自洗重契，力量扇区中等相干主干
+    - rune_id: RN-015
+      action: acquire
+      integrity_after: 0.85
+      notes: 黑市裸板自洗，繁育备用初等板
+    - rune_id: RN-026
+      action: acquire
+      integrity_after: 0.86
+      notes: 黑市裸板自洗，力量扇区边界转化件
+    - rune_id: RN-027
+      action: acquire
+      integrity_after: 0.86
+      notes: 黑市裸板自洗，力量备用初等板
 - id: EV-V3-002
   title: 山南圣城高原死战：RN-059 蒸汽幕首秀与贺骁弃外骨骼击杀靳燃
   volume: 3
@@ -22,15 +78,76 @@
   realm: real
   event_type: mission
   location_id: LOC-REAL-T6-HOLYCITY
-  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-JIN-RAN]
-  foreshadowing_refs: [F-7-16]
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-JIN-RAN
+  foreshadowing_refs:
+  - F-7-16
   effects:
-    - character_id: CHR-HE-XIAO
-      remove_gear: [TG-03]
-    - character_id: CHR-JIN-RAN
-      set_status: dead
-  summary: "0.62 atm 高原环境下沈知薇行使低氧医疗否决权；返程伏击战中陆沉首秀 RN-059 湿布蒸汽幕，贺骁弃毁损外骨骼以血肉之躯惨胜击杀靳燃（全书统一唯一结局）。"
-
+  - character_id: CHR-HE-XIAO
+    remove_gear:
+    - TG-03
+  - character_id: CHR-JIN-RAN
+    set_status: dead
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 2100
+      reason: 山南高原前置 3 趟高纯采晶＋RN-CUSTOM-01 公共账技术折抵＋伏击战缴获
+    - currency: energy_point
+      amount: -180
+      reason: 黑市裸板购入 RN-013 缓长保鲜片（初等繁育·邻）
+    - currency: energy_point
+      amount: -180
+      reason: 黑市裸板购入 RN-016 浅创愈膜贴（初等繁育·邻）
+    - currency: energy_point
+      amount: -465
+      reason: 黑市裸板购入 RN-007 念力微束板（中等精神·间）作日常主力
+    - currency: energy_point
+      amount: -525
+      reason: 补齐 3 枚制式初等转接复件（RN-002 黑市 130 + RN-014 官翻 175 + RN-023 官翻 220）
+    - currency: energy_point
+      amount: -800
+      reason: 合规租借与成果抵押换取 RN-022（高等繁育）与 RN-033（高等力量）短期配额押金
+    rune_changes:
+    - rune_id: RN-013
+      action: acquire
+      integrity_after: 0.86
+      notes: 黑市裸板自洗，繁育日常维持与备用件
+    - rune_id: RN-016
+      action: acquire
+      integrity_after: 0.86
+      notes: 黑市裸板自洗，繁育急救备用件
+    - rune_id: RN-007
+      action: acquire
+      integrity_after: 0.85
+      notes: 中等精神主力输出板，日常战斗与工程排盘核心
+    - rune_id: RN-002
+      action: acquire
+      integrity_after: 0.88
+      notes: 制式初等精神转接复件（第2块），用于均位A三符共鸣排盘
+    - rune_id: RN-014
+      action: acquire
+      integrity_after: 0.92
+      notes: 制式初等繁育转接复件（第2块），用于均位A三符共鸣排盘
+    - rune_id: RN-023
+      action: acquire
+      integrity_after: 0.9
+      notes: 制式初等力量转接复件（第2块），用于均位A三符共鸣排盘
+    - rune_id: RN-022
+      action: acquire
+      integrity_after: 0.94
+      notes: 凭母树潮滩合规记录向蜂后租借高等繁育接口板样片
+    - rune_id: RN-033
+      action: acquire
+      integrity_after: 0.92
+      notes: 以低功耗维持器成果与公共账抵押换取高等力量接口板配额
+  summary: 0.62 atm 高原环境下沈知薇行使低氧医疗否决权；返程伏击战中陆沉首秀 RN-059 湿布蒸汽幕，贺骁弃毁损外骨骼以血肉之躯惨胜击杀靳燃（全书统一唯一结局）。
 - id: EV-V3-003
   title: 三符共鸣诞生镜像陆照与 90–120 分钟听证公审 E2 翻盘
   volume: 3
@@ -40,14 +157,26 @@
   realm: real
   event_type: hearing
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-XIE-CHENG, CHR-QUEEN]
-  foreshadowing_refs: [F-CLK-1, F-7-13, F-7-14, F-7-15]
+  participants:
+  - CHR-LU-CHEN
+  - CHR-LU-ZHAO
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-XIE-CHENG
+  - CHR-QUEEN
+  foreshadowing_refs:
+  - F-CLK-1
+  - F-7-13
+  - F-7-14
+  - F-7-15
   effects:
-    - character_id: CHR-LU-ZHAO
-      set_phase: 3
-      set_status: independent
-  summary: "三符共鸣分裂出独立人格陆照，沈知薇为其建立独立临床档案；听证会上六人组与陆照以零通讯默契亮出不可伪造 E2 因果指纹，证伪单脑黑箱全知假设。"
-
+  - character_id: CHR-LU-ZHAO
+    set_phase: 3
+    set_status: independent
+  summary: 三符共鸣分裂出独立人格陆照，沈知薇为其建立独立临床档案；听证会上六人组与陆照以零通讯默契亮出不可伪造 E2 因果指纹，证伪单脑黑箱全知假设。
 - id: EV-V3-004
   title: 1.84 GW 散热联锁危机：RN-011 绝唱偏折、陆照单骑守站与祁霁牺牲
   volume: 3
@@ -57,15 +186,28 @@
   realm: real
   event_type: plot
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-XIE-CHENG, CHR-YAN-KE, CHR-QI-JI, CHR-QUEEN]
+  participants:
+  - CHR-LU-CHEN
+  - CHR-LU-ZHAO
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-XIE-CHENG
+  - CHR-YAN-KE
+  - CHR-QI-JI
+  - CHR-QUEEN
   effects:
-    - character_id: CHR-LU-CHEN
-      rune_changes:
-        - { rune_id: RN-011, action: destroy, integrity_after: 0.0, notes: "散热竖井 0.1 秒极限偏折后彻底报废绝唱" }
-    - character_id: CHR-QI-JI
-      set_status: dead
-  summary: "地壳热沉切换突发 1.84 GW 散热联锁危机；陆沉耗尽 RN-011 完成 0.1 秒偏折，陆照于地上单骑截杀爆破手并接管分流站，祁霁为封堵主阀牺牲，引出余热二次峰值倒计时。"
-
+  - character_id: CHR-LU-CHEN
+    rune_changes:
+    - rune_id: RN-011
+      action: destroy
+      integrity_after: 0.0
+      notes: 散热竖井 0.1 秒极限偏折后彻底报废绝唱
+  - character_id: CHR-QI-JI
+    set_status: dead
+  summary: 地壳热沉切换突发 1.84 GW 散热联锁危机；陆沉耗尽 RN-011 完成 0.1 秒偏折，陆照于地上单骑截杀爆破手并接管分流站，祁霁为封堵主阀牺牲，引出余热二次峰值倒计时。
 - id: EV-V3-005
   title: 热峰值倒计时嵌套终局谈判与 A+B 开放基线（provisional）落地
   volume: 3
@@ -75,6 +217,17 @@
   realm: real
   event_type: hearing
   location_id: LOC-REAL-OUTPOST
-  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-XIE-CHENG, CHR-QUEEN]
-  foreshadowing_refs: [F-7-16]
-  summary: "压缩至 28 章高张力收官：在余热二次峰值倒计时中完成文明存续路线 A（深层地壳热沉+分布式隐蔽分巢，模拟世界转型火种库与公开自愿升格通道）+ B（人机双核共治与先驱公民团）试行签约，否决高危远征 C 方案，陆照走向荒野分巢。"
+  participants:
+  - CHR-LU-CHEN
+  - CHR-LU-ZHAO
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-XIE-CHENG
+  - CHR-QUEEN
+  foreshadowing_refs:
+  - F-7-16
+  summary: 压缩至 28 章高张力收官：在余热二次峰值倒计时中完成文明存续路线 A（深层地壳热沉+分布式隐蔽分巢，模拟世界转型火种库与公开自愿升格通道）+
+    B（人机双核共治与先驱公民团）试行签约，否决高危远征 C 方案，陆照走向荒野分巢。

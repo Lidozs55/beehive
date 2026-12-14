@@ -8,7 +8,7 @@ from typing import Any, Literal
 import re
 
 import yaml
-from pydantic import BaseModel, Field, computed_field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
 
 
 # ---------------------------------------------------------------------------
@@ -16,6 +16,16 @@ from pydantic import BaseModel, Field, computed_field, field_validator, model_va
 # ---------------------------------------------------------------------------
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", re.DOTALL)
+VOLUME_LAYER_RE = re.compile(
+    r"<!--\s*layer:volume:start\s*-->\s*\n(.*?)\n\s*<!--\s*layer:volume:end\s*-->",
+    re.DOTALL,
+)
+
+
+class StrictModel(BaseModel):
+    """Base model forbidding unregistered/misspelled fields so YAML data is never silently dropped."""
+
+    model_config = ConfigDict(extra="forbid")
 
 
 def load_yaml(path: Path) -> Any:
@@ -37,31 +47,32 @@ def load_frontmatter_md(path: Path) -> tuple[dict[str, Any], str]:
 # ADR & Constants & Glossary & Locations
 # ---------------------------------------------------------------------------
 
-class DecisionRecord(BaseModel):
+class DecisionRecord(StrictModel):
     id: str
     title: str
     status: Literal["locked", "provisional", "deprecated"]
     scope: Literal["global", "sim", "real", "trial", "meta"] = "global"
     date: str
+    decision: str = ""
     rationale: str
     rejected_alternatives: list[str] = Field(default_factory=list)
     impacts: list[str] = Field(default_factory=list)
 
 
-class DeprecatedTerm(BaseModel):
+class DeprecatedTerm(StrictModel):
     pattern: str
     reason: str
     replacement: str
     adr_id: str | None = None
 
 
-class GlossaryData(BaseModel):
+class GlossaryData(StrictModel):
     terms: dict[str, str] = Field(default_factory=dict)
     diegetic_rules: list[str] = Field(default_factory=list)
     deprecated_terms: list[DeprecatedTerm] = Field(default_factory=list)
 
 
-class Location(BaseModel):
+class Location(StrictModel):
     id: str
     name: str
     realm: Literal["sim", "real", "trial"]
@@ -77,7 +88,7 @@ class Location(BaseModel):
 # Entities Catalog (IT / SK / RN / TG / SP / BLD / TrialTempItem / StoryArtifact)
 # ---------------------------------------------------------------------------
 
-class Item(BaseModel):
+class Item(StrictModel):
     id: str
     name: str
     diegetic_alias: str
@@ -100,7 +111,7 @@ class Item(BaseModel):
         return v
 
 
-class StoryArtifact(BaseModel):
+class StoryArtifact(StrictModel):
     """Non-purchasable plot-critical hardware/relics; strictly segregated from shops."""
 
     id: str
@@ -112,7 +123,7 @@ class StoryArtifact(BaseModel):
     rationale: str = ""
 
 
-class Skill(BaseModel):
+class Skill(StrictModel):
     id: str
     name: str
     diegetic_hint: str
@@ -141,7 +152,7 @@ _GRADE_ALLOWED_PATTERNS: dict[str, tuple[str, ...]] = {
 }
 
 
-class Rune(BaseModel):
+class Rune(StrictModel):
     id: str
     name: str
     diegetic_alias: str
@@ -185,7 +196,7 @@ class Rune(BaseModel):
         return v
 
 
-class TrialTempItem(BaseModel):
+class TrialTempItem(StrictModel):
     id: str
     name: str
     trial_id: str
@@ -194,7 +205,7 @@ class TrialTempItem(BaseModel):
     summary: str = ""
 
 
-class Gear(BaseModel):
+class Gear(StrictModel):
     id: str
     name: str
     diegetic_alias: str
@@ -203,7 +214,7 @@ class Gear(BaseModel):
     summary: str = ""
 
 
-class Species(BaseModel):
+class Species(StrictModel):
     id: str
     name: str
     diegetic_alias: str
@@ -213,11 +224,14 @@ class Species(BaseModel):
     summary: str = ""
 
 
-class Build(BaseModel):
+class Build(StrictModel):
     id: str
     name: str
     archetype: str
     core_entities: list[str] = Field(default_factory=list)
+    sim_loadout: list[str] = Field(default_factory=list)
+    real_loadout: list[str] = Field(default_factory=list)
+    realm_note: str = ""
     counters: list[str] = Field(default_factory=list)
     summary: str = ""
 
@@ -226,7 +240,7 @@ class Build(BaseModel):
 # Characters (Frontmatter MD for core/rivals + YAML for minor NPC pools)
 # ---------------------------------------------------------------------------
 
-class CharacterDoc(BaseModel):
+class CharacterDoc(StrictModel):
     id: str
     name: str
     role: str
@@ -235,12 +249,13 @@ class CharacterDoc(BaseModel):
     initial_phase_mod8: int | None = None
     paper_policy: str = ""
     forbidden_speech_patterns: list[str] = Field(default_factory=list)
+    forbidden_keywords: list[str] = Field(default_factory=list)
     decisions: list[str] = Field(default_factory=list)
     source_path: str = ""
     body_md: str = ""
 
 
-class NpcPoolEntry(BaseModel):
+class NpcPoolEntry(StrictModel):
     id: str
     name: str
     role: str
@@ -250,10 +265,10 @@ class NpcPoolEntry(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Trials (Frontmatter MD)
+# Trials (Frontmatter MD with layered master / volume / detail sync)
 # ---------------------------------------------------------------------------
 
-class TrialDoc(BaseModel):
+class TrialDoc(StrictModel):
     id: str
     name: str
     volume: Literal[1, 2, 3]
@@ -268,28 +283,36 @@ class TrialDoc(BaseModel):
     temp_items: list[str] = Field(default_factory=list)
     participants: list[str] = Field(default_factory=list)
     deprecated_names: list[str] = Field(default_factory=list)
+    slot_label: str = ""
+    roster_summary: str = ""
+    master_summary: str = ""
     source_path: str = ""
     body_md: str = ""
+
+    def extract_volume_layer(self) -> str:
+        """Extract the `<!-- layer:volume:start --> ... <!-- layer:volume:end -->` block for volume outline sync."""
+        m = VOLUME_LAYER_RE.search(self.body_md)
+        return m.group(1).strip() if m else ""
 
 
 # ---------------------------------------------------------------------------
 # Unified Event Sourcing + Ledger Stream
 # ---------------------------------------------------------------------------
 
-class CurrencyDelta(BaseModel):
+class CurrencyDelta(StrictModel):
     currency: Literal["credit", "hive_coin", "energy_point", "medical_debt"]
     amount: int
     reason: str = ""
 
 
-class RuneStateDelta(BaseModel):
+class RuneStateDelta(StrictModel):
     rune_id: str
     action: Literal["acquire", "rebind", "modify", "overclock", "repair", "destroy"]
     integrity_after: float | None = None
     notes: str = ""
 
 
-class EventEffect(BaseModel):
+class EventEffect(StrictModel):
     character_id: str
     currencies: list[CurrencyDelta] = Field(default_factory=list)
     add_items: list[str] = Field(default_factory=list)
@@ -304,7 +327,7 @@ class EventEffect(BaseModel):
     phase_align_week: int | None = None
 
 
-class WorldEvent(BaseModel):
+class WorldEvent(StrictModel):
     id: str
     title: str
     volume: Literal[1, 2, 3]
@@ -319,6 +342,7 @@ class WorldEvent(BaseModel):
     entry_effects: list[EventEffect] = Field(default_factory=list)
     effects: list[EventEffect] = Field(default_factory=list)
     foreshadowing_refs: list[str] = Field(default_factory=list)
+    brief_start: str = ""
     summary: str = ""
 
     @model_validator(mode="after")
@@ -332,14 +356,14 @@ class WorldEvent(BaseModel):
 # Foreshadowing with Spoiler-Free Horizon
 # ---------------------------------------------------------------------------
 
-class CharacterBelief(BaseModel):
+class CharacterBelief(StrictModel):
     character_id: str
     from_ch: int
     to_ch: int
     belief: str
 
 
-class Foreshadowing(BaseModel):
+class Foreshadowing(StrictModel):
     id: str
     title: str
     evidence_tier: Literal["E0", "E1", "E2"]
@@ -407,7 +431,7 @@ class Foreshadowing(BaseModel):
 # Aggregated SSOT World Container + Referential Integrity Validator
 # ---------------------------------------------------------------------------
 
-class WorldData(BaseModel):
+class WorldData(StrictModel):
     decisions: dict[str, DecisionRecord]
     constants: dict[str, Any]
     glossary: GlossaryData
@@ -494,17 +518,36 @@ class WorldData(BaseModel):
                     errors.append(f"Character {c.id} references unknown decision {did}")
 
         for b in self.builds.values():
-            for eid in b.core_entities:
+            for eid in b.core_entities + b.sim_loadout + b.real_loadout:
                 if eid not in ent_ids:
                     errors.append(f"Build {b.id} references unknown entity {eid}")
+            # Real-world loadout must NEVER contain simulated items (IT-*) or skills (SK-*)
+            for eid in b.real_loadout:
+                if eid in self.items or eid in self.skills:
+                    errors.append(
+                        f"Build {b.id} real_loadout illegally contains simulated-only entity {eid}"
+                    )
 
         seen_event_ids: set[str] = set()
+        mounted_trials: set[str] = set()
+        entity_id_in_reason_re = re.compile(
+            r"(?<![A-Za-z0-9_-])(IT-\d{3}|SK-\d{3}|RN-CUSTOM-\d{2}|RN-\d{3}|TG-\d{2})(?![A-Za-z0-9_-])"
+        )
         for ev in self.events:
             if ev.id in seen_event_ids:
                 errors.append(f"Duplicate event id: {ev.id}")
             seen_event_ids.add(ev.id)
-            if ev.trial_id and ev.trial_id not in self.trials:
-                errors.append(f"Event {ev.id} references unknown trial_id {ev.trial_id}")
+            if ev.trial_id:
+                if ev.trial_id not in self.trials:
+                    errors.append(f"Event {ev.id} references unknown trial_id {ev.trial_id}")
+                else:
+                    mounted_trials.add(ev.trial_id)
+                    tr = self.trials[ev.trial_id]
+                    if (ev.chapter_start, ev.chapter_end) != (tr.chapter_start, tr.chapter_end):
+                        errors.append(
+                            f"Event {ev.id} chapter range ({ev.chapter_start}-{ev.chapter_end}) "
+                            f"does not match trial {tr.id} ({tr.chapter_start}-{tr.chapter_end})"
+                        )
             if ev.location_id and ev.location_id not in self.locations:
                 errors.append(f"Event {ev.id} references unknown location_id {ev.location_id}")
             for pid in ev.participants:
@@ -517,7 +560,11 @@ class WorldData(BaseModel):
                 if eff.character_id not in char_ids:
                     errors.append(f"Event {ev.id} effect references unknown character {eff.character_id}")
                 for iid in eff.add_items + eff.remove_items:
-                    if iid not in self.items and iid not in self.trial_temp_items:
+                    if (
+                        iid not in self.items
+                        and iid not in self.trial_temp_items
+                        and iid not in self.story_artifacts
+                    ):
                         errors.append(f"Event {ev.id} references unknown item {iid}")
                 for sid in eff.add_skills:
                     if sid not in self.skills:
@@ -528,6 +575,27 @@ class WorldData(BaseModel):
                 for rc in eff.rune_changes:
                     if rc.rune_id not in self.runes:
                         errors.append(f"Event {ev.id} references unknown rune {rc.rune_id}")
+
+                # Check purchase-to-inventory reconciliation: if a negative currency reason mentions buying an entity ID,
+                # verify that entity was actually added/acquired in the same effect.
+                acquired_ids = (
+                    set(eff.add_items)
+                    | set(eff.add_skills)
+                    | set(eff.add_gear)
+                    | {rc.rune_id for rc in eff.rune_changes if rc.action == "acquire"}
+                )
+                for cd in eff.currencies:
+                    if cd.amount < 0 and any(kw in cd.reason for kw in ("购入", "首购", "合购", "自造", "买断")):
+                        for m in entity_id_in_reason_re.finditer(cd.reason):
+                            mentioned = m.group(1)
+                            if mentioned not in acquired_ids:
+                                errors.append(
+                                    f"Ledger mismatch at {ev.id} ({eff.character_id}): paid {cd.amount} {cd.currency} "
+                                    f"for {mentioned} ('{cd.reason}') without acquiring it"
+                                )
+
+        for tid in sorted(set(self.trials.keys()) - mounted_trials):
+            errors.append(f"Trial {tid} is not mounted by any WorldEvent.trial_id")
 
         for f in self.foreshadowing.values():
             if f.planted_event and f.planted_event not in seen_event_ids:

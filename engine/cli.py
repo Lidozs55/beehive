@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from engine.compiler import compile_docs
+from engine.compiler import compile_docs, sync_outlines_from_trials
 from engine.economy import evaluate_macro_steady_state
 from engine.graph import (
     build_context_pack,
@@ -56,9 +56,14 @@ def cmd_compile(args: argparse.Namespace) -> int:
     root = _repo_root()
     world = load_world(root)
     written = compile_docs(world, root)
+    synced_outlines = sync_outlines_from_trials(world, root)
     print(f"COMPILED {len(written)} docs:")
     for p in written:
         print(f"  - {p.relative_to(root)}")
+    if synced_outlines:
+        print(f"SYNCED {len(synced_outlines)} outlines from data/trials/:")
+        for p in synced_outlines:
+            print(f"  - {p.relative_to(root)}")
     return 0
 
 
@@ -105,7 +110,10 @@ def cmd_query(args: argparse.Namespace) -> int:
                         "skills": sorted(st.skills),
                         "gear": st.gear,
                         "runes": {
-                            k: {"status": v.status, "integrity": v.integrity}
+                            k: [
+                                {"instance": inst.instance_no, "status": inst.status, "integrity": inst.integrity}
+                                for inst in v
+                            ]
                             for k, v in st.runes.items()
                         },
                         "phase_mod8": st.phase_mod8,
@@ -131,10 +139,8 @@ def cmd_query(args: argparse.Namespace) -> int:
     elif args.query_type == "foreshadow":
         print(json.dumps(foreshadow_radar(world, args.at_ch), ensure_ascii=False, indent=2))
     elif args.query_type == "context-pack":
-        print(build_context_pack(world, args.ch, root=root))
+        print(build_context_pack(world, args.ch, root=root, pov=args.pov))
     return 0
-
-
 
 
 def cmd_simulate_board(args: argparse.Namespace) -> int:
@@ -246,6 +252,11 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
             elif target.read_text(encoding="utf-8") != gen_file.read_text(encoding="utf-8"):
                 issues.append(f"[DOCS-SYNC] stale compiled file docs/{rel} (run `beehive compile`)")
 
+    # 4. Verify auto-generated trial blocks in outlines/ are 100% in sync with data/trials/
+    stale_outlines = sync_outlines_from_trials(world, root, check_only=True)
+    for op in stale_outlines:
+        issues.append(f"[OUTLINE-SYNC] stale auto-generated trial block in {op.relative_to(root)} (run `beehive compile`)")
+
     if issues:
         print(f"AUDIT-SYNC FAILED ({len(issues)} issues):")
         for item in issues:
@@ -262,7 +273,7 @@ def main(argv: list[str] | None = None) -> int:
     p_val = sub.add_parser("validate", help="Validate schema, foreign keys, replay causality, and macro steady state")
     p_val.set_defaults(func=cmd_validate)
 
-    p_comp = sub.add_parser("compile", help="Compile data/ into read-only docs/")
+    p_comp = sub.add_parser("compile", help="Compile data/ into read-only docs/ and sync layered trial blocks to outlines/")
     p_comp.set_defaults(func=cmd_compile)
 
     p_lint = sub.add_parser("lint", help="Lint Markdown files against glossary, diegetic rules, and IDs")
@@ -292,6 +303,7 @@ def main(argv: list[str] | None = None) -> int:
 
     q_cp = q_sub.add_parser("context-pack", help="Generate Spoiler-Free Chapter Writing Brief")
     q_cp.add_argument("--ch", type=int, required=True)
+    q_cp.add_argument("--pov", type=str, default=None, help="Filter character beliefs to POV character ID")
     q_cp.set_defaults(func=cmd_query)
 
     p_sim = sub.add_parser("simulate-board", help="Simulate L=3 7-zone honeycomb rune board triple resonance")

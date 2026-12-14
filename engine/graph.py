@@ -49,7 +49,9 @@ def trace_entity(world: WorldData, entity_id: str) -> dict[str, Any]:
             )
 
     used_in_builds = [
-        b.id for b in world.builds.values() if entity_id in b.core_entities
+        b.id
+        for b in world.builds.values()
+        if entity_id in b.core_entities or entity_id in b.sim_loadout or entity_id in b.real_loadout
     ]
     return {
         "entity_id": entity_id,
@@ -108,8 +110,11 @@ def character_dossier(
             "skills": sorted(st.skills),
             "gear": st.gear,
             "runes": {
-                rid: {"status": rs.status, "integrity": rs.integrity}
-                for rid, rs in st.runes.items()
+                rid: [
+                    {"instance": rs.instance_no, "status": rs.status, "integrity": rs.integrity}
+                    for rs in rlist
+                ]
+                for rid, rlist in st.runes.items()
             },
         },
     }
@@ -184,17 +189,26 @@ def build_context_pack(
     chapter: int,
     *,
     root: Path | None = None,
+    pov: str | None = None,
 ) -> str:
-    """Build a Spoiler-Free Chapter Writing Brief for Stage 4 drafting."""
+    """Build a Spoiler-Free Chapter Writing Brief for Stage 4 drafting.
+
+    Design rules:
+    - ADR records are NEVER injected into writing context (author-only archive).
+    - Ongoing event outcome summaries (`ev.summary`) are withheld until `chapter > ev.chapter_end`;
+      only spoiler-safe `ev.brief_start` is shown during an active event.
+    - When `pov` is specified, character beliefs are filtered strictly to that POV character.
+    """
     active_events = [
         ev for ev in world.events if ev.chapter_start <= chapter <= ev.chapter_end
     ]
     pre_snap = replay_until(world, chapter, include_settlement_at_until=False)
 
+    pov_label = f" · POV `{pov}`" if pov else ""
     lines: list[str] = [
-        f"# 第 {chapter} 章写作简报（Spoiler-Free Context Pack）",
+        f"# 第 {chapter} 章写作简报（Spoiler-Free Context Pack{pov_label}）",
         "",
-        "> **防剧透时间锁已启用**：所有 `truth_revealed_ch > 当前章` 的上帝视角真相均已物理剥离，仅呈现角色当前认知与可见信息边界（ADR-011）。",
+        "> **防剧透时间锁已启用**：所有 `truth_revealed_ch > 当前章` 的底层真相、进行中事件的结局摘要及设计决策日志（ADR）均已物理剥离，仅呈现当前章角色可见信息边界。",
         "",
     ]
 
@@ -213,15 +227,13 @@ def build_context_pack(
             lines.append(f"- 章末钩子：{prev_meta['cliffhanger']}")
         lines.append("")
 
-    active_realms: set[str] = set()
     if not active_events:
         lines.append("- 当前章暂未在 `data/events/` 中挂载具体事件，以下提供全书活跃主线与基线状态。")
-        active_chars = list(world.characters.keys())
+        active_chars = [pov] if pov and pov in pre_snap.characters else list(world.characters.keys())
     else:
         lines.append("## 一、本章时空与事件挂载")
         active_chars_set: set[str] = set()
         for ev in active_events:
-            active_realms.add(ev.realm)
             loc_name = (
                 world.locations[ev.location_id].name
                 if ev.location_id and ev.location_id in world.locations
@@ -230,8 +242,8 @@ def build_context_pack(
             lines.append(
                 f"- **事件 `{ev.id}`｜{ev.title}**（`{ev.week}` · 域：`{ev.realm}` · 地点：{loc_name} · 章区间 `{ev.chapter_start}–{ev.chapter_end}`）"
             )
-            if ev.summary:
-                lines.append(f"  - 摘要：{ev.summary}")
+            if ev.brief_start:
+                lines.append(f"  - 开场前导：{ev.brief_start}")
             active_chars_set.update(ev.participants)
             if ev.trial_id and ev.trial_id in world.trials:
                 t = world.trials[ev.trial_id]
@@ -253,9 +265,9 @@ def build_context_pack(
         if not st:
             continue
         inv_str = ", ".join(
-            f"{world.items[k].diegetic_alias if k in world.items else world.trial_temp_items[k].name}×{v}"
+            f"{world.items[k].diegetic_alias if k in world.items else (world.trial_temp_items[k].name if k in world.trial_temp_items else world.story_artifacts[k].diegetic_alias)}×{v}"
             for k, v in st.inventory.items()
-            if k in world.items or k in world.trial_temp_items
+            if k in world.items or k in world.trial_temp_items or k in world.story_artifacts
         ) or "无"
         sk_str = ", ".join(
             world.skills[s].diegetic_hint for s in sorted(st.skills) if s in world.skills
@@ -266,9 +278,15 @@ def build_context_pack(
             if g in world.gear
         )
         rune_parts = []
-        for rid, rs in st.runes.items():
+        for rid, rlist in st.runes.items():
             alias = world.runes[rid].diegetic_alias if rid in world.runes else rid
-            rune_parts.append(f"{alias}({rs.status}, 完整度 {int(round(rs.integrity * 100))}%)")
+            active_list = [rs for rs in rlist if rs.status != "destroyed"]
+            if len(active_list) == 1:
+                rs = active_list[0]
+                rune_parts.append(f"{alias}({rs.status}, 完整度 {int(round(rs.integrity * 100))}%)")
+            elif len(active_list) > 1:
+                avg_int = int(round(sum(rs.integrity for rs in active_list) / len(active_list) * 100))
+                rune_parts.append(f"{alias}×{len(active_list)}(均值完整度 {avg_int}%)")
         rune_str = ", ".join(rune_parts)
 
         meta_bits = [
@@ -300,6 +318,7 @@ def build_context_pack(
     lines.extend(["", "## 三、当前有效伏笔与角色认知（严禁越界剧透）"])
     shown_any = False
     ev_map = world.events_by_id()
+    allowed_belief_chars = {pov} if pov else set(active_chars)
     for f in world.foreshadowing.values():
         if f.resolve_planted_ch(ev_map) > chapter:
             continue
@@ -308,21 +327,24 @@ def build_context_pack(
             lines.append(f"- **`{f.id}` {f.title}**（已揭晓真相）：{f.truth_author_only}")
         else:
             beliefs = [
-                cb for cb in f.character_beliefs if cb.from_ch <= chapter <= cb.to_ch
+                cb
+                for cb in f.character_beliefs
+                if cb.from_ch <= chapter <= cb.to_ch
+                and (not allowed_belief_chars or cb.character_id in allowed_belief_chars)
             ]
             belief_text = (
                 "；".join(f"{cb.character_id} 认为：{cb.belief}" for cb in beliefs)
                 if beliefs
-                else "角色尚未形成明确假说（底层真相已锁定屏蔽）"
+                else "当前视角角色尚未形成明确假说（底层真相已锁定屏蔽）"
             )
             lines.append(f"- **`{f.id}` {f.title}**（`{f.evidence_tier}`｜未揭晓）：{belief_text}")
     if not shown_any:
         lines.append("- 本章暂无已埋设伏笔。")
 
-    lines.extend(["", "## 四、本章适用的核心 ADR 红线"])
-    allowed_scopes = {"global"} | active_realms if active_realms else {"global", "sim", "real", "trial"}
-    for adr in world.decisions.values():
-        if adr.status == "locked" and adr.scope in allowed_scopes:
-            lines.append(f"- **`{adr.id}` {adr.title}**：{adr.rationale.strip()}")
+    radar_alerts = foreshadow_radar(world, chapter)
+    if radar_alerts:
+        lines.extend(["", "## 四、伏笔节奏提醒（不涉未揭晓真相）"])
+        for a in radar_alerts:
+            lines.append(f"- **[{a['level']}] `{a['id']}` {a['title']}**：{a['detail']}")
 
     return "\n".join(lines) + "\n"

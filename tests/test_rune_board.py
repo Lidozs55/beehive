@@ -276,3 +276,49 @@ def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
     errs = bad_world.validate_references()
     assert any("EV-DOES-NOT-EXIST" in e for e in errs)
     assert any("EV-ALSO-MISSING" in e for e in errs)
+
+
+def test_cross_sector_port_shorting_rejected():
+    """Active outflow port pointing into an adjacent cell of a different sector must be rejected."""
+    from engine.rune_board import DIRS
+    board = HoneycombBoard(side_len=3)
+    pair = None
+    for ch1 in board.sector_cells:
+        for c1 in board.border_cells(ch1):
+            center_d = next((d for d, (dq, dr) in enumerate(DIRS) if (c1[0] + dq, c1[1] + dr) in board.center_cells), None)
+            if center_d is None:
+                continue
+            for d, (dq, dr) in enumerate(DIRS):
+                nb = (c1[0] + dq, c1[1] + dr)
+                if nb in board.cells and board.cells[nb].zone != "CENTER" and board.cells[nb].zone != ch1:
+                    pair = (ch1, c1, center_d, d, board.cells[nb].zone, nb, (d + 3) % 6)
+                    break
+            if pair:
+                break
+        if pair:
+            break
+    assert pair is not None
+    ch1, c1, center_d, out_d, ch2, c2, in_d = pair
+    placements = [
+        PlacedRune("R1", ch1, "初等", c1, (center_d, out_d)),
+        PlacedRune("R2", ch2, "初等", c2, (in_d, (in_d + 1) % 6)),
+    ]
+    res = simulate_board(placements, board=board)
+    assert not res.valid
+    assert any("跨扇区对向端口短接" in e for e in res.errors)
+
+
+def test_l4_board_default_intake_limit_scales_with_side_len():
+    """For L>=4 boards, default max_central_intakes_per_sector should scale to side_len."""
+    from engine.rune_board import DIRS
+    board4 = HoneycombBoard(side_len=4)
+    ch = "精神"
+    borders = sorted(board4.border_cells(ch))
+    assert len(borders) == 4
+    placements = []
+    for i, c in enumerate(borders):
+        center_dir = next(d for d, (dq, dr) in enumerate(DIRS) if (c[0] + dq, c[1] + dr) in board4.center_cells)
+        other_dir = (center_dir + 3) % 6
+        placements.append(PlacedRune(f"B{i}", ch, "初等", c, (center_dir, other_dir)))
+    res = simulate_board(placements, board=board4)
+    assert not any("最多仅允许" in e for e in res.errors)

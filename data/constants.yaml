@@ -4,16 +4,15 @@
 physics:
   lost_star_gravity_g: 1.15
   sim_to_real_time_ratio: 2.0
-  rationale: "1.15g 与 1:2 时间流速为全书硬科幻锚点，驱动真实界重力压迫与双界季节错位。"
-
+  rationale: 1.15g 与 1:2 时间流速为全书硬科幻锚点，驱动真实界重力压迫与双界季节错位。
 energy:
   total_consumption_gw: 1.84
   crystal_supply_gw: 1.98
   aux_supply_gw: 0.05
   crystal_net_tj_per_kg: 0.544
   ep_per_kg_standard_crystal: 200
-  rationale: "2.03 GW 总供能略高于 1.84 GW 耗能，维持紧张但可闭环的热力学基线。"
-
+  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周热羽流方波脉冲，地表维持恒定
+    1.84 GW 隐蔽排热。
 timeline:
   total_chapters: 1024
   volume_chapters:
@@ -22,16 +21,14 @@ timeline:
     vol3: 320
   phase2_cycle_citizen_weeks: 8
   team_card_cooldown_windows: 2
-  phase_alignment_mode: "forward_cycle_align"
+  phase_alignment_mode: forward_cycle_align
   phase_align_max_delta_weeks: 4
   phase2_min_crystal_kg_per_2_missions: 2.2
-
 trials:
   t_lock_hours: 28
   t_preview_hours: 24
-  concurrent_instances_range: "120-180"
+  concurrent_instances_range: 120-180
   ab_rule_variants_enabled: true
-
 economy:
   three_ledgers_isolated: true
   sim_rating_multipliers:
@@ -42,32 +39,136 @@ economy:
     D: 0.3
   sim_tier_price_bands:
     items:
-      R0: [20, 100]
-      R1: [150, 400]
-      R2: [600, 1400]
-      R3: [2000, 4500]
+      R0:
+      - 20
+      - 100
+      R1:
+      - 150
+      - 400
+      R2:
+      - 600
+      - 1400
+      R3:
+      - 2000
+      - 4500
     skills:
-      R0: [50, 120]
-      R1: [120, 300]
-      R2: [400, 900]
-      R3: [1400, 3000]
+      R0:
+      - 50
+      - 120
+      R1:
+      - 120
+      - 300
+      R2:
+      - 400
+      - 900
+      R3:
+      - 1400
+      - 3000
   real_team_cards:
-    2: { price_ep: 120, cap_kg_per_person: [2.2, 2.4], anchor_access: "mid_extended", primary_value: "duo_coordination" }
-    3: { price_ep: 240, cap_kg_per_person: [2.4, 2.6], anchor_access: "mid_extended", primary_value: "tri_balance" }
-    4: { price_ep: 450, cap_kg_per_person: [2.8, 3.0], anchor_access: "edge_high_risk", primary_value: "balanced_ep_and_safety" }
-    5: { price_ep: 800, cap_kg_per_person: [3.1, 3.3], anchor_access: "edge_high_risk", primary_value: "high_safety_margin" }
-    6: { price_ep: 1280, cap_kg_per_person: [3.4, 3.6], anchor_access: "top_high_purity_and_squad_channel", primary_value: "safety_and_endgame_weight" }
+    2:
+      price_ep: 120
+      cap_kg_per_person:
+      - 2.2
+      - 2.4
+      anchor_access: mid_extended
+      primary_value: duo_coordination
+    3:
+      price_ep: 240
+      cap_kg_per_person:
+      - 2.4
+      - 2.6
+      anchor_access: mid_extended
+      primary_value: tri_balance
+    4:
+      price_ep: 450
+      cap_kg_per_person:
+      - 2.8
+      - 3.0
+      anchor_access: edge_high_risk
+      primary_value: balanced_ep_and_safety
+    5:
+      price_ep: 800
+      cap_kg_per_person:
+      - 3.1
+      - 3.3
+      anchor_access: edge_high_risk
+      primary_value: high_safety_margin
+    6:
+      price_ep: 1280
+      cap_kg_per_person:
+      - 3.4
+      - 3.6
+      anchor_access: top_high_purity_and_squad_channel
+      primary_value: safety_and_endgame_weight
   sim_macro:
     expected_r3_penetration_rate: 0.004
-
 runes:
   overclock_integrity_floor: 0.75
   no_singleton_policy: true
   lifecycle_price_ratios:
-    new: [1.00, 1.00]
-    official_refurb: [0.65, 0.70]
-    black_raw: [0.35, 0.45]
-    private_rebind_fee: [0.15, 0.20]
+    new:
+    - 1.0
+    - 1.0
+    official_refurb:
+    - 0.65
+    - 0.7
+    black_raw:
+    - 0.35
+    - 0.45
+    private_rebind_fee:
+    - 0.15
+    - 0.2
   steady_state:
-    annual_wear_demand: 420
-    annual_refurbish_supply: 410
+    annual_wear_demand: 4600
+    annual_refurbish_supply: 4450
+    annual_new_fab_supply: 1848
+    by_grade:
+      tier1_basic:
+        annual_new_fab: 1400
+        annual_refurbish: 3350
+        annual_wear_demand: 3450
+        typical_operative_stock:
+        - 8
+        - 16
+        notes: 充裕制式件与边界转化件，覆盖日常多板排盘与耗损替换
+      tier2_medium:
+        annual_new_fab: 430
+        annual_refurbish: 1085
+        annual_wear_demand: 1130
+        typical_operative_stock:
+        - 3
+        - 6
+        notes: 95%+ 中坚战力的主力输出与功能引擎，稳定流转于官翻线与黑市
+      tier3_high:
+        annual_new_fab: 18
+        annual_refurbish: 15
+        annual_wear_demand: 20
+        hive_total_stock_range:
+        - 110
+        - 150
+        notes: 受带五/带六 C4 古沉积母晶良率与相干刻蚀功耗硬锁的极度稀缺战略资产
+  medium_coherent_relay:
+    power_gain_ratio:
+    - 1.2
+    - 1.3
+    cooldown_reduction_ratio:
+    - 0.15
+    - 0.25
+    phase_jitter_suppression: 0.35
+    pure_t1_hop_attenuation: 0.07
+    rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予整条下游链路 +20%–30% 功率增益、15%–25%
+      冷却缩减与 35% 相位抗扰；纯初等串联每多跳 1 格产生约 7% 衰减与抖动累积，实战远逊于“边界初等转化 + 中等主干 + 初等转接”。
+  realm_interop:
+    sim_rune_projection_enabled: true
+    sim_projection_requires_phase: 2
+    sim_projection_requires_real_ownership: true
+    sim_allowed_loadout_prefixes:
+    - IT-
+    - SK-
+    - RN-
+    real_allowed_loadout_prefixes:
+    - TG-
+    - RN-
+    real_world_sim_items_disabled: true
+    rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-*
+      + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-* + RN-*。

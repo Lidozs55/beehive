@@ -1,0 +1,26 @@
+name: Beehive SSOT Integrity CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest
+      - name: Validate SSOT schema, ledger, and causal invariants
+        run: python3 -m engine.cli validate
+      - name: Strict ID & diegetic lint across data/, outlines/, chapters/
+        run: python3 -m engine.cli lint --strict-ids data/ outlines/ chapters/
+      - name: Cross-source docs & outline sync audit
+        run: python3 -m engine.cli audit-sync
+      - name: Run full pytest suite
+        run: pytest -v

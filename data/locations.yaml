@@ -164,7 +164,7 @@
   notes: "半废墟三层立体地下轨交网（B1 换乘大厅通风夹层、B2 正线站台与东侧变电站、B3 排水暗渠与检修折返线），T06 主场景。"
 
 - id: LOC-TRIAL-WINTER
-  name: 双钟孤城·冰原破冰船坞（试炼空间）
+  name: 赤锈季风·活潮港（试炼空间）
   realm: trial
   zone: "T12_winter_solstice"
   gravity_g: 1.0
