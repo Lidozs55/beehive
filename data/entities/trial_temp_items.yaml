@@ -1,0 +1,13 @@
+- id: TTI-001
+  name: 热敏显影贴片
+  trial_id: T01_birthday
+  tier: R0
+  consumable: true
+  summary: "《生日快乐》场内限定新手道具，贴附表面后可显影短时接触留下的余温指纹与油脂痕。"
+
+- id: TTI-002
+  name: 单向证词复读扣
+  trial_id: T01_birthday
+  tier: R0
+  consumable: true
+  summary: "《生日快乐》场内限定新手道具，可单次录制并外放 15 秒原声证词，用于第 3 章当众借老宅撒谎规则反杀佟泊。"

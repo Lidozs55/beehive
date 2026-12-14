@@ -1,0 +1,82 @@
+- id: RN-011
+  name: 旧符文·高等精神核心板
+  diegetic_alias: 精神核心板
+  grade: 高等
+  tier: R3
+  channel: 精神
+  io_spec: "3进0出"
+  manufacturing_source: ape_relic
+  is_unique_singleton: false
+  craftable_or_modifiable_by_protagonist: true
+  price_new_ep: 3200
+  price_refurb_ep: 2150
+  price_black_raw_ep: 1280
+  integrity_floor_overclock: 0.75
+  summary: "仇明战利品来源的远古类猿残损高等精神板，经陆沉峡谷工坊重契重建（晶格完整度 >=75% 无微裂纹，仅效率折损）；下卷用于三符共鸣并在散热竖井 0.1 秒极限偏转后过载报废。"
+  rationale: "修正原符文系统.md 中 RN-011/022/033 编号错位；非宇宙孤品，而是稀缺古遗迹拆件。"
+
+- id: RN-022
+  name: 高等繁育接口板
+  diegetic_alias: 繁育接口板
+  grade: 高等
+  tier: R3
+  channel: 繁育
+  io_spec: "3进0出"
+  manufacturing_source: queen_fab
+  is_unique_singleton: false
+  craftable_or_modifiable_by_protagonist: false
+  price_new_ep: 3600
+  price_refurb_ep: 2400
+  price_black_raw_ep: 1450
+  integrity_floor_overclock: 0.75
+  summary: "蜂后深层洁净工坊受 C4 母晶与高能耗约束极少量制造的高等繁育板，陆沉凭母树潮滩合规记录向蜂后租借样片。"
+
+- id: RN-033
+  name: 高等力量接口板
+  diegetic_alias: 力量接口板
+  grade: 高等
+  tier: R3
+  channel: 力量
+  io_spec: "3进0出"
+  manufacturing_source: queen_fab
+  is_unique_singleton: false
+  craftable_or_modifiable_by_protagonist: false
+  price_new_ep: 3400
+  price_refurb_ep: 2280
+  price_black_raw_ep: 1360
+  integrity_floor_overclock: 0.75
+  summary: "中卷后期陆沉以低功耗维持器局部成果与公共能源抵押换取短期实物配额，与 RN-011、RN-022 构成 120° 三符共鸣。"
+
+- id: RN-059
+  name: 散热鳞片符文板
+  diegetic_alias: 散热鳞片
+  grade: 初等
+  tier: R1
+  channel: 散热/辅助
+  io_spec: "1进1出"
+  manufacturing_source: queen_fab
+  is_unique_singleton: false
+  craftable_or_modifiable_by_protagonist: true
+  price_new_ep: 320
+  price_refurb_ep: 215
+  price_black_raw_ep: 125
+  integrity_floor_overclock: 0.75
+  summary: "常规辅助散热板；下卷 2.2 反杀靳燃时首次完整演出湿布贴合相变急冷蒸汽幕名场面。"
+
+- id: RN-CUSTOM-01
+  name: 陆沉改良·低功耗组织维持器
+  diegetic_alias: 低功耗维持板
+  grade: 初等
+  tier: R1
+  channel: 繁育/医疗
+  io_spec: "1进1出"
+  manufacturing_source: protagonist_custom
+  is_unique_singleton: false
+  craftable_or_modifiable_by_protagonist: true
+  parent_rune_id: RN-022
+  price_new_ep: 380
+  price_refurb_ep: 250
+  price_black_raw_ep: 150
+  integrity_floor_overclock: 0.75
+  summary: "陆沉结合类猿失败片工序与沈知薇生理数据自主研发改刻的专用小板，在受伤组织低功率维持工况下降低晶耗 8%–12%。"
+  rationale: "体现陆沉改造/自造符文的硬核工程师成长线，同时严守不凭空超越蜂后大工业产线的真实边界。"

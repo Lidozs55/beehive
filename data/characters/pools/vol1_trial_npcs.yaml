@@ -1,0 +1,27 @@
+- id: NPC-CHEN-WENLI
+  name: 陈闻礼
+  role: "50岁物理教师"
+  debut_trial: T01_birthday
+  fate: "入门场淘汰但生还，W1–W4 校园重逢证实入门淘汰者无真死。"
+  hooks: "随身急救剪；修好眼镜后仍习惯推空镜架。"
+
+- id: NPC-ZHOU-XIULAN
+  name: 周秀兰（周婶）
+  role: "社区居民"
+  debut_trial: T01_birthday
+  fate: "入门场被抽走部分记忆淘汰但现实生还，下卷确认排队照旧。"
+  hooks: "总念叨家里灶上还炖着汤。"
+
+- id: NPC-XIAOYUAN
+  name: 小圆
+  role: "21岁女孩"
+  debut_trial: T01_birthday
+  fate: "被陆沉从佟泊借刀踩雷中救下。"
+  hooks: "紧张时反复数自己的手指。"
+
+- id: NPC-TONG-BO
+  name: 佟泊
+  role: "27岁物料经办"
+  debut_trial: T01_birthday
+  fate: "第 3 章被陆沉用 R0 道具反制，被迫顶上触发规则惩罚并吐出“闻——”残页。"
+  hooks: "穿夹克、反应快、惯于揽权借刀试错。"

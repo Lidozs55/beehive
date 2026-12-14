@@ -1,0 +1,15 @@
+- id: SP-31
+  name: 磁暴领主驼
+  diegetic_alias: 磁暴驼
+  zone: "带二/带三强磁盲谷"
+  threat_tier: "T4 领主"
+  crystal_yield_kg: "高纯等效晶 + 峰基散热瓣素材"
+  summary: "中卷 R7 六人合勤死战核心领主，峰基散热瓣后于灰槽栈改入文青散热背板与陆沉配电盒。"
+
+- id: SP-40
+  name: 峡谷古晶龟
+  diegetic_alias: 古晶龟
+  zone: "带三/带五交界"
+  threat_tier: "T5 移动古矿山（24吨）"
+  crystal_yield_kg: "自然松动 C4 缘甲 ~14 kg"
+  summary: "下卷 1.3 节陆沉借其千伏静电域反杀伏兵并率队完成无声剥甲名场面。"

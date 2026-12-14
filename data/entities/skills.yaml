@@ -1,0 +1,41 @@
+- id: SK-001
+  name: 低噪步态与重心压控
+  diegetic_hint: "压低重心、脚掌外侧滚落消音"
+  tier: R0
+  channel: 人本
+  price_hive_coin: 90
+  limitations: "仅模拟端辅助建立肌肉记忆，真实界 1.15g 下须自行重新适应。"
+
+- id: SK-004
+  name: 几何折射与视差快算
+  diegetic_hint: "借墙角边缘与反光角瞬间心算偏移量"
+  tier: R1
+  channel: 人本/精神
+  price_hive_coin: 220
+  limitations: "强依赖观测基线，高烟雾或动态失真下精度骤降。"
+
+- id: SK-006
+  name: 标准破障清廓
+  diegetic_hint: "借发力杠杆一击崩开卡扣或薄障"
+  tier: R1
+  channel: 力量
+  price_hive_coin: 240
+  limitations: "固定前摇明显，老手易预判反制。"
+
+- id: SK-059
+  name: 多源时序交叉校核宏
+  diegetic_hint: "脑内并行比对三组时间戳与异常微差"
+  tier: R2
+  channel: 精神
+  price_hive_coin: 520
+  limitations: "高精神负荷，严禁无休止连续调用。"
+  rationale: "ADR-002 下调至 520 币（R2 技能 400–900 币带），自然通过真金白银购入，杜绝偷懒直赠。"
+
+- id: SK-063
+  name: 极限窗口态势预演宏
+  diegetic_hint: "在 0.5 秒内推演两条逃生/反打折线"
+  tier: R2
+  channel: 精神
+  price_hive_coin: 580
+  limitations: "固定推演边界，遇到未知真实物理会直接失效。"
+  rationale: "ADR-002 下调至 580 币，与 SK-059、IT-061 共同构成上卷严丝合缝的消费曲线。"

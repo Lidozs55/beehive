@@ -1,0 +1,20 @@
+- id: TG-03
+  name: 轻型外骨骼助力架
+  diegetic_alias: 助力外骨骼
+  category: 承力/作战
+  price_ep: 580
+  summary: "贺骁核心承力装具，下卷矿道减载救文青，后在山南圣城归途被靳燃超频刀锋打废，贺骁弃甲脱壳反杀靳燃。"
+
+- id: TG-07
+  name: 六通道快换插槽护腕
+  diegetic_alias: 快换护腕
+  category: 符文载体
+  price_ep: 320
+  summary: "真实界单兵符文挂载核心件，支持外挂非标双路相位/散热微调夹具与类猿耐高温衬片。"
+
+- id: TG-08
+  name: 便携双通道验板仪
+  diegetic_alias: 验板仪
+  category: 工程/检测
+  price_ep: 420
+  summary: "下卷 3.2 听证会核心物理物证检测仪，双机隔离交叉测出旧警报中继主板 E2 硬件残差。"

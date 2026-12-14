@@ -1,0 +1,62 @@
+- id: EV-V1-001
+  title: 完美之城的失眠者与拉入《生日快乐》
+  volume: 1
+  chapter_start: 1
+  chapter_end: 1
+  week: W0
+  realm: sim
+  event_type: plot
+  location_id: LOC-SIM-TAIHU
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI]
+  summary: "第 1 章精简登场人物，以十年失眠基线、养母一碗热汤与沈知薇两栏册立住世界质感，深夜金属校准耳鸣拉入永暮雾宅。"
+
+- id: EV-V1-002
+  title: 入门场《生日快乐》：第 3 章反杀佟泊与 4–5 轮通关
+  volume: 1
+  chapter_start: 2
+  chapter_end: 16
+  week: W0
+  realm: trial
+  event_type: trial
+  trial_id: T01_birthday
+  location_id: LOC-TRIAL-BIRTHDAY
+  participants:
+    - CHR-LU-CHEN
+    - CHR-SHEN-ZHIWEI
+    - NPC-CHEN-WENLI
+    - NPC-ZHOU-XIULAN
+    - NPC-XIAOYUAN
+    - NPC-TONG-BO
+  foreshadowing_refs: [F-SYS-0]
+  effects:
+    - character_id: CHR-LU-CHEN
+      add_items: [TTI-001, TTI-002]
+    - character_id: CHR-LU-CHEN
+      remove_items: [TTI-001, TTI-002]
+      currencies:
+        - { currency: hive_coin, amount: 200, reason: "W0 入门场《生日快乐》通关结算" }
+      set_phase: 1
+    - character_id: CHR-SHEN-ZHIWEI
+      currencies:
+        - { currency: hive_coin, amount: 200, reason: "W0 入门场《生日快乐》通关结算" }
+      set_phase: 1
+  summary: "第 3 章借 TTI-001/TTI-002 反制佟泊吐出残页；第 16 章通关晋级 Phase 1，获 200 蜂巢币与残缺索引票（F-SYS-0）。"
+
+- id: EV-V1-003
+  title: 首次开屏休整、重逢陈闻礼与《蜜城》前首购备战
+  volume: 1
+  chapter_start: 17
+  chapter_end: 22
+  week: W1-W4
+  realm: sim
+  event_type: shop
+  location_id: LOC-SIM-TAIHU
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, NPC-CHEN-WENLI]
+  foreshadowing_refs: [F-SYS-0]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: -35, reason: "首购 IT-005 荧光标记喷漆" }
+        - { currency: hive_coin, amount: -45, reason: "首购 IT-006 战术烟雾罐" }
+      add_items: [IT-005, IT-006]
+  summary: "校园重逢陈闻礼证实入门淘汰者无真死；陆沉精算 200 币配齐基础件与烟雾罐（结余 120 币留作应急/基础工具），准时于第 23 章切入《蜜城》。"

@@ -1,0 +1,72 @@
+# 全局物理、能源、时间、经济与符文常量（SSOT）
+# 严禁在此处添加 energy_to_hive_rate（ADR-003：三本账绝对物理隔离）
+
+physics:
+  lost_star_gravity_g: 1.15
+  sim_to_real_time_ratio: 2.0
+  rationale: "1.15g 与 1:2 时间流速为全书硬科幻锚点，驱动真实界重力压迫与双界季节错位。"
+
+energy:
+  total_consumption_gw: 1.84
+  crystal_supply_gw: 1.98
+  aux_supply_gw: 0.05
+  crystal_net_tj_per_kg: 0.544
+  ep_per_kg_standard_crystal: 200
+  rationale: "2.03 GW 总供能略高于 1.84 GW 耗能，维持紧张但可闭环的热力学基线。"
+
+timeline:
+  total_chapters: 1024
+  volume_chapters:
+    vol1: 256
+    vol2: 448
+    vol3: 320
+  phase2_cycle_citizen_weeks: 8
+  team_card_cooldown_windows: 2
+  phase_alignment_mode: "forward_cycle_align"
+  phase_align_max_delta_weeks: 4
+
+trials:
+  t_lock_hours: 28
+  t_preview_hours: 24
+  concurrent_instances_range: "120-180"
+  ab_rule_variants_enabled: true
+
+economy:
+  three_ledgers_isolated: true
+  sim_rating_multipliers:
+    S: 2.0
+    A: 1.5
+    B: 1.0
+    C: 0.7
+    D: 0.3
+  sim_tier_price_bands:
+    items:
+      R0: [20, 100]
+      R1: [150, 400]
+      R2: [600, 1400]
+      R3: [2000, 4500]
+    skills:
+      R0: [50, 120]
+      R1: [120, 300]
+      R2: [400, 900]
+      R3: [1400, 3000]
+  real_team_cards:
+    2: { price_ep: 120, cap_kg_per_person: [2.2, 2.4], anchor_access: "mid_extended" }
+    3: { price_ep: 240, cap_kg_per_person: [2.4, 2.6], anchor_access: "mid_extended" }
+    4: { price_ep: 450, cap_kg_per_person: [2.8, 3.0], anchor_access: "edge_high_risk" }
+    5: { price_ep: 800, cap_kg_per_person: [3.1, 3.3], anchor_access: "edge_high_risk" }
+    6: { price_ep: 1280, cap_kg_per_person: [3.4, 3.6], anchor_access: "top_high_purity_and_squad_channel" }
+  sim_macro:
+    expected_r3_penetration_rate: 0.004
+
+runes:
+  overclock_integrity_floor: 0.75
+  no_singleton_policy: true
+  lifecycle_price_ratios:
+    new: [1.00, 1.00]
+    official_refurb: [0.65, 0.70]
+    black_raw: [0.35, 0.45]
+    private_rebind_fee: [0.15, 0.20]
+  steady_state:
+    annual_wear_demand: 420
+    annual_refurbish_supply: 410

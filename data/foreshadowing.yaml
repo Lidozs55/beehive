@@ -1,0 +1,59 @@
+- id: F-SYS-0
+  title: 《生日快乐》异常维护代码（残缺索引票）
+  evidence_tier: E1
+  planted_ch: 16
+  last_reinforced_ch: 22
+  target_payoff_ch: 430
+  truth_revealed_ch: 430
+  truth_author_only: "入门场结算遗留的异常维护索引片，实为蜂巢底层试炼实例调度日志的残片，在中卷 V3《静默产线七昼夜》由陆沉与文青交叉解码回收。"
+  character_beliefs:
+    - character_id: CHR-LU-CHEN
+      from_ch: 16
+      to_ch: 429
+      belief: "一张无法在常规商城核销的异常结算凭证，说明试炼系统背后存在非神明的人工维护层。"
+  status: open
+
+- id: F-7-5
+  title: 《三号场》0.3 秒停顿与“第七统一假说”证伪
+  evidence_tier: E1
+  planted_ch: 245
+  last_reinforced_ch: 300
+  target_payoff_ch: 730
+  truth_revealed_ch: 730
+  truth_author_only: "上卷《三号场》中出现的 0.3 秒空窗并非陆沉触发了“第七”超自然力量，而是仇明执行件换路时的物理间隙，下卷 1.2 节由仇明亲口验板证伪。"
+  character_beliefs:
+    - character_id: CHR-LU-CHEN
+      from_ch: 245
+      to_ch: 729
+      belief: "高度怀疑自己在高压极限下触碰到了神秘的“第七”异常效应，并据此做多组对照实验。"
+  status: open
+
+- id: F-7-13
+  title: 不可伪造因果指纹（E2 硬件残差）
+  evidence_tier: E2
+  planted_ch: 520
+  last_reinforced_ch: 870
+  target_payoff_ch: 915
+  truth_revealed_ch: 915
+  truth_author_only: "即使后台软件抹平维护日志时间戳，同批次旧警报中继主板仍会保留亚毫秒相位滑移、滞后温差阶跃与 3%–8% 顺逆序微阻抗差，成为听证会当庭公审并撬开蜂后单脑黑箱的核心铁证。"
+  character_beliefs:
+    - character_id: CHR-LU-CHEN
+      from_ch: 520
+      to_ch: 914
+      belief: "怀疑软件层可被管理员任意改写，但物理硬件的顺序残差或许无法被完全擦除。"
+  status: open
+
+- id: F-7-16
+  title: 深空巡视者统计周期与文明存续边界
+  evidence_tier: E2
+  planted_ch: 815
+  last_reinforced_ch: 960
+  target_payoff_ch: 1024
+  truth_revealed_ch: 815
+  truth_author_only: "类猿文明毁于大规模集中高能活动与未受控相干信号引来的外来深空巡视者定向扫荡；风险在全书结尾依然开放高悬，驱动终局 A+B 路线转向。"
+  character_beliefs:
+    - character_id: CHR-LU-CHEN
+      from_ch: 815
+      to_ch: 1024
+      belief: "单点巨型蜂巢集中排热必将暴露，唯有深层热沉、隐蔽分巢与人机双核共治才能为人类争取演化时间。"
+  status: intentionally_open

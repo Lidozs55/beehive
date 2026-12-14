@@ -1,0 +1,41 @@
+- id: IT-005
+  name: 荧光标记喷漆
+  diegetic_alias: 荧光喷漆
+  tier: R0
+  category: 耗材/定位
+  price_hive_coin: 35
+  consumable: true
+  real_world_equivalent: "工业反光漆罐"
+  summary: "低照度环境下标记暗廊、管道与折返点。"
+
+- id: IT-006
+  name: 战术烟雾罐
+  diegetic_alias: 烟雾罐
+  tier: R0
+  category: 耗材/掩护
+  price_hive_coin: 45
+  consumable: true
+  real_world_equivalent: "制式冷烟罐"
+  summary: "瞬时遮断视线与光学瞄准，陆沉首购用于反制《蜜城》邵开封管。"
+
+- id: IT-038
+  name: 视觉余像定标片
+  diegetic_alias: 定标镜片
+  tier: R1
+  category: 感知/精测
+  price_hive_coin: 260
+  consumable: false
+  real_world_equivalent: "AR 边缘帧缓存比对镜片"
+  summary: "短时叠加前一帧残像，用于抓出折射偏移、伪装位移与声画延迟。"
+
+- id: IT-061
+  name: 短时局域凝滞箍
+  diegetic_alias: 凝滞箍
+  tier: R2
+  category: 引擎/破局底牌
+  price_hive_coin: 1200
+  consumable: true
+  unlock_rule: "Phase 1 A/S 级定向刷新或 Phase 2 常规配额"
+  real_world_equivalent: "单次高能局部阻尼约束环（真实界无完全平替）"
+  summary: "上卷《三号场》核心一次性底牌，陆沉掏空家底购入，迫使放弃情报卡裸装入场。"
+  rationale: "ADR-002 重构至 1,200 币，既保留掏空家底的赌桌张力，又不致上卷账本崩溃。"

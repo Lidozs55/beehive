@@ -1,0 +1,44 @@
+- id: LOC-SIM-TAIHU
+  name: 太湖城（模拟世界）
+  realm: sim
+  gravity_g: 1.0
+  transit_notes: "至雄安城磁浮直达约 1.2–1.5 小时。"
+  paper_policy: "实名无纸化门禁为主，手写纸册具反常留痕属性。"
+  notes: "陆沉、沈知薇、林越成长地；太湖中学所在。"
+
+- id: LOC-SIM-XIONGAN
+  name: 雄安城（模拟世界）
+  realm: sim
+  gravity_g: 1.0
+  transit_notes: "至太湖城磁浮约 1.2–1.5 小时。"
+  paper_policy: "高校与科研节点集中，姜黎家族暗市枢纽。"
+  notes: "雄安大学所在，中卷主角团五人及周衡线下汇聚节点。"
+
+- id: LOC-TRIAL-BIRTHDAY
+  name: 永暮雾宅（试炼空间）
+  realm: trial
+  gravity_g: 1.0
+  notes: "18:00 永暮天色、停电旧巷、三层砖木老宅，6 人入门场《生日快乐》主场景。"
+
+- id: LOC-REAL-OUTPOST
+  name: 蜂巢前哨基地（真实世界）
+  realm: real
+  zone: "古地盾核心带"
+  gravity_g: 1.15
+  notes: "约 2,800 名 Phase 3 常驻工蜂生产社会，地下连结一亿载体脑培养深层与 1.84 GW 散热网络。"
+
+- id: LOC-REAL-T1-T2
+  name: 遗落之星·带一/带二浅中区
+  realm: real
+  zone: "T1-T2"
+  gravity_g: 1.15
+  mining_cap_kg: 2.0
+  notes: "Phase 2 常规单人锚点区，单人封顶 2.0 kg 标准等效晶。"
+
+- id: LOC-REAL-T5-T6
+  name: 遗落之星·带五结晶山脉与带六山南圣城高原
+  realm: real
+  zone: "T5-T6"
+  gravity_g: 1.15
+  mining_cap_kg: 3.6
+  notes: "高纯 C4 古沉积母晶与类猿文明遗迹核心区，0.62 atm 低氧极寒。"
