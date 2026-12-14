@@ -131,7 +131,7 @@ def cmd_query(args: argparse.Namespace) -> int:
     elif args.query_type == "foreshadow":
         print(json.dumps(foreshadow_radar(world, args.at_ch), ensure_ascii=False, indent=2))
     elif args.query_type == "context-pack":
-        print(build_context_pack(world, args.ch))
+        print(build_context_pack(world, args.ch, root=root))
     return 0
 
 

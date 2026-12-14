@@ -30,10 +30,11 @@
     - NPC-ZHOU-XIULAN
     - NPC-XIAOYUAN
     - NPC-TONG-BO
-  foreshadowing_refs: [F-SYS-0]
-  effects:
+  foreshadowing_refs: [F-SYS-0, F-7-1]
+  entry_effects:
     - character_id: CHR-LU-CHEN
       add_items: [TTI-001, TTI-002]
+  effects:
     - character_id: CHR-LU-CHEN
       remove_items: [TTI-001, TTI-002]
       currencies:
@@ -59,15 +60,15 @@
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
-        - { currency: hive_coin, amount: -35, reason: "首购 IT-005 荧光标记喷漆" }
-        - { currency: hive_coin, amount: -45, reason: "首购 IT-006 战术烟雾罐" }
-        - { currency: hive_coin, amount: -90, reason: "首购 SK-001 低噪步态与重心压控" }
-      add_items: [IT-005, IT-006]
-      add_skills: [SK-001]
-  summary: "校园重逢陈闻礼证实入门淘汰者无真死；陆沉精算 200 币配齐基础件、烟雾罐与低噪步态（结余 30 币），第 23 章准时切入《蜜城》。"
+        - { currency: hive_coin, amount: -25, reason: "首购 IT-001 碳钢直刃战术刀" }
+        - { currency: hive_coin, amount: -55, reason: "首购 IT-011 双档调焦战术手电" }
+        - { currency: hive_coin, amount: -60, reason: "首购 IT-015 荧光标记喷漆与反光贴" }
+        - { currency: hive_coin, amount: -45, reason: "首购 IT-006 常规烟雾罐" }
+      add_items: [IT-001, IT-011, IT-015, IT-006]
+  summary: "校园重逢陈闻礼证实入门淘汰者无真死；陆沉精算 200 币配齐战术直刀、手电、荧光喷漆与烟雾罐（合计 185 币，结余 15 币），第 23 章准时切入《蜜城》。"
 
 - id: EV-V1-004
-  title: 《蜜城》黄金 30 章高潮：反向审计破甜度规则（A 级通关）
+  title: 《蜜城》：反向审计破甜度规则与反杀邵开（A 级通关）
   volume: 1
   chapter_start: 23
   chapter_end: 58
@@ -82,10 +83,28 @@
     - character_id: CHR-LU-CHEN
       currencies:
         - { currency: hive_coin, amount: 600, reason: "W5《蜜城》A 级通关动态结算（400×1.0×1.5）" }
-  summary: "陆沉借场内临时件与账本反推《蜜城》糖度阈值，拿下首次 Phase 1 高评级（A 级，600 蜂巢币）。"
+  summary: "陆沉借荧光喷漆、手电与烟雾罐反制邵开并破除《蜜城》糖度规训，拿下首次 Phase 1 高评级（A 级，600 蜂巢币）。"
+
+- id: EV-V1-004B
+  title: 《蜜城》战后休整、核实真死底线与购入 SK-001
+  volume: 1
+  chapter_start: 59
+  chapter_end: 64
+  week: W6-W9
+  realm: sim
+  event_type: shop
+  location_id: LOC-SIM-TAIHU
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI]
+  foreshadowing_refs: [F-SYS-1]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: -90, reason: "购入 SK-001 多线注意分配" }
+      add_skills: [SK-001]
+  summary: "核实《蜜城》淘汰者赵成章、罗芹在现实“突发意外去世”，确立生死底线；陆沉购入 R0 技能模板 SK-001（多线注意分配），并注意到论坛老号异常沉寂断层（F-SYS-1）。"
 
 - id: EV-V1-005
-  title: 《镜城》：与建筑测绘员冯远破多镜盲区（A 级通关）与中段换装
+  title: 《镜城》：初遇贺骁、联手测绘员冯远破多镜盲区（A 级通关）与中段换装
   volume: 1
   chapter_start: 65
   chapter_end: 110
@@ -94,20 +113,20 @@
   event_type: trial
   trial_id: T03_mirror_city
   location_id: LOC-TRIAL-MIRROR
-  participants: [CHR-LU-CHEN, CHR-FENG-YUAN, NPC-SUN-YI, NPC-HE-JING, NPC-LIANG-YING]
+  participants: [CHR-LU-CHEN, CHR-HE-XIAO, CHR-FENG-YUAN, NPC-SUN-YI, NPC-HE-JING, NPC-LIANG-YING]
   foreshadowing_refs: [F-7-2]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
         - { currency: hive_coin, amount: 600, reason: "W10《镜城》A 级通关结算" }
         - { currency: hive_coin, amount: -260, reason: "购入 IT-038 视觉余像定标片" }
-        - { currency: hive_coin, amount: -220, reason: "购入 SK-004 几何折射与视差快算" }
+        - { currency: hive_coin, amount: -220, reason: "购入 SK-004 视场定格复看" }
       add_items: [IT-038]
       add_skills: [SK-004]
-  summary: "同场 38 岁测绘员冯远与陆沉合作打穿《镜城》暗廊；战后按 ADR-002 重构价带补齐定标镜片与视差快算。"
+  summary: "同场初遇贺骁，并与 38 岁测绘员冯远合作打穿《镜城》暗廊；战后按 ADR-002 重构价带补齐定标镜片与视场定格复看。"
 
 - id: EV-V1-006
-  title: 《无声之城》：声音阈值博弈与初遇贺骁、姜黎（S 级通关）
+  title: 《无声之城》：声音阈值博弈与初遇姜黎（S 级通关）
   volume: 1
   chapter_start: 111
   chapter_end: 158
@@ -122,7 +141,7 @@
     - character_id: CHR-LU-CHEN
       currencies:
         - { currency: hive_coin, amount: 800, reason: "W15《无声之城》S 级通关结算（400×1.0×2.0）" }
-        - { currency: hive_coin, amount: -240, reason: "购入 SK-006 标准破障清廓" }
+        - { currency: hive_coin, amount: -240, reason: "购入 SK-006 突发异常定格压制" }
       add_skills: [SK-006]
     - character_id: CHR-HE-XIAO
       currencies:
@@ -132,7 +151,7 @@
       currencies:
         - { currency: hive_coin, amount: 600, reason: "W15《无声之城》A 级通关结算" }
       set_phase: 1
-  summary: "陆沉与贺骁、姜黎首次同场默契配合，S 级破局；战后陆沉告别太湖城赴雄安预登记。"
+  summary: "陆沉与贺骁、姜黎同场默契配合，S 级破局；战后陆沉告别太湖城赴雄安预登记。"
 
 - id: EV-V1-007
   title: 《零点列车》高难度破局与砸 1,200 币购入 IT-061 凝滞箍
@@ -150,11 +169,11 @@
     - character_id: CHR-LU-CHEN
       currencies:
         - { currency: hive_coin, amount: 960, reason: "W18《零点列车》高难度 S 级结算（400×1.2×2.0）" }
-        - { currency: hive_coin, amount: -1200, reason: "购入 R2 核心件 IT-061 短时局域凝滞箍" }
-        - { currency: hive_coin, amount: -520, reason: "购入 R2 技能模板 SK-059 多源时序交叉校核宏" }
+        - { currency: hive_coin, amount: -1200, reason: "购入 R2 核心件 IT-061 凝滞箍" }
+        - { currency: hive_coin, amount: -520, reason: "购入 R2 技能模板 SK-059 信息来源分级与核验" }
       add_items: [IT-061]
       add_skills: [SK-059]
-  summary: "陆沉与沈知薇再度同场破译列车时序表，战后真金白银购入凝滞箍与时序校核宏（无偷懒直赠），为《三号场》做最后备战。"
+  summary: "陆沉与沈知薇再度同场破译列车时序表，战后真金白银购入凝滞箍与信息分级核验模板（无偷懒直赠），为《三号场》做最后备战。"
 
 - id: EV-V1-008
   title: 《三号场》裸装豪赌、仇明试探与晋级 Phase 2
@@ -170,9 +189,10 @@
   foreshadowing_refs: [F-7-5, F-SYS-1, F-SYS-2]
   effects:
     - character_id: CHR-LU-CHEN
+      remove_items: [IT-061]
       currencies:
         - { currency: hive_coin, amount: 1120, reason: "W21《三号场》高危 S 级通关结算（400×1.4×2.0）" }
-        - { currency: hive_coin, amount: -580, reason: "购入 R2 技能模板 SK-063 极限窗口态势预演宏" }
+        - { currency: hive_coin, amount: -580, reason: "购入 R2 技能模板 SK-063 散热与供能余量心算" }
       add_skills: [SK-063]
       set_phase: 2
     - character_id: CHR-SHEN-ZHIWEI
@@ -181,4 +201,4 @@
       set_phase: 2
     - character_id: CHR-JIANG-LI
       set_phase: 2
-  summary: "陆沉在《三号场》捕捉 0.3 秒停顿（F-7-5），与仇明正面交锋后以 S 级通关；W24 复核通过，正式步入 Phase 2 真实界。"
+  summary: "陆沉在《三号场》引爆一次性底牌 IT-061 凝滞箍击退仇明化身，获 RN-011 实体提领凭证与 S 级结算；W24 复核通过，正式步入 Phase 2 真实界。"

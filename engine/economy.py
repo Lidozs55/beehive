@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 
-RATING_MULTIPLIERS: dict[str, float] = {
+DEFAULT_RATING_MULTIPLIERS: dict[str, float] = {
     "S": 2.0,
     "A": 1.5,
     "B": 1.0,
@@ -14,16 +14,29 @@ RATING_MULTIPLIERS: dict[str, float] = {
     "D": 0.3,
 }
 
+DEFAULT_RUNE_LIFECYCLE_RATIOS: dict[str, list[float]] = {
+    "new": [1.00, 1.00],
+    "official_refurb": [0.65, 0.70],
+    "black_raw": [0.35, 0.45],
+    "private_rebind_fee": [0.15, 0.20],
+}
+
 
 def calc_trial_reward(
     base_pool: int,
     difficulty_factor: float,
     rating: str,
+    constants: dict[str, Any] | None = None,
 ) -> int:
     """Dynamic simulated trial reward: base_pool * difficulty_factor * rating_mult."""
-    if rating not in RATING_MULTIPLIERS:
+    multipliers = (
+        constants.get("economy", {}).get("sim_rating_multipliers", DEFAULT_RATING_MULTIPLIERS)
+        if constants
+        else DEFAULT_RATING_MULTIPLIERS
+    )
+    if rating not in multipliers:
         raise ValueError(f"Unknown rating: {rating}")
-    return int(round(base_pool * difficulty_factor * RATING_MULTIPLIERS[rating]))
+    return int(round(base_pool * difficulty_factor * float(multipliers[rating])))
 
 
 def calc_sim_card_price(
@@ -37,14 +50,26 @@ def calc_sim_card_price(
     return int(round(base_price * phase_mult * pool_mult))
 
 
-def calc_rune_lifecycle_prices(new_price_ep: int) -> dict[str, tuple[int, int]]:
-    """Compute official-refurbished and black-market landed prices (no price inversion)."""
-    refurb_lo = int(round(new_price_ep * 0.65))
-    refurb_hi = int(round(new_price_ep * 0.70))
-    black_raw_lo = int(round(new_price_ep * 0.35))
-    black_raw_hi = int(round(new_price_ep * 0.45))
-    rebind_lo = int(round(new_price_ep * 0.15))
-    rebind_hi = int(round(new_price_ep * 0.20))
+def calc_rune_lifecycle_prices(
+    new_price_ep: int,
+    constants: dict[str, Any] | None = None,
+) -> dict[str, tuple[int, int]]:
+    """Compute official-refurbished and black-market landed prices from constants.yaml."""
+    ratios = (
+        constants.get("runes", {}).get("lifecycle_price_ratios", DEFAULT_RUNE_LIFECYCLE_RATIOS)
+        if constants
+        else DEFAULT_RUNE_LIFECYCLE_RATIOS
+    )
+    r_refurb = ratios["official_refurb"]
+    r_black = ratios["black_raw"]
+    r_rebind = ratios["private_rebind_fee"]
+
+    refurb_lo = int(round(new_price_ep * float(r_refurb[0])))
+    refurb_hi = int(round(new_price_ep * float(r_refurb[1])))
+    black_raw_lo = int(round(new_price_ep * float(r_black[0])))
+    black_raw_hi = int(round(new_price_ep * float(r_black[1])))
+    rebind_lo = int(round(new_price_ep * float(r_rebind[0])))
+    rebind_hi = int(round(new_price_ep * float(r_rebind[1])))
     return {
         "new": (new_price_ep, new_price_ep),
         "official_refurb": (refurb_lo, refurb_hi),

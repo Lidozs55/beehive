@@ -33,15 +33,19 @@ def test_three_ledgers_strictly_isolated():
 
 
 def test_no_singleton_runes_and_no_secondhand_inversion():
-    """ADR-001: No unique singleton runes; official refurb & black-market landed < new price."""
+    """ADR-001: No unique singleton runes; actual & formula refurb/black-market landed < new price."""
     world = load_world(ROOT)
     for r in world.runes.values():
         assert r.is_unique_singleton is False
         assert r.integrity_floor_overclock >= 0.75
         if r.price_new_ep:
-            prices = calc_rune_lifecycle_prices(r.price_new_ep)
+            prices = calc_rune_lifecycle_prices(r.price_new_ep, world.constants)
             assert prices["official_refurb"][1] < r.price_new_ep
             assert prices["black_landed"][1] <= prices["official_refurb"][0]
+            if r.price_refurb_ep is not None:
+                assert r.price_refurb_ep < r.price_new_ep
+            if r.price_black_raw_ep is not None and r.price_refurb_ep is not None:
+                assert r.price_black_raw_ep < r.price_refurb_ep
 
 
 def test_macro_power_solvent():
@@ -52,11 +56,23 @@ def test_macro_power_solvent():
     assert report.healthy is True
 
 
-def test_event_replay_causality():
-    """Full timeline replay must have zero causal errors (no negative balances / post-death actions)."""
+def test_event_replay_causality_and_two_phase_timing():
+    """Full timeline replay must have zero causal errors, and settlement effects must not fire before chapter_end."""
     world = load_world(ROOT)
     snap = replay_until(world, until_ch=1024)
     assert snap.causal_errors == [], f"Causal errors in timeline: {snap.causal_errors}"
+
+    # Verify two-phase timing dynamically on multi-chapter events with entry_effects + effects
+    multi = [ev for ev in world.events if ev.chapter_end > ev.chapter_start and ev.entry_effects and ev.effects]
+    assert len(multi) >= 1
+    ev = multi[0]
+    mid_snap = replay_until(world, until_ch=ev.chapter_start)
+    assert mid_snap.causal_errors == []
+    # At chapter_start, settlement phase promotion in ev.effects must not have prematurely fired
+    for eff in ev.effects:
+        if eff.set_phase is not None:
+            st = mid_snap.characters[eff.character_id]
+            assert st.phase < eff.set_phase, f"Settlement effect in {ev.id} fired prematurely at ch {ev.chapter_start}"
 
 
 def test_spoiler_free_context_pack_mechanism():
@@ -70,9 +86,9 @@ def test_spoiler_free_context_pack_mechanism():
     assert len(gated) >= 1
     sample = gated[0]
 
-    before_brief = build_context_pack(world, chapter=sample.planted_ch + 1)
+    before_brief = build_context_pack(world, chapter=sample.planted_ch + 1, root=ROOT)
     assert sample.id in before_brief
     assert sample.truth_author_only not in before_brief
 
-    after_brief = build_context_pack(world, chapter=sample.truth_revealed_ch + 1)
+    after_brief = build_context_pack(world, chapter=sample.truth_revealed_ch + 1, root=ROOT)
     assert sample.truth_author_only in after_brief

@@ -22,8 +22,9 @@
   evidence_tier: E2
   planted_ch: 1
   last_reinforced_ch: 615
-  target_payoff_ch: 976
-  truth_revealed_ch: 970
+  reinforced_chs: [159, 615]
+  target_payoff_ch: 996
+  truth_revealed_ch: 987
   truth_author_only: "0号实验室负责人许雁设计的是针对高压维护者的纯生物载体适配方案（六城各一名儿童后继者，行政伪记为“基因污染例外”）；陆沉亲生父母陆启原、陈雨禾仅签过终战前“备份”监护附录，不知蜂巢且未获载体席，十年失眠主因系接口适配偏差。"
   character_beliefs:
     - character_id: CHR-LU-CHEN
@@ -125,7 +126,7 @@
     - character_id: CHR-SHEN-ZHIWEI
       from_ch: 2
       to_ch: 920
-      belief: "记录之外的人同样真实存在——这一执念延伸至下卷为陆照单独开辟独立临床档案。"
+      belief: "记录之外的人同样真实存在，绝不能仅凭档案注销就抹去一个活生生的人。"
   status: open
 
 - id: F-7-2
@@ -331,7 +332,7 @@
   last_reinforced_ch: 920
   target_payoff_ch: 1020
   truth_revealed_ch: 921
-  truth_author_only: "三符共鸣（RN-011/RN-022/RN-033 + IT-116）生成的镜像体陆照虽可随时合分且双向主控，但在分开经历后迅速产生独立体征节律与价值分叉；这是人格连续性问题，不用于证明自由意志物理起源。陆照在沈知薇独立建档支持下主动选择不再合并，并在散热危机与尾声以独立个体走向荒野分巢线。"
+  truth_author_only: "三符共鸣（RN-011/RN-022/RN-033 + ART-01）生成的镜像体陆照虽可随时合分且双向主控，但在分开经历后迅速产生独立体征节律与价值分叉；这是人格连续性问题，不用于证明自由意志物理起源。陆照在沈知薇独立建档支持下主动选择不再合并，并在散热危机与尾声以独立个体走向荒野分巢线。"
   character_beliefs:
     - character_id: CHR-SHEN-ZHIWEI
       from_ch: 870

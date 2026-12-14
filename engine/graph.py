@@ -2,16 +2,18 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
-from engine.schema import WorldData
-from engine.timeline import replay_until
+from engine.schema import WorldData, load_frontmatter_md
+from engine.timeline import TimelineSnapshot, replay_until
 
 
 def trace_entity(world: WorldData, entity_id: str) -> dict[str, Any]:
     """Trace every event, holder, build, and foreshadowing reference for an entity ID."""
     meta: Any = (
         world.items.get(entity_id)
+        or world.story_artifacts.get(entity_id)
         or world.skills.get(entity_id)
         or world.runes.get(entity_id)
         or world.trial_temp_items.get(entity_id)
@@ -25,7 +27,7 @@ def trace_entity(world: WorldData, entity_id: str) -> dict[str, Any]:
     appearances: list[dict[str, Any]] = []
     for ev in world.events:
         matched_actions: list[str] = []
-        for eff in ev.effects:
+        for eff in ev.entry_effects + ev.effects:
             if entity_id in eff.add_items or entity_id in eff.add_gear:
                 matched_actions.append(f"{eff.character_id}:acquire")
             if entity_id in eff.remove_items or entity_id in eff.remove_gear:
@@ -58,7 +60,12 @@ def trace_entity(world: WorldData, entity_id: str) -> dict[str, Any]:
     }
 
 
-def character_dossier(world: WorldData, char_id: str) -> dict[str, Any]:
+def character_dossier(
+    world: WorldData,
+    char_id: str,
+    *,
+    latest_snap: TimelineSnapshot | None = None,
+) -> dict[str, Any]:
     """Aggregate all trials, events, co-participants, and latest projected state for a character."""
     if char_id not in world.all_character_ids():
         raise KeyError(f"Unknown character ID: {char_id}")
@@ -80,9 +87,12 @@ def character_dossier(world: WorldData, char_id: str) -> dict[str, Any]:
                 if other != char_id:
                     co_participants[other] = co_participants.get(other, 0) + 1
 
-    latest_ch = max((ev.chapter_end for ev in world.events), default=0)
-    snap = replay_until(world, latest_ch)
-    st = snap.characters[char_id]
+    if latest_snap is None:
+        latest_ch = max((ev.chapter_end for ev in world.events), default=0)
+        latest_snap = replay_until(world, latest_ch)
+    else:
+        latest_ch = latest_snap.until_ch
+    st = latest_snap.characters[char_id]
 
     return {
         "character_id": char_id,
@@ -106,14 +116,23 @@ def character_dossier(world: WorldData, char_id: str) -> dict[str, Any]:
 
 
 def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
-    """Return SLA warnings for foreshadowing threads at chapter `at_ch`."""
+    """Return SLA warnings (OVERDUE / DUE_SOON / STALE) for foreshadowing threads at chapter `at_ch`."""
     alerts: list[dict[str, Any]] = []
     for f in world.foreshadowing.values():
         if f.planted_ch > at_ch or f.status in ("resolved", "intentionally_open"):
             continue
-        last_touch = f.last_reinforced_ch or f.planted_ch
+        last_touch = f.last_touch_at(at_ch)
         gap = at_ch - last_touch
-        if f.target_payoff_ch is not None and 0 <= (f.target_payoff_ch - at_ch) <= 15:
+        if f.target_payoff_ch is not None and at_ch > f.target_payoff_ch:
+            alerts.append(
+                {
+                    "id": f.id,
+                    "title": f.title,
+                    "level": "OVERDUE",
+                    "detail": f"已超过目标回收章 {f.target_payoff_ch}（逾期 {at_ch - f.target_payoff_ch} 章），需回收或更新目标章",
+                }
+            )
+        elif f.target_payoff_ch is not None and 0 <= (f.target_payoff_ch - at_ch) <= 15:
             alerts.append(
                 {
                     "id": f.id,
@@ -134,8 +153,31 @@ def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
     return alerts
 
 
-def build_context_pack(world: WorldData, chapter: int) -> str:
-    """Build a Spoiler-Free Chapter Writing Brief (2,500-4,000 token target) for Stage 4 drafting."""
+def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any] | None:
+    if root is None or chapter <= 1:
+        return None
+    prev = chapter - 1
+    candidates = [
+        root / "chapters" / f"ch_{prev:04d}.md",
+        root / "chapters" / f"ch_{prev:03d}.md",
+    ]
+    for path in candidates:
+        if path.exists():
+            try:
+                meta, _ = load_frontmatter_md(path)
+                return meta
+            except ValueError:
+                return None
+    return None
+
+
+def build_context_pack(
+    world: WorldData,
+    chapter: int,
+    *,
+    root: Path | None = None,
+) -> str:
+    """Build a Spoiler-Free Chapter Writing Brief for Stage 4 drafting."""
     active_events = [
         ev for ev in world.events if ev.chapter_start <= chapter <= ev.chapter_end
     ]
@@ -144,10 +186,22 @@ def build_context_pack(world: WorldData, chapter: int) -> str:
     lines: list[str] = [
         f"# 第 {chapter} 章写作简报（Spoiler-Free Context Pack）",
         "",
-        "> **防剧透时间锁已启用**：所有 `truth_revealed_ch > 当前章` 的上帝视角真相均已物理剥离，仅呈现角色当前认知。",
+        "> **防剧透时间锁已启用**：所有 `truth_revealed_ch > 当前章` 的上帝视角真相均已物理剥离，仅呈现角色当前认知与可见信息边界（ADR-011）。",
         "",
     ]
 
+    prev_meta = _load_prev_chapter_handoff(root, chapter)
+    if prev_meta:
+        lines.append("## 零、上一章衔接（自动读取正文头）")
+        if prev_meta.get("title"):
+            lines.append(f"- 上一章：第 {chapter - 1} 章《{prev_meta['title']}》")
+        if prev_meta.get("summary"):
+            lines.append(f"- 上章摘要：{prev_meta['summary']}")
+        if prev_meta.get("cliffhanger"):
+            lines.append(f"- 章末钩子：{prev_meta['cliffhanger']}")
+        lines.append("")
+
+    active_realms: set[str] = set()
     if not active_events:
         lines.append("- 当前章暂未在 `data/events/` 中挂载具体事件，以下提供全书活跃主线与基线状态。")
         active_chars = list(world.characters.keys())
@@ -155,6 +209,7 @@ def build_context_pack(world: WorldData, chapter: int) -> str:
         lines.append("## 一、本章时空与事件挂载")
         active_chars_set: set[str] = set()
         for ev in active_events:
+            active_realms.add(ev.realm)
             loc_name = (
                 world.locations[ev.location_id].name
                 if ev.location_id and ev.location_id in world.locations
@@ -193,12 +248,38 @@ def build_context_pack(world: WorldData, chapter: int) -> str:
         sk_str = ", ".join(
             world.skills[s].diegetic_hint for s in sorted(st.skills) if s in world.skills
         ) or "无"
-        lines.append(
-            f"- **{st.name} (`{cid}`)**｜阶段 `Phase {st.phase}`｜状态 `{st.status}`｜"
-            f"信用 `{st.balances['credit']}` / 蜂巢币 `{st.balances['hive_coin']}` / 能量点 `{st.balances['energy_point']}`"
+        gear_str = ", ".join(
+            f"{world.gear[g].diegetic_alias}×{v}"
+            for g, v in st.gear.items()
+            if g in world.gear
         )
-        lines.append(f"  - 背包（正文俗名）：{inv_str}")
+        rune_parts = []
+        for rid, rs in st.runes.items():
+            alias = world.runes[rid].diegetic_alias if rid in world.runes else rid
+            rune_parts.append(f"{alias}({rs.status}, 完整度 {int(round(rs.integrity * 100))}%)")
+        rune_str = ", ".join(rune_parts)
+
+        meta_bits = [
+            f"阶段 `Phase {st.phase}`",
+            f"状态 `{st.status}`",
+            f"信用 `{st.balances['credit']}` / 蜂巢币 `{st.balances['hive_coin']}` / 能量点 `{st.balances['energy_point']}`",
+        ]
+        if st.balances.get("medical_debt", 0):
+            meta_bits.append(f"医疗债 `{st.balances['medical_debt']}`")
+        if st.phase_mod8 is not None and st.phase >= 2:
+            meta_bits.append(f"真实外勤相位 `mod8={st.phase_mod8}`")
+        if st.sim_card_cooldown > 0 or st.real_card_cooldown > 0:
+            meta_bits.append(
+                f"组队卡冷却 `sim:{st.sim_card_cooldown} / real:{st.real_card_cooldown}`"
+            )
+
+        lines.append(f"- **{st.name} (`{cid}`)**｜" + "｜".join(meta_bits))
+        lines.append(f"  - 模拟背包（正文俗名）：{inv_str}")
         lines.append(f"  - 技能（动作化表达，禁止对话直呼全称）：{sk_str}")
+        if gear_str:
+            lines.append(f"  - 真实界装具：{gear_str}")
+        if rune_str:
+            lines.append(f"  - 实体符文：{rune_str}")
         if cid in world.characters and world.characters[cid].forbidden_speech_patterns:
             lines.append(
                 f"  - 角色禁语：{', '.join(world.characters[cid].forbidden_speech_patterns)}"
@@ -225,9 +306,10 @@ def build_context_pack(world: WorldData, chapter: int) -> str:
     if not shown_any:
         lines.append("- 本章暂无已埋设伏笔。")
 
-    lines.extend(["", "## 四、本章强制遵守的核心 ADR 红线"])
+    lines.extend(["", "## 四、本章适用的核心 ADR 红线"])
+    allowed_scopes = {"global"} | active_realms if active_realms else {"global", "sim", "real", "trial"}
     for adr in world.decisions.values():
-        if adr.status == "locked":
+        if adr.status == "locked" and adr.scope in allowed_scopes:
             lines.append(f"- **`{adr.id}` {adr.title}**：{adr.rationale.strip()}")
 
     return "\n".join(lines) + "\n"
