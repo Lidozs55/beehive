@@ -1,0 +1,172 @@
+"""Event-sourcing timeline replay, phase alignment, and causal integrity checks."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from engine.schema import WorldData
+
+
+@dataclass
+class RuneInstanceState:
+    rune_id: str
+    status: str = "active"
+    integrity: float = 1.0
+    notes: list[str] = field(default_factory=list)
+
+
+@dataclass
+class CharacterState:
+    character_id: str
+    name: str
+    phase: int = 0
+    status: str = "active"
+    balances: dict[str, int] = field(
+        default_factory=lambda: {
+            "credit": 100,
+            "hive_coin": 0,
+            "energy_point": 0,
+            "medical_debt": 0,
+        }
+    )
+    inventory: dict[str, int] = field(default_factory=dict)
+    skills: set[str] = field(default_factory=set)
+    gear: dict[str, int] = field(default_factory=dict)
+    runes: dict[str, RuneInstanceState] = field(default_factory=dict)
+    phase_mod8: int | None = None
+    sim_card_cooldown: int = 0
+    real_card_cooldown: int = 0
+
+
+@dataclass
+class TimelineSnapshot:
+    until_ch: int
+    characters: dict[str, CharacterState]
+    causal_errors: list[str] = field(default_factory=list)
+
+
+def init_character_states(world: WorldData) -> dict[str, CharacterState]:
+    states: dict[str, CharacterState] = {}
+    for cid, c in world.characters.items():
+        states[cid] = CharacterState(
+            character_id=cid,
+            name=c.name,
+            phase=c.initial_phase,
+            phase_mod8=c.initial_phase_mod8,
+        )
+    for nid, n in world.npcs.items():
+        states[nid] = CharacterState(character_id=nid, name=n.name)
+    return states
+
+
+def replay_until(world: WorldData, until_ch: int) -> TimelineSnapshot:
+    """Replay append-only event stream up to and including `until_ch`."""
+    states = init_character_states(world)
+    errors: list[str] = []
+
+    for ev in world.events:
+        if ev.chapter_start > until_ch:
+            break
+
+        for pid in ev.participants:
+            if pid in states and states[pid].status == "dead":
+                errors.append(
+                    f"Causal error at {ev.id} (ch {ev.chapter_start}): dead character {pid} participates"
+                )
+
+        if ev.event_type == "trial":
+            for pid in ev.participants:
+                if pid in states and states[pid].sim_card_cooldown > 0:
+                    states[pid].sim_card_cooldown -= 1
+        elif ev.event_type == "mission":
+            for pid in ev.participants:
+                if pid in states and states[pid].real_card_cooldown > 0:
+                    states[pid].real_card_cooldown -= 1
+
+        for eff in ev.effects:
+            st = states[eff.character_id]
+
+            for cd in eff.currencies:
+                st.balances[cd.currency] = st.balances.get(cd.currency, 0) + cd.amount
+                if cd.currency == "hive_coin" and st.balances[cd.currency] < 0:
+                    errors.append(
+                        f"Ledger error at {ev.id}: {eff.character_id} hive_coin < 0 ({st.balances[cd.currency]})"
+                    )
+
+            for iid in eff.add_items:
+                st.inventory[iid] = st.inventory.get(iid, 0) + 1
+            for iid in eff.remove_items:
+                st.inventory[iid] = st.inventory.get(iid, 0) - 1
+                if st.inventory[iid] < 0:
+                    errors.append(
+                        f"Inventory error at {ev.id}: {eff.character_id} negative count for {iid}"
+                    )
+                elif st.inventory[iid] == 0:
+                    del st.inventory[iid]
+
+            for sid in eff.add_skills:
+                st.skills.add(sid)
+
+            for gid in eff.add_gear:
+                st.gear[gid] = st.gear.get(gid, 0) + 1
+            for gid in eff.remove_gear:
+                st.gear[gid] = st.gear.get(gid, 0) - 1
+                if st.gear[gid] < 0:
+                    errors.append(
+                        f"Gear error at {ev.id}: {eff.character_id} negative count for {gid}"
+                    )
+                elif st.gear[gid] == 0:
+                    del st.gear[gid]
+
+            for rc in eff.rune_changes:
+                r_def = world.runes[rc.rune_id]
+                if rc.action == "acquire":
+                    st.runes[rc.rune_id] = RuneInstanceState(
+                        rune_id=rc.rune_id,
+                        integrity=rc.integrity_after if rc.integrity_after is not None else 1.0,
+                        notes=[rc.notes] if rc.notes else [],
+                    )
+                else:
+                    r_st = st.runes.setdefault(
+                        rc.rune_id, RuneInstanceState(rune_id=rc.rune_id)
+                    )
+                    if rc.action == "overclock" and r_st.integrity < r_def.integrity_floor_overclock:
+                        errors.append(
+                            f"Rune overclock error at {ev.id}: {rc.rune_id} integrity {r_st.integrity} < {r_def.integrity_floor_overclock}"
+                        )
+                    if rc.integrity_after is not None:
+                        r_st.integrity = rc.integrity_after
+                    if rc.action == "destroy":
+                        r_st.status = "destroyed"
+                        r_st.integrity = 0.0
+                    if rc.notes:
+                        r_st.notes.append(rc.notes)
+
+            if eff.set_phase is not None:
+                st.phase = eff.set_phase
+            if eff.set_status is not None:
+                st.status = eff.set_status
+
+            if eff.team_card_used == "sim":
+                if st.sim_card_cooldown > 0:
+                    errors.append(
+                        f"Cooldown error at {ev.id}: {eff.character_id} used sim team card while on cooldown ({st.sim_card_cooldown})"
+                    )
+                st.sim_card_cooldown = 2
+            elif eff.team_card_used == "real":
+                if st.real_card_cooldown > 0:
+                    errors.append(
+                        f"Cooldown error at {ev.id}: {eff.character_id} used real team card while on cooldown ({st.real_card_cooldown})"
+                    )
+                st.real_card_cooldown = 2
+
+            if eff.phase_align_week is not None:
+                st.phase_mod8 = eff.phase_align_week % 8
+
+    return TimelineSnapshot(until_ch=until_ch, characters=states, causal_errors=errors)
+
+
+def next_real_mission_week(current_week: int, phase_mod8: int) -> int:
+    """Compute the next real-world mission week >= current_week under 8-citizen-week cycle."""
+    rem = (phase_mod8 - (current_week % 8)) % 8
+    return current_week + rem
