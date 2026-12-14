@@ -166,6 +166,35 @@ def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
     return alerts
 
 
+
+
+def foreshadow_sweep(world: WorldData, checkpoints: list[int] | None = None) -> dict[str, Any]:
+    """Run non-blocking SLA sweep across key chapters to surface OVERDUE / DUE_SOON / STALE threads."""
+    max_ch = max((ev.chapter_end for ev in world.events), default=1024)
+    if checkpoints is None:
+        vol_cfg = world.constants.get("timeline", {}).get("volume_chapters", {})
+        v1 = int(vol_cfg.get("vol1", 250))
+        v2 = v1 + int(vol_cfg.get("vol2", 454))
+        checkpoints = sorted({100, 200, v1, 400, 550, v2, 845, max_ch})
+    by_checkpoint: dict[str, list[dict[str, Any]]] = {}
+    unique_stale: set[str] = set()
+    unique_overdue: set[str] = set()
+    for ch in checkpoints:
+        alerts = foreshadow_radar(world, ch)
+        by_checkpoint[f"ch_{ch}"] = alerts
+        for a in alerts:
+            if a["level"] == "STALE":
+                unique_stale.add(a["id"])
+            elif a["level"] == "OVERDUE":
+                unique_overdue.add(a["id"])
+    return {
+        "checkpoints": checkpoints,
+        "unique_overdue_ids": sorted(unique_overdue),
+        "unique_stale_ids": sorted(unique_stale),
+        "by_checkpoint": by_checkpoint,
+    }
+
+
 def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any] | None:
     if root is None or chapter <= 1:
         return None

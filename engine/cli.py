@@ -13,6 +13,7 @@ from engine.graph import (
     build_context_pack,
     character_dossier,
     foreshadow_radar,
+    foreshadow_sweep,
     trace_entity,
 )
 from engine.lint import lint_markdown_files
@@ -137,7 +138,10 @@ def cmd_query(args: argparse.Namespace) -> int:
     elif args.query_type == "char":
         print(json.dumps(character_dossier(world, args.id), ensure_ascii=False, indent=2))
     elif args.query_type == "foreshadow":
-        print(json.dumps(foreshadow_radar(world, args.at_ch), ensure_ascii=False, indent=2))
+        if args.sweep:
+            print(json.dumps(foreshadow_sweep(world), ensure_ascii=False, indent=2))
+        else:
+            print(json.dumps(foreshadow_radar(world, args.at_ch), ensure_ascii=False, indent=2))
     elif args.query_type == "context-pack":
         print(build_context_pack(world, args.ch, root=root, pov=args.pov))
     return 0
@@ -266,6 +270,61 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
     return 0
 
 
+
+
+def cmd_pacing(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    world = load_world(root)
+    tl = world.constants.get("timeline", {})
+    total_ch = int(tl.get("total_chapters", 1024))
+    vc = tl.get("volume_chapters", {})
+    v1_end = int(vc.get("vol1", 250))
+    v2_end = v1_end + int(vc.get("vol2", 454))
+    volumes = [
+        ("vol1", 1, v1_end),
+        ("vol2", v1_end + 1, v2_end),
+        ("vol3", v2_end + 1, total_ch),
+    ]
+
+    ch_map: dict[int, list[str]] = {c: [] for c in range(1, total_ch + 1)}
+    for ev in world.events:
+        for c in range(max(1, ev.chapter_start), min(total_ch, ev.chapter_end) + 1):
+            ch_map[c].append(ev.event_type)
+
+    overlaps = [c for c, types in ch_map.items() if len(types) > 1]
+    report: dict[str, object] = {"total_chapters": total_ch, "overlap_chapters": len(overlaps), "volumes": {}}
+    for vname, start, end in volumes:
+        counts: dict[str, int] = {}
+        gaps: list[int] = []
+        longest_non_action = 0
+        cur_non_action = 0
+        for c in range(start, end + 1):
+            types = ch_map[c]
+            if not types:
+                gaps.append(c)
+                cur_non_action += 1
+            else:
+                t = types[0]
+                counts[t] = counts.get(t, 0) + 1
+                if t in ("trial", "mission"):
+                    cur_non_action = 0
+                else:
+                    cur_non_action += 1
+            if cur_non_action > longest_non_action:
+                longest_non_action = cur_non_action
+        span = end - start + 1
+        report["volumes"][vname] = {
+            "range": f"{start}-{end}",
+            "chapters": span,
+            "coverage_pct": round((span - len(gaps)) / span * 100, 1),
+            "gap_count": len(gaps),
+            "by_type": counts,
+            "longest_non_action_span": longest_non_action,
+        }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    return 1 if overlaps else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="beehive", description="Beehive World Engine CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -298,7 +357,8 @@ def main(argv: list[str] | None = None) -> int:
     q_ch.set_defaults(func=cmd_query)
 
     q_fs = q_sub.add_parser("foreshadow", help="Foreshadowing SLA radar")
-    q_fs.add_argument("--at-ch", type=int, required=True)
+    q_fs.add_argument("--at-ch", type=int, default=1)
+    q_fs.add_argument("--sweep", action="store_true", help="Sweep key chapters for full-book SLA radar")
     q_fs.set_defaults(func=cmd_query)
 
     q_cp = q_sub.add_parser("context-pack", help="Generate Spoiler-Free Chapter Writing Brief")
@@ -313,6 +373,9 @@ def main(argv: list[str] | None = None) -> int:
 
     p_sync = sub.add_parser("audit-sync", help="Cross-source SSOT sync check across data/, outlines/, chapters/, docs/")
     p_sync.set_defaults(func=cmd_audit_sync)
+
+    p_pace = sub.add_parser("pacing", help="Report per-volume chapter coverage, event-type pacing shares, and non-action spans")
+    p_pace.set_defaults(func=cmd_pacing)
 
     args = parser.parse_args(argv)
     return args.func(args)

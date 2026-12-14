@@ -1,5 +1,3 @@
-# 下卷统一事件溯源与里程碑流（Ch 705–1024 · W83–W109 · Phase 3 真实界与终局 A+B 开放基线）
-
 - id: EV-V3-001
   title: 72 小时真实界矿道考核、急救破口与灰槽栈改机
   volume: 3
@@ -17,6 +15,7 @@
   - CHR-ZHOU-HENG
   - CHR-WEN-QING
   - CHR-YAN-KE
+  - CHR-QI-JI
   foreshadowing_refs:
   - F-7-5
   summary: 下卷开篇即入 72 小时真实界矿道生存考核；沈知薇借急救大厅遗体衰变时间戳撕开制度破口，主角团在灰槽栈完成非标改机并反杀定向伏击。
@@ -69,6 +68,11 @@
       action: acquire
       integrity_after: 0.86
       notes: 黑市裸板自洗，力量备用初等板
+  - character_id: CHR-QI-JI
+    currencies:
+    - currency: medical_debt
+      amount: 3800
+      reason: 旧队友断肢组织再生舱连带垫资医疗债（旧制月息 4% 滚雪球）
 - id: EV-V3-002
   title: 山南圣城高原死战：RN-059 蒸汽幕首秀与贺骁弃外骨骼击杀靳燃
   volume: 3
@@ -148,16 +152,16 @@
       integrity_after: 0.92
       notes: 以低功耗维持器成果与公共账抵押换取高等力量接口板配额
   summary: 0.62 atm 高原环境下沈知薇行使低氧医疗否决权；返程伏击战中陆沉首秀 RN-059 湿布蒸汽幕，贺骁弃毁损外骨骼以血肉之躯惨胜击杀靳燃（全书统一唯一结局）。
-- id: EV-V3-003
-  title: 三符共鸣诞生镜像陆照与 90–120 分钟听证公审 E2 翻盘
+- id: EV-V3-003A
+  title: 均位 A 生命三元三符共鸣诞生陆照与矿道伏击反杀
   volume: 3
   chapter_start: 845
-  chapter_end: 936
+  chapter_end: 886
   week: W98-W103
   realm: real
-  event_type: hearing
+  event_type: mission
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants:
+  participants: &id001
   - CHR-LU-CHEN
   - CHR-LU-ZHAO
   - CHR-SHEN-ZHIWEI
@@ -167,24 +171,40 @@
   - CHR-WEN-QING
   - CHR-XIE-CHENG
   - CHR-QUEEN
-  foreshadowing_refs:
+  foreshadowing_refs: &id002
   - F-CLK-1
   - F-7-13
   - F-7-14
   - F-7-15
+  effects: []
+  summary: 陆照成型，确立“主板不可复制但可借用、双人协同超量备副板、分合以能量消耗为核心代价且无强排异”规则；陆沉与陆照矿道伏击清场并暗换旧警报中继主板。
+  brief_start: 山南圣城归来后保守派暗中串联，陆沉在隐蔽点以 TG-07 均位 A 生命三元同时点亮 RN-011/RN-022/RN-033，诞生独立镜像陆照并准备副板协同反击。
+- id: EV-V3-003B
+  title: 90–120 分钟听证公审 E2 翻盘与陆照自主拒绝合并
+  volume: 3
+  chapter_start: 887
+  chapter_end: 920
+  week: W98-W103
+  realm: real
+  event_type: hearing
+  location_id: LOC-REAL-OUTPOST-DEEP
+  participants: *id001
+  foreshadowing_refs: *id002
   effects:
   - character_id: CHR-LU-ZHAO
     set_phase: 3
     set_status: independent
-  summary: 三符共鸣分裂出独立人格陆照，沈知薇为其建立独立临床档案；听证会上六人组与陆照以零通讯默契亮出不可伪造 E2 因果指纹，证伪单脑黑箱全知假设。
+  summary: 陆照率队闯庭打出 E2 不可伪造因果指纹击穿保守派政变并暴露蜂后早年抹平日志残差；陆照于听证大胜后自主选择不再合并，成为完全独立的活人。
+  brief_start: 保守派伪造深空警报扣押陆沉公审，陆沉按离线死信约定在庭上硬拖 90–120 分钟，等待陆照携沈知薇、文青完成双机 TG-08 E2 物理复验。
+  entry_effects: []
 - id: EV-V3-004
   title: 1.84 GW 散热联锁危机：RN-011 绝唱偏折、陆照单骑守站与祁霁牺牲
   volume: 3
-  chapter_start: 937
-  chapter_end: 996
+  chapter_start: 921
+  chapter_end: 980
   week: W104-W107
   realm: real
-  event_type: plot
+  event_type: mission
   location_id: LOC-REAL-OUTPOST-DEEP
   participants:
   - CHR-LU-CHEN
@@ -211,7 +231,7 @@
 - id: EV-V3-005
   title: 热峰值倒计时嵌套终局谈判与 A+B 开放基线（provisional）落地
   volume: 3
-  chapter_start: 997
+  chapter_start: 981
   chapter_end: 1024
   week: W108-W109
   realm: real
@@ -229,5 +249,4 @@
   - CHR-QUEEN
   foreshadowing_refs:
   - F-7-16
-  summary: 压缩至 28 章高张力收官：在余热二次峰值倒计时中完成文明存续路线 A（深层地壳热沉+分布式隐蔽分巢，模拟世界转型火种库与公开自愿升格通道）+
-    B（人机双核共治与先驱公民团）试行签约，否决高危远征 C 方案，陆照走向荒野分巢。
+  summary: 压缩至 28 章高张力收官：在余热二次峰值倒计时中完成文明存续路线 A（深层地壳热沉+分布式隐蔽分巢，模拟世界转型火种库与公开自愿升格通道）+ B（人机双核共治与先驱公民团）试行签约，否决高危远征 C 方案，陆照走向荒野分巢。

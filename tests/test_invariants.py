@@ -59,7 +59,7 @@ def test_macro_power_solvent():
 def test_event_replay_causality_and_two_phase_timing():
     """Full timeline replay must have zero causal errors, and settlement effects must not fire before chapter_end."""
     world = load_world(ROOT)
-    snap = replay_until(world, until_ch=1024)
+    snap = replay_until(world, until_ch=max(ev.chapter_end for ev in world.events))
     assert snap.causal_errors == [], f"Causal errors in timeline: {snap.causal_errors}"
 
     # Verify two-phase timing dynamically on multi-chapter events with entry_effects + effects
@@ -148,3 +148,38 @@ def test_outlines_synced_from_trials():
     world = load_world(ROOT)
     stale = sync_outlines_from_trials(world, ROOT, check_only=True)
     assert stale == [], f"Outlines out of sync with data/trials/: {stale}"
+
+
+def test_scenario_derived_items_and_vol2_hive_coin_sink():
+    world = load_world(ROOT)
+    for iid in ("IT-201", "IT-202", "IT-203", "IT-204"):
+        assert iid in world.items, f"Missing scenario-derived item {iid}"
+        assert world.items[iid].price_hive_coin == 0
+    snap_704 = replay_until(world, until_ch=704)
+    lc = snap_704.characters["CHR-LU-CHEN"]
+    assert 600 <= lc.balances["hive_coin"] <= 1300, f"Unexpected Ch 704 hive_coin: {lc.balances['hive_coin']}"
+    assert "SK-007" in lc.skills and "SK-045" in lc.skills and "SK-022" in lc.skills
+
+
+def test_pacing_full_1024_coverage_zero_gaps():
+    world = load_world(ROOT)
+    total_ch = int(world.constants["timeline"]["total_chapters"])
+    assert total_ch == 1024
+    covered = set()
+    for ev in world.events:
+        for c in range(ev.chapter_start, ev.chapter_end + 1):
+            assert c not in covered, f"Overlap at chapter {c} ({ev.id})"
+            covered.add(c)
+    missing = set(range(1, total_ch + 1)) - covered
+    assert not missing, f"Uncovered chapters: {sorted(missing)[:10]}"
+
+
+def test_foreshadow_overdue_reachable_and_qi_ji_medical_debt():
+    from engine.graph import foreshadow_radar
+
+    world = load_world(ROOT)
+    # Because open threads leave resolved_ch=None until written, querying past target_payoff_ch surfaces OVERDUE
+    alerts_late = foreshadow_radar(world, at_ch=1024)
+    assert any(a["level"] == "OVERDUE" for a in alerts_late), "OVERDUE branch must be reachable for unwritten open threads"
+    snap_774 = replay_until(world, until_ch=774)
+    assert snap_774.characters["CHR-QI-JI"].balances["medical_debt"] > 0

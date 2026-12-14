@@ -82,6 +82,11 @@
   integrity_floor_overclock: 0.75
   summary: 将单一意识流劈为两条独立处理线程，一路维持体术/载具操控，一路同步演算轨迹或操作另一枚符文（强度3）。 风险：神经带宽硬翻倍，一旦任一线程受突发惊吓崩落，双线程瞬间交叉死锁，导致人当场僵直 1–3 秒。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.218
+    cooldown_reduction_ratio: 0.242
+    phase_jitter_suppression: 0.37
+    downstream_synergy: 双轨并行板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
 - id: RN-007
   name: 念力微束板
   diegetic_alias: 念力微束板
@@ -96,6 +101,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路供能成型、一路聚焦稳束，在 8 米内投射可操控的定向念力细束，用于远程拨动、偏转弹道或拖拽轻物（强度3）。 风险：牛顿第三定律照常生效，推重物时反作用力直接砸回施术者颅内，新手硬推百斤巨石当场鼻血倒地甚至脑震荡。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.232
+    cooldown_reduction_ratio: 0.228
+    phase_jitter_suppression: 0.39
+    downstream_synergy: 念力微束板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
 - id: RN-008
   name: 主观变速板
   diegetic_alias: 主观变速板
@@ -110,6 +120,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路超频大脑信息采样率、一路抑制外周杂讯，制造“子弹时间”般的主观加速视野（强度3，优先级4）。 风险：身体与外物绝不减速！新手常陷入“眼睛看清了、肌肉跟不上”的绝望错觉，结束后必遭失温感、视觉残留与延迟情绪崩落。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.248
+    cooldown_reduction_ratio: 0.212
+    phase_jitter_suppression: 0.37
+    downstream_synergy: 主观变速板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
 - id: RN-009
   name: 信标拓扑板
   diegetic_alias: 信标拓扑板
@@ -124,6 +139,11 @@
   integrity_floor_overclock: 0.75
   summary: 对自身提前布设的最多 12 枚实体微型信标建立低带宽空间拓扑网，实时感知各信标位移、遮断与相对方位（强度3）。 风险：无法探测未布设信标的空白区；信标被敌方拾取移动后新手极易被喂假坐标，误入反包围圈。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.262
+    cooldown_reduction_ratio: 0.198
+    phase_jitter_suppression: 0.39
+    downstream_synergy: 信标拓扑板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
 - id: RN-010
   name: 零点破障板
   diegetic_alias: 零点破障板
@@ -237,6 +257,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路促细胞增殖、一路控血管与纤维排列，在医疗流程下将浅中层组织愈合效率提升约 40%（强度3）。 风险：必须消耗伤员自身营养与组织材料，新手给失血休克或营养极度匮乏者强开，会直接抽干其血糖与血容量致昏迷；脑供血不稳者严禁使用。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.228
+    cooldown_reduction_ratio: 0.223
+    phase_jitter_suppression: 0.34
+    downstream_synergy: 伤创促愈板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
 - id: RN-018
   name: 群驱导引板
   diegetic_alias: 群驱导引板
@@ -251,6 +276,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路释放模拟头领节律、一路压制零星逃逸冲动，引导已建立协调关系的生物群体定向移动（强度3）。 风险：群体密度突变或遭遇巨响惊吓时极易“炸群”反噬操作者；对完全未驯化的野生异兽无效甚至激怒对方。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.242
+    cooldown_reduction_ratio: 0.208
+    phase_jitter_suppression: 0.36
+    downstream_synergy: 群驱导引板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
 - id: RN-019
   name: 培养舱维稳板
   diegetic_alias: 培养维稳板
@@ -265,6 +295,11 @@
   integrity_floor_overclock: 0.75
   summary: 同步闭环调控生长基床/培养舱的温湿、酸碱度与养分渗透双参数，是高活性组织培育的标配硬件（强度3）。 风险：双参数强耦合，新手手动微调一路未同步补偿另一路，极易引发剧烈震荡导致整批高价培养物一夜死绝。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.258
+    cooldown_reduction_ratio: 0.193
+    phase_jitter_suppression: 0.34
+    downstream_synergy: 培养舱维稳板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
 - id: RN-020
   name: 异化嫁接板
   diegetic_alias: 异化嫁接板
@@ -279,6 +314,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路压制免疫排异、一路引导维管束/神经末梢跨体吻合，用于不同植株嫁接或特定生物传感件的活体接驳（强度3）。 风险：排异压制过头会让宿主瞬间被环境杂菌感染；吻合面未人工精准对齐时强催，会长出致命的畸形肿瘤状增生块。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.272
+    cooldown_reduction_ratio: 0.178
+    phase_jitter_suppression: 0.36
+    downstream_synergy: 异化嫁接板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
 - id: RN-021
   name: 孢子拟态盘
   diegetic_alias: 孢子拟态盘
@@ -392,6 +432,11 @@
   integrity_floor_overclock: 0.75
   summary: 配合轻型机械外骨骼，一路增益负重输出、一路将载荷导入下肢与地面，提升综合承载约 40%（强度3）。 风险：外架自重与穿脱耗时真实存在；地面松软（泥沼/沙地）时载荷导不出去，人会连架子一起陷死；失能脱卸极慢。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.258
+    cooldown_reduction_ratio: 0.182
+    phase_jitter_suppression: 0.33
+    downstream_synergy: 承载外架板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
 - id: RN-029
   name: 冲击吸收板
   diegetic_alias: 冲击吸收板
@@ -406,6 +451,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路接纳外部重击动量、一路转化为热量与可控震动向周围地面/空气排散，可硬扛一次高能撞击（强度3，优先级4）。 风险：吸收上限完全可算，超限瞬间板毁人伤，炸裂的基板碎片直接倒灌持盾者胸腹；无法连续吃两记重击。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.272
+    cooldown_reduction_ratio: 0.168
+    phase_jitter_suppression: 0.35
+    downstream_synergy: 冲击吸收板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
 - id: RN-030
   name: 基岩钎定板
   diegetic_alias: 基岩钎定板
@@ -420,6 +470,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路向下压入高频微振锁合、一路建立剪切抗力，将支架、绞盘或掩体短时死死锚定于坚硬基岩/混凝土（强度3）。 风险：软土、浮沙、腐木上完全无效；预紧不到位时受拉会瞬间“拔钉”弹飞，成为极致命的飞射物。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.288
+    cooldown_reduction_ratio: 0.152
+    phase_jitter_suppression: 0.33
+    downstream_synergy: 基岩钎定板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
 - id: RN-031
   name: 蹬踏助跃板
   diegetic_alias: 蹬踏助跃板
@@ -434,6 +489,11 @@
   integrity_floor_overclock: 0.75
   summary: 装于小腿与足跟护甲，一路蓄能压缩、一路瞬间定向释放，提供一次约 40% 增幅的爆发蹬踏（强度3）。 风险：悬空无支撑点绝对无效；两次激发间隔需冷却，连用极易导致跟腱撕裂或落地打滑摔断踝骨。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.3
+    cooldown_reduction_ratio: 0.15
+    phase_jitter_suppression: 0.35
+    downstream_synergy: 蹬踏助跃板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
 - id: RN-032
   name: 矢量折返板
   diegetic_alias: 矢量折返板
@@ -547,6 +607,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路撑起面积约 1 平方米的刚性结构护壁、一路动态补能维稳，抵御弹片与冲击波（强度3，优先级3）。 风险：先判领域与介质再判优先级——只能拦实体/冲击，拦不住毒气与强光；大量持续轻火力同样能迅速耗尽防护能量。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.2
+    cooldown_reduction_ratio: 0.202
+    phase_jitter_suppression: 0.39
+    downstream_synergy: 局部护壁板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
 - id: RN-040
   name: 恒温维生舱板
   diegetic_alias: 恒温维生板
@@ -561,6 +626,11 @@
   integrity_floor_overclock: 0.75
   summary: 为 2–4 立方米密闭空间提供双回路恒温与气压微稳，用于极端严寒/酷热环境的伤员转运或哨所值守（强度3）。 风险：体积小能耗极大，最致命的是双回路一旦单路故障会瞬间热反转，保温舱三分钟内变蒸笼或冰柜。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.212
+    cooldown_reduction_ratio: 0.188
+    phase_jitter_suppression: 0.41
+    downstream_synergy: 恒温维生舱板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
 - id: RN-041
   name: 缺氧/严寒耐受板
   diegetic_alias: 严寒耐受板
@@ -575,6 +645,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路压低核心耗氧率、一路维持末梢血管舒张与神经传导，短时扩展人体在缺氧/低温下的行动窗口（强度3）。 风险：只延时不免疫！强撑超出临界点后会触发断崖式休克反噬，且关闭后 12 小时内体力与抗寒能力跌穿基线。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.228
+    cooldown_reduction_ratio: 0.172
+    phase_jitter_suppression: 0.39
+    downstream_synergy: 缺氧/严寒耐受板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
 - id: RN-042
   name: 临时结构顶撑板
   diegetic_alias: 结构顶撑板
@@ -589,6 +664,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路向下传导压应力、一路横向锁紧裂缝，为濒临坍塌的矿道顶板或断梁提供小时级临时支撑（强度3，优先级3）。 风险：必须人工复核受力跨度，反复余震会导致支撑力非线性衰减；撤板瞬间结构立即失稳，不可当作永久修复。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.242
+    cooldown_reduction_ratio: 0.158
+    phase_jitter_suppression: 0.41
+    downstream_synergy: 临时结构顶撑板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
 - id: RN-043
   name: 逆冲硬化甲板
   diegetic_alias: 逆冲硬化板
@@ -702,6 +782,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路吸收室内情绪外泄、一路在外缘投射白噪声，构建约 20 平方米的室内心灵静区（强度3，优先级3）。 风险：对物理窃听器、微孔摄像头与唇语完全无效！新手关门拉帘就大谈机密，结果被一只廉价机械录音笔全录走。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.208
+    cooldown_reduction_ratio: 0.25
+    phase_jitter_suppression: 0.35
+    downstream_synergy: 会谈屏蔽帘双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
 - id: RN-051
   name: 士气锚板
   diegetic_alias: 士气锚板
@@ -716,6 +801,11 @@
   integrity_floor_overclock: 0.75
   summary: 对最多 6 名提前自愿签约的队友同步施加恐慌阻尼，防止单人崩溃引发全队连锁溃逃（强度3）。 风险：必须全员自愿签约且不可强制；不改变客观处境与战术判断，盲目硬扛反而让该撤退的队伍在平静中错失逃生窗。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.222
+    cooldown_reduction_ratio: 0.247
+    phase_jitter_suppression: 0.37
+    downstream_synergy: 士气锚板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
 - id: RN-052
   name: 隔障简码板
   diegetic_alias: 隔障简码板
@@ -730,6 +820,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路增强载波穿透、一路纠错编码，允许已签约双人在 150 米内隔着轻质墙体传递短语级意向简码（强度3）。 风险：穿透厚金属舱壁或强电磁干扰区时严重衰减丢包；发讯瞬间会在心灵频段留下明显脉冲闪光，易被敌方侦听定位。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.238
+    cooldown_reduction_ratio: 0.232
+    phase_jitter_suppression: 0.35
+    downstream_synergy: 隔障简码板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
 - id: RN-053
   name: 注意偏置板
   diegetic_alias: 注意偏置板
@@ -744,6 +839,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路捕捉目标当前注意焦点、一路注入微弱侧向牵引，诱导目标在 1–2 秒内忽略某处细节或看偏方向（强度3，优先级4）。 风险：属灰色高危件，存在明显识别时间与高误判率；目标一旦察觉违和感，会立刻触发警觉反扑并直接锁定施术者方向。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.252
+    cooldown_reduction_ratio: 0.217
+    phase_jitter_suppression: 0.37
+    downstream_synergy: 注意偏置板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
 - id: RN-054
   name: 群噪失谐盘
   diegetic_alias: 群噪失谐盘
@@ -858,6 +958,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路主动泵热、一路构建隔热边界，在小房间或车厢内维持稳定温带（强度3）。 风险：体积、能耗与散热三上限死死咬合，超容积硬开直接烧毁供能回路；门窗破损漏风时能耗翻三倍。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.238
+    cooldown_reduction_ratio: 0.223
+    phase_jitter_suppression: 0.34
+    downstream_synergy: 温区维持板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
 - id: RN-062
   name: 漫光聚束板
   diegetic_alias: 漫光聚束板
@@ -872,6 +977,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路广角收集环境已有漫射光、一路透镜式汇聚为高亮度工作光斑或强眩光束（强度3）。 风险：只能聚已有光，纯黑无光地下室彻底变砖头；强光束本身就像黑暗中的灯塔，瞬间暴露己方坐标。
   port_pattern: 邻
+  coherent_relay_bonus:
+    power_gain_ratio: 1.252
+    cooldown_reduction_ratio: 0.208
+    phase_jitter_suppression: 0.36
+    downstream_synergy: 漫光聚束板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
 - id: RN-063
   name: 导流排水板
   diegetic_alias: 导流排水板
@@ -886,6 +996,11 @@
   integrity_floor_overclock: 0.75
   summary: 一路施加流体定向推力、一路稳固水路边界，用于巷道排水、引渠或涉水开路（强度3）。 风险：严格服从重力与地形，不能违背势能无限逆坡抽水；泥沙杂物极易淤堵流道引发过载跳停。
   port_pattern: 间
+  coherent_relay_bonus:
+    power_gain_ratio: 1.268
+    cooldown_reduction_ratio: 0.193
+    phase_jitter_suppression: 0.34
+    downstream_synergy: 导流排水板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
 - id: RN-064
   name: 恒流送风/配电双用工位板
   diegetic_alias: 送风配电板
@@ -900,6 +1015,11 @@
   integrity_floor_overclock: 0.75
   summary: 野外抢修核心板：可配置为狭长井巷定向送风（不产氧，仅换已有空气）或临时直流整流配电（强度3）。 风险：配电态总功率超限即硬跳断，雷暴与进水严禁使用且整流噪声干扰精密仪器；送风态若回风口布错会把毒烟倒灌回己方阵地。
   port_pattern: 对
+  coherent_relay_bonus:
+    power_gain_ratio: 1.282
+    cooldown_reduction_ratio: 0.178
+    phase_jitter_suppression: 0.36
+    downstream_synergy: 恒流送风/配电双用工位板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
 - id: RN-065
   name: 瞬态电弧放散板
   diegetic_alias: 电弧放散板

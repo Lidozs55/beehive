@@ -152,6 +152,13 @@ _GRADE_ALLOWED_PATTERNS: dict[str, tuple[str, ...]] = {
 }
 
 
+class CoherentRelayBonus(StrictModel):
+    power_gain_ratio: float = Field(ge=1.15, le=1.35)
+    cooldown_reduction_ratio: float = Field(ge=0.10, le=0.30)
+    phase_jitter_suppression: float = Field(ge=0.20, le=0.50)
+    downstream_synergy: str
+
+
 class Rune(StrictModel):
     id: str
     name: str
@@ -168,6 +175,7 @@ class Rune(StrictModel):
     price_refurb_ep: int | None = None
     price_black_raw_ep: int | None = None
     integrity_floor_overclock: float = 0.75
+    coherent_relay_bonus: CoherentRelayBonus | None = None
     summary: str = ""
     rationale: str = ""
 
@@ -186,6 +194,8 @@ class Rune(StrictModel):
         exp_pats = _GRADE_ALLOWED_PATTERNS[self.grade]
         if self.port_pattern not in exp_pats:
             raise ValueError(f"{self.id}: {self.grade}符文端口构型须为 {'/'.join(exp_pats)}，当前为 {self.port_pattern}")
+        if self.coherent_relay_bonus is not None and self.grade != "中等":
+            raise ValueError(f"{self.id}: 仅中等符文允许配置 coherent_relay_bonus，当前品阶为 {self.grade}")
         return self
 
     @field_validator("is_unique_singleton")

@@ -133,9 +133,9 @@ def test_ssot_runes_and_chinese_lint_and_foreshadow_radar():
     # 中文无空格语境下必须命中实体 ID
     assert ID_REF_RE.findall("“把IT-001递给我”") == ["IT-001"]
     assert ID_REF_RE.findall("他拿出IT-999和BLD-LU-01看了一眼") == ["IT-999", "BLD-LU-01"]
-    # 末章伏笔雷达不应再因静态 status 误报 OVERDUE
-    overdue_end = [a for a in foreshadow_radar(world, 1024) if a["level"] == "OVERDUE"]
-    assert overdue_end == []
+    # 未写正文前 open 伏笔的 resolved_ch 为空，超目标回收章应正确报 OVERDUE，而 intentionally_open 永不误报
+    overdue_ids = {a["id"] for a in foreshadow_radar(world, max(ev.chapter_end for ev in world.events)) if a["level"] == "OVERDUE"}
+    assert "F-SYS-0" in overdue_ids and "F-7-16" not in overdue_ids
 
 
 def test_cell_spec_first_class_geometry():
@@ -242,19 +242,19 @@ def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
 
     # 核心伏笔已改为引用 Event ID 并动态解析为事件章区间端点
     f_714 = world.foreshadowing["F-7-14"]
-    assert f_714.planted_event == "EV-V3-003"
+    assert f_714.planted_event == "EV-V3-003B"
     assert f_714.payoff_event == "EV-V3-005"
-    assert f_714.resolve_planted_ch(ev_map) == ev_map["EV-V3-003"].chapter_start
+    assert f_714.resolve_planted_ch(ev_map) == ev_map["EV-V3-003B"].chapter_start
     assert f_714.resolve_payoff_ch(ev_map) == ev_map["EV-V3-005"].chapter_end
 
-    assert world.foreshadowing["F-7-13"].payoff_event == "EV-V3-003"
+    assert world.foreshadowing["F-7-13"].payoff_event == "EV-V3-003B"
     assert world.foreshadowing["F-SYS-0"].payoff_event == "EV-V2-003"
-    assert world.foreshadowing["F-7-15"].payoff_event == "EV-V3-003"
+    assert world.foreshadowing["F-7-15"].payoff_event == "EV-V3-003B"
     assert world.foreshadowing["F-LAB0-1"].payoff_event == "EV-V3-004"
 
     # 动态跳转测试：修改 Event 章区间后，伏笔解析章号自动同步变化
-    shifted_ev = ev_map["EV-V3-003"].model_copy(update={"chapter_start": 850, "chapter_end": 940})
-    shifted_map = {**ev_map, "EV-V3-003": shifted_ev}
+    shifted_ev = ev_map["EV-V3-003B"].model_copy(update={"chapter_start": 850, "chapter_end": 940})
+    shifted_map = {**ev_map, "EV-V3-003B": shifted_ev}
     assert f_714.resolve_planted_ch(shifted_map) == 850
     assert world.foreshadowing["F-7-13"].resolve_payoff_ch(shifted_map) == 940
 
@@ -322,3 +322,72 @@ def test_l4_board_default_intake_limit_scales_with_side_len():
         placements.append(PlacedRune(f"B{i}", ch, "初等", c, (center_dir, other_dir)))
     res = simulate_board(placements, board=board4)
     assert not any("最多仅允许" in e for e in res.errors)
+
+
+def test_medium_runes_coherent_relay_bonus_and_scoring():
+    world = load_world(REPO_ROOT)
+    medium_runes = [r for r in world.runes.values() if r.grade == "中等"]
+    assert len(medium_runes) == 24
+    for r in medium_runes:
+        assert r.coherent_relay_bonus is not None, f"{r.id} missing coherent_relay_bonus"
+        assert 1.20 <= r.coherent_relay_bonus.power_gain_ratio <= 1.30
+    board = HoneycombBoard(side_len=3)
+    # Use real SSOT medium rune RN-006 (精神/中等/对) fed by two border T1 runes (RN-001/RN-002)
+    b_cells = sorted(board.border_cells("精神"))
+    # Pick a non-border interior cell adjacent to two border cells in 精神 sector
+    interior = sorted(board.sector_cells["精神"] - board.border_cells("精神"))
+    from engine.rune_board import DIRS, opposite_dir
+    chosen = None
+    for ic in interior:
+        adj_b = []
+        for d, (dq, dr) in enumerate(DIRS):
+            nb = (ic[0] + dq, ic[1] + dr)
+            if nb in board.border_cells("精神"):
+                adj_b.append((d, nb))
+        if len(adj_b) >= 2:
+            # Find pair matching RN-006 port_pattern (对 or 邻/间)
+            pat = world.runes["RN-006"].port_pattern
+            for i in range(len(adj_b)):
+                for j in range(i + 1, len(adj_b)):
+                    d1, nb1 = adj_b[i]
+                    d2, nb2 = adj_b[j]
+                    # Pick 2 other dirs for outputs so total 4 ports match pat
+                    rem_dirs = [d for d in range(6) if d not in (d1, d2)]
+                    for oi in range(len(rem_dirs)):
+                        for oj in range(oi + 1, len(rem_dirs)):
+                            ports = sorted([d1, d2, rem_dirs[oi], rem_dirs[oj]])
+                            from engine.rune_board import classify_port_pattern
+                            if classify_port_pattern(ports) == pat:
+                                chosen = (ic, d1, nb1, d2, nb2, ports)
+                                break
+                        if chosen:
+                            break
+                    if chosen:
+                        break
+                if chosen:
+                    break
+        if chosen:
+            break
+    assert chosen is not None
+    ic, d1, nb1, d2, nb2, m_ports = chosen
+    # Border runes need a port into center and a port toward ic (opposite of d1/d2)
+    def make_border_slot(rid, nb, out_d):
+        c_dir = next(
+            d for d, (dq, dr) in enumerate(DIRS) if (nb[0] + dq, nb[1] + dr) in board.center_cells
+        )
+        # Ensure pattern matches world.runes[rid].port_pattern by picking an appropriate T1 精神 rune
+        diff = min((out_d - c_dir) % 6, (c_dir - out_d) % 6)
+        want_pat = {1: "邻", 2: "间", 3: "对"}[diff]
+        match_id = next(r.id for r in world.runes.values() if r.channel == "精神" and r.grade == "初等" and r.port_pattern == want_pat)
+        return BoardSlot(rune_id=match_id, coord=nb, ports=(c_dir, out_d))
+
+    slots = [
+        make_border_slot("RN-001", nb1, opposite_dir(d1)),
+        make_border_slot("RN-002", nb2, opposite_dir(d2)),
+        BoardSlot(rune_id="RN-006", coord=ic, ports=tuple(m_ports)),
+    ]
+    res = simulate_slots(slots, world=world, board=board)
+    assert res.valid, f"Board errors: {res.errors}"
+    assert res.coherent_relay_score > 0.0
+    assert len(res.medium_relay_details) == 1
+    assert res.medium_relay_details[0]["rune_id"] == "RN-006"

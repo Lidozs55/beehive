@@ -11,6 +11,7 @@ chapter: 1
 title: "十八岁生辰与异常夜色"
 volume: 1
 week: W0
+realm: sim  # sim | real
 pov: CHR-LU-CHEN
 location: LOC-SIM-TAIHU
 characters_present: [CHR-LU-CHEN]

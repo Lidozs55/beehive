@@ -14,7 +14,7 @@
    “通用晶能 → 该系神明专用能”的转化职责；单格初等符文仅允许 1 个端口面向中央区，严禁向中央区倒灌。
 5. 传播采用同步波前算法（100% 确定性，与 placements 列表顺序无关），显式检测输入过载与对向短接冲突。
 6. 均位三符共鸣（无需任何额外底座）：
-   - 均位 A（精神 + 繁育 + 力量）：创造三元 · 性转自主镜像分裂（陆沉/陆照、蜂后/迟客）
+   - 均位 A（精神 + 繁育 + 力量）：生命三元 · 性转自主镜像分裂（陆沉/陆照、蜂后/迟客）
    - 均位 B（坚韧 + 心灵 + 元素）：同调三元 · 零延迟群智同调场（谢澄）
 """
 from __future__ import annotations
@@ -244,6 +244,8 @@ class SimulationResult:
     central_intakes_used: Dict[str, int] = field(default_factory=dict)
     resonances: List[str] = field(default_factory=list)
     flows: Set[Tuple[Coord, int, Coord]] = field(default_factory=set)  # (src, dir, dst)
+    coherent_relay_score: float = 0.0
+    medium_relay_details: List[Dict[str, Any]] = field(default_factory=list)
 
 
 def validate_placements_against_world(
@@ -458,9 +460,43 @@ def simulate_board(
         p.channel for p in res.activated.values() if p.grade == "高等"
     }
     if RESONANCE_GROUP_A.issubset(active_t3_channels):
-        res.resonances.append("均位A·创造三元（精神+繁育+力量 → 性转自主镜像分裂）")
+        res.resonances.append("均位A·生命三元（精神+繁育+力量 → 性转自主镜像分裂）")
     if RESONANCE_GROUP_B.issubset(active_t3_channels):
         res.resonances.append("均位B·同调三元（坚韧+心灵+元素 → 零延迟群智同调场）")
+
+    # 4. 计算中等符文相干中继总增益分（当传入 world 时基于 runes.yaml 的 coherent_relay_bonus 精确汇总）
+    if world is not None:
+        outgoing_map: Dict[Coord, Set[Coord]] = {}
+        for src_c, _d, dst_c in res.flows:
+            outgoing_map.setdefault(src_c, set()).add(dst_c)
+        total_score = 0.0
+        for c, p in res.activated.items():
+            if p.grade != "中等":
+                continue
+            r_def = world.runes.get(p.rune_id)
+            bonus = getattr(r_def, "coherent_relay_bonus", None) if r_def is not None else None
+            if bonus is None:
+                continue
+            downstream_count = len(outgoing_map.get(c, set()))
+            # 单枚贡献 = (功率净增益 + 冷却缩减 + 0.5*相位抗扰) * (1 + 0.25 * 下游直连激活数)
+            relay_val = round(
+                ((bonus.power_gain_ratio - 1.0) + bonus.cooldown_reduction_ratio + 0.5 * bonus.phase_jitter_suppression)
+                * (1.0 + 0.25 * downstream_count),
+                4,
+            )
+            total_score += relay_val
+            res.medium_relay_details.append(
+                {
+                    "rune_id": p.rune_id,
+                    "channel": p.channel,
+                    "power_gain_ratio": bonus.power_gain_ratio,
+                    "cooldown_reduction_ratio": bonus.cooldown_reduction_ratio,
+                    "phase_jitter_suppression": bonus.phase_jitter_suppression,
+                    "downstream_activated": downstream_count,
+                    "relay_score": relay_val,
+                }
+            )
+        res.coherent_relay_score = round(total_score, 4)
 
     return res
 
@@ -480,7 +516,7 @@ def simulate_slots(
             errors.append(str(exc))
     if errors:
         return SimulationResult(valid=False, errors=errors)
-    return simulate_board(placements, board=board)
+    return simulate_board(placements, board=board, world=world)
 
 
 def find_vertex_disjoint_paths_maxflow(
