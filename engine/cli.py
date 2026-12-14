@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 import sys
 
-from engine.compiler import compile_docs, sync_outlines_from_trials
+from engine.compiler import compile_docs, sync_inline_refs, sync_outlines_from_trials
 from engine.economy import evaluate_macro_steady_state
 from engine.graph import (
     build_context_pack,
@@ -188,6 +188,10 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
         (r"六通道快换插槽护腕", "drifted TG-07 wristband wording (use 七区蜂巢符文板)"),
         (r"护腕双槽并机", "drifted dual-slot wristband wording"),
         (r"三符共鸣基座原型|三槽共鸣基座", "removed ART-01 resonance base wording"),
+        (r"严格锁死\s*`?(?:256|448)", "stale rigid 256/448 volume chapter lock"),
+        (r"压缩[^。\n]{0,16}28\s*章", "stale Vol 3 finale 28-chapter compression (now 44)"),
+        (r"IT-015[^。\n]{0,20}35\s*币", "stale IT-015 35-coin price (now 60)"),
+        (r"垫出?\s*`?380", "stale R7 380-EP cash advance wording (now 220 EP split)"),
     ]
     for folder in ("data/characters", "data/entities", "data/events", "data/trials", "data/lore", "outlines", "chapters"):
         p_dir = root / folder
@@ -260,6 +264,19 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
     stale_outlines = sync_outlines_from_trials(world, root, check_only=True)
     for op in stale_outlines:
         issues.append(f"[OUTLINE-SYNC] stale auto-generated trial block in {op.relative_to(root)} (run `beehive compile`)")
+
+    # 5. Inline SSOT ref macro check (stale or unresolved)
+    stale_refs, ref_errors = sync_inline_refs(world, root, check_only=True)
+    for err in ref_errors:
+        issues.append(f"[INLINE-REF] {err}")
+    for sp in stale_refs:
+        issues.append(f"[INLINE-REF-STALE] {sp.relative_to(root)} (run `beehive compile`)")
+
+    # 6. Critical ape-ruin prototype locations must be referenced by at least one event
+    used_locs = {ev.location_id for ev in world.events if ev.location_id}
+    for req_loc in ("LOC-REAL-T3-CANYON", "LOC-REAL-T5-ENERGYWELL", "LOC-REAL-T5-FROSTLINE", "LOC-REAL-T6-HOLYCITY"):
+        if req_loc not in used_locs:
+            issues.append(f"[UNREFERENCED-LOC] critical prototype location {req_loc} is not bound to any event")
 
     if issues:
         print(f"AUDIT-SYNC FAILED ({len(issues)} issues):")
