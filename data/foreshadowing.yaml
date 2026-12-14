@@ -45,8 +45,10 @@
   resolved_ch: null
   reinforced_chs:
   - 248
+  - 340
   - 430
   - 560
+  - 640
   - 720
   - 840
 - id: F-LAB0-1
@@ -63,7 +65,8 @@
   - 880
   payoff_event: EV-V3-004
   truth_revealed_ch: 987
-  truth_author_only: 0号实验室负责人许雁设计的是针对高压维护者的纯生物载体适配方案（六城各一名儿童后继者，行政伪记为“基因污染例外”，含太湖城陆沉与终南城同批天才谢澄 CHR-XIE-CHENG）；陆沉亲生父母陆启原、陈雨禾仅签过终战前“备份”监护附录，不知蜂巢且未获载体席，十年失眠主因系接口适配偏差。
+  truth_author_only: 0号实验室负责人许雁设计的是针对高压维护者的纯生物载体适配方案（六城各一名儿童后继者，行政伪记为“基因污染例外”，含太湖城陆沉与终南城同批天才谢澄
+    CHR-XIE-CHENG）；陆沉亲生父母陆启原、陈雨禾仅签过终战前“备份”监护附录，不知蜂巢且未获载体席，十年失眠主因系接口适配偏差。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 1
@@ -86,7 +89,8 @@
   last_reinforced_ch: 562
   payoff_event: EV-V2-005
   truth_revealed_ch: 700
-  truth_author_only: Phase 2 虚拟死亡（含终期考核失利）不会销毁载体脑，而是切断模拟世界公民接入并在真实前哨的同一副真实躯体中醒来，职业转任进入 Phase 3（约 2,800 人常驻生产社会）。
+  truth_author_only: Phase 2 虚拟死亡（含终期考核失利）不会销毁载体脑，而是切断模拟世界公民接入并在真实前哨的同一副真实躯体中醒来，职业转任进入
+    Phase 3（约 2,800 人常驻生产社会）。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 48
@@ -109,7 +113,9 @@
   reinforced_chs:
   - 158
   - 280
+  - 350
   - 420
+  - 490
   - 560
 - id: F-SYS-2
   title: 大一寒假反常提前交接与离场预备案
@@ -118,7 +124,8 @@
   last_reinforced_ch: 564
   payoff_event: EV-V2-005
   truth_revealed_ch: 564
-  truth_author_only: 陆沉早于 V11 春节返乡时便通过双界账本与老号断层推演到模拟层随时可能被迫永久断联，提前办妥弹性休学/封闭科研预备案与家人自动续期，至 W82 逆潮站切断公民身份时彻底生效。
+  truth_author_only: 陆沉早于 V11 春节返乡时便通过双界账本与老号断层推演到模拟层随时可能被迫永久断联，提前办妥弹性休学/封闭科研预备案与家人自动续期，至
+    W82 逆潮站切断公民身份时彻底生效。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 400
@@ -188,7 +195,8 @@
   target_payoff_ch: 915
   truth_revealed_ch: 915
   resolved_ch: null
-  truth_author_only: 真实载体脑—接口耦合在模拟采样层渗入的微弱路径残差（锚点 A-01 亚毫秒相位滑移 / A-04 视觉边缘静态单帧重影），绝非 NPC 代码觉醒；陆沉仅记录顺序未神化，待中卷磁岩排错与下卷独立复验。
+  truth_author_only: 真实载体脑—接口耦合在模拟采样层渗入的微弱路径残差（锚点 A-01 亚毫秒相位滑移 / A-04 视觉边缘静态单帧重影），绝非
+    NPC 代码觉醒；陆沉仅记录顺序未神化，待中卷磁岩排错与下卷独立复验。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 68
@@ -200,6 +208,7 @@
   - 315
   - 440
   - 575
+  - 645
   - 710
   - 830
 - id: F-7-3
@@ -281,7 +290,8 @@
   target_payoff_ch: 520
   truth_revealed_ch: 520
   resolved_ch: null
-  truth_author_only: 陆沉退回走廊后主动断开 AR 显示仅保留物理观测与生理记录，仍录得与眼前实体画面短暂不同步的边缘静态残像（锚点 A-04），排除 AR 帧缓存干扰后由 E0 推进至 E1 候选。
+  truth_author_only: 陆沉退回走廊后主动断开 AR 显示仅保留物理观测与生理记录，仍录得与眼前实体画面短暂不同步的边缘静态残像（锚点 A-04），排除
+    AR 帧缓存干扰后由 E0 推进至 E1 候选。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 388
@@ -296,8 +306,8 @@
   target_payoff_ch: 915
   truth_revealed_ch: 520
   resolved_ch: null
-  truth_author_only: 符文峡谷原型一工坊的成组类猿失败片并非单纯材料疲劳；在相同晶体批次与六通道末态读数下，不同刻制/启用顺序（甲乙逆甲逆乙 vs 乙甲逆乙逆甲）经 TG-08 实测产生 3%–8% 可重复微阻抗差与校验和跳变（锚点
-    A-05/A-07）。
+  truth_author_only: 符文峡谷原型一工坊的成组类猿失败片并非单纯材料疲劳；在相同晶体批次与六通道末态读数下，不同刻制/启用顺序（甲乙逆甲逆乙 vs
+    乙甲逆乙逆甲）经 TG-08 实测产生 3%–8% 可重复微阻抗差与校验和跳变（锚点 A-05/A-07）。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 450
@@ -335,7 +345,8 @@
   target_payoff_ch: 915
   truth_revealed_ch: 915
   resolved_ch: null
-  truth_author_only: 相同晶体批次、温度与末态读数下，双通道组合呈阴性，唯有跨越精神/繁育/力量三通道的持续状态归属转接呈可重复阳性（锚点 A-05/A-07）；此时六通道模型仍可提出隐藏变量解释，待下卷独立设备 E2 复验。
+  truth_author_only: 相同晶体批次、温度与末态读数下，双通道组合呈阴性，唯有跨越精神/繁育/力量三通道的持续状态归属转接呈可重复阳性（锚点 A-05/A-07）；此时六通道模型仍可提出隐藏变量解释，待下卷独立设备
+    E2 复验。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 520
@@ -389,8 +400,8 @@
   last_reinforced_ch: 870
   payoff_event: EV-V3-003B
   truth_revealed_ch: 915
-  truth_author_only: 即使后台软件抹平维护日志时间戳，同批次旧警报中继主板仍会保留亚毫秒相位滑移、滞后温差阶跃与 3%–8% 顺逆序微阻抗差，在陆沉完全不在场的条件下由陆照、沈知薇与文青借两台物理隔离 TG-08 交叉复验升格
-    E2（彻底去天选化），成为听证会当庭公审并撬开蜂后单脑黑箱的核心铁证。
+  truth_author_only: 即使后台软件抹平维护日志时间戳，同批次旧警报中继主板仍会保留亚毫秒相位滑移、滞后温差阶跃与 3%–8% 顺逆序微阻抗差，在陆沉完全不在场的条件下由陆照、沈知薇与文青借两台物理隔离
+    TG-08 交叉复验升格 E2（彻底去天选化），成为听证会当庭公审并撬开蜂后单脑黑箱的核心铁证。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 520
@@ -417,7 +428,8 @@
   last_reinforced_ch: 920
   payoff_event: EV-V3-005
   truth_revealed_ch: 921
-  truth_author_only: 七区蜂巢符文板（L=3 密铺，无需额外底座）均位 A 三符共鸣（RN-011/RN-022/RN-033）于 Ch 845 生成的镜像体陆照虽可随时合分且双向主控，但在分开经历后迅速产生独立体征节律与价值分叉；这是人格连续性问题，不用于证明自由意志物理起源。陆照在沈知薇独立建档支持下主动选择不再合并，并在散热危机与尾声以独立个体走向荒野分巢线。
+  truth_author_only: 七区蜂巢符文板（L=3 密铺，无需额外底座）均位 A 三符共鸣（RN-011/RN-022/RN-033）于 Ch 845
+    生成的镜像体陆照虽可随时合分且双向主控，但在分开经历后迅速产生独立体征节律与价值分叉；这是人格连续性问题，不用于证明自由意志物理起源。陆照在沈知薇独立建档支持下主动选择不再合并，并在散热危机与尾声以独立个体走向荒野分巢线。
   character_beliefs:
   - character_id: CHR-SHEN-ZHIWEI
     from_ch: 870
@@ -436,7 +448,8 @@
   last_reinforced_ch: 920
   payoff_event: EV-V3-003B
   truth_revealed_ch: 920
-  truth_author_only: 听证大胜后部分激进者企图放大路径残差一劳永逸瘫痪系统监控；陆沉亲自做受控阶跃试验即触发校正能耗非线性飙升、周边符文互扰跳断、签名泄漏增大与真身神经剧痛反噬（锚点 A-08），无任何隐藏增益，遂当场拉闸彻底冻停放大试验，守住绝不拿一亿公民当试验品的底线。
+  truth_author_only: 听证大胜后部分激进者企图放大路径残差一劳永逸瘫痪系统监控；陆沉亲自做受控阶跃试验即触发校正能耗非线性飙升、周边符文互扰跳断、签名泄漏增大与真身神经剧痛反噬（锚点
+    A-08），无任何隐藏增益，遂当场拉闸彻底冻停放大试验，守住绝不拿一亿公民当试验品的底线。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 918
@@ -451,7 +464,8 @@
   last_reinforced_ch: 960
   payoff_event: EV-V3-005
   truth_revealed_ch: 815
-  truth_author_only: 类猿文明毁于大规模集中高能活动与未受控相干信号引来的外来深空巡视者定向扫荡；蜂后亦承认深空剪影与路径残差尚无因果证据，风险在全书结尾依然开放高悬，驱动终局 A（深层地壳热沉＋分布式隐蔽分巢）+ B（人机双核共治与《前哨新约》）路线转向。
+  truth_author_only: 类猿文明毁于大规模集中高能活动与未受控相干信号引来的外来深空巡视者定向扫荡；蜂后亦承认深空剪影与路径残差尚无因果证据，风险在全书结尾依然开放高悬，驱动终局
+    A（深层地壳热沉＋分布式隐蔽分巢）+ B（人机双核共治与《前哨新约》）路线转向。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 815
