@@ -10,7 +10,7 @@ from engine.schema import WorldData
 
 
 ID_REF_RE = re.compile(
-    r"\b(IT-\d{3}|SK-\d{3}|RN-CUSTOM-\d{2}|RN-\d{3}|TG-\d{2}|SP-\d{2}|BLD-\d{2}|TTI-\d{3}|ART-\d{2})\b"
+    r"(?<![A-Za-z0-9_-])(IT-\d{3}|SK-\d{3}|RN-CUSTOM-\d{2}|RN-\d{3}|TG-\d{2}|SP-\d{2}|BLD-[A-Z0-9-]+|TTI-\d{3}|ART-\d{2})(?![A-Za-z0-9_-])"
 )
 DIALOGUE_RE = re.compile(r"“([^”]+)”|「([^」]+)」")
 
