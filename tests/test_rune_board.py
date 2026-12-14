@@ -1,18 +1,25 @@
 """七区蜂巢符文板（L=3 / L=4）物理、拓扑、同步波前与 SSOT 联调不变量测试。"""
 from pathlib import Path
+import pytest
+import yaml
+from pydantic import ValidationError
 
 from engine.graph import foreshadow_radar
 from engine.lint import ID_REF_RE
 from engine.rune_board import (
     DIRS,
+    BoardSlot,
+    CellSpec,
     HoneycombBoard,
     PlacedRune,
     classify_port_pattern,
     demo_triple_resonance_layout,
     opposite_dir,
+    resolve_slots,
     simulate_board,
+    simulate_slots,
 )
-from engine.schema import load_world
+from engine.schema import Foreshadowing, Rune, load_world
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -129,3 +136,143 @@ def test_ssot_runes_and_chinese_lint_and_foreshadow_radar():
     # 末章伏笔雷达不应再因静态 status 误报 OVERDUE
     overdue_end = [a for a in foreshadow_radar(world, 1024) if a["level"] == "OVERDUE"]
     assert overdue_end == []
+
+
+def test_cell_spec_first_class_geometry():
+    board = HoneycombBoard(side_len=3)
+    assert len(board.cells) == 133
+    for c in board.center_cells:
+        spec = board.cell_spec(c)
+        assert isinstance(spec, CellSpec)
+        assert spec.zone == "CENTER"
+        assert spec.is_conversion_border is False
+    for ch, cells in board.sector_cells.items():
+        border_specs = [board.cells[c] for c in cells if board.cells[c].is_conversion_border]
+        assert len(border_specs) == 3
+        assert {s.coord for s in border_specs} == board.border_cells(ch)
+    assert board.cell_spec((99, 99)) is None
+
+
+def test_simulate_slots_group_a_with_real_world_runes():
+    world = load_world(REPO_ROOT)
+    board = HoneycombBoard(side_len=3)
+
+    # 按 (channel, port_pattern) 索引真实 data/entities/runes.yaml 中的初等符文
+    real_t1_by_key = {}
+    for r in world.runes.values():
+        if r.grade == "初等":
+            real_t1_by_key.setdefault((r.channel, r.port_pattern), r.id)
+
+    # 基于示范几何布局转为最小化 BoardSlot（全部引用真实 SSOT rune_id，不重复传 channel/grade）
+    demo_layout = demo_triple_resonance_layout(group="A", board=board, target_ports=(0, 2, 4))
+    slots = []
+    for p in demo_layout:
+        if p.grade == "高等":
+            assert p.rune_id in ("RN-011", "RN-022", "RN-033")
+            slots.append(BoardSlot(rune_id=p.rune_id, coord=p.coord, ports=p.ports))
+        else:
+            real_id = real_t1_by_key[(p.channel, p.pattern)]
+            slots.append(BoardSlot(rune_id=real_id, coord=p.coord, ports=p.ports))
+
+    resolved = resolve_slots(slots, world)
+    assert len(resolved) == len(slots)
+    assert {r.rune_id for r in resolved if r.grade == "高等"} == {"RN-011", "RN-022", "RN-033"}
+
+    res = simulate_slots(slots, world, board=board)
+    assert res.valid and not res.errors, f"simulate_slots errors: {res.errors}"
+    assert len(res.unpowered) == 0
+    assert any("均位A" in r for r in res.resonances)
+
+    # 未知 rune_id 与端口构型不匹配均应被精准拦截
+    bad_id_res = simulate_slots([BoardSlot("RN-999", slots[0].coord, (0, 1))], world, board=board)
+    assert not bad_id_res.valid and any("未在" in e for e in bad_id_res.errors)
+
+    # RN-011 为 均 构型，传 连 构型 (0, 1, 2) 应报错
+    t3_coord = next(p.coord for p in resolved if p.rune_id == "RN-011")
+    bad_pat_res = simulate_slots([BoardSlot("RN-011", t3_coord, (0, 1, 2))], world, board=board)
+    assert not bad_pat_res.valid and any("端口构型不匹配" in e for e in bad_pat_res.errors)
+
+
+def test_rune_computed_fields_and_ssot_derivation():
+    world = load_world(REPO_ROOT)
+    assert len(world.runes) == 69
+
+    # 原始 runes.yaml 中不应存在冗余存储的 tier / io_spec
+    raw_runes = yaml.safe_load((REPO_ROOT / "data" / "entities" / "runes.yaml").read_text(encoding="utf-8"))
+    assert len(raw_runes) == 69
+    for entry in raw_runes:
+        assert "tier" not in entry
+        assert "io_spec" not in entry
+        assert "grade" in entry
+
+    expected_map = {
+        "初等": ("R1", "1进1出"),
+        "中等": ("R2", "2进2出"),
+        "高等": ("R3", "3进0出"),
+    }
+    for r in world.runes.values():
+        exp_tier, exp_io = expected_map[r.grade]
+        assert r.tier == exp_tier
+        assert r.io_spec == exp_io
+        dumped = r.model_dump()
+        assert dumped["tier"] == exp_tier
+        assert dumped["io_spec"] == exp_io
+
+    # 只读校验
+    sample = world.runes["RN-011"]
+    with pytest.raises(AttributeError):
+        sample.tier = "R1"  # type: ignore[misc]
+
+    # 仍应校验 port_pattern 与 grade 的合法性
+    with pytest.raises(ValidationError):
+        Rune(
+            id="RN-BAD",
+            name="非法构型",
+            diegetic_alias="非法构型",
+            grade="高等",
+            channel="精神",
+            port_pattern="邻",
+            manufacturing_source="queen_fab",
+        )
+
+
+def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
+    world = load_world(REPO_ROOT)
+    ev_map = world.events_by_id()
+
+    # 核心伏笔已改为引用 Event ID 并动态解析为事件章区间端点
+    f_714 = world.foreshadowing["F-7-14"]
+    assert f_714.planted_event == "EV-V3-003"
+    assert f_714.payoff_event == "EV-V3-005"
+    assert f_714.resolve_planted_ch(ev_map) == ev_map["EV-V3-003"].chapter_start
+    assert f_714.resolve_payoff_ch(ev_map) == ev_map["EV-V3-005"].chapter_end
+
+    assert world.foreshadowing["F-7-13"].payoff_event == "EV-V3-003"
+    assert world.foreshadowing["F-SYS-0"].payoff_event == "EV-V2-003"
+    assert world.foreshadowing["F-7-15"].payoff_event == "EV-V3-003"
+    assert world.foreshadowing["F-LAB0-1"].payoff_event == "EV-V3-004"
+
+    # 动态跳转测试：修改 Event 章区间后，伏笔解析章号自动同步变化
+    shifted_ev = ev_map["EV-V3-003"].model_copy(update={"chapter_start": 850, "chapter_end": 940})
+    shifted_map = {**ev_map, "EV-V3-003": shifted_ev}
+    assert f_714.resolve_planted_ch(shifted_map) == 850
+    assert world.foreshadowing["F-7-13"].resolve_payoff_ch(shifted_map) == 940
+
+    # 精确章号回退测试：未绑定事件 ID 的伏笔仍返回精确章号
+    f_702 = world.foreshadowing["F-7-2"]
+    assert f_702.planted_event is None
+    assert f_702.resolve_planted_ch(ev_map) == 82
+
+    # 引用完整性测试：悬空 Event ID 必须被 validate_references() 捕获
+    bad_fs = Foreshadowing(
+        id="F-BAD-REF",
+        title="悬空事件测试",
+        evidence_tier="E1",
+        planted_event="EV-DOES-NOT-EXIST",
+        payoff_event="EV-ALSO-MISSING",
+        truth_author_only="test",
+    )
+    bad_world = world.model_copy(update={"foreshadowing": {**world.foreshadowing, bad_fs.id: bad_fs}})
+    errs = bad_world.validate_references()
+    assert any("EV-DOES-NOT-EXIST" in e for e in errs)
+    assert any("EV-ALSO-MISSING" in e for e in errs)

@@ -118,31 +118,35 @@ def character_dossier(
 def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
     """Return SLA warnings (OVERDUE / DUE_SOON / STALE) for foreshadowing threads at chapter `at_ch`."""
     alerts: list[dict[str, Any]] = []
+    ev_map = world.events_by_id()
     for f in world.foreshadowing.values():
-        if f.planted_ch > at_ch or f.status == "intentionally_open":
+        planted_ch = f.resolve_planted_ch(ev_map)
+        resolved_ch = f.resolve_resolved_ch(ev_map)
+        payoff_ch = f.resolve_payoff_ch(ev_map)
+        if planted_ch > at_ch or f.status == "intentionally_open":
             continue
-        if f.resolved_ch is not None and f.resolved_ch <= at_ch:
+        if resolved_ch is not None and resolved_ch <= at_ch:
             continue
-        if f.resolved_ch is None and f.status == "resolved":
+        if resolved_ch is None and f.status == "resolved":
             continue
-        last_touch = f.last_touch_at(at_ch)
+        last_touch = f.last_touch_at(at_ch, ev_map)
         gap = at_ch - last_touch
-        if f.target_payoff_ch is not None and at_ch > f.target_payoff_ch:
+        if payoff_ch is not None and at_ch > payoff_ch:
             alerts.append(
                 {
                     "id": f.id,
                     "title": f.title,
                     "level": "OVERDUE",
-                    "detail": f"已超过目标回收章 {f.target_payoff_ch}（逾期 {at_ch - f.target_payoff_ch} 章），需回收或更新目标章",
+                    "detail": f"已超过目标回收章 {payoff_ch}（逾期 {at_ch - payoff_ch} 章），需回收或更新目标章",
                 }
             )
-        elif f.target_payoff_ch is not None and 0 <= (f.target_payoff_ch - at_ch) <= 15:
+        elif payoff_ch is not None and 0 <= (payoff_ch - at_ch) <= 15:
             alerts.append(
                 {
                     "id": f.id,
                     "title": f.title,
                     "level": "DUE_SOON",
-                    "detail": f"目标回收章 {f.target_payoff_ch}（距当前仅 {f.target_payoff_ch - at_ch} 章）",
+                    "detail": f"目标回收章 {payoff_ch}（距当前仅 {payoff_ch - at_ch} 章）",
                 }
             )
         elif gap >= 120:
@@ -295,8 +299,9 @@ def build_context_pack(
 
     lines.extend(["", "## 三、当前有效伏笔与角色认知（严禁越界剧透）"])
     shown_any = False
+    ev_map = world.events_by_id()
     for f in world.foreshadowing.values():
-        if f.planted_ch > chapter:
+        if f.resolve_planted_ch(ev_map) > chapter:
             continue
         shown_any = True
         if f.truth_revealed_ch is not None and f.truth_revealed_ch <= chapter:

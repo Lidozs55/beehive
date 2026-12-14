@@ -108,6 +108,15 @@ def classify_port_pattern(ports: Sequence[int]) -> str:
     raise ValueError(f"不支持的端口数 {n}: {ports}")
 
 
+@dataclass(frozen=True)
+class CellSpec:
+    """蜂巢符文板单格几何元数据：所属区域与是否为中央区边界转化格。"""
+
+    coord: Coord
+    zone: str  # "CENTER" 或六系扇区名
+    is_conversion_border: bool = False
+
+
 class HoneycombBoard:
     """七区蜂巢符文板几何定义（默认 L=3，每区 19 格，总计 133 格）。"""
 
@@ -123,6 +132,10 @@ class HoneycombBoard:
         self.sector_centers: Dict[str, Coord] = {}
         self.sector_cells: Dict[str, Set[Coord]] = {}
         self.cell_to_zone: Dict[Coord, str] = {c: "CENTER" for c in self.center_cells}
+        self.cells: Dict[Coord, CellSpec] = {
+            c: CellSpec(coord=c, zone="CENTER", is_conversion_border=False)
+            for c in self.center_cells
+        }
 
         cur = u
         for ch in SECTOR_CHANNELS:
@@ -133,21 +146,27 @@ class HoneycombBoard:
                 if c in self.cell_to_zone:
                     raise RuntimeError(f"密铺发生非法重叠: {c}")
                 self.cell_to_zone[c] = ch
+                is_border = any(
+                    (c[0] + dq, c[1] + dr) in self.center_cells for dq, dr in DIRS
+                )
+                self.cells[c] = CellSpec(
+                    coord=c, zone=ch, is_conversion_border=is_border
+                )
             cur = (-cur[1], cur[0] + cur[1])
 
     @property
     def total_cells(self) -> int:
-        return len(self.cell_to_zone)
+        return len(self.cells)
+
+    def cell_spec(self, coord: Coord) -> Optional[CellSpec]:
+        """返回某坐标的格位元数据（超出板面返回 None）。"""
+        return self.cells.get(coord)
 
     def border_cells(self, channel: str) -> Set[Coord]:
-        """返回某扇区与中央供能区相邻的所有边界格。"""
-        out: Set[Coord] = set()
-        for c in self.sector_cells[channel]:
-            for dq, dr in DIRS:
-                if (c[0] + dq, c[1] + dr) in self.center_cells:
-                    out.add(c)
-                    break
-        return out
+        """返回某扇区与中央供能区相邻的所有边界转化格。"""
+        return {
+            c for c in self.sector_cells[channel] if self.cells[c].is_conversion_border
+        }
 
     def center_facing_dirs(self, coord: Coord) -> List[int]:
         """返回某格面向中央供能区的边方向列表。"""
@@ -156,6 +175,15 @@ class HoneycombBoard:
             for d, (dq, dr) in enumerate(DIRS)
             if (coord[0] + dq, coord[1] + dr) in self.center_cells
         ]
+
+
+@dataclass(frozen=True)
+class BoardSlot:
+    """引用驱动摆盘槽位：仅声明 rune_id、坐标与朝向端口，属性直接从 world.runes 派生。"""
+
+    rune_id: str
+    coord: Coord
+    ports: Tuple[int, ...]  # 固定朝向的 0..5 边索引
 
 
 @dataclass(frozen=True)
@@ -169,6 +197,39 @@ class PlacedRune:
     @property
     def pattern(self) -> str:
         return classify_port_pattern(self.ports)
+
+
+def resolve_slots(slots: Sequence[BoardSlot], world: Any) -> List[PlacedRune]:
+    """从 world.runes[rune_id] 直接派生 PlacedRune，消除重复传参再断言一致的冗余。"""
+    placements: List[PlacedRune] = []
+    for slot in slots:
+        rune = world.runes.get(slot.rune_id)
+        if rune is None:
+            raise KeyError(f"{slot.rune_id}: 未在 data/entities/runes.yaml 中注册")
+        expected_ports = GRADE_PORT_COUNT[rune.grade]
+        if (
+            len(slot.ports) != expected_ports
+            or len(set(slot.ports)) != expected_ports
+            or any(d < 0 or d > 5 for d in slot.ports)
+        ):
+            raise ValueError(
+                f"{slot.rune_id}: {rune.grade}符文须有 {expected_ports} 个互异合法端口，当前为 {slot.ports}"
+            )
+        pat = classify_port_pattern(slot.ports)
+        if rune.port_pattern is not None and rune.port_pattern != pat:
+            raise ValueError(
+                f"{slot.rune_id}: 端口构型不匹配（SSOT={rune.port_pattern}, 摆盘={pat} {slot.ports}）"
+            )
+        placements.append(
+            PlacedRune(
+                rune_id=slot.rune_id,
+                channel=rune.channel,
+                grade=rune.grade,
+                coord=slot.coord,
+                ports=tuple(slot.ports),
+            )
+        )
+    return placements
 
 
 @dataclass
@@ -241,16 +302,16 @@ def simulate_board(
                 f"{p.rune_id}: {p.grade}符文须有 {expected_ports} 个互异合法端口，当前为 {p.ports}"
             )
             continue
-        zone = board.cell_to_zone.get(p.coord)
-        if zone is None:
+        spec = board.cell_spec(p.coord)
+        if spec is None:
             res.errors.append(f"{p.rune_id}: 坐标 {p.coord} 超出蜂巢符文板范围")
             continue
-        if zone == "CENTER":
+        if spec.zone == "CENTER":
             res.errors.append(f"{p.rune_id}: 不可放置在中央供能区 {p.coord}")
             continue
-        if zone != p.channel:
+        if spec.zone != p.channel:
             res.errors.append(
-                f"{p.rune_id}: 严禁跨扇区装配（符文属 '{p.channel}'，坐标 {p.coord} 位于 '{zone}' 区）"
+                f"{p.rune_id}: 严禁跨扇区装配（符文属 '{p.channel}'，坐标 {p.coord} 位于 '{spec.zone}' 区）"
             )
             continue
         if p.coord in by_coord:
@@ -259,14 +320,14 @@ def simulate_board(
             )
             continue
 
-        # 紧邻中央供能区的交界格硬约束（ADR-012）：必须放置初等符文承担晶能转化
-        c_dirs = board.center_facing_dirs(p.coord)
-        if c_dirs:
+        # 紧邻中央供能区的边界转化格硬约束（ADR-012）：由 CellSpec.is_conversion_border 显式约束
+        if spec.is_conversion_border:
             if p.grade != "初等":
                 res.errors.append(
                     f"{p.rune_id}: 紧邻中央供能区的交界格 {p.coord} 仅允许装配初等符文以转化通用晶能，禁止装配{p.grade}符文"
                 )
                 continue
+            c_dirs = board.center_facing_dirs(p.coord)
             ports_facing_center = [d for d in p.ports if d in c_dirs]
             if len(ports_facing_center) > 1:
                 res.errors.append(
@@ -391,6 +452,24 @@ def simulate_board(
         res.resonances.append("均位B·同调三元（坚韧+心灵+元素 → 零延迟群智同调场）")
 
     return res
+
+
+def simulate_slots(
+    slots: Sequence[BoardSlot],
+    world: Any,
+    board: Optional[HoneycombBoard] = None,
+) -> SimulationResult:
+    """引用驱动摆盘模拟：通过 world.runes[rune_id] 派生实体属性并执行同步波前模拟。"""
+    placements: List[PlacedRune] = []
+    errors: List[str] = []
+    for slot in slots:
+        try:
+            placements.extend(resolve_slots([slot], world))
+        except (KeyError, ValueError) as exc:
+            errors.append(str(exc))
+    if errors:
+        return SimulationResult(valid=False, errors=errors)
+    return simulate_board(placements, board=board)
 
 
 def find_vertex_disjoint_paths_maxflow(

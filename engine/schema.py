@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 from typing import Any, Literal
 import re
 
 import yaml
-from pydantic import BaseModel, Field, field_validator, model_validator
+from pydantic import BaseModel, Field, computed_field, field_validator, model_validator
 
 
 # ---------------------------------------------------------------------------
@@ -123,15 +124,30 @@ class Skill(BaseModel):
     rationale: str = ""
 
 
+_GRADE_TO_TIER: dict[str, Literal["R1", "R2", "R3"]] = {
+    "初等": "R1",
+    "中等": "R2",
+    "高等": "R3",
+}
+_GRADE_TO_IO_SPEC: dict[str, Literal["1进1出", "2进2出", "3进0出"]] = {
+    "初等": "1进1出",
+    "中等": "2进2出",
+    "高等": "3进0出",
+}
+_GRADE_ALLOWED_PATTERNS: dict[str, tuple[str, ...]] = {
+    "初等": ("邻", "间", "对"),
+    "中等": ("邻", "间", "对"),
+    "高等": ("连", "均", "偏"),
+}
+
+
 class Rune(BaseModel):
     id: str
     name: str
     diegetic_alias: str
     grade: Literal["初等", "中等", "高等"]
-    tier: Literal["R1", "R2", "R3"]
     channel: Literal["精神", "坚韧", "繁育", "心灵", "力量", "元素"]
     sub_role: str | None = None
-    io_spec: Literal["1进1出", "2进2出", "3进0出"]
     port_pattern: Literal["邻", "间", "对", "连", "均", "偏"]
     manufacturing_source: Literal["queen_fab", "ape_relic", "hybrid", "protagonist_custom"]
     is_unique_singleton: bool = False
@@ -144,18 +160,19 @@ class Rune(BaseModel):
     summary: str = ""
     rationale: str = ""
 
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def tier(self) -> Literal["R1", "R2", "R3"]:
+        return _GRADE_TO_TIER[self.grade]
+
+    @computed_field  # type: ignore[prop-decorator]
+    @property
+    def io_spec(self) -> Literal["1进1出", "2进2出", "3进0出"]:
+        return _GRADE_TO_IO_SPEC[self.grade]
+
     @model_validator(mode="after")
-    def validate_port_pattern_and_tier(self) -> "Rune":
-        expected = {
-            "初等": ("R1", "1进1出", ("邻", "间", "对")),
-            "中等": ("R2", "2进2出", ("邻", "间", "对")),
-            "高等": ("R3", "3进0出", ("连", "均", "偏")),
-        }[self.grade]
-        exp_tier, exp_io, exp_pats = expected
-        if self.tier != exp_tier:
-            raise ValueError(f"{self.id}: {self.grade}符文须对应 {exp_tier}，当前为 {self.tier}")
-        if self.io_spec != exp_io:
-            raise ValueError(f"{self.id}: {self.grade}符文须对应 {exp_io}，当前为 {self.io_spec}")
+    def validate_port_pattern(self) -> "Rune":
+        exp_pats = _GRADE_ALLOWED_PATTERNS[self.grade]
         if self.port_pattern not in exp_pats:
             raise ValueError(f"{self.id}: {self.grade}符文端口构型须为 {'/'.join(exp_pats)}，当前为 {self.port_pattern}")
         return self
@@ -326,24 +343,63 @@ class Foreshadowing(BaseModel):
     id: str
     title: str
     evidence_tier: Literal["E0", "E1", "E2"]
-    planted_ch: int
+    planted_ch: int | None = None
+    planted_event: str | None = None
     last_reinforced_ch: int | None = None
     reinforced_chs: list[int] = Field(default_factory=list)
+    reinforced_events: list[str] = Field(default_factory=list)
     target_payoff_ch: int | None = None
+    payoff_event: str | None = None
     truth_revealed_ch: int | None = None
     resolved_ch: int | None = None
+    resolved_event: str | None = None
     truth_author_only: str
     character_beliefs: list[CharacterBelief] = Field(default_factory=list)
     status: Literal["open", "partial", "resolved", "intentionally_open"] = "open"
 
-    def last_touch_at(self, at_ch: int) -> int:
+    @model_validator(mode="after")
+    def validate_planted_anchor(self) -> "Foreshadowing":
+        if self.planted_ch is None and not self.planted_event:
+            raise ValueError(f"Foreshadowing {self.id}: must specify planted_ch or planted_event")
+        return self
+
+    def resolve_planted_ch(self, events_by_id: Mapping[str, WorldEvent] | None = None) -> int:
+        """Resolve planted chapter, preferring referenced planted_event.chapter_start."""
+        if self.planted_event and events_by_id and self.planted_event in events_by_id:
+            return events_by_id[self.planted_event].chapter_start
+        if self.planted_ch is not None:
+            return self.planted_ch
+        raise ValueError(f"Foreshadowing {self.id}: unable to resolve planted_ch (planted_event={self.planted_event})")
+
+    def resolve_payoff_ch(self, events_by_id: Mapping[str, WorldEvent] | None = None) -> int | None:
+        """Resolve target payoff chapter, preferring referenced payoff_event.chapter_end."""
+        if self.payoff_event and events_by_id and self.payoff_event in events_by_id:
+            return events_by_id[self.payoff_event].chapter_end
+        return self.target_payoff_ch
+
+    def resolve_resolved_ch(self, events_by_id: Mapping[str, WorldEvent] | None = None) -> int | None:
+        """Resolve resolved chapter, preferring referenced resolved_event.chapter_end."""
+        if self.resolved_event and events_by_id and self.resolved_event in events_by_id:
+            return events_by_id[self.resolved_event].chapter_end
+        return self.resolved_ch
+
+    def resolve_reinforced_chs(self, events_by_id: Mapping[str, WorldEvent] | None = None) -> list[int]:
+        """Resolve all reinforcement chapters from both explicit chapters and reinforced_events."""
+        chs: list[int] = list(self.reinforced_chs)
+        if self.last_reinforced_ch is not None:
+            chs.append(self.last_reinforced_ch)
+        if events_by_id:
+            for eid in self.reinforced_events:
+                if eid in events_by_id:
+                    chs.append(events_by_id[eid].chapter_end)
+        return sorted(set(chs))
+
+    def last_touch_at(self, at_ch: int, events_by_id: Mapping[str, WorldEvent] | None = None) -> int:
         """Return the latest reinforcement chapter <= at_ch (or planted_ch)."""
-        candidates = [self.planted_ch]
-        for ch in self.reinforced_chs:
+        candidates = [self.resolve_planted_ch(events_by_id)]
+        for ch in self.resolve_reinforced_chs(events_by_id):
             if ch <= at_ch:
                 candidates.append(ch)
-        if self.last_reinforced_ch is not None and self.last_reinforced_ch <= at_ch:
-            candidates.append(self.last_reinforced_ch)
         return max(candidates)
 
 
@@ -369,6 +425,22 @@ class WorldData(BaseModel):
     trials: dict[str, TrialDoc]
     events: list[WorldEvent]
     foreshadowing: dict[str, Foreshadowing]
+
+    def events_by_id(self) -> dict[str, WorldEvent]:
+        return {ev.id: ev for ev in self.events}
+
+    @model_validator(mode="after")
+    def hydrate_foreshadowing_chapters(self) -> "WorldData":
+        """Populate fallback chapter fields from referenced Event IDs on load for seamless attribute access."""
+        ev_map = self.events_by_id()
+        for f in self.foreshadowing.values():
+            if f.planted_event and f.planted_event in ev_map:
+                f.planted_ch = ev_map[f.planted_event].chapter_start
+            if f.payoff_event and f.payoff_event in ev_map:
+                f.target_payoff_ch = ev_map[f.payoff_event].chapter_end
+            if f.resolved_event and f.resolved_event in ev_map:
+                f.resolved_ch = ev_map[f.resolved_event].chapter_end
+        return self
 
     def all_character_ids(self) -> set[str]:
         return set(self.characters.keys()) | set(self.npcs.keys())
@@ -458,6 +530,15 @@ class WorldData(BaseModel):
                         errors.append(f"Event {ev.id} references unknown rune {rc.rune_id}")
 
         for f in self.foreshadowing.values():
+            if f.planted_event and f.planted_event not in seen_event_ids:
+                errors.append(f"Foreshadowing {f.id} references unknown planted_event {f.planted_event}")
+            for reid in f.reinforced_events:
+                if reid not in seen_event_ids:
+                    errors.append(f"Foreshadowing {f.id} references unknown reinforced_event {reid}")
+            if f.payoff_event and f.payoff_event not in seen_event_ids:
+                errors.append(f"Foreshadowing {f.id} references unknown payoff_event {f.payoff_event}")
+            if f.resolved_event and f.resolved_event not in seen_event_ids:
+                errors.append(f"Foreshadowing {f.id} references unknown resolved_event {f.resolved_event}")
             for cb in f.character_beliefs:
                 if cb.character_id not in char_ids:
                     errors.append(f"Foreshadowing {f.id} belief references unknown character {cb.character_id}")
