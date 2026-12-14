@@ -1,4 +1,4 @@
-# 上卷统一事件溯源与账本流（Ch 1–256 · W0–W24）
+# 上卷统一事件溯源与账本流（Ch 1–256 · W0–W29，含 T14 跨周长试炼；保留文件名以维持仓库整洁）
 
 - id: EV-V1-001
   title: 完美之城的失眠者与拉入《生日快乐》
@@ -11,7 +11,7 @@
   location_id: LOC-SIM-TAIHU
   participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI]
   foreshadowing_refs: [F-LAB0-1]
-  summary: "第 1 章以十年失眠基线、养母一碗热汤与沈知薇两栏册立住世界质感，深夜金属校准耳鸣拉入永暮雾宅。"
+  summary: "V10 2 月 15 日（高三下开学初）18 岁生辰夜，第 1 章以十年失眠基线、养母一碗热汤与沈知薇两栏册立住世界质感，深夜金属校准耳鸣拉入永暮雾宅。"
 
 - id: EV-V1-002
   title: 入门场《生日快乐》：第 3 章反杀佟泊与 4–5 轮通关
@@ -71,7 +71,7 @@
   title: 《蜜城》：反向审计破甜度规则与反杀邵开（A 级通关）
   volume: 1
   chapter_start: 23
-  chapter_end: 58
+  chapter_end: 44
   week: W5
   realm: trial
   event_type: trial
@@ -88,9 +88,9 @@
 - id: EV-V1-004B
   title: 《蜜城》战后休整、核实真死底线与购入 SK-001
   volume: 1
-  chapter_start: 59
-  chapter_end: 64
-  week: W6-W9
+  chapter_start: 45
+  chapter_end: 49
+  week: W6-W8
   realm: sim
   event_type: shop
   location_id: LOC-SIM-TAIHU
@@ -106,9 +106,9 @@
 - id: EV-V1-005
   title: 《镜城》：初遇贺骁、联手测绘员冯远破多镜盲区（A 级通关）与中段换装
   volume: 1
-  chapter_start: 65
-  chapter_end: 110
-  week: W10-W14
+  chapter_start: 50
+  chapter_end: 82
+  week: W9-W13
   realm: trial
   event_type: trial
   trial_id: T03_mirror_city
@@ -118,47 +118,85 @@
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
-        - { currency: hive_coin, amount: 600, reason: "W10《镜城》A 级通关结算" }
+        - { currency: hive_coin, amount: 600, reason: "W9《镜城》A 级通关结算" }
         - { currency: hive_coin, amount: -260, reason: "购入 IT-038 视觉余像定标片" }
         - { currency: hive_coin, amount: -220, reason: "购入 SK-004 视场定格复看" }
       add_items: [IT-038]
       add_skills: [SK-004]
-  summary: "同场初遇贺骁，并与 38 岁测绘员冯远合作打穿《镜城》暗廊；战后按 ADR-002 重构价带补齐定标镜片与视场定格复看。"
+  summary: "同场初遇贺骁，并与 38 岁测绘员冯远合作打穿《镜城》暗廊；战后按 ADR-002 重构价带补齐定标镜片与视场定格复看，并与沈知薇绑定线下查档复盘。"
 
 - id: EV-V1-006
-  title: 《无声之城》：声音阈值博弈与初遇姜黎（S 级通关）
+  title: 《无声之城》：声音阈值博弈与初遇姜黎、文青（S 级通关）
   volume: 1
-  chapter_start: 111
-  chapter_end: 158
-  week: W15-W17
+  chapter_start: 83
+  chapter_end: 114
+  week: W14-W16
   realm: trial
   event_type: trial
   trial_id: T04_silent_city
   location_id: LOC-TRIAL-SILENT
-  participants: [CHR-LU-CHEN, CHR-HE-XIAO, CHR-JIANG-LI, CHR-XIE-CHENG, NPC-YU-PEI, NPC-DU-YUAN, NPC-TAO-YUN]
+  participants: [CHR-LU-CHEN, CHR-JIANG-LI, CHR-WEN-QING, CHR-XIE-CHENG, NPC-YU-PEI, NPC-DU-YUAN, NPC-TAO-YUN]
   foreshadowing_refs: [F-7-3]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
-        - { currency: hive_coin, amount: 800, reason: "W15《无声之城》S 级通关结算（400×1.0×2.0）" }
+        - { currency: hive_coin, amount: 800, reason: "W14《无声之城》S 级通关结算（400×1.0×2.0）" }
         - { currency: hive_coin, amount: -240, reason: "购入 SK-006 标准破障清廓" }
       add_skills: [SK-006]
-    - character_id: CHR-HE-XIAO
-      currencies:
-        - { currency: hive_coin, amount: 600, reason: "W15《无声之城》A 级通关结算" }
-      set_phase: 1
     - character_id: CHR-JIANG-LI
       currencies:
-        - { currency: hive_coin, amount: 600, reason: "W15《无声之城》A 级通关结算" }
+        - { currency: hive_coin, amount: 600, reason: "W14《无声之城》A 级通关结算" }
       set_phase: 1
-  summary: "陆沉与贺骁、姜黎同场默契配合，S 级破局；战后陆沉告别太湖城赴雄安预登记。"
+    - character_id: CHR-HE-XIAO
+      set_phase: 1
+  summary: "陆沉与姜黎、文青同场默契配合，S 级破局；休整④（W15-W16）恰逢高三分流笔试刚结束，陆沉与终南城谢澄在并发变体复盘帖克制擦肩。"
+
+- id: EV-V1-006B
+  title: 《盐霜议会·十三钟楼》21天跨周长试炼与出本“蒸发一周”时钟推导（F-CLK-1）
+  volume: 1
+  chapter_start: 115
+  chapter_end: 156
+  week: W17-W21
+  realm: trial
+  event_type: trial
+  trial_id: T14_salt_rime_council
+  location_id: LOC-TRIAL-SALTRIME
+  participants:
+    - CHR-LU-CHEN
+    - NPC-XIE-LINCHUAN
+    - NPC-WEN-RUXU
+    - NPC-PANG-YUE
+    - NPC-JI-WEI
+    - NPC-CHEN-AN
+  foreshadowing_refs: [F-CLK-1, F-LAB0-1]
+  entry_effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: -150, reason: "W17《盐霜议会》T-24h 购入基础环境情报卡" }
+        - { currency: hive_coin, amount: -320, reason: "购入 R1 恒温件 IT-051 相变恒温内衬背心" }
+        - { currency: hive_coin, amount: -70, reason: "购入 R0 精密计时件 IT-016 机械指南针与机械秒表" }
+      add_items: [IT-051, IT-016, TTI-025]
+  effects:
+    - character_id: CHR-LU-CHEN
+      remove_items: [TTI-025]
+      currencies:
+        - { currency: hive_coin, amount: 1040, reason: "W17-W18《盐霜议会·十三钟楼》21天跨周长试炼 S 级结算（400×1.3×2.0）" }
+        - { currency: hive_coin, amount: -160, reason: "战后购入 R1 战术件 IT-028 声波诱饵弹" }
+        - { currency: hive_coin, amount: -85, reason: "战后购入 R0 工程件 IT-023 速干密封胶与强力修补带" }
+        - { currency: hive_coin, amount: -255, reason: "21天极寒高强度出本躯体恢复服务与休整⑤跨周时间戳对照核查" }
+      add_items: [IT-028, IT-023]
+    - character_id: NPC-CHEN-AN
+      set_status: dead
+    - character_id: NPC-JI-WEI
+      set_status: dead
+  summary: "6月14日高三毕业刚入暑假入本，蒸发 W17 整周，W18（6月21日夏至）苏醒。陆沉零拆管钟摆频谱反演识破上城私抽 14 单位热流，经历陈安冻毙与反锁季微，以过饱和爆管热力学死刑书逼十三家族倒戈并立机械联锁宪章重启三号老井；出本由 21天(504h)蒸发1周孤例启发，随即检索论坛历年跨周试炼汇报帖绘出 (场内时长T, 蒸发周数n) 不对称阶梯图（0~168h→0周；168~504h含10/14/21天→1周；504~840h→2周；首级宽168h，次级起每多蒸发1周容积暴涨+336h，且全锚死周一04:00），高置信推出每两运行周间必夹 168h 冻结缝隙（F-CLK-1）。战前战后净收支平账，余额维持 1,205 币进入下轮。"
 
 - id: EV-V1-007
   title: 《零点列车》高难度破局与砸 1,200 币购入 IT-061 凝滞箍
   volume: 1
-  chapter_start: 159
-  chapter_end: 204
-  week: W18-W20
+  chapter_start: 157
+  chapter_end: 200
+  week: W22-W25
   realm: trial
   event_type: trial
   trial_id: T05_zero_train
@@ -168,21 +206,21 @@
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
-        - { currency: hive_coin, amount: 960, reason: "W18《零点列车》高难度 S 级结算（400×1.2×2.0）" }
+        - { currency: hive_coin, amount: 960, reason: "W22《零点列车》高难度 S 级结算（400×1.2×2.0）" }
         - { currency: hive_coin, amount: -1200, reason: "购入 R2 核心件 IT-061 凝滞箍" }
         - { currency: hive_coin, amount: -520, reason: "购入 R2 技能模板 SK-059 信息来源分级与核验" }
-        - { currency: hive_coin, amount: -150, reason: "W18《零点列车》战前购入基础情报卡" }
-        - { currency: hive_coin, amount: -180, reason: "战前常规耗材与训练馆体能整备（余额压至 115 币 < 150 币情报卡门槛，被迫裸装入三号场）" }
+        - { currency: hive_coin, amount: -150, reason: "W22《零点列车》战前购入基础情报卡" }
+        - { currency: hive_coin, amount: -180, reason: "战前常规耗材与训练馆体能整备（余额精确压至 115 币 < 150 币情报卡门槛，被迫裸装入三号场）" }
       add_items: [IT-061]
       add_skills: [SK-059]
-  summary: "陆沉与沈知薇再度同场破译列车时序表，战后真金白银购入凝滞箍与信息分级核验模板（无偷懒直赠），为《三号场》做最后备战。"
+  summary: "雄安录取通知抵达与暑期踩点期，陆沉与沈知薇再度同场破译列车时序表并首次牵手；战后真金白银购入凝滞箍与信息分级核验模板，余额精确压至 115 币（< 150 币情报卡门槛），被迫裸装进入《三号场》。"
 
 - id: EV-V1-008
-  title: 《三号场》裸装豪赌、仇明试探与晋级 Phase 2
+  title: 《三号场》裸装豪赌、仇明试探与 W28 资格复核兼大学报到
   volume: 1
-  chapter_start: 205
+  chapter_start: 201
   chapter_end: 256
-  week: W21-W24
+  week: W26-W29
   realm: trial
   event_type: trial
   trial_id: T06_field_three
@@ -193,7 +231,7 @@
     - character_id: CHR-LU-CHEN
       remove_items: [IT-061]
       currencies:
-        - { currency: hive_coin, amount: 1120, reason: "W21《三号场》高危 S 级通关结算（400×1.4×2.0）" }
+        - { currency: hive_coin, amount: 1120, reason: "W26《三号场》高危 S 级通关结算（400×1.4×2.0）" }
         - { currency: hive_coin, amount: -580, reason: "购入 R2 技能模板 SK-063 散热与供能余量心算" }
       add_skills: [SK-063]
       set_phase: 2
@@ -203,4 +241,4 @@
       set_phase: 2
     - character_id: CHR-JIANG-LI
       set_phase: 2
-  summary: "陆沉在《三号场》引爆一次性底牌 IT-061 凝滞箍击退仇明化身，获 RN-011 实体提领凭证与 S 级结算；W24 复核通过，正式步入 Phase 2 真实界。"
+  summary: "开学前半月，陆沉在《三号场》引爆一次性底牌 IT-061 凝滞箍击退仇明化身，获 RN-011 实体提领凭证与 S 级结算；W28（8 月 30 日）完成资格复核兼雄安大学报到，满 4 公民周（8 真实周）标准培养后于 W30 正式步入 Phase 2 真实界。"
