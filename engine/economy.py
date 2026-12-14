@@ -1,0 +1,100 @@
+"""Economy formulas and macro steady-state verification for Beehive."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Any
+
+
+RATING_MULTIPLIERS: dict[str, float] = {
+    "S": 2.0,
+    "A": 1.5,
+    "B": 1.0,
+    "C": 0.7,
+    "D": 0.3,
+}
+
+
+def calc_trial_reward(
+    base_pool: int,
+    difficulty_factor: float,
+    rating: str,
+) -> int:
+    """Dynamic simulated trial reward: base_pool * difficulty_factor * rating_mult."""
+    if rating not in RATING_MULTIPLIERS:
+        raise ValueError(f"Unknown rating: {rating}")
+    return int(round(base_pool * difficulty_factor * RATING_MULTIPLIERS[rating]))
+
+
+def calc_sim_card_price(
+    base_price: int,
+    phase: int,
+    team_size_pool: int,
+) -> int:
+    """Dynamic simulated team/intel card price by phase and pool scale (6/12/18)."""
+    phase_mult = 1.0 if phase <= 1 else 1.5
+    pool_mult = {6: 1.0, 12: 1.5, 18: 2.0}.get(team_size_pool, 1.0)
+    return int(round(base_price * phase_mult * pool_mult))
+
+
+def calc_rune_lifecycle_prices(new_price_ep: int) -> dict[str, tuple[int, int]]:
+    """Compute official-refurbished and black-market landed prices (no price inversion)."""
+    refurb_lo = int(round(new_price_ep * 0.65))
+    refurb_hi = int(round(new_price_ep * 0.70))
+    black_raw_lo = int(round(new_price_ep * 0.35))
+    black_raw_hi = int(round(new_price_ep * 0.45))
+    rebind_lo = int(round(new_price_ep * 0.15))
+    rebind_hi = int(round(new_price_ep * 0.20))
+    return {
+        "new": (new_price_ep, new_price_ep),
+        "official_refurb": (refurb_lo, refurb_hi),
+        "black_raw": (black_raw_lo, black_raw_hi),
+        "private_rebind_fee": (rebind_lo, rebind_hi),
+        "black_landed": (black_raw_lo + rebind_lo, black_raw_hi + rebind_hi),
+    }
+
+
+@dataclass
+class MacroSteadyStateReport:
+    total_consumption_gw: float
+    crystal_supply_gw: float
+    aux_supply_gw: float
+    total_supply_gw: float
+    power_margin_gw: float
+    refurbish_cycle_ratio: float
+    r3_penetration_rate: float
+    healthy: bool
+
+
+def evaluate_macro_steady_state(constants: dict[str, Any]) -> MacroSteadyStateReport:
+    """Deterministic macro steady-state verification of power, runes, and R3 scarcity."""
+    energy = constants["energy"]
+    rune_macro = constants["runes"]["steady_state"]
+    sim_macro = constants["economy"]["sim_macro"]
+
+    total_consumption = float(energy["total_consumption_gw"])
+    crystal_supply = float(energy["crystal_supply_gw"])
+    aux_supply = float(energy["aux_supply_gw"])
+    total_supply = round(crystal_supply + aux_supply, 4)
+    margin = round(total_supply - total_consumption, 4)
+
+    refurb_ratio = float(rune_macro["annual_refurbish_supply"]) / float(
+        rune_macro["annual_wear_demand"]
+    )
+    r3_penetration = float(sim_macro["expected_r3_penetration_rate"])
+
+    healthy = (
+        total_supply > total_consumption
+        and 0.90 <= refurb_ratio <= 1.10
+        and r3_penetration < 0.01
+    )
+    return MacroSteadyStateReport(
+        total_consumption_gw=total_consumption,
+        crystal_supply_gw=crystal_supply,
+        aux_supply_gw=aux_supply,
+        total_supply_gw=total_supply,
+        power_margin_gw=margin,
+        refurbish_cycle_ratio=round(refurb_ratio, 3),
+        r3_penetration_rate=r3_penetration,
+        healthy=healthy,
+    )

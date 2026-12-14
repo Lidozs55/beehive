@@ -1,0 +1,184 @@
+# 上卷统一事件溯源与账本流（Ch 1–256 · W0–W24）
+
+- id: EV-V1-001
+  title: 完美之城的失眠者与拉入《生日快乐》
+  volume: 1
+  chapter_start: 1
+  chapter_end: 1
+  week: W0
+  realm: sim
+  event_type: plot
+  location_id: LOC-SIM-TAIHU
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI]
+  foreshadowing_refs: [F-LAB0-1]
+  summary: "第 1 章以十年失眠基线、养母一碗热汤与沈知薇两栏册立住世界质感，深夜金属校准耳鸣拉入永暮雾宅。"
+
+- id: EV-V1-002
+  title: 入门场《生日快乐》：第 3 章反杀佟泊与 4–5 轮通关
+  volume: 1
+  chapter_start: 2
+  chapter_end: 16
+  week: W0
+  realm: trial
+  event_type: trial
+  trial_id: T01_birthday
+  location_id: LOC-TRIAL-BIRTHDAY
+  participants:
+    - CHR-LU-CHEN
+    - CHR-SHEN-ZHIWEI
+    - NPC-CHEN-WENLI
+    - NPC-ZHOU-XIULAN
+    - NPC-XIAOYUAN
+    - NPC-TONG-BO
+  foreshadowing_refs: [F-SYS-0]
+  effects:
+    - character_id: CHR-LU-CHEN
+      add_items: [TTI-001, TTI-002]
+    - character_id: CHR-LU-CHEN
+      remove_items: [TTI-001, TTI-002]
+      currencies:
+        - { currency: hive_coin, amount: 200, reason: "W0 入门场《生日快乐》通关结算" }
+      set_phase: 1
+    - character_id: CHR-SHEN-ZHIWEI
+      currencies:
+        - { currency: hive_coin, amount: 200, reason: "W0 入门场《生日快乐》通关结算" }
+      set_phase: 1
+  summary: "第 3 章借 TTI-001/TTI-002 反制佟泊吐出残页；第 16 章通关晋级 Phase 1，获 200 蜂巢币与残缺索引票（F-SYS-0）。"
+
+- id: EV-V1-003
+  title: 首次开屏休整、重逢陈闻礼与《蜜城》前首购备战
+  volume: 1
+  chapter_start: 17
+  chapter_end: 22
+  week: W1-W4
+  realm: sim
+  event_type: shop
+  location_id: LOC-SIM-TAIHU
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, NPC-CHEN-WENLI]
+  foreshadowing_refs: [F-SYS-0]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: -35, reason: "首购 IT-005 荧光标记喷漆" }
+        - { currency: hive_coin, amount: -45, reason: "首购 IT-006 战术烟雾罐" }
+        - { currency: hive_coin, amount: -90, reason: "首购 SK-001 低噪步态与重心压控" }
+      add_items: [IT-005, IT-006]
+      add_skills: [SK-001]
+  summary: "校园重逢陈闻礼证实入门淘汰者无真死；陆沉精算 200 币配齐基础件、烟雾罐与低噪步态（结余 30 币），第 23 章准时切入《蜜城》。"
+
+- id: EV-V1-004
+  title: 《蜜城》黄金 30 章高潮：反向审计破甜度规则（A 级通关）
+  volume: 1
+  chapter_start: 23
+  chapter_end: 58
+  week: W5
+  realm: trial
+  event_type: trial
+  trial_id: T02_honey_city
+  location_id: LOC-TRIAL-HONEY
+  participants: [CHR-LU-CHEN, NPC-ZHAO-CHENGZHANG, NPC-LUO-QIN, NPC-MU-QIAO, NPC-SHAO-KAI, NPC-XU-JIAN]
+  foreshadowing_refs: [F-7-1]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: 600, reason: "W5《蜜城》A 级通关动态结算（400×1.0×1.5）" }
+  summary: "陆沉借场内临时件与账本反推《蜜城》糖度阈值，拿下首次 Phase 1 高评级（A 级，600 蜂巢币）。"
+
+- id: EV-V1-005
+  title: 《镜城》：与建筑测绘员冯远破多镜盲区（A 级通关）与中段换装
+  volume: 1
+  chapter_start: 65
+  chapter_end: 110
+  week: W10-W14
+  realm: trial
+  event_type: trial
+  trial_id: T03_mirror_city
+  location_id: LOC-TRIAL-MIRROR
+  participants: [CHR-LU-CHEN, CHR-FENG-YUAN, NPC-SUN-YI, NPC-HE-JING, NPC-LIANG-YING]
+  foreshadowing_refs: [F-7-2]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: 600, reason: "W10《镜城》A 级通关结算" }
+        - { currency: hive_coin, amount: -260, reason: "购入 IT-038 视觉余像定标片" }
+        - { currency: hive_coin, amount: -220, reason: "购入 SK-004 几何折射与视差快算" }
+      add_items: [IT-038]
+      add_skills: [SK-004]
+  summary: "同场 38 岁测绘员冯远与陆沉合作打穿《镜城》暗廊；战后按 ADR-002 重构价带补齐定标镜片与视差快算。"
+
+- id: EV-V1-006
+  title: 《无声之城》：声音阈值博弈与初遇贺骁、姜黎（S 级通关）
+  volume: 1
+  chapter_start: 111
+  chapter_end: 158
+  week: W15-W17
+  realm: trial
+  event_type: trial
+  trial_id: T04_silent_city
+  location_id: LOC-TRIAL-SILENT
+  participants: [CHR-LU-CHEN, CHR-HE-XIAO, CHR-JIANG-LI, NPC-YU-PEI, NPC-DU-YUAN, NPC-TAO-YUN]
+  foreshadowing_refs: [F-7-3]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: 800, reason: "W15《无声之城》S 级通关结算（400×1.0×2.0）" }
+        - { currency: hive_coin, amount: -240, reason: "购入 SK-006 标准破障清廓" }
+      add_skills: [SK-006]
+    - character_id: CHR-HE-XIAO
+      currencies:
+        - { currency: hive_coin, amount: 600, reason: "W15《无声之城》A 级通关结算" }
+      set_phase: 1
+    - character_id: CHR-JIANG-LI
+      currencies:
+        - { currency: hive_coin, amount: 600, reason: "W15《无声之城》A 级通关结算" }
+      set_phase: 1
+  summary: "陆沉与贺骁、姜黎首次同场默契配合，S 级破局；战后陆沉告别太湖城赴雄安预登记。"
+
+- id: EV-V1-007
+  title: 《零点列车》高难度破局与砸 1,200 币购入 IT-061 凝滞箍
+  volume: 1
+  chapter_start: 159
+  chapter_end: 204
+  week: W18-W20
+  realm: trial
+  event_type: trial
+  trial_id: T05_zero_train
+  location_id: LOC-TRIAL-TRAIN
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, NPC-QIAO-SHEN, NPC-GU-HUAN, NPC-SHI-ZHENG, NPC-CHENG-YE]
+  foreshadowing_refs: [F-7-4]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: 960, reason: "W18《零点列车》高难度 S 级结算（400×1.2×2.0）" }
+        - { currency: hive_coin, amount: -1200, reason: "购入 R2 核心件 IT-061 短时局域凝滞箍" }
+        - { currency: hive_coin, amount: -520, reason: "购入 R2 技能模板 SK-059 多源时序交叉校核宏" }
+      add_items: [IT-061]
+      add_skills: [SK-059]
+  summary: "陆沉与沈知薇再度同场破译列车时序表，战后真金白银购入凝滞箍与时序校核宏（无偷懒直赠），为《三号场》做最后备战。"
+
+- id: EV-V1-008
+  title: 《三号场》裸装豪赌、仇明试探与晋级 Phase 2
+  volume: 1
+  chapter_start: 205
+  chapter_end: 256
+  week: W21-W24
+  realm: trial
+  event_type: trial
+  trial_id: T06_field_three
+  location_id: LOC-TRIAL-FIELD3
+  participants: [CHR-LU-CHEN, CHR-QIU-MING, NPC-HAN-TING, NPC-QIU-YE, NPC-FEI-YUAN, NPC-GE-ZHENG, NPC-MENG-CHU]
+  foreshadowing_refs: [F-7-5, F-SYS-1, F-SYS-2]
+  effects:
+    - character_id: CHR-LU-CHEN
+      currencies:
+        - { currency: hive_coin, amount: 1120, reason: "W21《三号场》高危 S 级通关结算（400×1.4×2.0）" }
+        - { currency: hive_coin, amount: -580, reason: "购入 R2 技能模板 SK-063 极限窗口态势预演宏" }
+      add_skills: [SK-063]
+      set_phase: 2
+    - character_id: CHR-SHEN-ZHIWEI
+      set_phase: 2
+    - character_id: CHR-HE-XIAO
+      set_phase: 2
+    - character_id: CHR-JIANG-LI
+      set_phase: 2
+  summary: "陆沉在《三号场》捕捉 0.3 秒停顿（F-7-5），与仇明正面交锋后以 S 级通关；W24 复核通过，正式步入 Phase 2 真实界。"

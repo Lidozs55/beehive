@@ -1,0 +1,167 @@
+- id: TTI-001
+  name: 热敏显影贴片
+  trial_id: T01_birthday
+  tier: R0
+  consumable: true
+  summary: "《生日快乐》场内限定新手道具，贴附表面后可显影短时接触留下的余温指纹与油脂痕。"
+
+- id: TTI-002
+  name: 单向证词复读扣
+  trial_id: T01_birthday
+  tier: R0
+  consumable: true
+  summary: "《生日快乐》场内限定新手道具，可单次录制并外放 15 秒原声证词，用于第 3 章当众借老宅撒谎规则反杀佟泊。"
+
+- id: TTI-003
+  name: 蜜城基础劳作卡与临时名牌
+  trial_id: T02_honey_city
+  tier: R0
+  consumable: true
+  summary: "《蜜城》入场配发凭证，用于记录中层工坊工分与贡献印章，亦是核验名权与申诉权是否被注销的绑定载体。"
+
+- id: TTI-004
+  name: 城外北庭旧编号验收凭条
+  trial_id: T02_honey_city
+  tier: R0
+  consumable: true
+  summary: "《蜜城》下层搬运工交接区获取的旧工业分区（N-04 水平区）出入凭条，用于交叉证伪顶层假花园展厅。"
+
+- id: TTI-005
+  name: 旧档案坊第三人纸质卷宗副本
+  trial_id: T03_mirror_city
+  tier: R0
+  consumable: true
+  summary: "《镜城》中环旧档案坊与碎镜证人处取得的可核查原始事实笔录，用于城之心登记台界定责任边界。"
+
+- id: TTI-006
+  name: 密封声核容器
+  trial_id: T04_silent_city
+  tier: R0
+  consumable: true
+  summary: "《无声之城》场内专用能量与通讯计量单元（全城闭合 78 份），承载存活维持、语音消耗与终钟 24 份分段供能。"
+
+- id: TTI-007
+  name: 静默商埠色旗与铜牌号签
+  trial_id: T04_silent_city
+  tier: R0
+  consumable: true
+  summary: "《无声之城》原住民避险信号旗与厚薄铜牌，用于零声核消耗下的无声预警与商埠路线核验。"
+
+- id: TTI-008
+  name: 永夜环线硬纸车票（含微缩撤单条款）
+  trial_id: T05_zero_train
+  tier: R0
+  consumable: true
+  summary: "《零点列车》每名在车乘客持有的绑定车票，背面印有不可转让的独立撤单条款，须全体在车者各自勾选方可返航始发终点。"
+
+- id: TTI-009
+  name: 2号车厢检修窗全线维护路由图
+  trial_id: T05_zero_train
+  tier: R0
+  consumable: true
+  summary: "《零点列车》从 2 号车厢外侧合法机械检修窗取出的原始路由图，直接证明第七终点无物理轨道并标明返程切换边。"
+
+- id: TTI-010
+  name: 三号场加密护送信标
+  trial_id: T06_field_three
+  tier: R1
+  consumable: true
+  summary: "《三号场》主线护送核心标的，无电磁屏蔽（忌 EMP 毁损），送抵地铁终点入槽生成回执即可完成主线通关。"
+
+- id: TTI-011
+  name: 附加挑战独立登记回执与旧符文提领凭证
+  trial_id: T06_field_three
+  tier: R1
+  consumable: true
+  summary: "《三号场》登记解除仇明化身控制权后生效的首次致死保护凭证，以及击破化身掉落的 RN-011 真实界提领凭证。"
+
+- id: TTI-012
+  name: 热焓锅炉真实温差封条
+  trial_id: T12_winter_solstice
+  tier: R0
+  consumable: true
+  summary: "《双钟孤城：冬至》底舱留存的历次复位真实热损耗封条，用于拆穿驾驶台公用同步钟的造假平滑读数。"
+
+- id: TTI-013
+  name: 无影回廊维生舱知情同意锁扣
+  trial_id: T08_no_shadow_corridor
+  tier: R0
+  consumable: true
+  summary: "《无影回廊》六座透明维生舱外侧的本人同意权限凭证，凡越权代签即触发无影灯残影清除或责任页作废。"
+
+- id: TTI-014
+  name: 配药柜背面真实预后与禁忌证夹页
+  trial_id: T08_no_shadow_corridor
+  tier: R0
+  consumable: true
+  summary: "《无影回廊》藏于价格表与评分权重表背面的医学禁忌证对照页，用于拆穿高耗能错配急救与体征伪造。"
+
+- id: TTI-015
+  name: 沉箱原厂空载配重铭牌拓片
+  trial_id: T07_caisson_balance
+  tier: R0
+  consumable: true
+  summary: "《沉箱天平》底舱检修口内侧原厂空载标定表，用于实证电子配重表重复扣减幽灵压舱箱浮力并击穿钟律程序前提。"
+
+- id: TTI-016
+  name: 舱段配平个人责任页
+  trial_id: T07_caisson_balance
+  tier: R0
+  consumable: true
+  summary: "《沉箱天平》每名参与者持有的独立阀门核验账页，须结清认领阀门真实读数方可随双舱同步上浮验收。"
+
+- id: TTI-017
+  name: 焚档塔合规封存章与碳纸原件
+  trial_id: T10_archive_burning_tower
+  tier: R0
+  consumable: true
+  summary: "《焚档塔》下层撤销件碳纸副本与合规封存印鉴，可在 0.01 秒切换窗触发清零执行官暂停抹除，内含“接入停止≠生命支持停止”孤证。"
+
+- id: TTI-018
+  name: 三时间戳异议签名核验链
+  trial_id: T10_archive_burning_tower
+  tier: R0
+  consumable: true
+  summary: "《焚档塔》记录原始登记、裁定签发与实际执行三组时序的纸质核验卷宗，缺损即致个人验收链断裂。"
+
+- id: TTI-019
+  name: 万象当铺半截脆性典当存根
+  trial_id: T09_old_redemption_street
+  tier: R0
+  consumable: true
+  summary: "《旧日赎回街》三方阵营错位持有的纸质原始来源存根，武力硬抢易毁，须借有限换票拼齐来源证据。"
+
+- id: TTI-020
+  name: 红榜复核庭拒绝不可兑现交易回执
+  trial_id: T09_old_redemption_street
+  tier: R0
+  consumable: true
+  summary: "《旧日赎回街》第三日公开质证后签署的合规鉴证回执，正式拒绝永生/复活抵押条款以解锁街区离场闸口。"
+
+- id: TTI-021
+  name: 逆潮站实体稳定片
+  trial_id: T11_counter_tide
+  tier: R1
+  consumable: true
+  summary: "《逆潮站》全站限量 36 枚（每座单人避难席需 6 枚）的不可复制物理校验片，不可切分、仿片无法通过接点核验。"
+
+- id: TTI-022
+  name: 逆潮站终期避难席验收回执
+  trial_id: T11_counter_tide
+  tier: R1
+  consumable: true
+  summary: "《逆潮站》单人避难席正常通关凭证；陆沉让渡生还路径后由单元 01 祁霁入席留存，并在下卷成为制度铁证。"
+
+- id: TTI-023
+  name: 静默产线双源检修日志本
+  trial_id: T13_silent_production_line
+  tier: R0
+  consumable: true
+  summary: "《静默产线七昼夜》甲乙两线跨窗传递的纸质良品率与温漂复测账册，文青在此确立“误判必公开入账”铁律。"
+
+- id: TTI-024
+  name: 产线底层调度帧头残录
+  trial_id: T13_silent_production_line
+  tier: R1
+  consumable: true
+  summary: "《静默产线七昼夜》甲线后台截获的异常调度帧头，与 W0 残缺索引票（F-SYS-0）交叉解码后揭破分布式真人众包沙盘真相。"

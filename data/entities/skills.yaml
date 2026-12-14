@@ -1,0 +1,532 @@
+# 技能预演模板全量目录（SK-001 ~ SK-066；ADR-002：严格低于同阶核心道具）
+- id: SK-001
+  name: 多线注意分配
+  diegetic_hint: 压低呼吸节奏，并行盯住两三条异动与倒计时
+  tier: R0
+  channel: 精神
+  price_hive_coin: 90
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 仅限既定优先级排布，突遇第四条紧急干扰即整体掉帧；绝不能获取未进入感官的墙后信息。（真实界转化：转化为多目标战场扫视习惯与大脑信息分级节律，无须硬件即可作为被动脑力底盘使用。）
+- id: SK-002
+  name: 静噪定向滤波
+  diegetic_hint: 摒除背景杂音，把听觉死锁在特定脚步或低语频段
+  tier: R0
+  channel: 精神
+  price_hive_coin: 60
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 滤波频段写死为“人声/常规机械”两档，遇非标准异响或静音场直接失效；无法像老手那样手动扫频找暗管漏气。（真实界转化：佩戴实体 RN-002 时快速适应耳压变化，大幅缩短现场听觉标定时间。）
+- id: SK-003
+  name: 航迹回溯标定
+  diegetic_hint: 默记每段拐角步数与参照物，随时倒推来路轨迹
+  tier: R1
+  channel: 精神
+  price_hive_coin: 140
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 只记已走路线且转角标记僵硬，一旦地形被爆破改道或敌方设伏原路，死板回溯等于自投罗网。（真实界转化：转化为路径地标心算记忆法，使用实体 RN-003 时能及时发现磁干扰导致的航迹漂移。）
+- id: SK-004
+  name: 视场定格复看
+  diegetic_hint: 眨眼定格上一瞬画面，在余像里比对细微位移
+  tier: R1
+  channel: 精神
+  price_hive_coin: 220
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 只能抓固定单帧且无法逐帧慢放；悬浮窗固定遮挡右上视野，老手会专攻其右上视觉盲区。（真实界转化：操控实体 RN-004 时掌握“探头闪拍—缩身复核”的 0.2 秒节奏，大幅降低回放致盲风险。）
+- id: SK-005
+  name: 近距念力拨动
+  diegetic_hint: 凝神微调指尖意向，隔空轻拨近处插销或开关
+  tier: R1
+  channel: 精神
+  price_hive_coin: 150
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 出力大小与轨迹被锁为匀速直线，无法实现急停、弧线绕障或借力弹射；遇重物直接提示超限拒动。（真实界转化：获配实体 RN-001 后迅速越过“只响应不听使唤”的新手期，稳定掌控轻脉冲脉宽。）
+- id: SK-006
+  name: 标准破障清廓
+  diegetic_hint: 贴着边缘线条扫视，剥离光学与听觉假象还原轮廓
+  tier: R1
+  channel: 精神
+  price_hive_coin: 240
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 仅对标准幻象生效，无法打碎实体护壁或物理烟雾；清廓瞬间有 0.5 秒固定起手光晕，极易暴露意图。（真实界转化：真实界操作 RN-005 或 RN-010 时能精准辨别幻象边缘相位差，减少强催导致的视神经痉挛。）
+  rationale: 保留 PR 1 定价 240 币并归入 R1 技能价带（120–300 币），确保同阶技能严格低于核心道具。
+- id: SK-007
+  name: 念力微束预演
+  diegetic_hint: 收束精神焦点成细束，远距轻推目标或拨偏飞物
+  tier: R2
+  channel: 精神
+  price_hive_coin: 440
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 必须站定蓄力 0.4 秒才能成型，无法在高速翻滚中盲放；反作用力配平仅限模拟端，新手易养成不找掩体的坏习惯。（真实界转化：操作实体 RN-007 时熟知射程衰减与发力角度，但仍须在真实界重新适应反作用力回砸颅内的冲击。）
+- id: SK-008
+  name: 主观加速·标准帧
+  diegetic_hint: 瞬间拉高视觉采样率，在短窗内看清高速落点
+  tier: R3
+  channel: 精神
+  price_hive_coin: 1600
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  limitations: 身体与外物绝不减速；模板锁定固定 1.5 秒时长不可提前中断，导致结束后必然面临 5 秒固定的注意崩落与失温迟滞期。（真实界转化：操作实体 RN-008 时懂得压抑“想靠肉身硬躲子弹”的错觉，快速建立短点射开关习惯。）
+- id: SK-009
+  name: 样本活性初判
+  diegetic_hint: 轻触样本表面与色泽，迅速粗判活体、濒死或失活
+  tier: R0
+  channel: 繁育
+  price_hive_coin: 65
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 仅限常见已知样本库，遇变异种、休眠态或低温伪死样本极易误判；无法测算深层潜伏毒素。（真实界转化：转化为照护与采集岗的肉眼/触手生物活性初筛经验，两界直接通用。）
+- id: SK-010
+  name: 标准有机封装
+  diegetic_hint: 均匀涂覆封装剂并控温收口，防止晶样受潮失活
+  tier: R0
+  channel: 繁育
+  price_hive_coin: 70
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 固化曲线锁死为全硬态，无法调出柔性缓冲边或半固化应急补丁；耗时固定，急迫战局下太慢。（真实界转化：真实出勤执行晶体与样片封装配额时手法稳、废品率低，操作 RN-012 极快上手。）
+- id: SK-011
+  name: 缓长保鲜控窗
+  diegetic_hint: 压低容器微环境温湿，把鲜活样本锁进缓长窗口
+  tier: R1
+  channel: 繁育
+  price_hive_coin: 160
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 仅支持标准容器与常规温度，无法魔改用于伤员肢体阻毒；环境温度突变时模板直接报警停摆。（真实界转化：真实界操作 RN-013 时对温度—代谢耦合窗口有准确直觉，减少整批样片反噬腐坏事故。）
+- id: SK-012
+  name: 兽群应激读数
+  diegetic_hint: 紧盯兽群耳位与尾姿微动，提前预判躁动与扑击
+  tier: R1
+  channel: 繁育
+  price_hive_coin: 170
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 只给单一汇总档位，不区分“受惊逃跑”与“捕食冲锋”，且无法像老手那样靠多签时间差反算第三者位置。（真实界转化：真实界佩戴 RN-014 时能快速过滤常态杂讯，结合前排个体动作预判群体动向。）
+- id: SK-013
+  name: 定向催芽促长
+  diegetic_hint: 顺着根茎脉络轻引催长，让藤蔓或菌丝朝指定缝隙蔓延
+  tier: R1
+  channel: 繁育
+  price_hive_coin: 180
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 严格锁定“松土+标准种”前置条件，绝不能用来卡门缝、爆石隙；生长形态固定为均匀扇面，毫无隐蔽性。（真实界转化：操作实体 RN-015 时精准把握养分与水量配比，避免一上来就抽干基床把种子烤焦。）
+- id: SK-014
+  name: 浅创愈膜封合
+  diegetic_hint: 拉拢浅创皮缘并敷稳愈膜，先止血封口防感染
+  tier: R2
+  channel: 繁育
+  price_hive_coin: 460
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 必须走完 15 秒完整清创动画与封合节拍，火力压制下根本来不及用；无法实现“留引流口半封合”的战地变通。（真实界转化：真实界在医疗流程中使用 RN-016 / RN-017 时严守清创与脑供血红线，操作失误率极低。）
+- id: SK-015
+  name: 群驱站位引导
+  diegetic_hint: 用低频叩击与站位压迫，引导兽群偏离核心通道
+  tier: R2
+  channel: 繁育
+  price_hive_coin: 480
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 仅能低速直线驱赶，一旦遭遇爆炸声或高阶异兽威压立即“脱控失效”；无法借羊群效应反向驱兽撞敌。（真实界转化：操作实体 RN-018 时熟练掌握站位退线与口令节拍，降低炸群反噬风险。）
+- id: SK-016
+  name: 孢子幕障预演
+  diegetic_hint: 按配比顺风播撒孢子囊，速织防热成像与吸音菌毯
+  tier: R3
+  channel: 繁育
+  price_hive_coin: 1850
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  limitations: 菌种配方锁死为单一防御态，绝不能切换导电菌丝或高弹缓冲垫；一旦超距立即停长，边界清晰易被敌方盲射覆盖。（真实界转化：真实界接触 RN-021 时深知生物质与水分消耗底线，懂得防止菌毯过载反噬己方装备。）
+- id: SK-017
+  name: 载荷配平步态
+  diegetic_hint: 微调肩带与步幅，让背负重心紧贴脊柱垂直落点
+  tier: R0
+  channel: 力量
+  price_hive_coin: 70
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 参数基于标准 1g 平地重力模型，一遇泥沼、斜坡或真实高重力（如 1.15g）环境立即失准。（真实界转化：真实出勤打包与行军时自觉核对重心配平与返程余量，使用 RN-023 更省晶芯。）
+- id: SK-018
+  name: 落地卸力滚翻
+  diegetic_hint: 触地瞬间顺势屈膝侧滚，把下坠冲击卸进肩背弧线
+  tier: R0
+  channel: 力量
+  price_hive_coin: 75
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 滚翻路线与起身方向固定，老手只需预判其翻滚终点提前架枪/挥棍即可一击必中；不保护内脏硬震荡。（真实界转化：转化为本能受身动作，贴用实体 RN-024 时懂得绝不直腿硬抗落地。）
+- id: SK-019
+  name: 杠杆支点速找
+  diegetic_hint: 一眼找准门缝与焊点受力支点，借长柄撬开卡死结构
+  tier: R1
+  channel: 力量
+  price_hive_coin: 180
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 只识别规则几何结构（门框、石块），遇畸形废墟或动态目标无提示；无法用于倒贴破坏敌方机械扭矩。（真实界转化：真实界操作 RN-025 与撬棍时一眼找准支撑点与反作用力路径，避免徒劳蛮干。）
+- id: SK-020
+  name: 射击后坐稳姿
+  diegetic_hint: 沉肩锁腕抵紧枪托，把连发后坐稳稳泄进下盘
+  tier: R1
+  channel: 力量
+  price_hive_coin: 190
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 强依赖双脚站稳的标准射击姿势，一旦被迫侧卧、单手或移动中盲射，稳姿增益瞬间归零。（真实界转化：穿戴实体 RN-026 后能快速完成个人骨架标定，并在连射升温前自觉控点射。）
+- id: SK-021
+  name: 绳索控速垂降
+  diegetic_hint: 手套轻控绳摩擦节拍，贴壁匀速滑降不烧掌
+  tier: R1
+  channel: 力量
+  price_hive_coin: 190
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 下降速度死板偏慢，在交火中挂在墙面就是活靶子；禁止荡跃变轨与急停反拉等高危机动。（真实界转化：真实界使用 RN-027 与安全绳时严控绳径匹配与摩擦发热，避免烤断尼龙绳。）
+- id: SK-022
+  name: 力量短爆发·标准拍
+  diegetic_hint: 蹬地转胯合拍发力，打出一瞬短促爆发力
+  tier: R2
+  channel: 力量
+  price_hive_coin: 520
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 爆发前有 0.3 秒明显沉肩蓄力前摇，爆发后强制进入 2 秒肌肉泄力僵直；无可靠脚下支撑点时无法触发。（真实界转化：真实界操作力量接口短爆发时精准掐秒计费、懂得留出爆发后撤步与维护窗口。）
+- id: SK-023
+  name: 外骨骼协同操驾
+  diegetic_hint: 顺着助力架电驱节拍迈步，避免与机械推力拧巴较劲
+  tier: R2
+  channel: 力量
+  price_hive_coin: 540
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 步频与转向半径保守死板，遇窄巷急转或突发失能脱卸时耗时过长，极易被敏捷敌人绕背。（真实界转化：真实界配发 RN-028 外架时大幅缩短磨合期，迅速胜任重装搬运与掩体架设。）
+- id: SK-024
+  name: 冲击正迎格挡
+  diegetic_hint: 沉重心立盾正迎重击，把正面冲击导向斜下方卸力
+  tier: R3
+  channel: 力量
+  price_hive_coin: 2100
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  limitations: 严格限定正面 60° 扇区且必须原地硬顶，无法做斜向折返借力反打；硬吃一击后强制退步 1 米，连击必破。（真实界转化：操作实体 RN-029 / RN-032 时牢记吸收上限可算原则，懂得绝不拿肉身硬扛超限重击。）
+- id: SK-025
+  name: 环境耐受自估
+  diegetic_hint: 默测脉搏、呼吸与指尖温度，提前估算失温或闷热极限
+  tier: R0
+  channel: 坚韧
+  price_hive_coin: 80
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 仅基于常态静息模型估算，剧烈恐慌、失血或突发气压变化时读数严重滞后。（真实界转化：转化为野外任务中的“体温/饮水/呼吸节律”定时自查习惯，两界通用。）
+- id: SK-026
+  name: 防渗表层巡补
+  diegetic_hint: 沿袖口领口逐段拍检密封条，随手补涂防渗封层
+  tier: R0
+  channel: 坚韧
+  price_hive_coin: 85
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 只按标准接缝修补，遇到非标破口或高速水流冲刷立即失效；耗时固定，难以在奔跑中应急贴补。（真实界转化：真实界使用 RN-036 时懂得避开透气阀、预留磨损余量，不把表层封堵误当结构修复。）
+- id: SK-027
+  name: 强光眩目适应
+  diegetic_hint: 强光袭来前眯眼侧头偏视，靠余光稳住脚下站位
+  tier: R1
+  channel: 坚韧
+  price_hive_coin: 200
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 无法抵御直视电弧或高能激光；明暗切换瞬间存在固定半秒视野灰白期，易被敌人卡闪光后半秒突脸。（真实界转化：佩戴实体 RN-037 时养成进暗区前提前降档预适应的习惯，并严格按芯量计时防中途烧空。）
+- id: SK-028
+  name: 抗震夹持标定
+  diegetic_hint: 双肘夹紧仪器贴腹缓冲，随颠簸微屈膝盖消震
+  tier: R1
+  channel: 坚韧
+  price_hive_coin: 210
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 阻尼频率锁定为常规步态/车行均值，一旦踩进特定机械共振频段立即失效；只预紧不负责骨折复位。（真实界转化：真实界操作 RN-038 搬运高敏晶体或绑定医疗夹板时手法均匀，听声即知是否松脱。）
+- id: SK-029
+  name: 定时镇痛督控
+  diegetic_hint: 按表核对镇痛贴时效，掐点换药避免药效断档
+  tier: R1
+  channel: 坚韧
+  price_hive_coin: 210
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 时限一到痛觉回流不可豁免，且强制锁死剧烈动作在生死逃亡瞬间可能反致脱逃失败。（真实界转化：真实界使用 RN-035 时严守“限时+复核”铁律，绝不因不疼就把骨裂跑成粉碎性骨折。）
+- id: SK-030
+  name: 伤创低功率维持
+  diegetic_hint: 用最低能耗稳住创口血运，撑到安全撤离再做深清创
+  tier: R2
+  channel: 坚韧
+  price_hive_coin: 560
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 参数死板锁死为通用标准脉冲，能耗偏高且无法根据个体差异微调；维持绝不等于治愈。（真实界转化：真实界操作 RN-034 或自研低功率维持器时能规范采集个体不适反馈，精准执行医疗监护。）
+- id: SK-031
+  name: 局部护壁立盾
+  diegetic_hint: 架起护臂收紧核心肌群，硬生生顶住局部破片冲击
+  tier: R2
+  channel: 坚韧
+  price_hive_coin: 580
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 护壁角度写死为正面垂直硬吃，能耗极高且只能拦实体拦不住毒气；遇持续集火 3 秒即被耗干崩碎。（真实界转化：真实界使用 RN-039 时熟知“先判领域再判优先级”，并能进阶学着斜倾护壁做跳弹省能。）
+- id: SK-032
+  name: 逆冲硬扛预演
+  diegetic_hint: 致命重击前屏息锁死全身关节，硬吃一击保住要害
+  tier: R3
+  channel: 坚韧
+  price_hive_coin: 2300
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  limitations: 硬化期间彻底失去移动与呼吸能力，且锁定完整 1 秒不可提前解锁；遇持续火焰或埋伏补刀直接变活靶铁棺材。（真实界转化：真实界驾驭 RN-043 时深知“多硬一秒多一分死局”，专注苦练 0.1 秒瞬发瞬断的极短窗口。）
+- id: SK-033
+  name: 情绪温标初读
+  diegetic_hint: 扫视对方肩颈紧绷与呼吸起伏，粗判紧张或杀意温标
+  tier: R0
+  channel: 心灵
+  price_hive_coin: 90
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 绝不读心也绝不定罪；遇擅长伪装的老手、药物影响或跨文化对象时误判率极高；隔屏失效。（真实界转化：真实界配合 RN-045 或纯肉眼观察时养成“先测基线、留存误判档案”的严谨习惯。）
+- id: SK-034
+  name: 自我应激静心
+  diegetic_hint: 四拍深吸慢吐压低心率，把肾上腺素躁动按回冰点
+  tier: R0
+  channel: 心灵
+  price_hive_coin: 95
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 不恢复任何精神疲惫；连续在同一场次内频繁触发会导致情绪麻木迟钝，降低对突发危险的直觉警觉。（真实界转化：真实界无板时靠“三拍呼吸法”自行稳神，使用实体 RN-046 时警惕神经依赖反噬。）
+- id: SK-035
+  name: 基础掩频藏意
+  diegetic_hint: 放空眼神收平微表情，藏住真实意图与情绪波动
+  tier: R1
+  channel: 心灵
+  price_hive_coin: 220
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 压平效果过于工整死板，在真正的心灵老手眼里反而像一块反光的“人工死水”，直接暴露此人有鬼。（真实界转化：真实界操作 RN-047 时懂得保留少量合理杂波作掩护，避免刻意压成零波动。）
+- id: SK-036
+  name: 六人意向简码
+  diegetic_hint: 用约定手势与简短眼色，在静默中对齐小队六人指令
+  tier: R1
+  channel: 心灵
+  price_hive_coin: 220
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 词表写死无法表达复杂新情况；一旦有实体墙遮挡或遭遇面板/通信封锁场即中断，且受场内通信计费规则约束。（真实界转化：真实界佩戴 RN-048 时瞬间形成六人小队无声默契，面对面无板时直接转为标准战术手势。）
+- id: SK-037
+  name: 警醒唤念值守
+  diegetic_hint: 值守时每隔半分钟轻叩指节，防止疲劳走神漏防
+  tier: R1
+  channel: 心灵
+  price_hive_coin: 230
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 深度疲劳状态下直接漏唤醒；不能替代真人轮值警戒哨，且无法对接复杂外部机械触发链。（真实界转化：真实界操作 RN-049 时严格遵守“唤念只是双保险、绝不省哨位”的野外铁律。）
+- id: SK-038
+  name: 室内会谈静区
+  diegetic_hint: 压低声线贴墙隔音，把室内交谈收拢在可听死角内
+  tier: R2
+  channel: 心灵
+  price_hive_coin: 600
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 必须完整闭合门窗才能生效，且对物理录音笔、微孔镜头完全不设防；无法调成单向半透反监听走廊。（真实界转化：真实界在交易室布设 RN-050 时先查物理窃听再拉心灵帘，绝不把屏蔽帘当绝对保险箱。）
+- id: SK-039
+  name: 小队士气稳锚
+  diegetic_hint: 沉声报出清晰分工与退路，一把稳住濒临溃散的士气
+  tier: R2
+  channel: 心灵
+  price_hive_coin: 620
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 阻尼时长写死为 60 秒且平均分配，无法针对最濒临崩溃的单人倾斜功率；容易让全队在虚假平静中延误撤离决策。（真实界转化：真实界操作 RN-051 时懂得“稳住阵型立刻降功率、把警惕还给队员”，绝不滥用麻痹全队。）
+- id: SK-040
+  name: 注意偏置·窄角诱导
+  diegetic_hint: 借轻微响动与视线牵引，把对方注意力偏开一秒
+  tier: R3
+  channel: 心灵
+  price_hive_coin: 2550
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  limitations: 必须先凝视目标 2 秒完成识别锁定，实战交火中几乎用不出来；一旦失败目标瞬间警觉反咬，且受严格伦理与风控限制。（真实界转化：真实界操作 RN-053 时绝不贪大求全，只敢用来遮掩 5 度视角的微小绊线或藏物动作。）
+- id: SK-041
+  name: 定域光域管控
+  diegetic_hint: 压低手电光束贴地漫射，只照脚下绝不外泄光柱
+  tier: R0
+  channel: 元素
+  price_hive_coin: 100
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 光域形状固定为标准圆形，无法做窄缝定向光束或高频闪光反制夜视仪。（真实界转化：真实界使用 RN-056 与手电时养成“入暗先定暗线与遮光罩”的战术习惯。）
+- id: SK-042
+  name: 浅层介质探测
+  diegetic_hint: 轻敲管壁与岩面听回声，探明浅层空洞、积水或暗线
+  tier: R0
+  channel: 元素
+  price_hive_coin: 100
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 每次只能扫单一预设介质且扫速极慢；遇高矿石层或双层夹墙直接报“未知干扰”罢工。（真实界转化：真实界使用 RN-057 时熟知必须逐介质标定，并懂得携带双签交叉核验。）
+- id: SK-043
+  name: 分档保温与除湿
+  diegetic_hint: 分档微调内衬透气阀，在保暖与排汗间卡住干爽临界
+  tier: R1
+  channel: 元素
+  price_hive_coin: 240
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 温湿度档位固定，无法反向压低体表辐射做反红外伪装，也无法与散热件联动做热风烘干。（真实界转化：真实界同时携带 RN-058 与 RN-060 时严防两者密闭互相干扰，懂得以环境湿度估算凝水产出。）
+- id: SK-044
+  name: 风道预留与散热
+  diegetic_hint: 解开领口与腕带留出对流风道，帮发烫基板迅速散温
+  tier: R1
+  channel: 元素
+  price_hive_coin: 240
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 只给静态风道方案，无法利用水袋相变急冷或废热融冰等临场魔改；一旦积尘堵塞无主动清灰手段。（真实界转化：真实界出勤前必查风道与防尘网，操作 RN-059 搭配中高阶主力板时大幅降低过热炸板率。）
+- id: SK-045
+  name: 分时配电与排障
+  diegetic_hint: 掐表轮流切断非核心支路，错峰供电保住主机不跳闸
+  tier: R2
+  channel: 元素
+  price_hive_coin: 640
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 严格依赖虚拟工坊已知电路模型，跑不出真实新物理；遇非标改装线路或雷暴进水工况模板直接报错停机。（真实界转化：真实界操作 RN-064 与野外工位线路时熟练执行错峰供能与双人复核接线，极大减少烧板事故。）
+- id: SK-046
+  name: 漫光聚束工作斑
+  diegetic_hint: 聚束柔光照亮掌心作业面，周围仍藏在暗影里
+  tier: R2
+  channel: 元素
+  price_hive_coin: 680
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 输出功率被锁死在安全照明档，禁止聚焦点火、切割或晃瞎敌方狙击手；纯黑室内彻底无用。（真实界转化：真实界使用 RN-062 时精准掌握采光角与焦面发烫边界，避免光柱暴露己方掩体。）
+- id: SK-047
+  name: 地形顺流导排
+  diegetic_hint: 顺着地面坡度挖沟引流，借重力排空低洼积水或毒液
+  tier: R2
+  channel: 元素
+  price_hive_coin: 700
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 严格锁死为缓流排涝模式，无法加压成高压水冲击退敌人，也禁止导引油污与化学品液体。（真实界转化：真实界部署 RN-063 时懂得先查地形坡度、严防干烧炸板，并及时停机清理泥沙淤堵。）
+- id: SK-048
+  name: 受控电弧点放
+  diegetic_hint: 确认脚下干燥绝缘后点放短电弧，精准麻痹近距目标
+  tier: R3
+  channel: 元素
+  price_hive_coin: 2800
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  limitations: 遇雨天、积水或金属地板直接锁死禁止击发；直线放电极易被绝缘盾牌挡下，无法铺设人工导体绕障拐弯电击。（真实界转化：真实界接触 RN-065 时刻牢记“电流走最小电阻路径”铁律，先看脚下干湿再扣激发开关。）
+- id: SK-049
+  name: 标准近身防卫架势
+  diegetic_hint: 收颌抬肘护住太阳穴，沉下重心稳住贴身防卫架势
+  tier: R0
+  channel: 人本/近战发力
+  price_hive_coin: 105
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 招架动作偏重防守反击且重心偏低，遇高机动游斗或冷兵器长距离刺击时极易陷入被动挨打。（真实界转化：两界直接通用；剥离系统姿态绿框后保留为瞬间护要害与稳下盘的肌肉条件反射。）
+- id: SK-050
+  name: 关节锁控与脱困
+  diegetic_hint: 顺势贴腕反扣力臂，干脆利落锁死关节或挣脱箍抱
+  tier: R1
+  channel: 人本/近战发力
+  price_hive_coin: 250
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 严格依赖标准人体关节解剖结构，遇力量远超己方的重装目标、穿戴外骨骼者或异形生物立即失效。（真实界转化：真实近身搏斗中用于快速制服普通人或从缠抱中脱身，懂得遇体能碾压立刻转逃不硬锁。）
+- id: SK-051
+  name: 窄域冷兵器搏杀
+  diegetic_hint: 贴墙缩步以短刃切内线，在窄廊里抢占先手出刀角
+  tier: R1
+  channel: 人本/近战发力
+  price_hive_coin: 250
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 招式循环偏固定，连击第三拍收招略慢；面对长兵器阵地或枪械中距压制时无破局手段。（真实界转化：真实界出勤携带制式短刀与工兵具时发挥稳定杀伤与格挡效率，无须依赖面板辅助。）
+- id: SK-052
+  name: 承伤抉择与护要害
+  diegetic_hint: 避无可避时侧身缩颈，用外侧护甲替颈腹吃下偏击
+  tier: R2
+  channel: 人本/近战发力
+  price_hive_coin: 720
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 承受等于真实损伤记账，绝非减伤护甲；死板优先“保命弃械”有时会意外松手丢掉关键任务物件。（真实界转化：真实高危战斗的核心保命本能（先问能否撤，撤不掉再决定拿哪块肉换哪条命），极易传授给新人。）
+- id: SK-053
+  name: 盲区切角反击步法
+  diegetic_hint: 斜跨半步切进对手视野死角，顺势贴肋反打一记
+  tier: R2
+  channel: 人本/近战发力
+  price_hive_coin: 740
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 依赖平整硬质地面与固定步幅，一踩碎石、积水或狭窄单人通道即打滑破功；老手可故意卖破绽设诱饵反截。（真实界转化：真实界结合真实鞋底摩擦与负重微调步幅，成为近距突围与反伏击的高效身法底子。）
+- id: SK-054
+  name: 战地体征初筛与检伤
+  diegetic_hint: 十秒内摸脉看瞳查呼吸，迅速给伤员分出轻重缓急
+  tier: R0
+  channel: 人本/危机医疗
+  price_hive_coin: 110
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 只做粗分级不做精准诊断，遇隐蔽内出血或延迟性颅脑损伤极易误判为轻伤；严禁据此代替医嘱用药。（真实界转化：两界直接通用；成为战地照护与救援现场的绝对秩序锚点，配合医疗配额高效分流。）
+- id: SK-055
+  name: 动脉止血与气道急救
+  diegetic_hint: 指压近心端大动脉并拉紧止血带，同时托颌清通气道
+  tier: R1
+  channel: 人本/危机医疗
+  price_hive_coin: 260
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 必须消耗实体纱布与止血带耗材；止血带忘记松解计时会直接导致远端肢体坏死；无法处理深部脏器破裂。（真实界转化：真实界出勤医疗包的核心实操能力，做到“手抖也能按步骤把血止住”。）
+- id: SK-056
+  name: 休克维持与骨折固定
+  diegetic_hint: 垫高下肢保暖防休克，就地取材夹板固定断骨防移位
+  tier: R2
+  channel: 人本/危机医疗
+  price_hive_coin: 760
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 搬运耗时长且占 2 名壮劳力，在高速追击战中按标准流程反而会拖垮全队；只固定不强行徒手复位。（真实界转化：真实界伤员转运的硬核底座，配合坚韧通道维持器与医疗配额大幅压低途损率。）
+- id: SK-057
+  name: 反审讯心理锚定
+  diegetic_hint: 在高压盘问下咬死既定基线，稳住语速不露情绪破绽
+  tier: R1
+  channel: 人本/审讯反侦察
+  price_hive_coin: 270
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 面对真正高明的多线交叉取证或药物/长期剥夺睡眠时，死板背诵的托词极易露出前后逻辑僵硬的马脚。（真实界转化：真实界遭遇审讯或高强度质询时稳住心理防线，牢记“真实创伤不可复位、绝不主动编造多余谎言”。）
+- id: SK-058
+  name: 话术破绽与微动作筛查
+  diegetic_hint: 盯着对方喉结、停顿与措辞矛盾，筛出话术里的破绽
+  tier: R1
+  channel: 人本/审讯反侦察
+  price_hive_coin: 270
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 对受过反侦察训练的专业人士、极端冷静者或过度紧张的无辜者误判率极高；只提供怀疑方向，不可当定罪铁证。（真实界转化：两界通用；在面板离线场或心灵屏蔽帘内依然能靠纯逻辑与肉眼洞察对方虚实。）
+- id: SK-059
+  name: 信息来源分级与核验
+  diegetic_hint: 脑内将情报切为亲证、推断与传闻三档，逐条交叉核验
+  tier: R2
+  channel: 人本/审讯反侦察
+  price_hive_coin: 520
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 流程偏保守严谨，在信息极度匮乏、必须豪赌一步的突发绝境下容易陷入“等核验而错失战机”的犹豫。（真实界转化：真实界情报交易、小队复盘与跨场协作的顶级认知护城河，彻底杜绝把传闻当事实用。）
+  rationale: ADR-002 下调至 520 币（R2 技能 400–900 币带），自然通过真金白银购入，杜绝偷懒直赠。
+- id: SK-060
+  name: 尾随反追踪与撤离勘测
+  diegetic_hint: 借橱窗反光与折返步法验尾随，进门先摸清两道退路
+  tier: R2
+  channel: 人本/审讯反侦察
+  price_hive_coin: 820
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 只核查已亲眼走过或看清的区域，对未勘探暗道盲区无能为力；过于明显的反追踪折返动作容易打草惊蛇。（真实界转化：两界直接通用；成为小队侦察与路线官的核心职业本能，大幅降低团灭率。）
+- id: SK-061
+  name: 盲手拆装与应急排障
+  diegetic_hint: 漆黑中全凭指腹触感盲拆卡壳部件，三秒排障复位
+  tier: R0
+  channel: 人本/环境拆解
+  price_hive_coin: 115
+  unlock_rule: Phase 1 公共训练馆与基础货架常驻
+  limitations: 仅限结构熟悉的制式常备件，遇陌生异星装置、改装非标件或精密符文晶格时盲拆极易直接拆毁甚至触发自毁。（真实界转化：真实界夜战与停电抢修的保命绝活，做到拆下零件顺手系线归位不丢一颗螺丝。）
+- id: SK-062
+  name: 结构薄弱点目视拆解
+  diegetic_hint: 扫一眼焊缝、铆钉与承重梁，瞬间标出最省力的破拆点
+  tier: R1
+  channel: 人本/环境拆解
+  price_hive_coin: 280
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 依赖常规建筑与工业工程经验，遇伪装加固钢板、暗埋高压线或非人类生态巢穴结构时极易判断失误反吃亏。（真实界转化：真实界破门突入、废墟搜救与设伏拆桥的高效工程眼光，大幅节省爆破与力量晶体消耗。）
+- id: SK-063
+  name: 散热与供能余量心算
+  diegetic_hint: 摸外壳余热并默算触发次数，心算双方装备的过热余量
+  tier: R2
+  channel: 人本/环境拆解
+  price_hive_coin: 580
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 依赖实测经验且存在±15%估算误差，遇敌方暗藏散热鳞片或改件电池时可能误判对方已经过热而贸然突脸。（真实界转化：真实界极高价值的“逆向工程战术眼”——既能防自己炸板，又能算准敌方主力板过热停机的 3 秒空窗反杀。）
+  rationale: ADR-002 下调至 580 币，与 SK-059、IT-061 共同构成上卷严丝合缝的消费曲线。
+- id: SK-064
+  name: 极限载具控滑与突围驾驶
+  diegetic_hint: 反打方向控住侧滑重心，在窄道与障碍间硬切突围线
+  tier: R1
+  channel: 人本/危机驾驶/攀爬
+  price_hive_coin: 280
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 强依赖车辆本身机械工况与轮胎抓地力，无法在彻底断轴或死胡同里违背物理定律强行漂移突围。（真实界转化：真实界护送任务与前哨荒野撤离的实用驾驶本领，剥离模拟路线引导线后仍能稳操重车。）
+- id: SK-065
+  name: 无保护建筑攀爬与借力翻越
+  diegetic_hint: 借窗沿雨管三点着力借势翻越，无绳快速登高脱身
+  tier: R1
+  channel: 人本/危机驾驶/攀爬
+  price_hive_coin: 290
+  unlock_rule: Phase 1 常规试炼货架刷新
+  limitations: 极度受限湿滑墙面、风化脆砖与个人负重上限；背负重装备或体能见底时强行攀爬坠落风险剧增。（真实界转化：真实界巷战抢占高点与绕开封锁线的核心机动能力，懂得先试握点牢度再移重心。）
+- id: SK-066
+  name: 极端环境行军与生存节律
+  diegetic_hint: 卡死呼吸与步频节律，在酷寒或高重环境下省力长途行军
+  tier: R2
+  channel: 人本/危机驾驶/攀爬
+  price_hive_coin: 860
+  unlock_rule: Phase 1 高评级刷新或 Phase 2 常规配额
+  limitations: 节律偏保守匀速，遭遇突发遭遇战需要瞬间百米冲刺时难以立刻切入无氧爆发态，且无法替代真实水粮补给。（真实界转化：真实界长线荒野出勤的团队底盘能力，确保六人小队在抵达目标点时仍保有充足战斗余量。）
