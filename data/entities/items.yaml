@@ -1,41 +1,1210 @@
-- id: IT-005
-  name: 荧光标记喷漆
-  diegetic_alias: 荧光喷漆
+# 模拟道具全量目录（IT-001 ~ IT-120；遵循 ADR-002 价带与 ADR-004 去编号化）
+- id: IT-001
+  name: 碳钢直刃战术刀
+  diegetic_alias: 战术直刀
   tier: R0
-  category: 耗材/定位
+  category: 冷兵器/通用
+  price_hive_coin: 25
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 440C/D2 钢制一体龙骨战术直刀（出勤清单配领，需保养磨耗入账）
+  summary: 切削、破绳、防身与撬开轻型缝隙，重心居中易上手 限制：无护手防滑易割掌；卷刃后破甲力骤降；贴身受长兵器克制
+- id: IT-002
+  name: 折叠多功能工兵钳
+  diegetic_alias: 折叠工兵钳
+  tier: R0
+  category: 工具/工程
+  price_hive_coin: 30
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 工业级不锈钢多功能组合钳（自重约 280g，计入背架负重）
+  summary: 集成剪线钳、平口/十字批头、锯齿刃与剥线槽，应急拆装排障 限制：承力有限，硬撬重锁易崩轴；展开操作需双手且耗时
+- id: IT-003
+  name: 伸缩合金甩棍
+  diegetic_alias: 伸缩甩棍
+  tier: R0
+  category: 冷兵器/力量
+  price_hive_coin: 30
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 4142 合金钢机械阻力伸缩警棍
+  summary: 折叠便携、一甩锁定，提供中近距钝击与格挡反击距离 限制：锁止机构沾泥沙易卡死；对重护具穿透不足；收回需硬面顿击
+- id: IT-004
+  name: 制式 9mm 半自动手枪
+  diegetic_alias: 制式手枪
+  tier: R0
+  category: 热兵器/通用
   price_hive_coin: 35
-  consumable: true
-  real_world_equivalent: "工业反光漆罐"
-  summary: "低照度环境下标记暗廊、管道与折返点。"
-
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 前哨配额制式半自动手枪＋计数实弹匣（清单外无补给）
+  summary: 15 发弹匣，50 米内稳定中近距直射火力与威慑 限制：弹药逐发计数消耗；枪声暴露位置；后坐与卡壳依赖实操排障
+- id: IT-005
+  name: 钢丝弹弓与钢珠包
+  diegetic_alias: 钢丝弹弓
+  tier: R0
+  category: 投射/潜行
+  price_hive_coin: 35
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 高弹扁皮筋战术弹弓与 8mm 轴承钢珠袋
+  summary: 无声中距抛射钢珠或小型诱饵物，用于击碎灯具、触发机关与骚扰 限制：杀伤力低，仅伤无护具要害；皮筋低温硬化衰减；蓄力占双手
 - id: IT-006
-  name: 战术烟雾罐
+  name: 常规烟雾罐
   diegetic_alias: 烟雾罐
   tier: R0
-  category: 耗材/掩护
+  category: 控场/战术耗材
   price_hive_coin: 45
   consumable: true
-  real_world_equivalent: "制式冷烟罐"
-  summary: "瞬时遮断视线与光学瞄准，陆沉首购用于反制《蜜城》邵开封管。"
-
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 工业级发烟罐（六氯乙烷/对苯二甲酸发烟剂）
+  summary: 拉环后 2 秒内释放浓密白烟遮断视线与光学瞄准约 40 秒；陆沉首购用于反制《蜜城》邵开封管。
+- id: IT-007
+  name: 凯夫拉软质防刺背心
+  diegetic_alias: 防刺背心
+  tier: R0
+  category: 护具/坚韧
+  price_hive_coin: 45
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: IIIA 级芳纶纤维软质防弹防刺内衬背心
+  summary: 覆盖躯干前后，有效抵御 R0 冷兵器劈刺与低速手枪弹 限制：不防穿甲步枪弹与重钝击震荡；透气差导致出汗脱水加快
+- id: IT-008
+  name: 复合护臂护胫套装
+  diegetic_alias: 护臂护胫
+  tier: R0
+  category: 护具/格斗
+  price_hive_coin: 45
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 碳纤增强聚碳酸酯战术护臂与护胫
+  summary: 保护前臂与小腿迎面骨，降低格挡钝击与翻越刮擦伤 限制：仅覆盖局部；关节处无防护；受高优先级重击直接碎裂
+- id: IT-009
+  name: 防飞溅战术护目镜
+  diegetic_alias: 防溅护目镜
+  tier: R0
+  category: 护具/侦察
+  price_hive_coin: 50
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: ANSI Z87.1 级防雾聚碳酸酯护目镜
+  summary: 防风沙、碎屑、化学飞溅与基础防眩光 限制：剧烈运动温差易起雾需停手擦拭；镜片划花影响夜间视距
+- id: IT-010
+  name: 防尘滤毒半面罩
+  diegetic_alias: 滤毒面罩
+  tier: R0
+  category: 护具/生存
+  price_hive_coin: 50
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 双滤盒硅胶工业防毒防尘半面罩与替换滤芯
+  summary: 过滤粉尘、浓烟与常规刺激性气体，保障低氧烟尘区呼吸 限制：呼吸阻力增大加快体力消耗；滤芯按工时饱和失效；无法隔绝缺氧环境
+- id: IT-011
+  name: 双档调焦战术手电
+  diegetic_alias: 战术手电
+  tier: R0
+  category: 照明/通用
+  price_hive_coin: 55
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 1200 流明航空铝可调焦 LED 战术手电（锂电池供电）
+  summary: 泛光搜寻与聚光远照双档切换，尾部瞬时点亮开关 限制：强光直接暴露己方坐标；电池续航有限；聚光档发热量高
+- id: IT-012
+  name: 化学冷光棒组
+  diegetic_alias: 冷光棒
+  tier: R0
+  category: 照明/标记耗材
+  price_hive_coin: 50
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 草酸酯过氧化氢一次性化学荧光棒（10 支装）
+  summary: 弯折即亮，防水无热源，用于暗区通道标记与近距阅读地图 限制：一次性不可关闭，光衰约 6 小时；暗处数米可见易被尾随者利用
+- id: IT-013
+  name: 6 倍袖珍单筒望远镜
+  diegetic_alias: 单筒望远镜
+  tier: R0
+  category: 侦察/通用
+  price_hive_coin: 60
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 6×24 镀膜屋脊棱镜光学单筒望远镜
+  summary: 纯光学远距观察与粗略密位测距，零耗电、抗电磁干扰 限制：夜间无光环境失效；镜片反光易暴露观察位；视野狭窄
+- id: IT-014
+  name: 短距加密骨传导耳麦
+  diegetic_alias: 骨传导耳麦
+  tier: R0
+  category: 通讯/协同
+  price_hive_coin: 65
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: UHF 短距跳频战术骨传导无线电台
+  summary: 500 米内小队低噪语音联络，不堵塞耳道保留环境听觉 限制：地下混凝土多层严重衰减；易受电子压制；离线规则场强制禁用
+- id: IT-015
+  name: 荧光标记喷漆与反光贴
+  diegetic_alias: 荧光喷漆
+  tier: R0
+  category: 标记/探索
+  price_hive_coin: 60
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 工业速干荧光标记喷漆与微棱镜反光胶带
+  summary: 迷宫/建筑群快速留痕、标注安全门与陷阱方位 限制：标记对敌方同样可见，可被恶意擦改误导；喷罐容量有限
+- id: IT-016
+  name: 机械指南针与机械秒表
+  diegetic_alias: 指南针秒表
+  tier: R0
+  category: 导航/计时
+  price_hive_coin: 70
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 充液式军用指北针与机械上链计时秒表
+  summary: 纯机械定向与精确读秒，彻底免疫电磁脉冲与算力干扰 限制：强磁矿/铁构附近指针偏转；无地图功能，依赖使用者推算
+- id: IT-017
+  name: 25 米静力登山绳与 8 字环
+  diegetic_alias: 静力登山绳
+  tier: R0
+  category: 机动/绳索
+  price_hive_coin: 75
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 10.5mm 尼龙静力攀登绳＋锻造铝合金 8 字下降器与主锁
+  summary: 建筑垂降、跨障渡线、捆扎物资与伤员拖曳 限制：额定载荷有限；湿滑绳结难解；架设与回收耗时且易留痕迹
+- id: IT-018
+  name: 模块化外勤背架与水袋
+  diegetic_alias: 外勤背架
+  tier: R0
+  category: 携行/生存
+  price_hive_coin: 75
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 碳纤骨架 MOLLE 战术背架＋TPU 防漏军规水袋
+  summary: 分散 20kg 级负重压力，内置 3L 吸管水袋随时补水 限制：空架自重 2.2kg；满载显著拖慢敏捷度；水袋被刺破即断水
+- id: IT-019
+  name: 止血带与壳聚糖止血粉
+  diegetic_alias: 止血带粉包
+  tier: R0
+  category: 急救/躯体耗材
+  price_hive_coin: 70
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: CAT 旋压式止血带＋壳聚糖急救止血粉包（医疗配额）
+  summary: 快速压迫四肢动脉大出血并促进创面凝血，争取后送时间 限制：一次性计数；止血带捆扎超 2 小时致肢体坏死；不恢复失血量
+- id: IT-020
+  name: 躯体能量胶组
+  diegetic_alias: 能量胶
+  tier: R0
+  category: 恢复/躯体耗材
+  price_hive_coin: 75
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 高渗麦芽糊精电解质压缩能量胶（6 支装）
+  summary: 快速补充糖原与电解质，缓解剧烈奔袭后的躯体脱力与抽筋 限制：仅作用于躯体，零精神疲惫恢复；单次过量引起肠胃反胃
+- id: IT-021
+  name: 外伤清创喷雾与弹力绷带
+  diegetic_alias: 清创喷雾
+  tier: R0
+  category: 急救/躯体耗材
+  price_hive_coin: 75
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 碘伏/氯己定便携喷雾＋自粘弹力加压绷带
+  summary: 清洗浅表创口防感染、加压包扎固定扭伤关节 限制：仅处理轻中度外伤，无法缝合深创或修复骨折；耗材用尽即无
+- id: IT-022
+  name: 迷你液压断线钳
+  diegetic_alias: 液压断线钳
+  tier: R0
+  category: 破拆/工程
+  price_hive_coin: 90
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 手动微型液压钢筋剪（4 吨级剪切力）
+  summary: 静音剪断铁丝网、常规挂锁与 12mm 以下钢筋 限制：自重 1.8kg 占负重；剪切硬化合金锁芯易崩刃；需双手近身作业
+- id: IT-023
+  name: 速干密封胶与强力修补带
+  diegetic_alias: 密封修补带
+  tier: R0
+  category: 维修/工程耗材
+  price_hive_coin: 85
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 双组分环氧速干胶＋纤维增强工业大力胶带
+  summary: 临时封堵水管/风道漏洞、加固裂损护具或静音封门缝 限制：固化需 30–60 秒；承压有限；高温或油污表面黏附失效
+- id: IT-024
+  name: 一次性散热贴与便携电池组
+  diegetic_alias: 散热贴电组
+  tier: R0
+  category: 供能/散热耗材
+  price_hive_coin: 85
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 相变吸热贴片包＋三防 20000mAh 磷酸铁锂移动电源
+  summary: 给过热装备紧急贴片降温，并为常规电子件提供备用直流电 限制：贴片吸热饱和即失效不可复用；电池低温掉电快，遭穿刺起火
+- id: IT-025
+  name: 气动抓钩发射器
+  diegetic_alias: 气动抓钩枪
+  tier: R1
+  category: 机动/通用
+  price_hive_coin: 160
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: CO2 高压气动战术抛绳枪＋钛合金折叠锚钩
+  summary: 高压气瓶发射三爪钢钩（射程 25 米），实现快速登高或跨沟渡线 限制：发射气爆声响大；锚点选错直接脱钩坠落；每发需换气瓶且收绳费时
+- id: IT-026
+  name: 绊线声光告警雷
+  diegetic_alias: 绊线告警雷
+  tier: R1
+  category: 警戒/通用
+  price_hive_coin: 160
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 机械撞针式周界绊线声光警报器
+  summary: 布设 10 米细丝绊线，触发时爆出 120 分贝尖啸与频闪红光封锁退路 限制：敌我同触；易被老手用细杆挑线探出或反向移位设伏
+- id: IT-027
+  name: 定向破窗与破锁撞锥
+  diegetic_alias: 破锁撞锥
+  tier: R1
+  category: 破拆/通用
+  price_hive_coin: 170
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 弹簧蓄能特种破窗破门撞击器
+  summary: 弹簧蓄能单点高冲击，一击粉碎钢化玻璃或常规门锁芯 限制：必须紧贴目标面触发；金属撞击声穿透整层楼；对重型防盗插销无效
+- id: IT-028
+  name: 声波诱饵弹
+  diegetic_alias: 声波诱饵弹
+  tier: R1
+  category: 干扰/信息战
+  price_hive_coin: 160
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 定时微扬声器战术声学诱饵弹
+  summary: 投出后延迟 3 秒循环播放拟真脚步声、拉栓声或呼救声，调虎离山 限制：音源单一且无热源特征，易被热成像或双耳定向识破；一次性消耗
+- id: IT-029
+  name: 强光震撼闪光弹
+  diegetic_alias: 震撼闪光弹
+  tier: R1
+  category: 控场/突入
+  price_hive_coin: 160
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 镁粉/高氯酸钾制式九响战术震撼弹
+  summary: 爆出百万坎德拉强光与 160 分贝爆音，令室内无防护者短暂致盲失衡 限制：狭小空间易反伤投掷者；戴防眩目镜＋降噪耳塞可大幅减效；一次性
+- id: IT-030
+  name: 便携微光夜视单目镜
+  diegetic_alias: 微光夜视镜
+  tier: R1
+  category: 侦察/视觉
+  price_hive_coin: 190
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 二代+图像增强管单目微光夜视仪
+  summary: 放大星光与微弱环境光，在暗区清晰识别地形与伏兵 限制：强光手电或闪光弹直射即过曝致盲；单目缺乏景深感；续航 4 小时
+- id: IT-031
+  name: 蛇形光纤窥镜
+  diegetic_alias: 蛇形窥镜
+  tier: R1
+  category: 侦察/穿障
+  price_hive_coin: 200
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 工业便携式高清蛇形内窥镜（带微型 LCD 屏）
+  summary: 1.5 米可弯曲细探头从门缝、通风口伸入观察死角，带微弱补光 限制：探头伸出易被门内守卫发现直接剪断或抓扯；视野窄易漏侧面
+- id: IT-032
+  name: 磁吸攀爬垫组
+  diegetic_alias: 磁吸攀爬垫
+  tier: R1
+  category: 机动/垂直
+  price_hive_coin: 200
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 永磁切换式工业高空攀爬磁吸手脚垫
+  summary: 四件套手脚电磁/永磁切换吸盘，可在垂直钢构与船体外壳攀行 限制：仅对铁磁性表面有效；厚漆层/锈蚀面吸力骤降；断电即失磁坠落
+- id: IT-033
+  name: 折叠防弹盾牌
+  diegetic_alias: 折叠防弹盾
+  tier: R1
+  category: 防护/掩体
+  price_hive_coin: 210
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 超高分子量聚乙烯（UHMWPE）折叠战术防弹盾
+  summary: 公文包形态 2 秒展开为半身硬质护盾，抵挡正面步枪弹与破片 限制：展开后重 6.5kg 严重拖慢移动；侧面与下肢暴露；抗不住重穿甲弹
+- id: IT-034
+  name: 战术射网枪
+  diegetic_alias: 战术射网枪
+  tier: R1
+  category: 控场/拘束
+  price_hive_coin: 220
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 压缩气体发射式芳纶纤维战术抓捕网枪
+  summary: 12 米内射出带配重铅坠的高强纤维捕网，瞬间缠缚目标四肢 限制：单发装填耗时 30 秒；贴身利刃可快速割网脱困；窄道展开不全
+- id: IT-035
+  name: 温差发电与快充匣
+  diegetic_alias: 温差快充匣
+  tier: R1
+  category: 供能/续航
+  price_hive_coin: 220
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 塞贝克效应热电偶便携户外发电充电炉
+  summary: 利用明火、沸水或热源温差给随身电子件与小型晶芯补电 限制：转换功率低需持续供热 20 分钟以上；明火热源极易暴露营地
+- id: IT-036
+  name: 便携脉冲焊枪与切割头
+  diegetic_alias: 脉冲焊枪
+  tier: R1
+  category: 工程/改装
+  price_hive_coin: 230
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携式锂电逆变脉冲点焊/等离子微切割机
+  summary: 焊接封死铁门铰链或熔切薄钢板，兼作现场修补装备工具 限制：强弧光与高温极易暴露位置；耗电/耗气极快；裸眼直视致电光性眼炎
+- id: IT-037
+  name: 声学定向降噪滤镜
+  diegetic_alias: 降噪滤镜
+  tier: R1
+  category: 精神/感知
+  price_hive_coin: 240
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 阵列麦克风自适应波束成形战术听音耳机
+  summary: 过滤环境白噪并定向放大指定扇区内的脚步、呼吸与机械摩擦声 限制：仅处理已进入麦克风的声波，绝不能隔空读心；强爆音触发保护性静音
 - id: IT-038
   name: 视觉余像定标片
   diegetic_alias: 定标镜片
   tier: R1
-  category: 感知/精测
+  category: 精神/校准
   price_hive_coin: 260
   consumable: false
-  real_world_equivalent: "AR 边缘帧缓存比对镜片"
-  summary: "短时叠加前一帧残像，用于抓出折射偏移、伪装位移与声画延迟。"
-
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: AR 边缘帧缓存比对镜片（本地单帧锁定）
+  summary: 锁定单帧静态画面基准并在视野边缘叠影比对，用于抓出折射偏移、伪装位移与声画延迟。
+- id: IT-039
+  name: 弹道微震预判护腕
+  diegetic_alias: 预判护腕
+  tier: R1
+  category: 精神/轨迹
+  price_hive_coin: 250
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 微型声学枪声定位传感器腕表
+  summary: 捕捉空气冲击波与枪口声差，0.1 秒内在视界标出敌方狙击来袭方位 限制：仅在第一发开火后反推方位，无法预知未射子弹；封闭室内回声干扰大
+- id: IT-040
+  name: 惯性航迹回溯器
+  diegetic_alias: 航迹回溯器
+  tier: R1
+  category: 精神/导航
+  price_hive_coin: 250
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: MEMS 九轴惯性导航（INS）个人航迹记录仪
+  summary: 不依赖外部信号，通过陀螺仪与步频记录走过的三维路线供原路撤离 限制：长时间行走存在累积漂移，每 30 分钟需机械校零；不探测未知路径
+- id: IT-041
+  name: 速凝生物粘合泡沫枪
+  diegetic_alias: 速凝泡沫枪
+  tier: R1
+  category: 繁育/封堵
+  price_hive_coin: 260
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 医用/工程双效聚氨酯速凝发泡喷射罐
+  summary: 喷出遇空气 3 秒膨胀硬化的高强有机泡沫，封堵门缝、粘滞地面或应急止血 限制：不可逆粘连，沾到己方关节与武器同样锁死；遇高温明火熔解发毒烟
+- id: IT-042
+  name: 生物活性微电极探针
+  diegetic_alias: 活性探针
+  tier: R1
+  category: 繁育/侦察
+  price_hive_coin: 270
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携式微弱生物电/阻抗传感探测针
+  summary: 插入土壤、木墙或尸体检测微弱生物电与代谢活性，识别装死与潜伏兽 限制：必须物理接触介质，探测半径仅 3 米；强电流干扰下读数归零
+- id: IT-043
+  name: 诱兽信息素雾化罐
+  diegetic_alias: 诱兽雾化罐
+  tier: R1
+  category: 繁育/生态
+  price_hive_coin: 250
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 合成生物信息素气溶胶定向喷雾罐
+  summary: 释放特定频谱的合成信息素，驱离常见本土掠食兽或将其引向敌方阵地 限制：受风向强烈支配，逆风喷射反招兽群；对机械体与高智目标无效
+- id: IT-044
+  name: 低温保活采样封装筒
+  diegetic_alias: 保活采样筒
+  tier: R1
+  category: 繁育/携行
+  price_hive_coin: 280
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 帕尔贴半导体制冷便携生物样本转运筒
+  summary: 维持内部恒温微压环境，防止采集的生物组织、菌株或活性晶核失活 限制：自重 1.6kg 且容积仅 0.5L；供电中断 2 小时内样本失活贬值
+- id: IT-045
+  name: 液压助推外骨骼护肘
+  diegetic_alias: 液压护肘
+  tier: R1
+  category: 力量/近战
+  price_hive_coin: 290
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携液压阻尼辅助上肢外骨骼护臂
+  summary: 在挥击、撬门或举重瞬间提供约 25% 额外爆发力矩，突破常态腕力瓶颈 限制：必须有稳固脚下支撑点，悬空挥击反作用力扭伤肩关节；连续触发过热自锁
+- id: IT-046
+  name: 电磁缓冲减震靴垫
+  diegetic_alias: 减震靴垫
+  tier: R1
+  category: 力量/机动
+  price_hive_coin: 290
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 磁流变液自适应缓冲战术靴垫
+  summary: 吸收 6 米以内高处坠落冲击力，并降低疾跑脚步声响 限制：超出额定高度直接击穿缓震伤膝；涉深水短路后变为死重硬底
+- id: IT-047
+  name: 后坐力矢量泄压枪托
+  diegetic_alias: 泄压枪托
+  tier: R1
+  category: 力量/射击
+  price_hive_coin: 300
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 液压缓冲矢量减震模块化战术枪托
+  summary: 将连发射击的纵向后坐分散至肩背支架，大幅收紧点射散布 限制：仅适配标准导轨长枪；连续速射超 60 发液压缸升温锁死
+- id: IT-048
+  name: 棘轮倍力绞盘拉索
+  diegetic_alias: 倍力绞盘
+  tier: R1
+  category: 力量/工程
+  price_hive_coin: 300
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携式手摇棘轮滑轮组倍力牵引器
+  summary: 依靠 1:4 滑轮与单向棘轮，单人即可拽开卡死铁门或拉起坠坑队友 限制：必须找到承重锚点；拉拽速度慢；超载时钢丝崩断抽伤操作者
+- id: IT-049
+  name: 反应式吸能护胸板
+  diegetic_alias: 吸能护胸板
+  tier: R1
+  category: 坚韧/承伤
+  price_hive_coin: 280
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 碳化硼陶瓷＋铝蜂窝压溃吸能防弹插板
+  summary: 内置蜂窝压溃芯材，受高能重击时通过结构形变吞掉 60% 钝击动能 限制：一次性结构压溃，挨过一记重击即失去缓冲力需换芯；自重 3.2kg
+- id: IT-050
+  name: 局域神经阻滞镇痛贴
+  diegetic_alias: 阻滞镇痛贴
+  tier: R1
+  category: 坚韧/维持
+  price_hive_coin: 290
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 利多卡因透皮控释微针镇痛贴片（医疗配额）
+  summary: 贴敷创口周边 15 秒起效，屏蔽剧痛维持 40 分钟战斗动作不走形 限制：绝不治疗伤势；无痛导致极易二次撕裂出血；药效过后痛觉加倍反扑
+- id: IT-051
+  name: 相变恒温内衬背心
+  diegetic_alias: 恒温内衬
+  tier: R1
+  category: 坚韧/耐受
+  price_hive_coin: 320
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 石蜡基相变微胶囊（PCM）控温内衬背心
+  summary: 在 -20°C 至 55°C 极端环境中维持核心体温稳定约 3 小时，减少失温与中暑 限制：蓄热/蓄冷饱和后变为闷热累赘；无法抵挡明火直烧与液氮直喷
+- id: IT-052
+  name: 骨骼外固定气囊夹板
+  diegetic_alias: 气囊夹板
+  tier: R1
+  category: 坚韧/急救
+  price_hive_coin: 330
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 真空负压颗粒定型急救骨折固定夹板
+  summary: 套住骨折肢体一键充气硬化，允许伤员咬牙完成短距撤离或单手操作 限制：充气过压阻断末梢血流；被利刃划破瞬间泄气失效；仍需正规医疗复位
+- id: IT-053
+  name: 次声波微扰发生器
+  diegetic_alias: 次声微扰器
+  tier: R1
+  category: 心灵/干扰
+  price_hive_coin: 340
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携定向低频压电次声波驱离器
+  summary: 向 10 米扇区发射 18Hz 低频声波，引发目标轻微恶心、焦躁与瞄准抖动 限制：需持续通电 10 秒以上才起效；隔实心墙衰减极快；戴防振耳罩可削弱
+- id: IT-054
+  name: 心率微表情光学监测镜
+  diegetic_alias: 心率监测镜
+  tier: R1
+  category: 心灵/辨伪
+  price_hive_coin: 340
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 远程光电容积脉搏波（rPPG）光学分析目镜
+  summary: 通过皮肤微色变读取对方心率与呼吸骤变，辅助判断紧张、犹疑与埋伏意向 限制：仅提供概率信号，绝不读心；遇训练有素者、药物或戴面罩即失效
+- id: IT-055
+  name: 白噪声专注隔离耳塞
+  diegetic_alias: 专注耳塞
+  tier: R1
+  category: 心灵/防护
+  price_hive_coin: 350
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 主动降噪＋定制掩蔽声谱战术耳塞
+  summary: 发射定制粉红噪声覆盖外部洗脑低语、恐吓声波与情绪诱导广播 限制：同时隔绝大部分环境脚步声与队友口头提醒，易遭视觉死角偷袭
+- id: IT-056
+  name: 频闪致眩信号灯
+  diegetic_alias: 致眩频闪灯
+  tier: R1
+  category: 心灵/偏置
+  price_hive_coin: 350
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 战术变频致眩高流明 LED 频闪器
+  summary: 14Hz 无规律高对比度频闪打乱敌方视觉焦点与空间距离感 限制：强日光室外效果大减；自身同样暴露为醒目靶标；极耗电池
+- id: IT-057
+  name: 铝热剂定点熔穿棒
+  diegetic_alias: 铝热熔穿棒
+  tier: R1
+  category: 元素/热能
+  price_hive_coin: 330
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 军用级铝热剂（氧化铁＋铝粉）破障熔穿棒
+  summary: 点燃后达 2200°C 高温，15 秒熔穿 15mm 钢板、重型门栓或销毁设备 限制：强光与灼热烟柱全场可见；点燃后不可熄灭，水浇反致蒸汽爆炸
+- id: IT-058
+  name: 液氮速冻喷雾罐
+  diegetic_alias: 液氮喷雾罐
+  tier: R1
+  category: 元素/低温
+  price_hive_coin: 340
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携高压液态氮/超低温冷媒定向喷射罐
+  summary: 瞬间将金属锁芯、机械关节或地面水渍冻至脆化，配合敲击一击碎裂 限制：喷射距离仅 1.5 米；密闭空间大量喷射导致窒息；罐体受击易爆裂
+- id: IT-059
+  name: 高压电击拦截网弹
+  diegetic_alias: 电击拦截网
+  tier: R1
+  category: 元素/电击
+  price_hive_coin: 350
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 泰瑟原理脉冲电击飞镖发射器
+  summary: 发射带导线双飞镖或导电小网，释放脉冲高压令目标肌肉强直 5 秒 限制：穿厚绝缘雨衣或陶瓷护甲即失效；导线易被遮挡物挂断；单次发射
+- id: IT-060
+  name: 涡流定向排烟鼓风机
+  diegetic_alias: 排烟鼓风机
+  tier: R1
+  category: 元素/气流
+  price_hive_coin: 380
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 无刷涵道高速涡轮便携排烟风机
+  summary: 瞬间吹散半径 12 米烟雾、毒雾与悬浮孢子，或反推轻质投掷物偏轨 限制：电机轰鸣暴露方位；封闭死角形成回流反而卷起粉尘；续航仅 8 分钟
 - id: IT-061
-  name: 短时局域凝滞箍
+  name: 凝滞箍
   diegetic_alias: 凝滞箍
   tier: R2
-  category: 引擎/破局底牌
+  category: 精神/限域引擎
   price_hive_coin: 1200
   consumable: true
-  unlock_rule: "Phase 1 A/S 级定向刷新或 Phase 2 常规配额"
-  real_world_equivalent: "单次高能局部阻尼约束环（真实界无完全平替）"
-  summary: "上卷《三号场》核心一次性底牌，陆沉掏空家底购入，迫使放弃情报卡裸装入场。"
-  rationale: "ADR-002 重构至 1,200 币，既保留掏空家底的赌桌张力，又不致上卷账本崩溃。"
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 瞬态高能电磁涡流制动环（单次电容烧毁型）
+  summary: 上卷《三号场》核心一次性底牌：预置触发后在 0.8 米窄域内强行锁死目标局部关节与高速动作约 1.5 秒；单次触发即永久耗尽。
+  rationale: ADR-002 重构至 1,200 币，既保留掏空家底的赌桌张力，又不致上卷账本崩溃。
+- id: IT-062
+  name: 穿墙微振激光雷达
+  diegetic_alias: 穿墙微振仪
+  tier: R2
+  category: 精神/侦察引擎
+  price_hive_coin: 680
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 激光多普勒测振仪（LDV）远程声学监听装置
+  summary: 向门窗玻璃或薄隔板射出不可见激光，通过纳米级声振反射还原室内交谈与脚步 限制：遇厚混凝土/双层真空隔音玻璃失效；红外观测镜可发现其光束反向定位操作者
+- id: IT-063
+  name: 延迟视觉同步镜
+  diegetic_alias: 延迟同步镜
+  tier: R2
+  category: 精神/反幻引擎
+  price_hive_coin: 680
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 双目独立帧缓冲 AR 延迟比对护目镜
+  summary: 左眼实时、右眼叠加 0.8 秒前画面残影，瞬间识破光学幻象、视觉盲点与高速替身位移 限制：双眼时差超过 20 秒引发剧烈晕眩呕吐；反利用：遭遇闪光弹前闭左眼可靠右眼延迟帧盲打反击
+- id: IT-064
+  name: 空间坐标回弹锚
+  diegetic_alias: 回弹坐标锚
+  tier: R2
+  category: 精神/力量/位移引擎
+  price_hive_coin: 720
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 超高速高强聚乙烯丝绳弹射回拉卷扬器
+  summary: 钉入地面锚点并牵出微米高强丝，3 秒内一键超频卷扬沿原直线暴力抽回锚点，实现极限探头骗招 限制：抽回路径必须无障碍，撞墙即重伤；反利用：故意将锚钩挂在敌方掩体上借力把自己拉过去突袭
+- id: IT-065
+  name: 短波截听与延迟伪造盒
+  diegetic_alias: 短波伪造盒
+  tier: R2
+  category: 精神/心灵/信息引擎
+  price_hive_coin: 720
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 软件定义无线电（SDR）中继重放干扰盒
+  summary: 截取半径 80 米内加密短波语音或指令包，延迟 5–30 秒原频重放制造指挥混乱 限制：发射瞬间暴露本机强电磁特征；老手通过约定时间戳或暗号即可反设假情报诱饵
+- id: IT-066
+  name: 神经反射超频颈环
+  diegetic_alias: 超频颈环
+  tier: R2
+  category: 精神/超频引擎
+  price_hive_coin: 760
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 经皮高频神经电刺激（tES）短时超频项圈
+  summary: 刺激迷走与颈动脉神经丛，5 秒内压榨主观信息处理加速（类子弹时间观察），身速与子弹不变 限制：结束后伴随 30 秒失温感、视觉残留与注意崩落；严禁连续开启否则脑血管损伤
+- id: IT-067
+  name: 噬能菌丝封堵弹
+  diegetic_alias: 菌丝封堵弹
+  tier: R2
+  category: 繁育/元素/控场引擎
+  price_hive_coin: 760
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 热敏触发快速膨胀阻燃生物复合凝胶弹
+  summary: 破壳后遇热源或电能 4 秒内疯长硬化为耐冲多孔菌墙，封死走廊或吞噬火焰通道 限制：菌丝盲目吞噬一切暴露能源，连己方电池与发热武器一并缠死；液氮速冻可瞬间脆化敲碎
+- id: IT-068
+  name: 仿生微蜂侦察群匣
+  diegetic_alias: 微蜂侦察匣
+  tier: R2
+  category: 繁育/精神/侦察引擎
+  price_hive_coin: 800
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 群体协同微型扑翼仿生无人机收纳匣
+  summary: 释放 6 只巴掌大扑翼微蜂组建低噪中继网，绕过转角回传画面与热源分布 限制：强风或涡流风机瞬间吹翻；续航仅 6 分钟；反利用：过载电池令微蜂撞脸自爆充当微型热诱饵
+- id: IT-069
+  name: 创面加速桥接凝胶泵
+  diegetic_alias: 桥接凝胶泵
+  tier: R2
+  category: 繁育/坚韧/急救引擎
+  price_hive_coin: 800
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 便携光固化生物蛋白创面快速缝合泵
+  summary: 30 秒内用活性蛋白纤维强行拉合撕裂深创止血，保住战地行动能力 限制：剧烈抽干伤者体液与体温引发寒战，须立刻补液保温；高感染风险，战后必须拆开清创
+- id: IT-070
+  name: 寄生信号孢子枪
+  diegetic_alias: 孢子标记枪
+  tier: R2
+  category: 繁育/追踪引擎
+  price_hive_coin: 840
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 微胶囊无源 RFID 与紫外荧光隐蔽喷射标记器
+  summary: 无声喷出肉眼难辨的微米级荧光/射频标记菌斑附着目标衣物，持续 2 小时可隔墙弱追踪 限制：遇大雨、强碱或高温焚烧脱落；反利用：故意沾染在弃置装备上甩给追兵制造假踪迹
+- id: IT-071
+  name: 脉冲催生荆棘线缆
+  diegetic_alias: 荆棘线缆
+  tier: R2
+  category: 繁育/力量/陷阱引擎
+  price_hive_coin: 840
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 镍钛形状记忆合金倒刺绊网＋高黏生物胶带
+  summary: 掷出后沿地面铺开记忆合金倒刺丝并覆以速凝粘胶，越挣扎越收紧 限制：布置需 3 秒展开窗口；联动：通电或遇火后记忆合金剧烈收缩，将封锁网变为绞杀陷阱
+- id: IT-072
+  name: 集群共振信标
+  diegetic_alias: 集群信标
+  tier: R2
+  category: 繁育/心灵/生态引擎
+  price_hive_coin: 880
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 宽频生物声学与低频震动复合诱集信标
+  summary: 发出模拟弱小猎物或领地入侵的复合振频，吸引半径 200 米内小型兽群或巡逻单元向信标狂奔 限制：投掷者若不及时撤离一样被兽群淹没；高智商目标会顺着信标反推埋伏方位
+- id: IT-073
+  name: 动量蓄能打桩拳套
+  diegetic_alias: 打桩拳套
+  tier: R2
+  category: 力量/近战引擎
+  price_hive_coin: 880
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 惯性飞轮机械蓄能液压冲击臂铠
+  summary: 内置高速飞轮吸收格挡与冲刺动能，满能后单拳释放双倍冲击破盾破墙 限制：蓄满 10 秒不释放将过热灼伤手背；反利用：故意硬接敌方轻击快速攒能再反手砸地掀翻掩体
+- id: IT-074
+  name: 电磁轨道铆钉枪
+  diegetic_alias: 电磁铆钉枪
+  tier: R2
+  category: 力量/元素/直射引擎
+  price_hive_coin: 920
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 便携二级线圈电磁加速工业铆钉发射器
+  summary: 超级电容瞬时放电将 10cm 钢铆钉加速至亚音速，可钉穿掩体或把敌方衣摆死死钉在墙上 限制：每发需充电散热 4 秒且枪管在热成像中极亮；联动：钉入墙体可瞬间搭出攀爬踏脚点
+- id: IT-075
+  name: 矢量反冲喷气背包
+  diegetic_alias: 反冲喷射包
+  tier: R2
+  category: 力量/元素/机动引擎
+  price_hive_coin: 920
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 便携过氧化氢催化分解短脉冲姿态推进器
+  summary: 提供 3 次 0.6 秒高压冷气/燃剂短脉冲，实现空中折向、凌空跃窗或暴力破门冲撞 限制：尾焰温度极高会引燃身后可燃物并烧伤队友；反利用：贴身背对追兵开机，拿尾焰当近战喷火器
+- id: IT-076
+  name: 剪切增稠液态护甲包
+  diegetic_alias: 液态护甲包
+  tier: R2
+  category: 力量/坚韧/防护引擎
+  price_hive_coin: 960
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 非牛顿剪切增稠液（STF）浸渍凯夫拉战术护甲
+  summary: 常态如紧身衣般柔软无声，遭遇子弹或重锤高速冲击瞬间硬化如陶瓷板 限制：致命罩门：慢速匕首捅刺、绞杀或低温冻结下几乎无防护；重击后需 1 秒复位软化
+- id: IT-077
+  name: 重心偏移磁力配重块
+  diegetic_alias: 磁力配重块
+  tier: R2
+  category: 力量/反制引擎
+  price_hive_coin: 960
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 强钕磁吸＋双轴偏心陀螺扰动干扰块
+  summary: 投掷吸附在敌方铁质兵器、护盾或外骨骼上，内置偏心电机随机高频甩动彻底毁掉对方准星与挥砍节奏 限制：仅吸附铁磁体，对陶瓷/复合材料无效；电池仅够高频震动 25 秒
+- id: IT-078
+  name: 链式动能抓索
+  diegetic_alias: 链式抓索
+  tier: R2
+  category: 力量/控场引擎
+  price_hive_coin: 1000
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 双向弹簧驱动高强钢缆棘轮收缩捕锁器
+  summary: 双头发射锚钩，中间棘轮瞬间收紧，把两个移动目标或掩体强行拉撞在一起 限制：需同时命中两个有效受力点；若对方体重远超己方，反拉会把使用者拖离掩体
+- id: IT-079
+  name: 牺牲式热沉装甲片
+  diegetic_alias: 热沉装甲片
+  tier: R2
+  category: 坚韧/元素/转化引擎
+  price_hive_coin: 1000
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 碳化硅外层＋高焓熔盐相变快拆蓄热护板
+  summary: 挂于左臂或胸前，吸收火焰、激光或电击转化为内部相变核心高温蓄能 限制：蓄满 8 秒内不脱离即反向熔穿内衬烫伤主人；反利用：吸满敌方火攻后一键弹射甩回敌阵当高温燃烧弹
+- id: IT-080
+  name: 局部涡流减速力场带
+  diegetic_alias: 涡流减速带
+  tier: R2
+  category: 坚韧/元素/防弹引擎
+  price_hive_coin: 1040
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 便携高脉冲电磁涡流金属减速腰带
+  summary: 沿躯干 30cm 形成高频交变磁场，通过洛伦兹涡流显著减速铜铅弹丸与铁刃 限制：对陶瓷刃、塑料弹与钝击完全无效；开机瞬间把地面铁钉碎屑全吸到自己身上暴露身形且极速发热
+- id: IT-081
+  name: 阈值锁定肾上腺素泵
+  diegetic_alias: 肾上腺素泵
+  tier: R2
+  category: 坚韧/绝境引擎
+  price_hive_coin: 1040
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 闭环体征监测自动微量肾上腺素/去甲肾上腺素注射泵
+  summary: 监测到失血休克或心率骤降时自动推注血管收缩剂与强心剂，强行续住 180 秒清醒行动力 限制：药效结束立刻陷入深度休克，无急救即死；反利用：主动手触发抢出最后三分钟拼命窗口
+- id: IT-082
+  name: 六边形展开式防爆伞
+  diegetic_alias: 六角防爆伞
+  tier: R2
+  category: 坚韧/阵地引擎
+  price_hive_coin: 1080
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 六棱碳化硼折叠快开单兵防爆冲击伞
+  summary: 单手 0.4 秒弹开六棱陶瓷复合重盾，正面硬吃破片雷、霰弹与强冲击波 限制：展开瞬间遮死己方视线，且受侧面强风/气流易掀翻；收拢耗时 5 秒
+- id: IT-083
+  name: 毒雾催化循环呼吸器
+  diegetic_alias: 催化呼吸器
+  tier: R2
+  category: 坚韧/元素/环境引擎
+  price_hive_coin: 1080
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 贵金属催化氧化闭路式特种防化呼吸器
+  summary: 将吸入的酸雾、氯气与一氧化碳催化氧化为微温空气与水汽，允许在毒区长时间作战 限制：催化过程滤罐剧烈升温，在热成像里像一颗发光的灯泡；饱和后立刻失效
+- id: IT-084
+  name: 痛觉转导警示环
+  diegetic_alias: 痛觉警示环
+  tier: R2
+  category: 坚韧/心灵/控伤引擎
+  price_hive_coin: 1120
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 经皮神经电信号调制＋触觉反馈伤情转译环
+  summary: 拦截肢体剧痛休克信号，转译为肩部 1–5 级有节奏震动刻度，既不致昏厥又不失伤情判断 限制：无法阻止真实失血；强电磁干扰下震动乱码易导致误判致命伤
+- id: IT-085
+  name: 光学折射微棱镜斗篷
+  diegetic_alias: 折射斗篷
+  tier: R2
+  category: 心灵/精神/潜行引擎
+  price_hive_coin: 1120
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 柱面微棱镜阵列光学隐身披风
+  summary: 静止或慢速移动时折射背景光线实现近乎隐身，极适合伏击与绕后 限制：奔跑时背景扭曲波纹立现；罩门：不隔绝体温与脚步声，热成像与粉尘一眼破功
+- id: IT-086
+  name: 声纹实时拟态喉麦
+  diegetic_alias: 拟态喉麦
+  tier: R2
+  category: 心灵/欺诈引擎
+  price_hive_coin: 1160
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 本地端侧低延迟神经声码器喉振变声麦
+  summary: 录下目标 10 秒清晰语音后，0.2 秒延迟将己方发言转为对方声线，配合无线电下假命令 限制：无法模仿对方的口癖、暗号与呼吸习惯；现场面对面交谈因口型与回声穿帮
+- id: IT-087
+  name: 节律诱导次声鼓
+  diegetic_alias: 次声节律鼓
+  tier: R2
+  category: 心灵/控场引擎
+  price_hive_coin: 1160
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 贴壁式高功率电磁驱动次声驻波发生器
+  summary: 贴墙放置发射 7Hz 驻波，30 秒内令封闭房间内所有人心悸、恐惧、方向感崩塌 限制：敌我不分，己方也须戴强隔振耳塞；玻璃与松动结构同步共振碎裂暴露位置
+- id: IT-088
+  name: 伪装体征调控贴片
+  diegetic_alias: 体征伪装贴
+  tier: R2
+  category: 心灵/坚韧/反侦引擎
+  price_hive_coin: 1200
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 局部帕尔贴控温＋微电流窦房结节律缓冲贴
+  summary: 通过局部微电流与冷敷凝胶人为压低体表温度与脉搏波动，装死或欺骗心灵辨伪与热成像 限制：持续超 10 分钟引发心律不齐与末梢发绀；剧烈动作瞬间穿帮
+- id: IT-089
+  name: 定向超声波密语器
+  diegetic_alias: 超声密语器
+  tier: R2
+  category: 心灵/元素/信息引擎
+  price_hive_coin: 1200
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 超声参量阵（Audio Spotlight）定向声束发射器
+  summary: 利用参量阵超声束将语音精准投射到 40 米外单一目标耳膜，旁人完全听不见，仿佛“脑内低语” 限制：直线传播遇薄纸即挡；反利用：往坚硬墙面打折射，让目标误判声音来自背后空墙
+- id: IT-090
+  name: 记忆干扰闪频面罩
+  diegetic_alias: 闪频面罩
+  tier: R2
+  category: 心灵/反制引擎
+  price_hive_coin: 1240
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 液晶高速频闪干涉纹战术干扰面罩
+  summary: 护目外层输出特定不规则频闪与莫尔条纹，打断直视者的短时读秒、瞄准与默记节奏 限制：开机时佩戴者自身前视透光率下降 40%；对手闭眼听声或戴偏振滤镜即可反制
+- id: IT-091
+  name: 导电凝胶喷射器
+  diegetic_alias: 导电凝胶枪
+  tier: R2
+  category: 元素/介质引擎
+  price_hive_coin: 1240
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 碳纳米管/石墨烯悬浮液高压导电喷射枪
+  summary: 10 米内喷射碳纳米管导电凝胶，在干燥地面或墙面铺设低阻电路，配合电击件连锁麻痹整片区域 限制：凝胶粘稠易滑倒；反利用：若被敌方抢先通电，整条凝胶线瞬间反噬成己方的电击陷阱
+- id: IT-092
+  name: 真空内爆灭火手雷
+  diegetic_alias: 内爆灭火雷
+  tier: R2
+  category: 元素/爆破引擎
+  price_hive_coin: 1280
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 快速吸热脱氧负压内爆特种灭火弹
+  summary: 触发后 0.5 秒剧烈耗氧降温熄灭半径 5 米大火，同时制造向心负压拽倒掩体后目标并吸破门窗 限制：密闭小室投掷会连己方肺部一并抽空致短暂窒息；对非燃性物理投射物无阻挡
+- id: IT-093
+  name: 微型 EMP 脉冲电容
+  diegetic_alias: 脉冲电容雷
+  tier: R2
+  category: 元素/反科技引擎
+  price_hive_coin: 1280
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 爆磁压缩微型一次性电磁脉冲发生器
+  summary: 烧毁半径 12 米内一切无金属法拉第屏蔽的电子设备、无人机、夜视仪与 AR 执行器 限制：敌我不分且单次烧毁；启动前需 2 秒电容啸叫充能，给老手留出切机械件或卧倒空窗
+- id: IT-094
+  name: 相变冰霜地雷
+  diegetic_alias: 冰霜地雷
+  tier: R2
+  category: 元素/陷阱引擎
+  price_hive_coin: 1320
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 压缩二氧化碳/吸热盐复合瞬态致冷地雷
+  summary: 踩踏瞬间释放超冷吸热剂，0.5 秒冻结地面水汽形成极滑镜冰并脆化靴底与轻甲 限制：极度干燥沙漠环境冰层减半；联动：先泼水或配合消防喷淋可把整条走廊冻成死亡滑梯
+- id: IT-095
+  name: 光学瞄具反制激光镜
+  diegetic_alias: 反瞄激光镜
+  tier: R2
+  category: 元素/精神/反狙引擎
+  price_hive_coin: 1320
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 主动光电对抗（DIRCM 便携版）光学镜头探测致盲仪
+  summary: 自动侦测 300 米内敌方光学镜头“猫眼效应”反光，毫秒级回射窄脉冲激光致盲或烧毁镜片 限制：遇普通玻璃反光易误触发暴露己方位置；对裸眼机械准星或金属盾后观察孔无效
+- id: IT-096
+  name: 超导储能电容刀鞘
+  diegetic_alias: 储能刀鞘
+  tier: R2
+  category: 元素/力量/兵器引擎
+  price_hive_coin: 1350
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 高频感应加热＋高压脉冲电容复合战术刀鞘
+  summary: 给入鞘金属刃注入高压静电荷或感应炽热，拔刀 3 秒内首击附带强电弧击穿或高温熔切 限制：超过 3 秒能量迅速漏散；若拔刀卡壳未出鞘，5 秒后热量反烧毁刀柄与腰带
+- id: IT-097
+  name: 逆向热力学冷核匣
+  diegetic_alias: 双极冷核匣
+  tier: R3
+  category: 元素/双极底牌
+  price_hive_coin: 2100
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 超高功率多级帕尔贴/热泵瞬态热力学搬运器
+  summary: 启动后前端 2 米骤降至 -60°C 瞬冻脆化，后端同时喷出等量 +450°C 高压热浪，一器两用 限制：能量守恒绝不凭空造冷，操作者必须同时承受两端反推与极端温差，隔热手套仅撑 6 秒
+- id: IT-098
+  name: 六边形共振分流板
+  diegetic_alias: 共振分流板
+  tier: R3
+  category: 坚韧/力量/折射底牌
+  price_hive_coin: 2200
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 六棱定向声学/电磁超材料能量分流折射板
+  summary: 承接单次高能直射冲击或元素束，按 120° 夹角拆分为三股沿板面折出，借力打力反杀侧翼 限制：入射角偏差超 5° 或超强度 5 立刻原地炸板伤及持盾者；散热冷却需 180 秒
+- id: IT-099
+  name: 虚假因果延迟引信
+  diegetic_alias: 延迟引信
+  tier: R3
+  category: 精神/元素/骗局底牌
+  price_hive_coin: 2300
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 可编程压电静音延迟定时起爆模块
+  summary: 挂载于任何炸药、机关或陷阱上，触发后将物理引爆延迟 3–10 秒静音倒计，制造“哑弹/失效”假象骗对手靠前 限制：延迟期内引信散发微弱晶振高频声，细心者可听出异常直接拆掉或反扔回原主脚下
+- id: IT-100
+  name: 神经镜像同步针
+  diegetic_alias: 神经同步针
+  tier: R3
+  category: 精神/心灵/双人底牌
+  price_hive_coin: 2400
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 双向无线微电极外周神经信号同步中继套件
+  summary: 双人注射后 60 秒内低延迟共享视野边缘与本体发力节律，打出近乎零延迟的盲区双人合击 限制：痛觉与眩晕 100% 双向同步：一人吃闪光弹或重创，另一人同步失衡；单日限用一次
+- id: IT-101
+  name: 电磁静音黑匣
+  diegetic_alias: 静音黑匣
+  tier: R3
+  category: 元素/精神/孤岛底牌
+  price_hive_coin: 2500
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 宽频有源吸波＋反相声学抵消高功耗黑匣
+  summary: 半径 15 米内主动吸收全部无线电与空气声波，制造绝对无声无信号的暗杀/脱身孤岛 限制：己方通讯与听觉同步归零；黑匣将吸收的能量全转为废热，20 秒后自身飙至 300°C 成完美热靶
+- id: IT-102
+  name: 晶体过载脉冲炮
+  diegetic_alias: 过载脉冲炮
+  tier: R3
+  category: 元素/歼灭底牌
+  price_hive_coin: 2600
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 一次性磁通压缩高能电浆定向喷射炮
+  summary: 将整块标准封装储能晶体在 0.2 秒内定向倾泻为炽热电浆射流，蒸发重掩体与高阶护盾 限制：一次性熔毁报废；后坐力需固定脚架或重掩体抵肩，否则震断锁骨；发射后伴随强辐射灼伤
+- id: IT-103
+  name: 生物质快速伪装茧
+  diegetic_alias: 伪装生物茧
+  tier: R3
+  category: 繁育/坚韧/潜伏底牌
+  price_hive_coin: 2700
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 自发泡矿化热隔绝快速伪装掩体胶囊
+  summary: 消耗使用者大量水分与碳水，90 秒分泌多孔矿化硬壳彻底模拟废墟碎石外观与环境体温 限制：内部氧气仅够潜伏 25 分钟；破茧耗时 4 秒，若被发现直接成为活棺材
+- id: IT-104
+  name: 优先权借位仲裁卡
+  diegetic_alias: 借位仲裁卡
+  tier: R3
+  category: 模拟规则/奇袭底牌
+  price_hive_coin: 2800
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 真实界无直接对应，工程平替为“单次超压烧毁式高频脉冲过载适配夹”
+  summary: 模拟端特异件：单次将手中任意一件 R0/R1 常规道具的接口仲裁优先级强行拔高至 4，持续 5 秒 限制：5 秒结束该道具永久碎裂不可修复；不提升物理破坏力，仅用于击穿高优先级防护壳
+- id: IT-105
+  name: 动量反转锚链
+  diegetic_alias: 反转锚链
+  tier: R3
+  category: 力量/换位底牌
+  price_hive_coin: 2900
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 闭路液压脉冲动量转移高强锚链
+  summary: 将使用者高空坠落或高速撞击承受的动量经液压储能链 100% 转嫁给另一端锁定的物体或敌人 限制：锚链长度限 8 米；若另一端固定在不可移动的承重墙上，反作用力将直接震碎使用者自身
+- id: IT-106
+  name: 群体认知错位投影仪
+  diegetic_alias: 错位投影仪
+  tier: R3
+  category: 心灵/元素/幻象底牌
+  price_hive_coin: 3000
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 多光谱激光烟幕全息＋红外热源模拟投影仪
+  summary: 借助烟雾、雨幕或粉尘投射带定向声源与红外热斑的 3–5 人小队假象，骗出敌方全套底牌 限制：无悬浮介质（清风晴朗室外）完全失效；物理子弹穿过即穿帮，且投影主机本体发热量大
+- id: IT-107
+  name: 异化血晶再生注射器
+  diegetic_alias: 血晶再生针
+  tier: R3
+  category: 繁育/坚韧/续命底牌
+  price_hive_coin: 3100
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 高浓度重组凝血因子＋仿生血红蛋白战地强效急救针（高危医疗配额）
+  summary: 30 秒内强行刺激血小板与纤维蛋白聚合，封堵大动脉断裂与脏器内出血，拉回垂死战力 限制：引发 41°C 排异高烧与剧烈肌肉抽搐，严禁 72 小时内二次注射否则血栓猝死；绝不救脑死亡
+- id: IT-108
+  name: 磁暴诱导天线
+  diegetic_alias: 磁暴天线
+  tier: R3
+  category: 元素/精神/干扰底牌
+  price_hive_coin: 3200
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 高能脉冲磁暴频谱模拟发生天线
+  summary: 模拟真实界遗落之星磁暴频谱，令半径 40 米内 AR 缓存错乱、电子罗盘倒转、智能瞄具失灵 限制：强磁场同时把周边所有未固定铁器、弹壳与刀片高速吸向天线本体，反利用可当铁器陷阱
+- id: IT-109
+  name: 声学共振碎甲音叉
+  diegetic_alias: 碎甲音叉
+  tier: R3
+  category: 力量/元素/破甲底牌
+  price_hive_coin: 3300
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 自适应扫频压电高能机械共振破拆仪
+  summary: 贴靠重甲、防爆盾或混凝土柱扫频锁定固有共振频率，3 秒令脆性结构与陶瓷甲整体粉化崩裂 限制：必须贴身接触满 3 秒，极易遭近战反杀；对软质凯夫拉与液态护甲完全无效
+- id: IT-110
+  name: 契约回声窃听片
+  diegetic_alias: 回声窃听片
+  tier: R3
+  category: 精神/反符文底牌
+  price_hive_coin: 3400
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 超灵敏 SQUID 近场电磁/热流频谱分析贴片
+  summary: 贴近运行中的高能装备或符文接口 3 米内，逆向捕捉供能波动并高亮标注下一次换路/散热空窗 限制：连续监听超 10 秒芯片熔穿，且高频回扫会触发高阶符文主的反侦察警报
+- id: IT-111
+  name: 零熵微囊
+  diegetic_alias: 零熵微囊
+  tier: R3
+  category: 元素/封存底牌
+  price_hive_coin: 3500
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 超高真空多层绝热磁悬浮瞬态封存胶囊
+  summary: 将不超过拳头大小的已拉环手雷、炽热熔块或活性样本瞬间封入绝热真空态最多 10 分钟 限制：一次性玻璃态外壳，破裂或超时开启时内部所有热量、压力与引爆瞬间原样释放
+- id: IT-112
+  name: 替死机械傀儡
+  diegetic_alias: 替死傀儡
+  tier: R3
+  category: 力量/心灵/替身底牌
+  price_hive_coin: 3600
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 碳纤骨架加热硅胶皮步态模拟诱饵机器人
+  summary: 折叠式轻量化仿生假人，15 秒展开后复刻主人体温、步态与手持件外形走完预设 30 米直线诱敌 限制：无法应答对话，受击倒地立刻露出碳纤骨架；重 4.8kg 极占背架空间
+- id: IT-113
+  name: 类猿六向黑箱（未译原型）
+  diegetic_alias: 六向黑箱
+  tier: R3
+  category: 战略遗物/六通道缓冲
+  price_hive_coin: 3800
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 类猿原生高熵合金—符文石复合六棱热电稳态黑箱
+  summary: 类猿深窟遗存的封闭六棱石金属盒，接入三路同源供能可自发稳定半径 10 米紊乱能场并吞吐逸散废热，防止高负荷炸板 限制：内部纹路完全黑箱不可复制，强行拆解触发内部熔断自毁；无独立攻击力，却能将废热反向倾泻烧毁贴近者
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
+- id: IT-114
+  name: 路径残差异常体
+  diegetic_alias: 路径残差体
+  tier: R3
+  category: 法则异常/顺序残差
+  price_hive_coin: 3900
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 异常态晶格相变残余应力/能流记忆体样本（高危封存件）
+  summary: 捕捉并放大高能物理/符文动作留下的“顺序残差”，让持有者以 15% 极低功耗复现前一次刚发生过的高能轨迹 限制：只能复现 60 秒内现场已发生动作，绝不凭空创造；每次激活加剧局部相位漂移与使用者剧烈认知失调
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
+- id: IT-115
+  name: 清除者截断刃碎片
+  diegetic_alias: 截断刃碎片
+  tier: R3
+  category: 战略兵器/高维切割
+  price_hive_coin: 4000
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 外来高密度简并态/超材料能量截断残片（需专用磁约束钳夹持）
+  summary: 外来清除文明遗留的 12cm 暗色切割残片，无视绝大多数强度 ≤ 5 的常规防护与结构接口，切口呈平滑熔融态 限制：无原生隔热手柄，裸持 3 秒即致组织坏死；每次挥动释放强烈可探测能谱，极易招来高阶封锁与追查
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
+- id: IT-116
+  name: 三符共鸣基座原型
+  diegetic_alias: 三符共鸣座
+  tier: R3
+  category: 战略工程/繁育/镜像
+  price_hive_coin: 4100
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 高精度 120° 三路同源六棱符文耦合生长基座母板
+  summary: 120° 等距高精度六棱镶嵌母板；同时满足三枚同源高等符文＋足额生物质与生长基床时，可驱动完整镜像生长 限制：单板零战斗力；无法无限递归分裂，分裂体为独立活人且占用真实维护账户；任意条件不足仅产畸变失败品
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
+- id: IT-117
+  name: 0 号实验室冷存密钥盘
+  diegetic_alias: 冷存密钥盘
+  tier: R3
+  category: 战略档案/信息底牌
+  price_hive_coin: 4200
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 抗辐射石英玻璃五维光存储冷存盘（需离线独立光驱读取）
+  summary: 旧时代地球底层冷存介质，内含未被蜂巢清洗的原始载体适配目录与历史日志，是撬动蜂巢叙事合法性的铁证 限制：零攻防能力；严禁接入任何蜂巢联网终端，一旦通电联网即触发最高级风控定位与物理清缴
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
+- id: IT-118
+  name: 蜂后标准脉冲母模
+  diegetic_alias: 标准母模
+  tier: R3
+  category: 战略工程/符文校准
+  price_hive_coin: 4300
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 蜂后核心实验室定制主频同步校准母板（带硬件加密遥测信标）
+  summary: 蜂后直属标准化脉冲母版，可将整批初/中等符文板的出力一致性与峰值响应拉升至工程极限 限制：内嵌不可剥离的远端遥测签名，只要通电激活就等于向蜂后实时广播精确坐标与使用日志
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
+- id: IT-119
+  name: 静默穹顶发生器
+  diegetic_alias: 静默穹顶机
+  tier: R3
+  category: 战略防御/无神盲区
+  price_hive_coin: 4400
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 类猿高功耗宽频法拉第—契约屏蔽穹顶发生器
+  summary: 类猿避难所核心遗物：持续燃烧巨量储能晶体，在半径 30 米内屏蔽一切高维契约接口与外部电磁探测 限制：敌我不分，开启后内部同样无法调用任何契约能力；沿袭类猿设计，内侧保留手动开门泄压阀防变活坟墓
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
+- id: IT-120
+  name: 孤本·双界标定钟
+  diegetic_alias: 双界标定钟
+  tier: R3
+  category: 战略计量/时间锚
+  price_hive_coin: 4500
+  consumable: false
+  unlock_rule: Phase 2/3 极低概率特殊遗迹、剧情关键战利品或高危多队 S 级极稀缺配额
+  real_world_equivalent: 芯片级铯原子钟（CSAC）与高精度机械游丝双冗余比对时计
+  summary: 全蜂巢仅存的机械—原子钟混合时计，同步记录模拟公民周与真实界物理时间漂移差，戳穿算力降频与时间篡改 限制：零攻防能力，严禁摔震；只能观测与取证，绝不能逆转或暂停真实时间（严守八项禁区）
+  rationale: 原 R4 战略/法则边界件依 ADR-001/ADR-002 与 schema 统一并入 R3 顶档稀缺带，取消宇宙唯一孤品属性。
