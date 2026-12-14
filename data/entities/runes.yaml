@@ -2,9 +2,7 @@
   name: 制式精神接口板
   diegetic_alias: 精神接口板
   grade: 初等
-  tier: R1
   channel: 精神
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -18,9 +16,7 @@
   name: 静噪滤波片
   diegetic_alias: 静噪滤波片
   grade: 初等
-  tier: R1
   channel: 精神
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -34,9 +30,7 @@
   name: 航迹锚痕片
   diegetic_alias: 航迹锚痕片
   grade: 初等
-  tier: R1
   channel: 精神
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -50,9 +44,7 @@
   name: 视场暂存片
   diegetic_alias: 视场暂存片
   grade: 初等
-  tier: R1
   channel: 精神
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -66,9 +58,7 @@
   name: 幻扰剥离片
   diegetic_alias: 幻扰剥离片
   grade: 初等
-  tier: R1
   channel: 精神
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -82,9 +72,7 @@
   name: 双轨并行板
   diegetic_alias: 双轨并行板
   grade: 中等
-  tier: R2
   channel: 精神
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -98,9 +86,7 @@
   name: 念力微束板
   diegetic_alias: 念力微束板
   grade: 中等
-  tier: R2
   channel: 精神
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -114,9 +100,7 @@
   name: 主观变速板
   diegetic_alias: 主观变速板
   grade: 中等
-  tier: R2
   channel: 精神
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -130,9 +114,7 @@
   name: 信标拓扑板
   diegetic_alias: 信标拓扑板
   grade: 中等
-  tier: R2
   channel: 精神
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -146,9 +128,7 @@
   name: 零点破障板
   diegetic_alias: 零点破障板
   grade: 高等
-  tier: R3
   channel: 精神
-  io_spec: 3进0出
   manufacturing_source: hybrid
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -161,9 +141,7 @@
 - name: 旧符文·高等精神核心板
   diegetic_alias: 精神核心板
   grade: 高等
-  tier: R3
   channel: 精神
-  io_spec: 3进0出
   manufacturing_source: ape_relic
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -179,9 +157,7 @@
   name: 活体封口符
   diegetic_alias: 活体封口符
   grade: 初等
-  tier: R1
   channel: 繁育
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -195,9 +171,7 @@
   name: 缓长保鲜片
   diegetic_alias: 缓长保鲜片
   grade: 初等
-  tier: R1
   channel: 繁育
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -211,9 +185,7 @@
   name: 群感标定签
   diegetic_alias: 群感标定签
   grade: 初等
-  tier: R1
   channel: 繁育
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -227,9 +199,7 @@
   name: 催芽促根签
   diegetic_alias: 催芽促根签
   grade: 初等
-  tier: R1
   channel: 繁育
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -243,9 +213,7 @@
   name: 浅创愈膜贴
   diegetic_alias: 浅创愈膜贴
   grade: 初等
-  tier: R1
   channel: 繁育
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -259,9 +227,7 @@
   name: 伤创促愈板
   diegetic_alias: 伤创促愈板
   grade: 中等
-  tier: R2
   channel: 繁育
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -275,9 +241,7 @@
   name: 群驱导引板
   diegetic_alias: 群驱导引板
   grade: 中等
-  tier: R2
   channel: 繁育
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -291,9 +255,7 @@
   name: 培养舱维稳板
   diegetic_alias: 培养维稳板
   grade: 中等
-  tier: R2
   channel: 繁育
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -307,9 +269,7 @@
   name: 异化嫁接板
   diegetic_alias: 异化嫁接板
   grade: 中等
-  tier: R2
   channel: 繁育
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -323,9 +283,7 @@
   name: 孢子拟态盘
   diegetic_alias: 孢子拟态盘
   grade: 高等
-  tier: R3
   channel: 繁育
-  io_spec: 3进0出
   manufacturing_source: hybrid
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -338,9 +296,7 @@
 - name: 高等繁育接口板
   diegetic_alias: 繁育接口板
   grade: 高等
-  tier: R3
   channel: 繁育
-  io_spec: 3进0出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -356,9 +312,7 @@
   name: 姿态增稳器
   diegetic_alias: 姿态增稳器
   grade: 初等
-  tier: R1
   channel: 力量
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -372,9 +326,7 @@
   name: 缓冲垫符
   diegetic_alias: 缓冲垫符
   grade: 初等
-  tier: R1
   channel: 力量
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -388,9 +340,7 @@
   name: 撬纹力矩符
   diegetic_alias: 撬纹力矩符
   grade: 初等
-  tier: R1
   channel: 力量
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -404,9 +354,7 @@
   name: 后坐分散片
   diegetic_alias: 后坐分散片
   grade: 初等
-  tier: R1
   channel: 力量
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -420,9 +368,7 @@
   name: 缓降制动符
   diegetic_alias: 缓降制动符
   grade: 初等
-  tier: R1
   channel: 力量
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -436,9 +382,7 @@
   name: 承载外架板
   diegetic_alias: 承载外架板
   grade: 中等
-  tier: R2
   channel: 力量
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -452,9 +396,7 @@
   name: 冲击吸收板
   diegetic_alias: 冲击吸收板
   grade: 中等
-  tier: R2
   channel: 力量
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -468,9 +410,7 @@
   name: 基岩钎定板
   diegetic_alias: 基岩钎定板
   grade: 中等
-  tier: R2
   channel: 力量
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -484,9 +424,7 @@
   name: 蹬踏助跃板
   diegetic_alias: 蹬踏助跃板
   grade: 中等
-  tier: R2
   channel: 力量
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -500,9 +438,7 @@
   name: 矢量折返板
   diegetic_alias: 矢量折返板
   grade: 高等
-  tier: R3
   channel: 力量
-  io_spec: 3进0出
   manufacturing_source: hybrid
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -515,9 +451,7 @@
 - name: 高等力量接口板
   diegetic_alias: 力量接口板
   grade: 高等
-  tier: R3
   channel: 力量
-  io_spec: 3进0出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -533,9 +467,7 @@
   name: 初等组织稳定器
   diegetic_alias: 组织稳定器
   grade: 初等
-  tier: R1
   channel: 坚韧
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -549,9 +481,7 @@
   name: 局部镇痛贴符
   diegetic_alias: 局部镇痛符
   grade: 初等
-  tier: R1
   channel: 坚韧
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -565,9 +495,7 @@
   name: 防渗封层符
   diegetic_alias: 防渗封层符
   grade: 初等
-  tier: R1
   channel: 坚韧
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -581,9 +509,7 @@
   name: 强光/雪眩耐受片
   diegetic_alias: 强光耐受片
   grade: 初等
-  tier: R1
   channel: 坚韧
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -597,9 +523,7 @@
   name: 抗震夹持符
   diegetic_alias: 抗震夹持符
   grade: 初等
-  tier: R1
   channel: 坚韧
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -613,9 +537,7 @@
   name: 局部护壁板
   diegetic_alias: 局部护壁板
   grade: 中等
-  tier: R2
   channel: 坚韧
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -629,9 +551,7 @@
   name: 恒温维生舱板
   diegetic_alias: 恒温维生板
   grade: 中等
-  tier: R2
   channel: 坚韧
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -645,9 +565,7 @@
   name: 缺氧/严寒耐受板
   diegetic_alias: 严寒耐受板
   grade: 中等
-  tier: R2
   channel: 坚韧
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -661,9 +579,7 @@
   name: 临时结构顶撑板
   diegetic_alias: 结构顶撑板
   grade: 中等
-  tier: R2
   channel: 坚韧
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -677,9 +593,7 @@
   name: 逆冲硬化甲板
   diegetic_alias: 逆冲硬化板
   grade: 高等
-  tier: R3
   channel: 坚韧
-  io_spec: 3进0出
   manufacturing_source: hybrid
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -693,9 +607,7 @@
   name: 传闻·“不灭椁”
   diegetic_alias: 不灭椁板
   grade: 高等
-  tier: R3
   channel: 坚韧
-  io_spec: 3进0出
   manufacturing_source: ape_relic
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -710,9 +622,7 @@
   name: 情绪温标片
   diegetic_alias: 情绪温标片
   grade: 初等
-  tier: R1
   channel: 心灵
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -726,9 +636,7 @@
   name: 静心锚片
   diegetic_alias: 静心锚片
   grade: 初等
-  tier: R1
   channel: 心灵
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -742,9 +650,7 @@
   name: 掩频贴符
   diegetic_alias: 掩频贴符
   grade: 初等
-  tier: R1
   channel: 心灵
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -758,9 +664,7 @@
   name: 视线传讯签
   diegetic_alias: 视线传讯签
   grade: 初等
-  tier: R1
   channel: 心灵
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -774,9 +678,7 @@
   name: 示警唤念签
   diegetic_alias: 示警唤念签
   grade: 初等
-  tier: R1
   channel: 心灵
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -790,9 +692,7 @@
   name: 会谈屏蔽帘
   diegetic_alias: 会谈屏蔽帘
   grade: 中等
-  tier: R2
   channel: 心灵
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -806,9 +706,7 @@
   name: 士气锚板
   diegetic_alias: 士气锚板
   grade: 中等
-  tier: R2
   channel: 心灵
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -822,9 +720,7 @@
   name: 隔障简码板
   diegetic_alias: 隔障简码板
   grade: 中等
-  tier: R2
   channel: 心灵
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -838,9 +734,7 @@
   name: 注意偏置板
   diegetic_alias: 注意偏置板
   grade: 中等
-  tier: R2
   channel: 心灵
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -854,9 +748,7 @@
   name: 群噪失谐盘
   diegetic_alias: 群噪失谐盘
   grade: 高等
-  tier: R3
   channel: 心灵
-  io_spec: 3进0出
   manufacturing_source: hybrid
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -870,9 +762,7 @@
   name: 传闻·“回声廊”
   diegetic_alias: 回声廊板
   grade: 高等
-  tier: R3
   channel: 心灵
-  io_spec: 3进0出
   manufacturing_source: ape_relic
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -887,9 +777,7 @@
   name: 定域照明符石
   diegetic_alias: 定域照明石
   grade: 初等
-  tier: R1
   channel: 元素
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -903,9 +791,7 @@
   name: 单介质探测签
   diegetic_alias: 单介质探签
   grade: 初等
-  tier: R1
   channel: 元素
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -919,9 +805,7 @@
   name: 躯干保温符
   diegetic_alias: 躯干保温符
   grade: 初等
-  tier: R1
   channel: 元素
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -934,9 +818,7 @@
 - name: 散热鳞片符文板
   diegetic_alias: 散热鳞片
   grade: 初等
-  tier: R1
   channel: 元素
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -952,9 +834,7 @@
   name: 局部干燥/凝水双态片
   diegetic_alias: 干湿双态片
   grade: 初等
-  tier: R1
   channel: 元素
-  io_spec: 1进1出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -968,9 +848,7 @@
   name: 温区维持板
   diegetic_alias: 温区维持板
   grade: 中等
-  tier: R2
   channel: 元素
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -984,9 +862,7 @@
   name: 漫光聚束板
   diegetic_alias: 漫光聚束板
   grade: 中等
-  tier: R2
   channel: 元素
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -1000,9 +876,7 @@
   name: 导流排水板
   diegetic_alias: 导流排水板
   grade: 中等
-  tier: R2
   channel: 元素
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -1016,9 +890,7 @@
   name: 恒流送风/配电双用工位板
   diegetic_alias: 送风配电板
   grade: 中等
-  tier: R2
   channel: 元素
-  io_spec: 2进2出
   manufacturing_source: queen_fab
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -1032,9 +904,7 @@
   name: 瞬态电弧放散板
   diegetic_alias: 电弧放散板
   grade: 高等
-  tier: R3
   channel: 元素
-  io_spec: 3进0出
   manufacturing_source: hybrid
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -1048,9 +918,7 @@
   name: 传闻·“潮汐井”
   diegetic_alias: 潮汐井核心
   grade: 高等
-  tier: R3
   channel: 元素
-  io_spec: 3进0出
   manufacturing_source: ape_relic
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: false
@@ -1065,9 +933,7 @@
   name: 陆沉改良·低功耗组织维持器
   diegetic_alias: 低功耗维持板
   grade: 初等
-  tier: R1
   channel: 繁育
-  io_spec: 1进1出
   manufacturing_source: protagonist_custom
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -1084,9 +950,7 @@
   name: 陆沉改刻·双路相变散热微板
   diegetic_alias: 相变散热微板
   grade: 初等
-  tier: R1
   channel: 元素
-  io_spec: 1进1出
   manufacturing_source: protagonist_custom
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
@@ -1103,9 +967,7 @@
   name: 陆沉改刻·窄带相位标定小板
   diegetic_alias: 相位标定小板
   grade: 初等
-  tier: R1
   channel: 精神
-  io_spec: 1进1出
   manufacturing_source: protagonist_custom
   is_unique_singleton: false
   craftable_or_modifiable_by_protagonist: true
