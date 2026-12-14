@@ -15,3 +15,5 @@
 - **L0 头卡**：`docs/01-BASELINE-CARD.md`
 - **L1 领域总览**：`docs/overview/adr-decisions.md`、`docs/overview/economy-steady-state.md`、`docs/overview/character-matrix.md`、`docs/overview/foreshadowing-board.md`
 - **L2 分类目录**：`docs/catalog/items-and-skills.md`、`docs/catalog/runes-and-gear.md`、`docs/catalog/trials.md`
+- **散文世界观与写作规范（SSOT）**：`data/lore/sim-world-society.md`、`data/lore/real-world-and-history.md`、`data/lore/writing-guide.md`
+- **全书大纲（1,024 章）**：`outlines/00-全书总纲.md`、`outlines/01-上卷大纲.md`、`outlines/02-中卷大纲.md`、`outlines/03-下卷大纲.md`
