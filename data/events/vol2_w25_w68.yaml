@@ -73,7 +73,7 @@
         - { currency: energy_point, amount: -420, reason: "购入 TG-08 便携双通道验板仪" }
       add_gear: [TG-08]
       rune_changes:
-        - { rune_id: RN-011, action: acquire, integrity_after: 0.88, notes: "遗迹回收旧符文·高等精神核心板（非孤品）" }
+        - { rune_id: RN-011, action: acquire, integrity_after: 0.88, notes: "凭《三号场》提领凭证提取旧符文·高等精神核心板（非孤品）" }
         - { rune_id: RN-011, action: modify, integrity_after: 0.86, notes: "陆沉借验板仪完成逆向解析与低应力重契改刻" }
   summary: "V3 揭晓《生日快乐》残缺索引票真相（F-SYS-0）；R4 峡谷陆沉完成 RN-011 逆向解析与旧板改刻，随后全队打穿 V4《沉箱天平》。"
 
