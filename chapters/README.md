@@ -1,0 +1,23 @@
+# 正文章节目录（Stage 4 写作闭环）
+
+本目录存放正文章节草稿与定稿（命名规范：`ch_0001.md`、`ch_0002.md` ...）。
+每章头部必须包含标准 YAML Frontmatter，供 `beehive query context-pack --ch <N>`、`beehive lint chapters/ --strict-ids` 与 `beehive audit-sync` 自动校验实体、伏笔与人物状态同步。
+
+## 标准 Frontmatter 字段
+
+```yaml
+---
+chapter: 1
+title: "十八岁生辰与异常夜色"
+volume: 1
+week: W0
+pov: CHR-LU-CHEN
+location: LOC-SIM-TAIHU
+characters_present: [CHR-LU-CHEN]
+foreshadowing_touched: [F-LAB0-1]
+items_used: []
+summary: "陆沉十八岁生辰夜在太湖城察觉异常接入提示，触发首次蜂巢入门召唤。"
+cliffhanger: "视界边缘浮现倒计时，永暮雾宅邀请函弹出。"
+status: template # template | draft | revised | final
+---
+```
