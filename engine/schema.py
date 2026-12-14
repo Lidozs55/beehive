@@ -129,8 +129,10 @@ class Rune(BaseModel):
     diegetic_alias: str
     grade: Literal["初等", "中等", "高等"]
     tier: Literal["R1", "R2", "R3"]
-    channel: str
-    io_spec: str
+    channel: Literal["精神", "坚韧", "繁育", "心灵", "力量", "元素"]
+    sub_role: str | None = None
+    io_spec: Literal["1进1出", "2进2出", "3进0出"]
+    port_pattern: Literal["邻", "间", "对", "连", "均", "偏"]
     manufacturing_source: Literal["queen_fab", "ape_relic", "hybrid", "protagonist_custom"]
     is_unique_singleton: bool = False
     craftable_or_modifiable_by_protagonist: bool = False
@@ -141,6 +143,22 @@ class Rune(BaseModel):
     integrity_floor_overclock: float = 0.75
     summary: str = ""
     rationale: str = ""
+
+    @model_validator(mode="after")
+    def validate_port_pattern_and_tier(self) -> "Rune":
+        expected = {
+            "初等": ("R1", "1进1出", ("邻", "间", "对")),
+            "中等": ("R2", "2进2出", ("邻", "间", "对")),
+            "高等": ("R3", "3进0出", ("连", "均", "偏")),
+        }[self.grade]
+        exp_tier, exp_io, exp_pats = expected
+        if self.tier != exp_tier:
+            raise ValueError(f"{self.id}: {self.grade}符文须对应 {exp_tier}，当前为 {self.tier}")
+        if self.io_spec != exp_io:
+            raise ValueError(f"{self.id}: {self.grade}符文须对应 {exp_io}，当前为 {self.io_spec}")
+        if self.port_pattern not in exp_pats:
+            raise ValueError(f"{self.id}: {self.grade}符文端口构型须为 {'/'.join(exp_pats)}，当前为 {self.port_pattern}")
+        return self
 
     @field_validator("is_unique_singleton")
     @classmethod
@@ -313,6 +331,7 @@ class Foreshadowing(BaseModel):
     reinforced_chs: list[int] = Field(default_factory=list)
     target_payoff_ch: int | None = None
     truth_revealed_ch: int | None = None
+    resolved_ch: int | None = None
     truth_author_only: str
     character_beliefs: list[CharacterBelief] = Field(default_factory=list)
     status: Literal["open", "partial", "resolved", "intentionally_open"] = "open"

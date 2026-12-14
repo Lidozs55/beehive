@@ -135,13 +135,13 @@
   event_type: trial
   trial_id: T04_silent_city
   location_id: LOC-TRIAL-SILENT
-  participants: [CHR-LU-CHEN, CHR-HE-XIAO, CHR-JIANG-LI, NPC-YU-PEI, NPC-DU-YUAN, NPC-TAO-YUN]
+  participants: [CHR-LU-CHEN, CHR-HE-XIAO, CHR-JIANG-LI, CHR-XIE-CHENG, NPC-YU-PEI, NPC-DU-YUAN, NPC-TAO-YUN]
   foreshadowing_refs: [F-7-3]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
         - { currency: hive_coin, amount: 800, reason: "W15《无声之城》S 级通关结算（400×1.0×2.0）" }
-        - { currency: hive_coin, amount: -240, reason: "购入 SK-006 突发异常定格压制" }
+        - { currency: hive_coin, amount: -240, reason: "购入 SK-006 标准破障清廓" }
       add_skills: [SK-006]
     - character_id: CHR-HE-XIAO
       currencies:
@@ -171,6 +171,8 @@
         - { currency: hive_coin, amount: 960, reason: "W18《零点列车》高难度 S 级结算（400×1.2×2.0）" }
         - { currency: hive_coin, amount: -1200, reason: "购入 R2 核心件 IT-061 凝滞箍" }
         - { currency: hive_coin, amount: -520, reason: "购入 R2 技能模板 SK-059 信息来源分级与核验" }
+        - { currency: hive_coin, amount: -150, reason: "W18《零点列车》战前购入基础情报卡" }
+        - { currency: hive_coin, amount: -180, reason: "战前常规耗材与训练馆体能整备（余额压至 115 币 < 150 币情报卡门槛，被迫裸装入三号场）" }
       add_items: [IT-061]
       add_skills: [SK-059]
   summary: "陆沉与沈知薇再度同场破译列车时序表，战后真金白银购入凝滞箍与信息分级核验模板（无偷懒直赠），为《三号场》做最后备战。"
@@ -186,7 +188,7 @@
   trial_id: T06_field_three
   location_id: LOC-TRIAL-FIELD3
   participants: [CHR-LU-CHEN, CHR-QIU-MING, NPC-HAN-TING, NPC-QIU-YE, NPC-FEI-YUAN, NPC-GE-ZHENG, NPC-MENG-CHU]
-  foreshadowing_refs: [F-7-5, F-SYS-1, F-SYS-2]
+  foreshadowing_refs: [F-7-5]
   effects:
     - character_id: CHR-LU-CHEN
       remove_items: [IT-061]

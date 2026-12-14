@@ -75,6 +75,7 @@ def _apply_effects(
             errors.append(
                 f"Causal error at {ev.id} (ch {ev.chapter_start}-{ev.chapter_end}): dead character {eff.character_id} receives effect"
             )
+            continue
 
         for cd in eff.currencies:
             st.balances[cd.currency] = st.balances.get(cd.currency, 0) + cd.amount
@@ -162,29 +163,37 @@ def _apply_effects(
             st.phase_mod8 = eff.phase_align_week % 8
 
 
-def replay_until(world: WorldData, until_ch: int) -> TimelineSnapshot:
-    """Two-phase event-sourcing replay up to and including `until_ch`.
+def replay_until(
+    world: WorldData,
+    until_ch: int,
+    *,
+    include_settlement_at_until: bool = True,
+) -> TimelineSnapshot:
+    """Replay character state up to `until_ch` using atomic chronological ordering.
 
-    - `entry_effects` take effect when `ev.chapter_start <= until_ch`.
-    - `effects` (settlement / end-of-arc outcomes) take effect when `ev.chapter_end <= until_ch`.
+    Ordering per event:
+      - (chapter_start, 0): participant alive check + prior cooldown tick + entry_effects
+      - (chapter_end, 1): settlement effects (skipped at exact until_ch when include_settlement_at_until=False)
     """
     states = init_character_states(world)
     errors: list[str] = []
 
-    for ev in world.events:
-        if ev.chapter_start > until_ch:
-            break
+    actions: list[tuple[int, int, int, WorldEvent]] = []
+    for idx, ev in enumerate(world.events):
+        if ev.chapter_start <= until_ch:
+            actions.append((ev.chapter_start, 0, idx, ev))
+        if ev.chapter_end < until_ch or (include_settlement_at_until and ev.chapter_end == until_ch):
+            actions.append((ev.chapter_end, 1, idx, ev))
 
-        for pid in ev.participants:
-            if pid in states and states[pid].status == "dead":
-                errors.append(
-                    f"Causal error at {ev.id} (ch {ev.chapter_start}): dead character {pid} participates"
-                )
+    actions.sort(key=lambda x: (x[0], x[1], x[2]))
 
-        if ev.entry_effects:
-            _apply_effects(world, ev, ev.entry_effects, states, errors)
-
-        if ev.chapter_end <= until_ch:
+    for _ch, phase_order, _idx, ev in actions:
+        if phase_order == 0:
+            for pid in ev.participants:
+                if pid in states and states[pid].status == "dead":
+                    errors.append(
+                        f"Causal error at {ev.id} (ch {ev.chapter_start}): dead character {pid} participates"
+                    )
             if ev.event_type == "trial":
                 for pid in ev.participants:
                     if pid in states and states[pid].sim_card_cooldown > 0:
@@ -193,7 +202,9 @@ def replay_until(world: WorldData, until_ch: int) -> TimelineSnapshot:
                 for pid in ev.participants:
                     if pid in states and states[pid].real_card_cooldown > 0:
                         states[pid].real_card_cooldown -= 1
-
+            if ev.entry_effects:
+                _apply_effects(world, ev, ev.entry_effects, states, errors)
+        else:
             if ev.effects:
                 _apply_effects(world, ev, ev.effects, states, errors)
 

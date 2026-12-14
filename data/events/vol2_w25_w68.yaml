@@ -10,12 +10,12 @@
   event_type: mission
   trial_id: T12_winter_solstice
   location_id: LOC-REAL-T1-GRAVEL
-  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI]
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-YAN-KE]
   foreshadowing_refs: [F-7-6]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
-        - { currency: energy_point, amount: 340, reason: "R1 灰砾场首趟采晶 1.7 kg 入库（1 kg = 200 点）" }
+        - { currency: energy_point, amount: 155, reason: "R1 灰砾场首趟净采晶入库（扣除制式耗材折旧后净得 +155 点）" }
         - { currency: hive_coin, amount: 800, reason: "V1《双钟孤城：冬至》A/S 级结算" }
     - character_id: CHR-SHEN-ZHIWEI
       currencies:
@@ -38,7 +38,9 @@
     - character_id: CHR-LU-CHEN
       currencies:
         - { currency: energy_point, amount: -60, reason: "R2 两人真实界组队卡分摊（总价 120 点）" }
-        - { currency: energy_point, amount: 460, reason: "R2 霜线采晶与类猿残片回购入库" }
+        - { currency: energy_point, amount: -75, reason: "R2 霜线双人合勤弃晶保命耗材折损（含 60 点卡共净亏 -135 点）" }
+        - { currency: energy_point, amount: 105, reason: "R3 常规外勤采晶净入" }
+        - { currency: energy_point, amount: 480, reason: "R3 返舱触发 R2 非晶态高价值残片延迟回购暴击" }
         - { currency: hive_coin, amount: 900, reason: "V2《无影回廊》结算" }
       team_card_used: real
       phase_align_week: 33
@@ -64,13 +66,17 @@
   event_type: mission
   trial_id: T13_silent_production_line
   location_id: LOC-REAL-T3-CANYON
-  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-HE-XIAO, CHR-JIANG-LI]
-  foreshadowing_refs: [F-SYS-0, F-7-8, F-7-9]
+  participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-HE-XIAO, CHR-JIANG-LI, CHR-MO-QING]
+  foreshadowing_refs: [F-SYS-0, F-7-8]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
+        - { currency: hive_coin, amount: -300, reason: "V3《静默产线七昼夜》3 人模拟组队卡" }
+        - { currency: hive_coin, amount: -150, reason: "V3 基础情报卡" }
+        - { currency: hive_coin, amount: 950, reason: "V3《静默产线七昼夜》＋V4《沉箱天平》模拟结算净收益" }
         - { currency: energy_point, amount: 520, reason: "R4 峡谷采晶与遗迹回收" }
-        - { currency: energy_point, amount: -420, reason: "购入 TG-08 便携双通道验板仪" }
+        - { currency: energy_point, amount: -210, reason: "与文青合购 TG-08 便携双通道验板仪（全价 420 点各出 210 点）" }
+        - { currency: energy_point, amount: -315, reason: "官翻线购入 RN-004 视场暂存片（官翻价 315 点）" }
       add_gear: [TG-08]
       rune_changes:
         - { rune_id: RN-011, action: acquire, integrity_after: 0.88, notes: "凭《三号场》提领凭证提取旧符文·高等精神核心板（非孤品）" }
@@ -88,12 +94,13 @@
   trial_id: T10_archive_burning_tower
   location_id: LOC-REAL-T4-TIDAL
   participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING]
-  foreshadowing_refs: [F-7-10, F-7-11, F-7-12, F-7-13]
+  foreshadowing_refs: [F-7-10, F-7-11, F-7-13]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:
+        - { currency: hive_coin, amount: 850, reason: "V5《焚档塔》6 人高压本单兵抢证结算" }
         - { currency: energy_point, amount: 1110, reason: "R5/R6 高纯矿区采晶与委托改板收益" }
-        - { currency: energy_point, amount: -320, reason: "购入 TG-07 六通道快换插槽护腕" }
+        - { currency: energy_point, amount: -320, reason: "购入 TG-07 标准七区蜂巢符文板（L=3 密铺，133 格）" }
         - { currency: energy_point, amount: -215, reason: "蜂后官翻线购入 RN-059 散热鳞片符文板" }
         - { currency: energy_point, amount: -250, reason: "自造低功耗组织维持器 RN-CUSTOM-01 耗材" }
       add_gear: [TG-07]
@@ -105,7 +112,7 @@
         - { currency: energy_point, amount: 900, reason: "R5/R6 采晶入库" }
         - { currency: energy_point, amount: -580, reason: "购入 TG-03 轻型外骨骼助力架" }
       add_gear: [TG-03]
-  summary: "陆沉自造 RN-CUSTOM-01 确立符文工程师口碑，单兵打穿 6 人高压《焚档塔》抢出核心孤证，R6 完成全队主力装具与官翻板换装。"
+  summary: "陆沉凭借超人思维在 R4/R5 逆向重契 RN-011 并自造 RN-CUSTOM-01（同时在 L=3 蜂巢符文板上注意到均位 120° 几何对称），单兵打穿 6 人高压《焚档塔》抢出核心孤证，R6 完成全队主力装具与官翻板换装。"
 
 - id: EV-V2-005
   title: V6《红榜复核庭》、R7 6 人满编卡死战锈针坞与 V7《逆潮站》终期考核
@@ -118,7 +125,7 @@
   trial_id: T11_counter_tide
   location_id: LOC-TRIAL-STATION
   participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-QI-JI]
-  foreshadowing_refs: [F-7-14]
+  foreshadowing_refs: [F-SYS-1, F-SYS-2]
   effects:
     - character_id: CHR-LU-CHEN
       currencies:

@@ -119,7 +119,11 @@ def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
     """Return SLA warnings (OVERDUE / DUE_SOON / STALE) for foreshadowing threads at chapter `at_ch`."""
     alerts: list[dict[str, Any]] = []
     for f in world.foreshadowing.values():
-        if f.planted_ch > at_ch or f.status in ("resolved", "intentionally_open"):
+        if f.planted_ch > at_ch or f.status == "intentionally_open":
+            continue
+        if f.resolved_ch is not None and f.resolved_ch <= at_ch:
+            continue
+        if f.resolved_ch is None and f.status == "resolved":
             continue
         last_touch = f.last_touch_at(at_ch)
         gap = at_ch - last_touch
@@ -181,7 +185,7 @@ def build_context_pack(
     active_events = [
         ev for ev in world.events if ev.chapter_start <= chapter <= ev.chapter_end
     ]
-    pre_snap = replay_until(world, max(0, chapter - 1))
+    pre_snap = replay_until(world, chapter, include_settlement_at_until=False)
 
     lines: list[str] = [
         f"# 第 {chapter} 章写作简报（Spoiler-Free Context Pack）",
@@ -197,6 +201,10 @@ def build_context_pack(
             lines.append(f"- 上一章：第 {chapter - 1} 章《{prev_meta['title']}》")
         if prev_meta.get("summary"):
             lines.append(f"- 上章摘要：{prev_meta['summary']}")
+        if prev_meta.get("pov"):
+            lines.append(f"- 上章视角 / 地点：{prev_meta['pov']} @ {prev_meta.get('location', '未知')}")
+        if prev_meta.get("foreshadowing_touched"):
+            lines.append(f"- 上章触及伏笔：{', '.join(prev_meta['foreshadowing_touched'])}")
         if prev_meta.get("cliffhanger"):
             lines.append(f"- 章末钩子：{prev_meta['cliffhanger']}")
         lines.append("")

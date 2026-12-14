@@ -17,13 +17,13 @@
   title: 山南圣城高原死战：RN-059 蒸汽幕首秀与贺骁弃外骨骼击杀靳燃
   volume: 3
   chapter_start: 775
-  chapter_end: 858
+  chapter_end: 844
   week: W85-W92
   realm: real
   event_type: mission
   location_id: LOC-REAL-T6-HOLYCITY
   participants: [CHR-LU-CHEN, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-JIN-RAN]
-  foreshadowing_refs: [F-7-15, F-7-16]
+  foreshadowing_refs: [F-7-16]
   effects:
     - character_id: CHR-HE-XIAO
       remove_gear: [TG-03]
@@ -34,14 +34,14 @@
 - id: EV-V3-003
   title: 三符共鸣诞生镜像陆照与 90–120 分钟听证公审 E2 翻盘
   volume: 3
-  chapter_start: 859
+  chapter_start: 845
   chapter_end: 936
   week: W93-W98
   realm: real
   event_type: hearing
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-QUEEN]
-  foreshadowing_refs: [F-7-13]
+  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-XIE-CHENG, CHR-QUEEN]
+  foreshadowing_refs: [F-7-13, F-7-14, F-7-15]
   effects:
     - character_id: CHR-LU-ZHAO
       set_phase: 3
@@ -57,7 +57,7 @@
   realm: real
   event_type: plot
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-QI-JI, CHR-QUEEN]
+  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-XIE-CHENG, CHR-YAN-KE, CHR-QI-JI, CHR-QUEEN]
   effects:
     - character_id: CHR-LU-CHEN
       rune_changes:
@@ -75,6 +75,6 @@
   realm: real
   event_type: hearing
   location_id: LOC-REAL-OUTPOST
-  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-QUEEN]
+  participants: [CHR-LU-CHEN, CHR-LU-ZHAO, CHR-SHEN-ZHIWEI, CHR-HE-XIAO, CHR-JIANG-LI, CHR-ZHOU-HENG, CHR-WEN-QING, CHR-XIE-CHENG, CHR-QUEEN]
   foreshadowing_refs: [F-7-16]
   summary: "压缩至 28 章高张力收官：在余热二次峰值倒计时中完成文明存续路线 A（深层地壳热沉+分布式隐蔽分巢，模拟世界转型火种库与公开自愿升格通道）+ B（人机双核共治与先驱公民团）试行签约，否决高危远征 C 方案，陆照走向荒野分巢。"
