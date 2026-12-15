@@ -167,7 +167,9 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
     if not outlines_dir.exists():
         return []
 
-    ref_changed, _ = sync_inline_refs(world, root, check_only=check_only)
+    ref_changed, ref_errors = sync_inline_refs(world, root, check_only=check_only)
+    if ref_errors and not check_only:
+        raise ValueError("Broken inline refs:\n" + "\n".join(f"  - {e}" for e in ref_errors))
     if ref_changed and not check_only:
         for p in ref_changed:
             if p.parent.name == "trials":
@@ -337,7 +339,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         [
             "",
             "## 3. 符文近稳态全流程（无孤品 · 高流通量初/中等板 + 稀缺高等板 + 双界连招边界）",
-            "- **全新制式板（100%）**：蜂后深层洁净工坊常规量产初/中等板；高等（3 进 0 出）受 `C4` 母晶良率与能耗硬约束维持稀缺战略定位。",
+            "- **全新制式板（100%）**：蜂后深层洁净工坊常规量产初/中等板；高等（3 进 0 出）受独立 `M3` 三心母晶良率与能耗硬约束维持稀缺战略定位。",
             f"- **官方翻新板（{refurb_pct}）**：蜂后自动化放电洗痕与晶格退火流水线回收翻新，免个人洗痕费、带基础质保。",
             f"- **黑市裸板（{black_pct}）+ 私人洗痕重刻（{rebind_pct}）= 落地 `{landed_lo}%–{landed_hi}%`**：处理无登记黑板与非标改机。",
             "- **双界连招边界**：Phase 2 接入符文盘后，**模拟世界内可使用 `IT-* + RN-*` 跨模连招**；进入**真实世界后模拟道具 `IT-*` 失效**，仅能使用 `TG-*` 实体装具与 `RN-*` 实体符文协同。",
@@ -392,17 +394,32 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     # ------------------------------------------------------------------
     # L2: Catalogs (Items+Skills, Runes+Gear+StoryArtifacts, Trials)
     # ------------------------------------------------------------------
+    shop_items = [it for it in world.items.values() if it.price_hive_coin > 0]
+    scenario_items = [it for it in world.items.values() if it.price_hive_coin == 0]
     is_lines = [
         "# 道具与技能预演模板目录（L2）",
         "",
-        "## 模拟道具（`IT-*` · 仅限模拟商店常规品，真实世界失效）",
+        "## 模拟商店与练兵镜像道具（`IT-*` · 真实世界失效）",
         "| ID | 名称 | 正文俗名 | 档位 | 蜂巢币 | 消耗品 | 真实界平替 |",
         "|---|---|---|---|---:|---|---|",
     ]
-    for it in world.items.values():
+    for it in shop_items:
         is_lines.append(
             f"| `{it.id}` | {it.name} | {it.diegetic_alias} | `{it.tier}` | {it.price_hive_coin} | {'是' if it.consumable else '否'} | {it.real_world_equivalent or '-'} |"
         )
+    if scenario_items:
+        is_lines.extend(
+            [
+                "",
+                "## 场景衍生奇物（`IT-200+` · 试炼隐藏解法确定性产出，非卖品）",
+                "| ID | 名称 | 正文俗名 | 档位 | 消耗品 | 解锁/产出条件 |",
+                "|---|---|---|---|---|---|",
+            ]
+        )
+        for it in scenario_items:
+            is_lines.append(
+                f"| `{it.id}` | {it.name} | {it.diegetic_alias} | `{it.tier}` | {'是' if it.consumable else '否'} | {it.unlock_rule or '-'} |"
+            )
     is_lines.extend(
         [
             "",
