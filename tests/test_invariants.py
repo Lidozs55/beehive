@@ -352,3 +352,70 @@ def test_armory_1to1_mirror_and_split_entity_files():
             f"Alias mismatch: {it['id']}({it['diegetic_alias']}) vs {tg_id}({tg['diegetic_alias']})"
         )
     assert matched_tgs == set(real_by_id.keys())
+
+
+def test_tier3_rune_wear_rules_and_dual_realm_isolation():
+    """Verify Tier-3 runes honor shutdown_floor=0.6, max_refurb_cycles=2, and dual-realm item/gear/rune isolation."""
+    from engine.schema import EventEffect, RuneStateDelta, WorldEvent
+    from engine.timeline import replay_until
+
+    world = load_world(ROOT)
+    test_world = world.model_copy(deep=True)
+    test_world.events = [
+        WorldEvent(
+            id="EV-T3-WEAR",
+            title="Tier-3 refurb and shutdown checks",
+            volume=2,
+            chapter_start=1,
+            chapter_end=2,
+            week="W30",
+            realm="real",
+            event_type="mission",
+            participants=["CHR-LU-CHEN"],
+            effects=[
+                EventEffect(
+                    character_id="CHR-LU-CHEN",
+                    add_items=["IT-001"],
+                    rune_changes=[
+                        RuneStateDelta(rune_id="RN-011", action="acquire", integrity_after=0.55, refurb_channel="official"),
+                        RuneStateDelta(rune_id="RN-011", action="repair", integrity_after=0.95, refurb_channel="official"),
+                        RuneStateDelta(rune_id="RN-011", action="repair", integrity_after=0.95, refurb_channel="black"),
+                        RuneStateDelta(rune_id="RN-011", action="repair", integrity_after=0.95, refurb_channel="official"),
+                    ],
+                )
+            ],
+        ),
+        WorldEvent(
+            id="EV-SIM-LEAK",
+            title="Sim event illegally touching real gear",
+            volume=2,
+            chapter_start=3,
+            chapter_end=4,
+            week="W31",
+            realm="sim",
+            event_type="rest",
+            participants=["CHR-LU-CHEN"],
+            effects=[
+                EventEffect(
+                    character_id="CHR-LU-CHEN",
+                    add_gear=["TG-01"],
+                )
+            ],
+        ),
+    ]
+
+    snap = replay_until(test_world, 4)
+    err_text = "\n".join(snap.causal_errors)
+    assert "cannot acquire sim-only item IT-001" in err_text
+    assert "cannot acquire real gear TG-01" in err_text
+    assert "exceeded max refurb cycles (3 > 2)" in err_text
+    inst = snap.characters["CHR-LU-CHEN"].runes["RN-011"][0]
+    # 1.0 - 0.08 (official_t3) - 0.12 (black_t3) - 0.08 (official_t3) = 0.72
+    assert abs(inst.efficiency - 0.72) < 1e-4
+
+    # Verify truth_revealed_event FK check
+    bad_world = world.model_copy(deep=True)
+    first_f = next(iter(bad_world.foreshadowing.values()))
+    first_f.truth_revealed_event = "EV-DOES-NOT-EXIST"
+    fk_errs = bad_world.validate_references()
+    assert any("unknown truth_revealed_event EV-DOES-NOT-EXIST" in e for e in fk_errs)
