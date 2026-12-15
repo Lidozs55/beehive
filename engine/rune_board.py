@@ -477,7 +477,7 @@ def simulate_board(
             bonus = getattr(r_def, "coherent_relay_bonus", None) if r_def is not None else None
             if bonus is None:
                 continue
-            downstream_count = len(outgoing_map.get(c, set()))
+            downstream_count = sum(1 for dst_c in outgoing_map.get(c, set()) if dst_c in res.activated)
             # 单枚贡献 = (功率净增益 + 冷却缩减 + 0.5*相位抗扰) * (1 + 0.25 * 下游直连激活数)
             relay_val = round(
                 ((bonus.power_gain_ratio - 1.0) + bonus.cooldown_reduction_ratio + 0.5 * bonus.phase_jitter_suppression)

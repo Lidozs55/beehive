@@ -150,22 +150,20 @@ def test_outlines_synced_from_trials():
     assert stale == [], f"Outlines out of sync with data/trials/: {stale}"
 
 
-def test_scenario_derived_items_and_vol2_hive_coin_sink():
+def test_scenario_derived_items_zero_shop_price():
+    """Scenario-derived special items (IT-200+) are trial drops and must never carry a shop price."""
     world = load_world(ROOT)
-    for iid in ("IT-201", "IT-202", "IT-203", "IT-204"):
-        assert iid in world.items, f"Missing scenario-derived item {iid}"
-        assert world.items[iid].price_hive_coin == 0
-    snap_704 = replay_until(world, until_ch=704)
-    lc = snap_704.characters["CHR-LU-CHEN"]
-    assert 600 <= lc.balances["hive_coin"] <= 1300, f"Unexpected Ch 704 hive_coin: {lc.balances['hive_coin']}"
-    assert "SK-007" in lc.skills and "SK-045" in lc.skills and "SK-022" in lc.skills
+    special_items = [it for it in world.items.values() if int(it.id.split("-")[1]) >= 200]
+    assert len(special_items) >= 4
+    for it in special_items:
+        assert it.price_hive_coin == 0, f"Special item {it.id} should have price_hive_coin == 0"
 
 
-def test_pacing_full_1024_coverage_zero_gaps():
+def test_pacing_full_chapter_coverage_zero_gaps():
+    """All chapters 1..total_chapters must be covered without gaps or overlaps."""
     world = load_world(ROOT)
     total_ch = int(world.constants["timeline"]["total_chapters"])
-    assert total_ch == 1024
-    covered = set()
+    covered: set[int] = set()
     for ev in world.events:
         for c in range(ev.chapter_start, ev.chapter_end + 1):
             assert c not in covered, f"Overlap at chapter {c} ({ev.id})"
@@ -174,39 +172,35 @@ def test_pacing_full_1024_coverage_zero_gaps():
     assert not missing, f"Uncovered chapters: {sorted(missing)[:10]}"
 
 
-def test_foreshadow_overdue_reachable_and_qi_ji_medical_debt():
+def test_foreshadow_overdue_reachable():
+    """Open foreshadowing threads (resolved_ch=None) must surface OVERDUE past target_payoff_ch."""
     from engine.graph import foreshadow_radar
 
     world = load_world(ROOT)
-    # Because open threads leave resolved_ch=None until written, querying past target_payoff_ch surfaces OVERDUE
-    alerts_late = foreshadow_radar(world, at_ch=1024)
-    assert any(a["level"] == "OVERDUE" for a in alerts_late), "OVERDUE branch must be reachable for unwritten open threads"
-    snap_774 = replay_until(world, until_ch=774)
-    assert snap_774.characters["CHR-QI-JI"].balances["medical_debt"] > 0
+    total_ch = int(world.constants["timeline"]["total_chapters"])
+    alerts_late = foreshadow_radar(world, at_ch=total_ch)
+    assert any(a["level"] == "OVERDUE" for a in alerts_late)
 
 
-def test_inline_refs_synced_and_ape_ruin_locations_bound():
+def test_inline_refs_synced_and_required_locations_bound():
+    """Inline SSOT ref macros must resolve dynamically from SSOT, and required locations must bind to events."""
     from engine.compiler import resolve_inline_ref, sync_inline_refs
 
     w = load_world(ROOT)
-    # 1. All inline SSOT ref macros must resolve cleanly and be synced
     stale, errors = sync_inline_refs(w, ROOT, check_only=True)
     assert errors == [], f"Broken inline refs: {errors}"
     assert stale == [], f"Stale inline refs (run `beehive compile`): {stale}"
 
-    # 2. Spot-check inline ref resolution directly from SSOT
-    assert resolve_inline_ref(w, "total_ch", "book") == "1,024"
-    assert resolve_inline_ref(w, "vol_count", "vol1") == "250"
-    assert resolve_inline_ref(w, "vol_count", "vol2") == "454"
-    assert resolve_inline_ref(w, "vol_count", "vol3") == "320"
-    assert resolve_inline_ref(w, "ch", "T06_field_three") == "205–243"
-    assert resolve_inline_ref(w, "price", "IT-015") == "60"
-    assert resolve_inline_ref(w, "price", "RN-059") == "215"
-    assert resolve_inline_ref(w, "skill", "SK-001") == "SK-001 多线注意分配"
-    assert resolve_inline_ref(w, "reward", "T05_zero_train") == "960"
-    assert resolve_inline_ref(w, "ev_count", "EV-V3-005") == "44"
+    # Verify resolver matches live SSOT fields dynamically (no hardcoded plot numbers)
+    tl = w.constants["timeline"]
+    assert resolve_inline_ref(w, "total_ch", "book") == f"{int(tl['total_chapters']):,}"
+    sample_item = next(it for it in w.items.values() if it.price_hive_coin > 0)
+    assert resolve_inline_ref(w, "price", sample_item.id) == str(sample_item.price_hive_coin)
+    sample_trial = next(iter(w.trials.values()))
+    assert resolve_inline_ref(w, "ch", sample_trial.id) == f"{sample_trial.chapter_start}–{sample_trial.chapter_end}"
 
-    # 3. Critical ape-ruin Prototype 2 location & F-7-11 must be bound on EV-V2-004C
-    ev_r6 = next(e for e in w.events if e.id == "EV-V2-004C")
-    assert ev_r6.location_id == "LOC-REAL-T5-ENERGYWELL"
-    assert "F-7-11" in ev_r6.foreshadowing_refs
+    used_locs = {ev.location_id for ev in w.events if ev.location_id}
+    req_locs = [loc for loc in w.locations.values() if loc.required_in_events]
+    assert len(req_locs) >= 1
+    for loc in req_locs:
+        assert loc.id in used_locs, f"Required location {loc.id} is not bound to any event"

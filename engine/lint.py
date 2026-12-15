@@ -12,7 +12,7 @@ from engine.schema import WorldData
 
 
 ID_REF_RE = re.compile(
-    r"(?<![A-Za-z0-9_-])(IT-\d{3}|SK-\d{3}|RN-CUSTOM-\d{2}|RN-\d{3}|TG-\d{2}|SP-\d{2}|BLD-[A-Z0-9-]+|TTI-\d{3}|ART-\d{2})(?![A-Za-z0-9_-])"
+    r"(?<![A-Za-z0-9_-])(IT-\d{3}|SK-\d{3}|RN-CUSTOM-\d{2}|RN-\d{3}|TG-\d{2}|SP-\d{2}|BLD-[A-Z0-9-]+|TTI-\d{3}|ART-\d{2}|CHR-[A-Z0-9-]+|LOC-[A-Z0-9-]+|F-[A-Z0-9-]+|EV-[A-Z0-9-]+)(?![A-Za-z0-9_-])"
 )
 DIALOGUE_RE = re.compile(r"“([^”]+)”|「([^」]+)」|『([^』]+)』|\"([^\"]+)\"")
 
@@ -35,7 +35,7 @@ def lint_markdown_files(
 ) -> list[LintFinding]:
     """Run advisory L1 style/deprecated checks (WARN) and optional L2 ID existence checks."""
     findings: list[LintFinding] = []
-    known_ids = world.all_entity_ids()
+    known_ids = world.all_known_ids()
     skill_names = [s.name for s in world.skills.values() if len(s.name) >= 3]
     deprecated_trial_names = [
         (t.id, t.name, dep_name)
