@@ -18,7 +18,7 @@ from engine.graph import (
 )
 from engine.lint import lint_markdown_files
 from engine.schema import load_world
-from engine.timeline import replay_until
+from engine.timeline import TimelineReplayer, replay_until
 
 
 def _repo_root() -> Path:
@@ -214,14 +214,17 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
         | set(world.story_artifacts.keys())
     )
     if ch_dir.exists():
+        from engine.schema import ChapterDoc, load_frontmatter_md
+        parsed_chapters: list[ChapterDoc] = []
         for cf in sorted(ch_dir.glob("ch_*.md")):
-            from engine.schema import ChapterDoc, load_frontmatter_md
             try:
                 fm, body = load_frontmatter_md(cf)
-                cdoc = ChapterDoc(**fm, body_md=body, source_path=str(cf.relative_to(root)))
+                parsed_chapters.append(ChapterDoc(**fm, body_md=body, source_path=str(cf.relative_to(root))))
             except Exception as exc:
                 issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: {exc}")
-                continue
+        parsed_chapters.sort(key=lambda c: c.chapter)
+        replayer = TimelineReplayer(world)
+        for cdoc in parsed_chapters:
             if cdoc.pov and cdoc.pov not in known_chars:
                 issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown pov {cdoc.pov}")
             if cdoc.location and cdoc.location not in known_locs:
@@ -230,7 +233,9 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
                 loc_obj = world.locations[cdoc.location]
                 if cdoc.realm == "real" and loc_obj.realm != "real":
                     issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: real-realm chapter uses non-real location {cdoc.location}")
-            snap_ch = replay_until(world, cdoc.chapter, include_settlement_at_until=False)
+            snap_ch = replayer.advance_to(cdoc.chapter, include_settlement=False)
+            if cdoc.pov and cdoc.pov in snap_ch.characters and snap_ch.characters[cdoc.pov].status == "dead":
+                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: dead pov {cdoc.pov} at ch {cdoc.chapter}")
             for cid in cdoc.characters_present:
                 if cid not in known_chars:
                     issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown character {cid}")
@@ -239,11 +244,20 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
             for fid in cdoc.all_foreshadowing_ids():
                 if fid not in known_fs:
                     issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown foreshadowing {fid}")
+            scene_chars = {c for c in ([cdoc.pov] + list(cdoc.characters_present)) if c and c in snap_ch.characters}
+            held_items: set[str] = set()
+            for cid in scene_chars:
+                st = snap_ch.characters[cid]
+                held_items.update(k for k, v in st.inventory.items() if v > 0)
+                held_items.update(k for k, v in st.gear.items() if v > 0)
+                held_items.update(rid for rid in st.runes if st.active_rune_instances(rid))
             for iid in cdoc.items_used:
                 if iid not in known_items:
                     issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown item/gear/rune {iid}")
                 elif cdoc.realm == "real" and iid.startswith("IT-"):
                     issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: sim item {iid} used in real-realm chapter")
+                elif iid.startswith(("IT-", "TG-", "RN-")) and iid not in held_items:
+                    issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: {iid} not held by any present/pov character at ch {cdoc.chapter}")
 
     # 3. Verify compiled docs/ are 100% fresh via temp compile diff
     with tempfile.TemporaryDirectory() as tmpdir:

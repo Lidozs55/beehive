@@ -218,3 +218,110 @@ def test_chapter_doc_and_enriched_context_pack():
 
     pack = build_context_pack(w, chapter=1, pov="CHR-LU-CHEN", root=ROOT)
     assert "场景物理与社会硬约束" in pack
+
+
+def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle():
+    """Verify participant-only cooldown ticks, realm ledger isolation, medical_debt >= 0, and refurb limits."""
+    from engine.schema import CurrencyDelta, EventEffect, RuneStateDelta, WorldEvent
+    from engine.timeline import TimelineReplayer, replay_until
+
+    world = load_world(ROOT)
+    # 1. TimelineReplayer matches replay_until across checkpoints
+    replayer = TimelineReplayer(world)
+    for ch in (1, 100, 205, 500, 704, 1024):
+        s_inc = replayer.advance_to(ch, include_settlement=True)
+        s_full = replay_until(world, ch, include_settlement_at_until=True)
+        assert s_inc.characters["CHR-LU-CHEN"].balances == s_full.characters["CHR-LU-CHEN"].balances
+        assert s_inc.causal_errors == s_full.causal_errors
+
+    # 2. Synthetic world check: non-participant cooldown must NOT decrement; realm currency isolation & refurb limit
+    test_world = world.model_copy(deep=True)
+    test_world.events = [
+        WorldEvent(
+            id="EV-TEST-1",
+            title="Use sim card",
+            volume=1,
+            chapter_start=1,
+            chapter_end=2,
+            week="W1",
+            realm="trial",
+            event_type="trial",
+            participants=["CHR-LU-CHEN"],
+            entry_effects=[EventEffect(character_id="CHR-LU-CHEN", team_card_used="sim")],
+        ),
+        WorldEvent(
+            id="EV-TEST-2",
+            title="Other character trial",
+            volume=1,
+            chapter_start=3,
+            chapter_end=4,
+            week="W2",
+            realm="trial",
+            event_type="trial",
+            participants=["CHR-SHEN-ZHIWEI"],
+        ),
+        WorldEvent(
+            id="EV-TEST-3",
+            title="Realm leak & negative medical debt & refurb overflow",
+            volume=2,
+            chapter_start=5,
+            chapter_end=6,
+            week="W30",
+            realm="real",
+            event_type="mission",
+            participants=["CHR-LU-CHEN"],
+            effects=[
+                EventEffect(
+                    character_id="CHR-LU-CHEN",
+                    currencies=[
+                        CurrencyDelta(currency="hive_coin", amount=10),
+                        CurrencyDelta(currency="medical_debt", amount=-5),
+                    ],
+                    rune_changes=[
+                        RuneStateDelta(rune_id="RN-002", action="acquire", integrity_after=0.7),
+                        RuneStateDelta(rune_id="RN-002", action="repair", integrity_after=0.95),
+                        RuneStateDelta(rune_id="RN-002", action="repair", integrity_after=0.95),
+                        RuneStateDelta(rune_id="RN-002", action="repair", integrity_after=0.95),
+                        RuneStateDelta(rune_id="RN-002", action="repair", integrity_after=0.95),
+                    ],
+                )
+            ],
+        ),
+    ]
+    snap_after_other = replay_until(test_world, 4)
+    assert snap_after_other.characters["CHR-LU-CHEN"].sim_card_cooldown == 2, (
+        "Non-participant trial must not decrement Lu Chen's sim_card_cooldown"
+    )
+    snap_end = replay_until(test_world, 6)
+    err_text = "\n".join(snap_end.causal_errors)
+    assert "Ledger isolation error" in err_text
+    assert "medical_debt < 0" in err_text
+    assert "exceeded max refurb cycles" in err_text
+
+
+def test_lint_honors_err_severity_and_real_realm_sim_aliases(tmp_path):
+    """Verify lint elevates severity: err deprecated terms to ERR and catches sim item aliases in real chapters."""
+    from engine.lint import lint_markdown_files
+
+    world = load_world(ROOT)
+    ch_dir = tmp_path / "chapters"
+    ch_dir.mkdir()
+    sample = ch_dir / "ch_0999.md"
+    # Pick a real sim item with alias >= 3 chars not colliding with real gear
+    sample_item = next(
+        it for it in world.items.values() if it.diegetic_alias and len(it.diegetic_alias) >= 3
+    )
+    sample.write_text(
+        f"---\nchapter: 999\nrealm: real\n---\n\n他在荒野掏出了{sample_item.diegetic_alias}，换算1币等于1点。\n",
+        encoding="utf-8",
+    )
+    findings = lint_markdown_files(world, [sample], tmp_path, strict_id_existence=True)
+    assert any(f.rule == "L1-REAL-REALM-SIM-ITEM" for f in findings)
+    # Any severity=="err" pattern in glossary must produce ERR level
+    err_dep = next((d for d in world.glossary.deprecated_terms if d.severity == "err"), None)
+    if err_dep:
+        sample2 = ch_dir / "ch_0998.md"
+        # Use literal example from deprecated pattern if simple; otherwise verify rule behavior directly
+        sample2.write_text("---\nchapter: 998\nrealm: sim\n---\n\n护腕双槽并机\n", encoding="utf-8")
+        findings2 = lint_markdown_files(world, [sample2], tmp_path)
+        assert any(f.level == "ERR" and f.rule.startswith("L1-DEPRECATED") for f in findings2)

@@ -139,12 +139,12 @@ runes:
     annual_raw_substrate_mining_kg: 790
     operative_avg_stock:
       phase2_typical:
-      - 4
-      - 6
+      - 3
+      - 5
       phase3_typical:
-      - 10
-      - 20
-      phase3_mean: 15
+      - 8
+      - 15
+      phase3_mean: 11
       top_operative_resonance_target:
       - 25
       - 35
@@ -160,8 +160,8 @@ runes:
         annual_permanent_loss: 2800
         annual_wear_demand: 8800
         typical_operative_stock:
-        - 8
-        - 16
+        - 6
+        - 12
         notes: 独立 M1 碎脉石制件（浅区低噪机械采掘＋工蜂守卫/护航/排障衍生任务兜底），含边界转化膜；年新产严格对冲永久报废与战损。
       tier2_medium:
         substrate_grade: M2
@@ -174,8 +174,8 @@ runes:
         annual_permanent_loss: 1200
         annual_wear_demand: 3150
         typical_operative_stock:
-        - 3
-        - 6
+        - 2
+        - 5
         notes: 独立 M2 双脊石制件（带三声学禁噪与带四强酸潮滩实行驻点轻机具＋工蜂混合精采/护卫），撑起 Phase 3 常规老兵 2–3 扇区构筑生态。
       tier3_high:
         substrate_grade: M3
@@ -201,7 +201,7 @@ runes:
     phase_jitter_suppression: 0.35
     pure_t1_hop_attenuation: 0.07
     rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予下游链路 +20%–30% 功率增益、15%–25%
-      冷却缩减与 35% 相位抗扰；同等级增益严格采用线性加算（不可串联累乘），且能耗严格遵守能量守恒除以能量效率（废热直接驱动晶格完整度损耗）；纯初等串联每多跳
+      冷却缩减与 35% 相位抗扰；正向增益（如功率/攻击提高）线性加算，负向缩减（如减冷却）递减乘算（永不归零），且同一扇区严格满足 DAG 无环铁律，且能耗严格遵守能量守恒除以能量效率（废热直接驱动晶格完整度损耗）；纯初等串联每多跳
       1 格产生约 7% 衰减与抖动累积。
   realm_interop:
     sim_rune_projection_enabled: true
@@ -218,7 +218,10 @@ runes:
     rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-*
       + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-* + RN-*。
   substrate_independent_of_energy_crystal: true
-  gain_stacking_mode: additive_same_tier
+  dag_acyclic_required: true
+  gain_stacking_mode: additive_positive_multiplicative_negative
+  positive_gain_stacking: additive_same_tier
+  negative_reduction_stacking: multiplicative_asymptotic
   energy_accounting: conservation_divided_by_efficiency
   wear_and_refurb_rules:
     shutdown_integrity_floor:
@@ -235,8 +238,8 @@ runes:
       black_t1_t2: 0.1
       black_t3: 0.12
     routine_mission_wear_range:
-    - 0.01
-    - 0.025
+    - 0.006
+    - 0.015
     combat_or_overclock_wear_range:
-    - 0.05
-    - 0.15
+    - 0.03
+    - 0.09

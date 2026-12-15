@@ -207,6 +207,8 @@ def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any
         if path.exists():
             try:
                 meta, body = load_frontmatter_md(path)
+                if meta.get("status") == "template":
+                    return None
                 # Strip HTML comments to extract actual prose tail (~400 chars)
                 import re as _re
                 prose = _re.sub(r"<!--.*?-->", "", body, flags=_re.DOTALL).strip()
@@ -368,8 +370,12 @@ def build_context_pack(
     for f in world.foreshadowing.values():
         if f.resolve_planted_ch(ev_map) > chapter:
             continue
+        resolved_ch = f.resolve_resolved_ch(ev_map)
+        if f.status == "resolved" and resolved_ch is not None and resolved_ch < chapter - 10:
+            continue
         shown_any = True
-        if f.truth_revealed_ch is not None and f.truth_revealed_ch <= chapter:
+        truth_ch = f.resolve_truth_revealed_ch(ev_map)
+        if truth_ch is not None and truth_ch <= chapter:
             lines.append(f"- **`{f.id}` {f.title}**（已揭晓真相）：{f.truth_author_only}")
         else:
             beliefs = [
