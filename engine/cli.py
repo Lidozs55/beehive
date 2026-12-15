@@ -180,18 +180,11 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
     world = load_world(root)
     issues: list[str] = []
 
-    # 1. Check deprecated/removed IDs & drifted terms with ASCII boundary lookarounds (works inside Chinese prose!)
+    # 1. Check SSOT blocking deprecated terms (severity == "err" in data/glossary.yaml)
     forbidden_patterns = [
-        (r"(?<![A-Za-z0-9_-])ART-01(?![A-Za-z0-9_-])", "removed artifact ART-01"),
-        (r"(?<![A-Za-z0-9_-])IT-11[3-9](?![A-Za-z0-9_-])", "removed shop item IT-113~119"),
-        (r"(?<![A-Za-z0-9_-])IT-120(?![A-Za-z0-9_-])", "removed shop item IT-120"),
-        (r"六通道快换插槽护腕", "drifted TG-07 wristband wording (use 七区蜂巢符文板)"),
-        (r"护腕双槽并机", "drifted dual-slot wristband wording"),
-        (r"三符共鸣基座原型|三槽共鸣基座", "removed ART-01 resonance base wording"),
-        (r"严格锁死\s*`?(?:256|448)", "stale rigid 256/448 volume chapter lock"),
-        (r"压缩[^。\n]{0,16}28\s*章", "stale Vol 3 finale 28-chapter compression (now 44)"),
-        (r"IT-015[^。\n]{0,20}35\s*币", "stale IT-015 35-coin price (now 60)"),
-        (r"垫出?\s*`?380", "stale R7 380-EP cash advance wording (now 220 EP split)"),
+        (dep.pattern, f"{dep.reason}（建议：{dep.replacement}）")
+        for dep in world.glossary.deprecated_terms
+        if dep.severity == "err"
     ]
     for folder in ("data/characters", "data/entities", "data/events", "data/trials", "data/lore", "outlines", "chapters"):
         p_dir = root / folder
@@ -222,15 +215,12 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
     )
     if ch_dir.exists():
         for cf in sorted(ch_dir.glob("ch_*.md")):
-            raw = cf.read_text(encoding="utf-8")
-            if not raw.startswith("---"):
-                issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: missing YAML frontmatter")
+            from engine.schema import load_frontmatter_md
+            try:
+                fm, _body = load_frontmatter_md(cf)
+            except (ValueError, yaml.YAMLError) as exc:
+                issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: {exc}")
                 continue
-            parts = raw.split("---", 2)
-            if len(parts) < 3:
-                issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: unclosed YAML frontmatter")
-                continue
-            fm = yaml.safe_load(parts[1]) or {}
             pov = fm.get("pov")
             if pov and pov not in known_chars:
                 issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: unknown pov {pov}")
@@ -260,23 +250,24 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
             elif target.read_text(encoding="utf-8") != gen_file.read_text(encoding="utf-8"):
                 issues.append(f"[DOCS-SYNC] stale compiled file docs/{rel} (run `beehive compile`)")
 
-    # 4. Verify auto-generated trial blocks in outlines/ are 100% in sync with data/trials/
-    stale_outlines = sync_outlines_from_trials(world, root, check_only=True)
-    for op in stale_outlines:
-        issues.append(f"[OUTLINE-SYNC] stale auto-generated trial block in {op.relative_to(root)} (run `beehive compile`)")
-
-    # 5. Inline SSOT ref macro check (stale or unresolved)
+    # 4. Inline SSOT ref macro check (stale or unresolved)
     stale_refs, ref_errors = sync_inline_refs(world, root, check_only=True)
     for err in ref_errors:
         issues.append(f"[INLINE-REF] {err}")
     for sp in stale_refs:
         issues.append(f"[INLINE-REF-STALE] {sp.relative_to(root)} (run `beehive compile`)")
 
-    # 6. Critical ape-ruin prototype locations must be referenced by at least one event
+    # 5. Verify auto-generated trial blocks in outlines/ are 100% in sync with data/trials/
+    stale_ref_set = set(stale_refs)
+    stale_outlines = [op for op in sync_outlines_from_trials(world, root, check_only=True) if op not in stale_ref_set]
+    for op in stale_outlines:
+        issues.append(f"[OUTLINE-SYNC] stale auto-generated trial block in {op.relative_to(root)} (run `beehive compile`)")
+
+    # 6. SSOT required_in_events locations must be referenced by at least one event
     used_locs = {ev.location_id for ev in world.events if ev.location_id}
-    for req_loc in ("LOC-REAL-T3-CANYON", "LOC-REAL-T5-ENERGYWELL", "LOC-REAL-T5-FROSTLINE", "LOC-REAL-T6-HOLYCITY"):
-        if req_loc not in used_locs:
-            issues.append(f"[UNREFERENCED-LOC] critical prototype location {req_loc} is not bound to any event")
+    for loc in world.locations.values():
+        if loc.required_in_events and loc.id not in used_locs:
+            issues.append(f"[UNREFERENCED-LOC] required location {loc.id} ({loc.name}) is not bound to any event")
 
     if issues:
         print(f"AUDIT-SYNC FAILED ({len(issues)} issues):")

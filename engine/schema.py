@@ -64,6 +64,7 @@ class DeprecatedTerm(StrictModel):
     reason: str
     replacement: str
     adr_id: str | None = None
+    severity: Literal["warn", "err"] = "warn"
 
 
 class GlossaryData(StrictModel):
@@ -82,6 +83,7 @@ class Location(StrictModel):
     paper_policy: str = ""
     mining_cap_kg: float | None = None
     notes: str = ""
+    required_in_events: bool = False
 
 
 # ---------------------------------------------------------------------------
@@ -489,6 +491,15 @@ class WorldData(StrictModel):
             | set(self.gear.keys())
             | set(self.species.keys())
             | set(self.builds.keys())
+        )
+
+    def all_known_ids(self) -> set[str]:
+        return (
+            self.all_entity_ids()
+            | self.all_character_ids()
+            | set(self.locations.keys())
+            | set(self.foreshadowing.keys())
+            | {ev.id for ev in self.events}
         )
 
     def validate_references(self) -> list[str]:

@@ -321,7 +321,8 @@ def test_l4_board_default_intake_limit_scales_with_side_len():
         other_dir = (center_dir + 3) % 6
         placements.append(PlacedRune(f"B{i}", ch, "初等", c, (center_dir, other_dir)))
     res = simulate_board(placements, board=board4)
-    assert not any("最多仅允许" in e for e in res.errors)
+    assert res.valid, f"Unexpected L=4 intake errors: {res.errors}"
+    assert not any("超过上限" in e for e in res.errors)
 
 
 def test_medium_runes_coherent_relay_bonus_and_scoring():

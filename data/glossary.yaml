@@ -12,7 +12,7 @@ diegetic_rules:
 deprecated_terms:
   - pattern: "绝温船坟"
     reason: "已淘汰的旧中卷副本名"
-    replacement: "双钟孤城：冬至（V1）"
+    replacement: "赤锈季风：活潮港（V1）"
     adr_id: ADR-010
   - pattern: "折影舞会"
     reason: "已淘汰的旧中卷副本名"
@@ -34,3 +34,18 @@ deprecated_terms:
     reason: "已取消符文孤品设定，三级高等符文为高门槛极低产战略件"
     replacement: "高等/三级稀缺战略符文（蜂后深层洁净工坊 + 类猿遗迹拆件）"
     adr_id: ADR-001
+  - pattern: "(?<![A-Za-z0-9_-])(ART-01|IT-11[3-9]|IT-120)(?![A-Za-z0-9_-])"
+    reason: "已移除的旧奇物/旧商店编号"
+    replacement: "使用现行 SSOT 实体编号"
+    adr_id: ADR-012
+    severity: err
+  - pattern: "六通道快换插槽护腕|护腕双槽并机|三符共鸣基座原型|三槽共鸣基座"
+    reason: "已废弃的护腕/三槽基座旧口径"
+    replacement: "七区蜂巢符文板（TG-07）"
+    adr_id: ADR-012
+    severity: err
+  - pattern: "严格锁死\\s*`?(?:256|448)"
+    reason: "已废除的刚性 256/448 分卷锁定口径"
+    replacement: "弹性分卷（250 / 454 / 320，共 1,024 章）"
+    adr_id: ADR-013
+    severity: err

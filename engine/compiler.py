@@ -173,7 +173,7 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
             if p.parent.name == "trials":
                 for tr in world.trials.values():
                     if tr.source_path == str(p.relative_to(root)):
-                        tr.body = p.read_text(encoding="utf-8").split("---", 2)[-1].lstrip()
+                        tr.body_md = p.read_text(encoding="utf-8").split("---", 2)[-1].lstrip()
     changed: list[Path] = list(ref_changed)
     master_table = render_master_trials_table(world)
 
