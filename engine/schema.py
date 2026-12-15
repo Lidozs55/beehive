@@ -699,6 +699,17 @@ def _load_list_by_id(path: Path, model_cls: type[BaseModel]) -> dict[str, Any]:
     return result
 
 
+def _load_merged_list_by_id(paths: list[Path], model_cls: type[Any]) -> dict[str, Any]:
+    """Load and merge entity lists across split domain YAML files, rejecting cross-file duplicate IDs."""
+    merged: dict[str, Any] = {}
+    for path in paths:
+        for obj_id, obj in _load_list_by_id(path, model_cls).items():
+            if obj_id in merged:
+                raise ValueError(f"Duplicate ID {obj_id} across split entity files ({path})")
+            merged[obj_id] = obj
+    return merged
+
+
 def load_world(root: Path) -> WorldData:
     data_dir = root / "data"
     decisions = _load_list_by_id(data_dir / "decisions.yaml", DecisionRecord)
@@ -707,12 +718,18 @@ def load_world(root: Path) -> WorldData:
     locations = _load_list_by_id(data_dir / "locations.yaml", Location)
 
     ent_dir = data_dir / "entities"
-    items = _load_list_by_id(ent_dir / "items.yaml", Item)
+    items = _load_merged_list_by_id(
+        [ent_dir / "items.yaml", ent_dir / "weapons.yaml", ent_dir / "scenario_items.yaml"],
+        Item,
+    )
     story_artifacts = _load_list_by_id(ent_dir / "story_artifacts.yaml", StoryArtifact)
     skills = _load_list_by_id(ent_dir / "skills.yaml", Skill)
     runes = _load_list_by_id(ent_dir / "runes.yaml", Rune)
     trial_temp_items = _load_list_by_id(ent_dir / "trial_temp_items.yaml", TrialTempItem)
-    gear = _load_list_by_id(ent_dir / "gear.yaml", Gear)
+    gear = _load_merged_list_by_id(
+        [ent_dir / "gear.yaml", ent_dir / "gear_weapons.yaml"],
+        Gear,
+    )
     species = _load_list_by_id(ent_dir / "species.yaml", Species)
     builds = _load_list_by_id(ent_dir / "builds.yaml", Build)
 

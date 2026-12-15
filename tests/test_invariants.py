@@ -325,3 +325,30 @@ def test_lint_honors_err_severity_and_real_realm_sim_aliases(tmp_path):
         sample2.write_text("---\nchapter: 998\nrealm: sim\n---\n\n护腕双槽并机\n", encoding="utf-8")
         findings2 = lint_markdown_files(world, [sample2], tmp_path)
         assert any(f.level == "ERR" and f.rule.startswith("L1-DEPRECATED") for f in findings2)
+
+
+def test_armory_1to1_mirror_and_split_entity_files():
+    """模拟端 weapons.yaml (IT-121..149) 与真实端 gear_weapons.yaml (TG-37..65) 必须严格 1:1 同型同款镜像。"""
+    import re
+    import yaml
+
+    ent_dir = ROOT / "data" / "entities"
+    sim_weapons = yaml.safe_load((ent_dir / "weapons.yaml").read_text(encoding="utf-8"))
+    real_weapons = yaml.safe_load((ent_dir / "gear_weapons.yaml").read_text(encoding="utf-8"))
+    real_by_id = {g["id"]: g for g in real_weapons}
+
+    assert len(sim_weapons) == len(real_weapons) == 29
+    matched_tgs: set[str] = set()
+    for it in sim_weapons:
+        m = re.search(r"前哨实装\s+(TG-\d+)\s+同型 1:1 练兵镜像", it["real_world_equivalent"])
+        assert m, f"{it['id']} missing explicit 1:1 TG-* mirror link"
+        tg_id = m.group(1)
+        assert tg_id in real_by_id, f"{it['id']} points to missing {tg_id}"
+        assert tg_id not in matched_tgs, f"Duplicate 1:1 mirror target {tg_id}"
+        matched_tgs.add(tg_id)
+        tg = real_by_id[tg_id]
+        assert it["name"] == tg["name"], f"Name mismatch: {it['id']}({it['name']}) vs {tg_id}({tg['name']})"
+        assert it["diegetic_alias"] == tg["diegetic_alias"], (
+            f"Alias mismatch: {it['id']}({it['diegetic_alias']}) vs {tg_id}({tg['diegetic_alias']})"
+        )
+    assert matched_tgs == set(real_by_id.keys())
