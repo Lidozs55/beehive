@@ -8,7 +8,7 @@ chapter_start: 2
 chapter_end: 16
 team_structure: "1队×6人（入门场，淘汰不真死）"
 total_participants: 6
-rounds_or_duration: "4–5轮循环（统一正典口径，见 ADR-009）"
+rounds_or_duration: "4–5轮循环"
 difficulty_factor: 0.5
 slot_label: "上卷 入门 · W0"
 roster_summary: "陆沉、沈知薇（初遇）、陈闻礼、佟泊等 6 人"

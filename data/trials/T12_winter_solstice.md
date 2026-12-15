@@ -12,7 +12,7 @@ rounds_or_duration: "42°C 高湿锈雨热带废港（无标准授时，靠赤�
 difficulty_factor: 1.4
 slot_label: "中卷 V1 · W34"
 roster_summary: "陆沉 vs 严恪（`BLD-01` 初交锋）＋4 陌生工蜂"
-master_summary: "42°C 酷热疫港废墟猎杀（彻底换皮告别极寒撞车）：液氮热冲击破严恪高湿菌墙，直接掀底舱引入赤潮倒灌逼严恪收雷合闸"
+master_summary: "42°C 酷热疫港废墟猎杀：液氮热冲击破严恪高湿菌墙，直接掀底舱引入赤潮倒灌逼严恪收雷合闸"
 temp_items: [TTI-012]
 participants:
   - CHR-LU-CHEN
