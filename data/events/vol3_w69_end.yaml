@@ -156,7 +156,7 @@
   title: 均位 A 生命三元三符共鸣诞生陆照与矿道伏击反杀
   volume: 3
   chapter_start: 845
-  chapter_end: 886
+  chapter_end: 894
   week: W98-W103
   realm: real
   event_type: mission
@@ -182,7 +182,7 @@
 - id: EV-V3-003B
   title: 90–120 分钟听证公审 E2 翻盘与陆照自主拒绝合并
   volume: 3
-  chapter_start: 887
+  chapter_start: 895
   chapter_end: 920
   week: W98-W103
   realm: real
@@ -201,7 +201,7 @@
   title: 1.84 GW 散热联锁危机：RN-011 绝唱偏折、陆照单骑守站与祁霁牺牲
   volume: 3
   chapter_start: 921
-  chapter_end: 980
+  chapter_end: 988
   week: W104-W107
   realm: real
   event_type: mission
@@ -231,7 +231,7 @@
 - id: EV-V3-005
   title: 热峰值倒计时嵌套终局谈判与 A+B 开放基线（provisional）落地
   volume: 3
-  chapter_start: 981
+  chapter_start: 989
   chapter_end: 1024
   week: W108-W109
   realm: real
@@ -249,4 +249,5 @@
   - CHR-QUEEN
   foreshadowing_refs:
   - F-7-16
-  summary: 由听证公审匀出 16 章反哺终局、以 44 章高张力收官：在余热二次峰值倒计时中完成文明存续路线 A（深层地壳热沉+分布式隐蔽分巢，模拟世界转型火种库与公开自愿升格通道）+ B（人机双核共治与先驱公民团）试行签约，否决高危远征 C 方案，陆照走向荒野分巢。
+  summary: 由听证公审匀出 16 章反哺终局、以 44 章高张力收官：在余热二次峰值倒计时中完成文明存续路线 A（深层地壳热沉+分布式隐蔽分巢，模拟世界转型火种库与公开自愿升格通道）+
+    B（人机双核共治与先驱公民团）试行签约，否决高危远征 C 方案，陆照走向荒野分巢。

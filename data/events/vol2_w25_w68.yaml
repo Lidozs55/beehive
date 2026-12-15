@@ -36,7 +36,8 @@
   - character_id: CHR-HE-XIAO
     set_phase: 2
   brief_start: 陆沉首次在 1.15 g 重力下醒来，踏入灰砾场执行 R1 真实界外勤。
-  summary: 陆沉在 1.15 g 重力下完成真实界首战、领得制式初等精神板 RN-001 并确立三本账物理隔离认知；沈知薇、姜黎、贺骁同期步入 Phase 2。
+  summary: 陆沉在 1.15 g 重力下完成真实界首战、领得制式初等精神板 RN-001 并确立三本账物理隔离认知；沈知薇、姜黎、贺骁同期步入 Phase
+    2。 同步凭上卷凭证领回带旧签名的死重态 RN-011（暂不可用，待 R4 改刻）。
 - id: EV-V2-001B
   title: V1《赤锈季风：活潮港》：液氮破阵初战严恪
   volume: 2
@@ -58,6 +59,8 @@
       reason: V1《赤锈季风：活潮港》S 级结算
     remove_items:
     - IT-058
+    add_items:
+    - IT-205
   brief_start: 42°C 暗红锈雨热带废港，单排陆沉正面撞上效率派榜主严恪。
   summary: 陆沉凭木桩盐晶水痕算穿高地检疫仓倒灌陷阱，以液氮速冻罐破开严恪高湿菌墙并引赤潮迫其撤雷合闸，S 级通关。
   entry_effects:
@@ -249,6 +252,8 @@
     - currency: hive_coin
       amount: 950
       reason: V3《静默产线七昼夜》A/S 级结算
+    add_items:
+    - IT-206
   - character_id: CHR-SHEN-ZHIWEI
   - character_id: CHR-WEN-QING
   - character_id: CHR-JIANG-LI
@@ -434,8 +439,11 @@
       reason: V5《焚档塔》6 人高压本单兵抢证结算
     remove_items:
     - IT-024
+    add_items:
+    - IT-207
   brief_start: 三十层逐层熔断钢铁档案塔，陆沉冷却期末轮 2/2 单排入局。
-  summary: EMP 全黑障下陆沉凭钢梁热胀呻吟与执行官液压步频卡死 0.01 秒豁免窗，用‘进门先试内开’避开假防火闸，抢出‘接入停止≠生命支持停止’硬孤证（模拟卡冷却 1→0）。
+  summary: EMP 全黑障下陆沉凭钢梁热胀呻吟与执行官液压步频卡死 0.01 秒豁免窗，用‘进门先试内开’避开假防火闸，抢出‘接入停止≠生命支持停止’硬孤证（模拟卡冷却
+    1→0）。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -515,8 +523,8 @@
     add_gear:
     - TG-03
   brief_start: R6 高纯矿区主力换装，全队为终期前最后冲刺补齐实体装具与中等符文主干。
-  summary: 陆沉上盘首块中等相干主干 RN-006 与散热板 RN-059、繁育边界板 RN-012（自持符文达 11 枚），贺骁换装 TG-03 轻型外骨骼。 强磁暴数据延迟窗中与谢澄小队野外短暂照面，零寒暄默契分流兽潮；谢澄瞥见
-    TG-07 走线淡问一句“你选了生命三元？”，确立中期理性对照锚点。
+  summary: 陆沉上盘首块中等相干主干 RN-006 与散热板 RN-059、繁育边界板 RN-012（自持符文达 11 枚），贺骁换装 TG-03 轻型外骨骼。
+    强磁暴数据延迟窗中与谢澄小队野外短暂照面，零寒暄默契分流兽潮；谢澄瞥见 TG-07 走线淡问一句“你选了生命三元？”，确立中期理性对照锚点。
 - id: EV-V2-005A
   title: V6《红榜复核庭·旧日赎回街》：三方混战与陆沈确立关系
   volume: 2
@@ -650,7 +658,8 @@
   - character_id: CHR-WEN-QING
     set_phase: 3
   brief_start: 72 人巨型灾变车站《逆潮站》开场，主角六人被蜂后正式同编入单元 00。
-  summary: 单元 00 全员托举单元 01 祁霁成为全场唯一正常通关者（1 通关 / 71 转任，零真实毁脑）；陆沉单人入核心缓冲区验证，苏醒廊道内陆贺埋下信任裂痕，全员正式步入 Phase 3。
+  summary: 单元 00 全员托举单元 01 祁霁成为全场唯一正常通关者（1 通关 / 71 转任，零真实毁脑）；陆沉单人入核心缓冲区验证，苏醒廊道内陆贺埋下信任裂痕，全员正式步入
+    Phase 3。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
