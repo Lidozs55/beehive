@@ -7,15 +7,30 @@ from dataclasses import dataclass, field
 from engine.schema import EventEffect, WorldData, WorldEvent
 
 
-NON_NEGATIVE_CURRENCIES = ("credit", "hive_coin", "energy_point")
+NON_NEGATIVE_CURRENCIES = ("credit", "hive_coin", "energy_point", "medical_debt")
+
+REALM_FORBIDDEN_CURRENCIES: dict[str, set[str]] = {
+    "sim": {"energy_point", "medical_debt"},
+    "trial": {"energy_point", "medical_debt"},
+    "real": {"credit", "hive_coin"},
+}
+
+TIER_TO_WEAR_KEY: dict[str, str] = {
+    "初等": "tier1_basic",
+    "中等": "tier2_medium",
+    "高等": "tier3_high",
+}
 
 
 @dataclass
 class RuneInstanceState:
     rune_id: str
     instance_no: int = 1
-    status: str = "active"
+    status: str = "active"  # active | shutdown | destroyed
     integrity: float = 1.0
+    refurb_count: int = 0
+    efficiency: float = 1.0
+    source_channel: str = "official"  # official | black
     notes: list[str] = field(default_factory=list)
 
 
@@ -42,6 +57,9 @@ class CharacterState:
     real_card_cooldown: int = 0
 
     def active_rune_instances(self, rune_id: str) -> list[RuneInstanceState]:
+        return [r for r in self.runes.get(rune_id, []) if r.status == "active"]
+
+    def operational_rune_instances(self, rune_id: str) -> list[RuneInstanceState]:
         return [r for r in self.runes.get(rune_id, []) if r.status != "destroyed"]
 
     def total_active_runes(self) -> int:
@@ -69,6 +87,10 @@ def init_character_states(world: WorldData) -> dict[str, CharacterState]:
     return states
 
 
+def _wear_rules(world: WorldData) -> dict:
+    return world.constants.get("rune_system", {}).get("wear_and_refurb_rules", {})
+
+
 def _apply_effects(
     world: WorldData,
     ev: WorldEvent,
@@ -77,6 +99,12 @@ def _apply_effects(
     errors: list[str],
     used_cards_in_event: dict[tuple[str, str], bool],
 ) -> None:
+    forbidden_currencies = REALM_FORBIDDEN_CURRENCIES.get(ev.realm, set())
+    wear_rules = _wear_rules(world)
+    shutdown_floors = wear_rules.get("shutdown_integrity_floor", {})
+    max_refurbs = wear_rules.get("max_refurb_cycles", {})
+    eff_drops = wear_rules.get("permanent_efficiency_drop_per_refurb", {})
+
     for eff in effects:
         st = states[eff.character_id]
         if st.status == "dead":
@@ -86,6 +114,10 @@ def _apply_effects(
             continue
 
         for cd in eff.currencies:
+            if cd.currency in forbidden_currencies:
+                errors.append(
+                    f"Ledger isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} mutated forbidden currency `{cd.currency}` ({cd.amount})"
+                )
             st.balances[cd.currency] = st.balances.get(cd.currency, 0) + cd.amount
             if cd.currency in NON_NEGATIVE_CURRENCIES and st.balances[cd.currency] < 0:
                 errors.append(
@@ -119,41 +151,88 @@ def _apply_effects(
 
         for rc in eff.rune_changes:
             r_def = world.runes[rc.rune_id]
+            wear_key = TIER_TO_WEAR_KEY.get(r_def.grade, "tier1_basic")
+            shutdown_floor = float(shutdown_floors.get(wear_key, 0.5))
+
+            if rc.integrity_after is not None and not (0.0 <= rc.integrity_after <= 1.0):
+                errors.append(
+                    f"Rune integrity range error at {ev.id}: {rc.rune_id} integrity_after={rc.integrity_after} not in [0.0, 1.0]"
+                )
+
             if rc.action == "acquire":
                 existing = st.runes.setdefault(rc.rune_id, [])
+                init_int = rc.integrity_after if rc.integrity_after is not None else 1.0
                 existing.append(
                     RuneInstanceState(
                         rune_id=rc.rune_id,
                         instance_no=len(existing) + 1,
-                        integrity=rc.integrity_after if rc.integrity_after is not None else 1.0,
+                        status="shutdown" if init_int < shutdown_floor else "active",
+                        integrity=init_int,
+                        source_channel=rc.refurb_channel or "official",
                         notes=[rc.notes] if rc.notes else [],
                     )
                 )
+                continue
+
+            instances = st.runes.get(rc.rune_id, [])
+            if not instances:
+                errors.append(
+                    f"Rune state error at {ev.id}: {eff.character_id} cannot {rc.action} unacquired rune {rc.rune_id}"
+                )
+                continue
+
+            operational = [inst for inst in instances if inst.status != "destroyed"]
+            if not operational:
+                errors.append(
+                    f"Rune state error at {ev.id}: {eff.character_id} cannot {rc.action} already destroyed rune {rc.rune_id}"
+                )
+                continue
+
+            if rc.instance_no is not None:
+                matched = [inst for inst in operational if inst.instance_no == rc.instance_no]
+                if not matched:
+                    errors.append(
+                        f"Rune instance error at {ev.id}: {eff.character_id} has no operational {rc.rune_id}#{rc.instance_no}"
+                    )
+                    continue
+                r_st = matched[0]
             else:
-                instances = st.runes.get(rc.rune_id, [])
-                if not instances:
+                r_st = operational[-1]
+
+            if rc.action == "overclock":
+                if r_st.status == "shutdown":
                     errors.append(
-                        f"Rune state error at {ev.id}: {eff.character_id} cannot {rc.action} unacquired rune {rc.rune_id}"
+                        f"Rune overclock error at {ev.id}: {rc.rune_id}#{r_st.instance_no} is shutdown (integrity {r_st.integrity} < {shutdown_floor})"
                     )
-                    continue
-                active = [inst for inst in instances if inst.status != "destroyed"]
-                if not active:
-                    errors.append(
-                        f"Rune state error at {ev.id}: {eff.character_id} cannot {rc.action} already destroyed rune {rc.rune_id}"
-                    )
-                    continue
-                r_st = active[-1]
-                if rc.action == "overclock" and r_st.integrity < r_def.integrity_floor_overclock:
+                elif r_st.integrity < r_def.integrity_floor_overclock:
                     errors.append(
                         f"Rune overclock error at {ev.id}: {rc.rune_id} integrity {r_st.integrity} < {r_def.integrity_floor_overclock}"
                     )
-                if rc.integrity_after is not None:
-                    r_st.integrity = rc.integrity_after
-                if rc.action == "destroy":
-                    r_st.status = "destroyed"
-                    r_st.integrity = 0.0
-                if rc.notes:
-                    r_st.notes.append(rc.notes)
+            elif rc.action == "repair":
+                max_cyc = int(max_refurbs.get(wear_key, 3))
+                r_st.refurb_count += 1
+                if r_st.refurb_count > max_cyc:
+                    errors.append(
+                        f"Rune refurb limit error at {ev.id}: {rc.rune_id}#{r_st.instance_no} exceeded max refurb cycles ({r_st.refurb_count} > {max_cyc})"
+                    )
+                channel = rc.refurb_channel or r_st.source_channel
+                drop_key = f"{channel}_{'t3' if r_def.grade == '高等' else 't1_t2'}"
+                drop = float(eff_drops.get(drop_key, 0.06))
+                r_st.efficiency = round(max(0.0, r_st.efficiency - drop), 4)
+                r_st.status = "active"
+
+            if rc.integrity_after is not None:
+                r_st.integrity = rc.integrity_after
+            if rc.action == "destroy":
+                r_st.status = "destroyed"
+                r_st.integrity = 0.0
+            elif r_st.integrity < shutdown_floor:
+                r_st.status = "shutdown"
+            elif r_st.status == "shutdown" and r_st.integrity >= shutdown_floor:
+                r_st.status = "active"
+
+            if rc.notes:
+                r_st.notes.append(rc.notes)
 
         if eff.set_phase is not None:
             st.phase = eff.set_phase
@@ -183,68 +262,102 @@ def _apply_effects(
             st.phase_mod8 = eff.phase_align_week % 8
 
 
+class TimelineReplayer:
+    """Single-pass monotonic event-sourcing cursor for O(C + E) timeline inspection."""
+
+    def __init__(self, world: WorldData) -> None:
+        self.world = world
+        self.states = init_character_states(world)
+        self.errors: list[str] = []
+        self._used_cards: dict[tuple[str, str], bool] = {}
+        self._actions: list[tuple[int, int, int, WorldEvent]] = []
+        for idx, ev in enumerate(world.events):
+            self._actions.append((ev.chapter_start, 0, idx, ev))
+            self._actions.append((ev.chapter_end, 1, idx, ev))
+        self._actions.sort(key=lambda x: (x[0], x[1], x[2]))
+        self._cursor = 0
+        self._last_key: tuple[int, int] = (-1, -1)
+
+    def advance_to(
+        self,
+        until_ch: int,
+        *,
+        include_settlement: bool = True,
+    ) -> TimelineSnapshot:
+        """Advance state monotonically up to `until_ch` and return a snapshot view."""
+        target_key = (until_ch, 1 if include_settlement else 0)
+        if target_key < self._last_key:
+            raise ValueError(
+                f"TimelineReplayer requires monotonic chapter queries: {target_key} < {self._last_key}"
+            )
+        self._last_key = target_key
+
+        while self._cursor < len(self._actions):
+            ch, phase_order, _idx, ev = self._actions[self._cursor]
+            if (ch, phase_order) > target_key:
+                break
+            self._step(phase_order, ev)
+            self._cursor += 1
+
+        return TimelineSnapshot(
+            until_ch=until_ch,
+            characters=self.states,
+            causal_errors=list(self.errors),
+        )
+
+    def _step(self, phase_order: int, ev: WorldEvent) -> None:
+        if phase_order == 0:
+            for pid in ev.participants:
+                if pid in self.states and self.states[pid].status == "dead":
+                    self.errors.append(
+                        f"Causal error at {ev.id} (ch {ev.chapter_start}): dead character {pid} participates"
+                    )
+            if ev.entry_effects:
+                _apply_effects(
+                    self.world, ev, ev.entry_effects, self.states, self.errors, self._used_cards
+                )
+            return
+
+        if ev.effects:
+            _apply_effects(
+                self.world, ev, ev.effects, self.states, self.errors, self._used_cards
+            )
+
+        # Decrement team-card cooldown strictly for event participants who did NOT use that card here.
+        if ev.event_type == "trial":
+            for pid in ev.participants:
+                st = self.states.get(pid)
+                if st and st.status != "dead" and st.sim_card_cooldown > 0:
+                    if not self._used_cards.get((ev.id, f"{pid}:sim"), False):
+                        st.sim_card_cooldown -= 1
+            if ev.trial_id and ev.trial_id in self.world.trials:
+                trial_tti_ids = set(self.world.trials[ev.trial_id].temp_items)
+                for pid in ev.participants:
+                    if pid in self.states:
+                        for tid in trial_tti_ids:
+                            if self.states[pid].inventory.get(tid, 0) > 0:
+                                self.errors.append(
+                                    f"TTI leak at {ev.id}: {pid} still holds trial temp item {tid} after {ev.trial_id} ended"
+                                )
+        elif ev.event_type == "mission":
+            for pid in ev.participants:
+                st = self.states.get(pid)
+                if st and st.status != "dead" and st.real_card_cooldown > 0:
+                    if not self._used_cards.get((ev.id, f"{pid}:real"), False):
+                        st.real_card_cooldown -= 1
+
+
 def replay_until(
     world: WorldData,
     until_ch: int,
     *,
     include_settlement_at_until: bool = True,
 ) -> TimelineSnapshot:
-    """Replay character state up to `until_ch` using atomic chronological ordering.
-
-    Ordering per event:
-      - (chapter_start, 0): participant alive check + entry_effects
-      - (chapter_end, 1): settlement effects + cooldown tick for non-card windows + TTI cleanup check
-    """
-    states = init_character_states(world)
-    errors: list[str] = []
-    used_cards_in_event: dict[tuple[str, str], bool] = {}
-
-    actions: list[tuple[int, int, int, WorldEvent]] = []
-    for idx, ev in enumerate(world.events):
-        if ev.chapter_start <= until_ch:
-            actions.append((ev.chapter_start, 0, idx, ev))
-        if ev.chapter_end < until_ch or (include_settlement_at_until and ev.chapter_end == until_ch):
-            actions.append((ev.chapter_end, 1, idx, ev))
-
-    actions.sort(key=lambda x: (x[0], x[1], x[2]))
-
-    for _ch, phase_order, _idx, ev in actions:
-        if phase_order == 0:
-            for pid in ev.participants:
-                if pid in states and states[pid].status == "dead":
-                    errors.append(
-                        f"Causal error at {ev.id} (ch {ev.chapter_start}): dead character {pid} participates"
-                    )
-            if ev.entry_effects:
-                _apply_effects(world, ev, ev.entry_effects, states, errors, used_cards_in_event)
-        else:
-            if ev.effects:
-                _apply_effects(world, ev, ev.effects, states, errors, used_cards_in_event)
-
-            # Decrement team-card cooldown at settlement for participants who did NOT use that card in this window
-            # (fixes off-by-one: using a card sets cooldown=2, blocking the next 2 full windows).
-            if ev.event_type == "trial":
-                for pid, st in states.items():
-                    if st.status != "dead" and st.sim_card_cooldown > 0:
-                        if not used_cards_in_event.get((ev.id, f"{pid}:sim"), False):
-                            st.sim_card_cooldown -= 1
-                # Ensure trial-scoped temporary items (TTI-*) do not leak past trial exit
-                if ev.trial_id and ev.trial_id in world.trials:
-                    trial_tti_ids = set(world.trials[ev.trial_id].temp_items)
-                    for pid in ev.participants:
-                        if pid in states:
-                            leaked = [tid for tid in trial_tti_ids if states[pid].inventory.get(tid, 0) > 0]
-                            for tid in leaked:
-                                errors.append(
-                                    f"TTI leak at {ev.id}: {pid} still holds trial temp item {tid} after {ev.trial_id} ended"
-                                )
-            elif ev.event_type == "mission":
-                for pid, st in states.items():
-                    if st.status != "dead" and st.real_card_cooldown > 0:
-                        if not used_cards_in_event.get((ev.id, f"{pid}:real"), False):
-                            st.real_card_cooldown -= 1
-
-    return TimelineSnapshot(until_ch=until_ch, characters=states, causal_errors=errors)
+    """Replay character state up to `until_ch` using atomic chronological ordering."""
+    return TimelineReplayer(world).advance_to(
+        until_ch,
+        include_settlement=include_settlement_at_until,
+    )
 
 
 def next_real_mission_week(current_week: int, phase_mod8: int) -> int:

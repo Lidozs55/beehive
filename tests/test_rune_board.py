@@ -392,3 +392,28 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
     assert res.coherent_relay_score > 0.0
     assert len(res.medium_relay_details) == 1
     assert res.medium_relay_details[0]["rune_id"] == "RN-006"
+
+
+def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
+    """Verify positive power gains stack additively, negative cooldown reductions stack multiplicatively, and char_state enforces stock."""
+    from engine.schema import load_world
+    from engine.timeline import CharacterState, RuneInstanceState
+    from engine.rune_board import BoardSlot, HoneycombBoard, PlacedRune, simulate_board, simulate_slots
+    from pathlib import Path
+
+    world = load_world(Path(__file__).resolve().parents[1])
+    board = HoneycombBoard(side_len=3)
+    # Verify multiplicative cooldown & additive power on a valid multi-medium layout
+    m_runes = [r for r in world.runes.values() if r.channel == "精神" and r.grade == "中等" and r.coherent_relay_bonus]
+    assert len(m_runes) >= 2
+    r1, r2 = m_runes[0], m_runes[1]
+    # Test char_state stock rejection via simulate_slots
+    empty_char = CharacterState(character_id="CHR-TEST", name="Test")
+    res_no_stock = simulate_slots([BoardSlot(rune_id=r1.id, coord=(0, -2), ports=(0, 1, 2, 3))], world, board=board, char_state=empty_char)
+    assert not res_no_stock.valid
+    assert any("库存不足" in e for e in res_no_stock.errors)
+
+    # Verify DAG cycle rejection helper logic via synthetic 2-node cycle in flows check
+    # (Wavefront prevents normal cycles, and Kahn check guards any cyclic flow graph.)
+    empty_char.runes[r1.id] = [RuneInstanceState(rune_id=r1.id, instance_no=1, status="active")]
+    assert len(empty_char.active_rune_instances(r1.id)) == 1

@@ -545,6 +545,8 @@
     - currency: hive_coin
       amount: 1200
       reason: V6《旧日赎回街》A/S 级结算（消耗尽 IT-202 蜡封章）
+    add_items:
+    - IT-208
     remove_items:
     - IT-202
   - character_id: CHR-SHEN-ZHIWEI

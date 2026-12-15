@@ -245,6 +245,8 @@ class SimulationResult:
     resonances: List[str] = field(default_factory=list)
     flows: Set[Tuple[Coord, int, Coord]] = field(default_factory=set)  # (src, dir, dst)
     coherent_relay_score: float = 0.0
+    total_power_multiplier: float = 1.0
+    total_cooldown_multiplier: float = 1.0
     medium_relay_details: List[Dict[str, Any]] = field(default_factory=list)
 
 
@@ -451,6 +453,26 @@ def simulate_board(
             else:
                 res.unpowered[c] = p
 
+    # 2.5 DAG 无环校验：同一扇区内的能流必须构成有向无环图（Kahn 拓扑排序）
+    if res.flows:
+        adj: Dict[Coord, Set[Coord]] = {}
+        indeg: Dict[Coord, int] = {}
+        for src_c, _d, dst_c in res.flows:
+            adj.setdefault(src_c, set()).add(dst_c)
+            indeg.setdefault(src_c, 0)
+            indeg[dst_c] = indeg.get(dst_c, 0) + 1
+        queue = [node for node, deg in indeg.items() if deg == 0]
+        visited = 0
+        while queue:
+            cur = queue.pop()
+            visited += 1
+            for nxt in adj.get(cur, ()):
+                indeg[nxt] -= 1
+                if indeg[nxt] == 0:
+                    queue.append(nxt)
+        if visited < len(indeg):
+            res.errors.append("能流拓扑存在有向环路（违反 DAG 无环铁律，将触发自激短路）")
+
     if res.errors:
         res.valid = False
         return res
@@ -470,6 +492,9 @@ def simulate_board(
         for src_c, _d, dst_c in res.flows:
             outgoing_map.setdefault(src_c, set()).add(dst_c)
         total_score = 0.0
+        # 增益叠加规则：正向增益（功率提升）线性加算；负向缩减（冷却缩减）递减乘算（永不归零）
+        power_bonus_sum = 0.0
+        cooldown_mult = 1.0
         for c, p in res.activated.items():
             if p.grade != "中等":
                 continue
@@ -478,6 +503,8 @@ def simulate_board(
             if bonus is None:
                 continue
             downstream_count = sum(1 for dst_c in outgoing_map.get(c, set()) if dst_c in res.activated)
+            power_bonus_sum += bonus.power_gain_ratio - 1.0
+            cooldown_mult *= (1.0 - bonus.cooldown_reduction_ratio)
             # 单枚贡献 = (功率净增益 + 冷却缩减 + 0.5*相位抗扰) * (1 + 0.25 * 下游直连激活数)
             relay_val = round(
                 ((bonus.power_gain_ratio - 1.0) + bonus.cooldown_reduction_ratio + 0.5 * bonus.phase_jitter_suppression)
@@ -497,6 +524,8 @@ def simulate_board(
                 }
             )
         res.coherent_relay_score = round(total_score, 4)
+        res.total_power_multiplier = round(1.0 + power_bonus_sum, 4)
+        res.total_cooldown_multiplier = round(cooldown_mult, 4)
 
     return res
 
@@ -505,6 +534,7 @@ def simulate_slots(
     slots: Sequence[BoardSlot],
     world: Any,
     board: Optional[HoneycombBoard] = None,
+    char_state: Optional[Any] = None,
 ) -> SimulationResult:
     """引用驱动摆盘模拟：通过 world.runes[rune_id] 派生实体属性并执行同步波前模拟。"""
     placements: List[PlacedRune] = []
@@ -514,6 +544,16 @@ def simulate_slots(
             placements.extend(resolve_slots([slot], world))
         except (KeyError, ValueError) as exc:
             errors.append(str(exc))
+    if char_state is not None:
+        counts: Dict[str, int] = {}
+        for p in placements:
+            counts[p.rune_id] = counts.get(p.rune_id, 0) + 1
+        for rid, need in counts.items():
+            owned = len(char_state.active_rune_instances(rid))
+            if need > owned:
+                errors.append(
+                    f"库存不足: {char_state.character_id} 仅持有 {owned} 枚可用 {rid}，无法摆盘 {need} 枚"
+                )
     if errors:
         return SimulationResult(valid=False, errors=errors)
     return simulate_board(placements, board=board, world=world)

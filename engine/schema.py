@@ -320,6 +320,8 @@ class CurrencyDelta(StrictModel):
 class RuneStateDelta(StrictModel):
     rune_id: str
     action: Literal["acquire", "rebind", "modify", "overclock", "repair", "destroy"]
+    instance_no: int | None = None
+    refurb_channel: Literal["official", "black"] | None = None
     integrity_after: float | None = None
     notes: str = ""
 
@@ -374,6 +376,12 @@ class CharacterBelief(StrictModel):
     to_ch: int
     belief: str
 
+    @model_validator(mode="after")
+    def validate_range(self) -> "CharacterBelief":
+        if self.to_ch < self.from_ch:
+            raise ValueError(f"CharacterBelief {self.character_id}: to_ch ({self.to_ch}) < from_ch ({self.from_ch})")
+        return self
+
 
 class Foreshadowing(StrictModel):
     id: str
@@ -387,6 +395,7 @@ class Foreshadowing(StrictModel):
     target_payoff_ch: int | None = None
     payoff_event: str | None = None
     truth_revealed_ch: int | None = None
+    truth_revealed_event: str | None = None
     resolved_ch: int | None = None
     resolved_event: str | None = None
     truth_author_only: str
@@ -412,6 +421,12 @@ class Foreshadowing(StrictModel):
         if self.payoff_event and events_by_id and self.payoff_event in events_by_id:
             return events_by_id[self.payoff_event].chapter_end
         return self.target_payoff_ch
+
+    def resolve_truth_revealed_ch(self, events_by_id: Mapping[str, WorldEvent] | None = None) -> int | None:
+        """Resolve truth-revealed chapter, preferring referenced truth_revealed_event.chapter_end."""
+        if self.truth_revealed_event and events_by_id and self.truth_revealed_event in events_by_id:
+            return events_by_id[self.truth_revealed_event].chapter_end
+        return self.truth_revealed_ch
 
     def resolve_resolved_ch(self, events_by_id: Mapping[str, WorldEvent] | None = None) -> int | None:
         """Resolve resolved chapter, preferring referenced resolved_event.chapter_end."""
@@ -452,7 +467,7 @@ class ForeshadowingOps(StrictModel):
 class ChapterDoc(StrictModel):
     chapter: int
     title: str
-    volume: int = 1
+    volume: Literal[1, 2, 3] = 1
     week: str = ""
     realm: Literal["sim", "real", "trial"] = "sim"
     pov: str = "CHR-LU-CHEN"
@@ -507,6 +522,8 @@ class WorldData(StrictModel):
                 f.planted_ch = ev_map[f.planted_event].chapter_start
             if f.payoff_event and f.payoff_event in ev_map:
                 f.target_payoff_ch = ev_map[f.payoff_event].chapter_end
+            if f.truth_revealed_event and f.truth_revealed_event in ev_map:
+                f.truth_revealed_ch = ev_map[f.truth_revealed_event].chapter_end
             if f.resolved_event and f.resolved_event in ev_map:
                 f.resolved_ch = ev_map[f.resolved_event].chapter_end
         return self

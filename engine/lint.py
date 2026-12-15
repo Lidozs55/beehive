@@ -36,7 +36,16 @@ def lint_markdown_files(
     """Run advisory L1 style/deprecated checks (WARN) and optional L2 ID existence checks."""
     findings: list[LintFinding] = []
     known_ids = world.all_known_ids()
-    skill_names = [s.name for s in world.skills.values() if len(s.name) >= 3]
+    skill_names = [s.name for s in world.skills.values() if len(s.name) >= 2]
+    real_gear_names = {
+        nm for g in world.gear.values() for nm in (g.name, g.diegetic_alias) if nm
+    }
+    sim_item_terms = [
+        (it.id, term)
+        for it in world.items.values()
+        for term in dict.fromkeys(t for t in (it.name, it.diegetic_alias) if t and len(t) >= 3)
+        if term not in real_gear_names
+    ]
     deprecated_trial_names = [
         (t.id, t.name, dep_name)
         for t in world.trials.values()
@@ -77,12 +86,12 @@ def lint_markdown_files(
                     fm_lines.append(line)
                 continue
 
-            # L1-A: Deprecated terms / obsolete rules (advisory WARN)
+            # L1-A: Deprecated terms / obsolete rules (honor glossary severity: err -> ERR, warn -> WARN)
             for dep in world.glossary.deprecated_terms:
                 if re.search(dep.pattern, line):
                     findings.append(
                         LintFinding(
-                            level="WARN",
+                            level="ERR" if dep.severity == "err" else "WARN",
                             path=rel,
                             line=lineno,
                             rule=f"L1-DEPRECATED({dep.adr_id or 'GLOSSARY'})",
@@ -103,10 +112,9 @@ def lint_markdown_files(
                         )
                     )
 
-            # L1-A3: Real-realm chapter check (simulated items IT-* do not function in real world)
+            # L1-A3: Real-realm chapter check (simulated items IT-* and their Chinese aliases do not function in real world)
             if fm_meta.get("realm") == "real" and rel.startswith("chapters/"):
-                sim_it = re.search(r"(?<![A-Za-z0-9_-])(IT-\d{3})(?![A-Za-z0-9_-])", line)
-                if sim_it:
+                for sim_it in re.finditer(r"(?<![A-Za-z0-9_-])(IT-\d{3})(?![A-Za-z0-9_-])", line):
                     findings.append(
                         LintFinding(
                             level="WARN",
@@ -116,6 +124,17 @@ def lint_markdown_files(
                             message=f"真实世界章节出现模拟道具编号 `{sim_it.group(1)}`，模拟道具在真实世界失效，请改用对应 TG-* 实体装具",
                         )
                     )
+                for iid, term in sim_item_terms:
+                    if term in line:
+                        findings.append(
+                            LintFinding(
+                                level="WARN",
+                                path=rel,
+                                line=lineno,
+                                rule="L1-REAL-REALM-SIM-ITEM",
+                                message=f"真实世界章节疑似使用模拟道具 `{term}`（{iid}），模拟道具在真实世界失效",
+                            )
+                        )
 
             # L1-B: Dialogue check - advisory warning against direct code/skill-name/forbidden callouts
             for m in DIALOGUE_RE.finditer(line):
