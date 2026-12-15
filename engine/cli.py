@@ -215,27 +215,35 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
     )
     if ch_dir.exists():
         for cf in sorted(ch_dir.glob("ch_*.md")):
-            from engine.schema import load_frontmatter_md
+            from engine.schema import ChapterDoc, load_frontmatter_md
             try:
-                fm, _body = load_frontmatter_md(cf)
-            except (ValueError, yaml.YAMLError) as exc:
+                fm, body = load_frontmatter_md(cf)
+                cdoc = ChapterDoc(**fm, body_md=body, source_path=str(cf.relative_to(root)))
+            except Exception as exc:
                 issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: {exc}")
                 continue
-            pov = fm.get("pov")
-            if pov and pov not in known_chars:
-                issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: unknown pov {pov}")
-            loc = fm.get("location")
-            if loc and loc not in known_locs:
-                issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: unknown location {loc}")
-            for cid in fm.get("characters_present", []) or []:
+            if cdoc.pov and cdoc.pov not in known_chars:
+                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown pov {cdoc.pov}")
+            if cdoc.location and cdoc.location not in known_locs:
+                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown location {cdoc.location}")
+            elif cdoc.location:
+                loc_obj = world.locations[cdoc.location]
+                if cdoc.realm == "real" and loc_obj.realm != "real":
+                    issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: real-realm chapter uses non-real location {cdoc.location}")
+            snap_ch = replay_until(world, cdoc.chapter, include_settlement_at_until=False)
+            for cid in cdoc.characters_present:
                 if cid not in known_chars:
-                    issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: unknown character {cid}")
-            for fid in fm.get("foreshadowing_touched", []) or []:
+                    issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown character {cid}")
+                elif cid in snap_ch.characters and snap_ch.characters[cid].status == "dead":
+                    issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: dead character {cid} present at ch {cdoc.chapter}")
+            for fid in cdoc.all_foreshadowing_ids():
                 if fid not in known_fs:
-                    issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: unknown foreshadowing {fid}")
-            for iid in fm.get("items_used", []) or []:
+                    issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown foreshadowing {fid}")
+            for iid in cdoc.items_used:
                 if iid not in known_items:
-                    issues.append(f"[CHAPTER-FM] {cf.relative_to(root)}: unknown item/gear/rune {iid}")
+                    issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown item/gear/rune {iid}")
+                elif cdoc.realm == "real" and iid.startswith("IT-"):
+                    issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: sim item {iid} used in real-realm chapter")
 
     # 3. Verify compiled docs/ are 100% fresh via temp compile diff
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -333,6 +341,56 @@ def cmd_pacing(args: argparse.Namespace) -> int:
     return 1 if overlaps else 0
 
 
+
+
+def cmd_chapter_new(args: argparse.Namespace) -> int:
+    root = _repo_root()
+    world = load_world(root)
+    ch = args.ch
+    out_path = root / "chapters" / f"ch_{ch:04d}.md"
+    if out_path.exists() and not args.force:
+        print(f"ERROR: {out_path.relative_to(root)} already exists (pass --force to overwrite).")
+        return 1
+
+    active_events = [ev for ev in world.events if ev.chapter_start <= ch <= ev.chapter_end]
+    tl = world.constants.get("timeline", {})
+    vc = tl.get("volume_chapters", {})
+    v1_end = int(vc.get("vol1", 250))
+    v2_end = v1_end + int(vc.get("vol2", 454))
+    vol = 1 if ch <= v1_end else (2 if ch <= v2_end else 3)
+
+    ev = active_events[0] if active_events else None
+    week = ev.week if ev else ""
+    realm = ev.realm if ev else "sim"
+    loc = ev.location_id if (ev and ev.location_id) else ("LOC-SIM-TAIHU" if vol == 1 else "")
+    chars = list(ev.participants) if ev else ["CHR-LU-CHEN"]
+    radar = [a["id"] for a in foreshadow_radar(world, ch) if a["level"] in ("DUE_SOON", "OVERDUE")]
+    title = args.title or (f"{ev.title}（第 {ch} 章）" if ev else f"第 {ch} 章草稿")
+
+    content = (
+        "---\n"
+        f"chapter: {ch}\n"
+        f'title: "{title}"\n'
+        f"volume: {vol}\n"
+        f"week: {week}\n"
+        f"realm: {realm}\n"
+        f"pov: {args.pov}\n"
+        f"location: {loc}\n"
+        f"characters_present: [{', '.join(chars)}]\n"
+        f"foreshadowing_touched: [{', '.join(radar)}]\n"
+        "items_used: []\n"
+        'summary: ""\n'
+        'cliffhanger: ""\n'
+        "status: template\n"
+        "---\n\n"
+        f"<!-- 运行 `beehive query context-pack --ch {ch} --pov {args.pov}` 获取本章写作简报 -->\n"
+    )
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(content, encoding="utf-8")
+    print(f"CREATED {out_path.relative_to(root)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="beehive", description="Beehive World Engine CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -384,6 +442,15 @@ def main(argv: list[str] | None = None) -> int:
 
     p_pace = sub.add_parser("pacing", help="Report per-volume chapter coverage, event-type pacing shares, and non-action spans")
     p_pace.set_defaults(func=cmd_pacing)
+
+    p_ch = sub.add_parser("chapter", help="Stage 4 chapter drafting scaffold")
+    ch_sub = p_ch.add_subparsers(dest="chapter_cmd", required=True)
+    ch_new = ch_sub.add_parser("new", help="Scaffold chapters/ch_NNNN.md prefilled from SSOT events")
+    ch_new.add_argument("--ch", type=int, required=True)
+    ch_new.add_argument("--pov", type=str, default="CHR-LU-CHEN")
+    ch_new.add_argument("--title", type=str, default="")
+    ch_new.add_argument("--force", action="store_true")
+    ch_new.set_defaults(func=cmd_chapter_new)
 
     args = parser.parse_args(argv)
     return args.func(args)

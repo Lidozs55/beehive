@@ -103,14 +103,17 @@ def evaluate_macro_steady_state(constants: dict[str, Any]) -> MacroSteadyStateRe
     total_supply = round(crystal_supply + aux_supply, 4)
     margin = round(total_supply - total_consumption, 4)
 
-    refurb_ratio = float(rune_macro["annual_refurbish_supply"]) / float(
-        rune_macro["annual_wear_demand"]
-    )
+    wear_demand = float(rune_macro["annual_wear_demand"])
+    refurb_supply = float(rune_macro["annual_refurbish_supply"])
+    new_fab_supply = float(rune_macro.get("annual_new_fab_supply", 0))
+    refurb_ratio = refurb_supply / wear_demand
+    closure_ratio = (refurb_supply + new_fab_supply) / wear_demand if new_fab_supply > 0 else refurb_ratio
     r3_penetration = float(sim_macro["expected_r3_penetration_rate"])
 
     healthy = (
         total_supply > total_consumption
-        and 0.90 <= refurb_ratio <= 1.10
+        and 0.95 <= closure_ratio <= 1.05
+        and 0.50 <= refurb_ratio <= 0.90
         and r3_penetration < 0.01
     )
     return MacroSteadyStateReport(

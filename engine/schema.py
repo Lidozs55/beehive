@@ -443,6 +443,39 @@ class Foreshadowing(StrictModel):
 # Aggregated SSOT World Container + Referential Integrity Validator
 # ---------------------------------------------------------------------------
 
+class ForeshadowingOps(StrictModel):
+    plant: list[str] = Field(default_factory=list)
+    reinforce: list[str] = Field(default_factory=list)
+    payoff: list[str] = Field(default_factory=list)
+
+
+class ChapterDoc(StrictModel):
+    chapter: int
+    title: str
+    volume: int = 1
+    week: str = ""
+    realm: Literal["sim", "real", "trial"] = "sim"
+    pov: str = "CHR-LU-CHEN"
+    location: str = ""
+    characters_present: list[str] = Field(default_factory=list)
+    foreshadowing_touched: list[str] = Field(default_factory=list)
+    foreshadowing_ops: ForeshadowingOps | None = None
+    items_used: list[str] = Field(default_factory=list)
+    summary: str = ""
+    cliffhanger: str = ""
+    status: Literal["template", "draft", "revised", "final"] = "template"
+    body_md: str = ""
+    source_path: str = ""
+
+    def all_foreshadowing_ids(self) -> list[str]:
+        ids = list(self.foreshadowing_touched)
+        if self.foreshadowing_ops:
+            ids.extend(self.foreshadowing_ops.plant)
+            ids.extend(self.foreshadowing_ops.reinforce)
+            ids.extend(self.foreshadowing_ops.payoff)
+        return list(dict.fromkeys(ids))
+
+
 class WorldData(StrictModel):
     decisions: dict[str, DecisionRecord]
     constants: dict[str, Any]

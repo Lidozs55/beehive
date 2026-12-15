@@ -206,7 +206,13 @@ def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any
     for path in candidates:
         if path.exists():
             try:
-                meta, _ = load_frontmatter_md(path)
+                meta, body = load_frontmatter_md(path)
+                # Strip HTML comments to extract actual prose tail (~400 chars)
+                import re as _re
+                prose = _re.sub(r"<!--.*?-->", "", body, flags=_re.DOTALL).strip()
+                if prose:
+                    meta = dict(meta)
+                    meta["_tail_prose"] = prose[-400:]
                 return meta
             except ValueError:
                 return None
@@ -254,6 +260,9 @@ def build_context_pack(
             lines.append(f"- 上章触及伏笔：{', '.join(prev_meta['foreshadowing_touched'])}")
         if prev_meta.get("cliffhanger"):
             lines.append(f"- 章末钩子：{prev_meta['cliffhanger']}")
+        if prev_meta.get("_tail_prose"):
+            lines.append("- 上章正文尾段摘录：")
+            lines.append(f"  > {prev_meta['_tail_prose'].replace(chr(10), ' ')}")
         lines.append("")
 
     if not active_events:
@@ -271,6 +280,14 @@ def build_context_pack(
             lines.append(
                 f"- **事件 `{ev.id}`｜{ev.title}**（`{ev.week}` · 域：`{ev.realm}` · 地点：{loc_name} · 章区间 `{ev.chapter_start}–{ev.chapter_end}`）"
             )
+            if ev.location_id and ev.location_id in world.locations:
+                loc_obj = world.locations[ev.location_id]
+                loc_bits = [f"重力 `{loc_obj.gravity_g}g`"]
+                if loc_obj.paper_policy:
+                    loc_bits.append(f"纸笔/记录规则：{loc_obj.paper_policy}")
+                if loc_obj.transit_notes:
+                    loc_bits.append(f"通行约束：{loc_obj.transit_notes}")
+                lines.append(f"  - 场景物理与社会硬约束：{'；'.join(loc_bits)}")
             if ev.brief_start:
                 lines.append(f"  - 开场前导：{ev.brief_start}")
             active_chars_set.update(ev.participants)

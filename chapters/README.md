@@ -22,3 +22,10 @@ cliffhanger: "视界边缘浮现倒计时，永暮雾宅邀请函弹出。"
 status: template # template | draft | revised | final
 ---
 ```
+
+## 日更起稿与校验流
+
+- 生成下一章骨架：`beehive chapter new --ch <N> [--pov CHR-LU-CHEN]`
+- 获取防剧透写作简报（含上章末 400 字尾段、场景硬约束、角色状态与伏笔雷达）：`beehive query context-pack --ch <N> --pov CHR-LU-CHEN`
+- 完稿校验：`beehive lint chapters/ --strict-ids && beehive audit-sync`
+- 里程碑复核：每推进 15–20 章正文，集中跑一次 `beehive query foreshadow --at-ch <N>` 与 `audit-sync`，确保正文伏笔埋设/回收与宏观台账同步。
