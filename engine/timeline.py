@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from engine.schema import EventEffect, WorldData, WorldEvent
 
@@ -21,6 +22,8 @@ TIER_TO_WEAR_KEY: dict[str, str] = {
     "高等": "tier3_high",
 }
 
+REAL_ONLY_RUNE_ACTIONS = frozenset({"acquire", "repair", "rebind", "modify"})
+
 
 @dataclass
 class RuneInstanceState:
@@ -32,6 +35,15 @@ class RuneInstanceState:
     efficiency: float = 1.0
     source_channel: str = "official"  # official | black
     notes: list[str] = field(default_factory=list)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "instance": self.instance_no,
+            "status": self.status,
+            "integrity": self.integrity,
+            "refurb_count": self.refurb_count,
+            "efficiency": self.efficiency,
+        }
 
 
 @dataclass
@@ -65,6 +77,38 @@ class CharacterState:
     def total_active_runes(self) -> int:
         return sum(1 for lst in self.runes.values() for r in lst if r.status != "destroyed")
 
+    def held_entity_ids(self) -> set[str]:
+        """Return all currently usable entity IDs (items/artifacts/TTIs, gear, active runes)."""
+        held = {k for k, v in self.inventory.items() if v > 0}
+        held.update(k for k, v in self.gear.items() if v > 0)
+        held.update(rid for rid in self.runes if self.active_rune_instances(rid))
+        return held
+
+    def to_dict(self, *, chapter: int | None = None) -> dict[str, Any]:
+        payload: dict[str, Any] = {}
+        if chapter is not None:
+            payload["chapter"] = chapter
+        payload.update(
+            {
+                "character_id": self.character_id,
+                "name": self.name,
+                "phase": self.phase,
+                "status": self.status,
+                "balances": dict(self.balances),
+                "inventory": dict(self.inventory),
+                "skills": sorted(self.skills),
+                "gear": dict(self.gear),
+                "runes": {
+                    rid: [inst.to_dict() for inst in rlist]
+                    for rid, rlist in self.runes.items()
+                },
+                "phase_mod8": self.phase_mod8,
+                "sim_card_cooldown": self.sim_card_cooldown,
+                "real_card_cooldown": self.real_card_cooldown,
+            }
+        )
+        return payload
+
 
 @dataclass
 class TimelineSnapshot:
@@ -87,8 +131,13 @@ def init_character_states(world: WorldData) -> dict[str, CharacterState]:
     return states
 
 
-def _wear_rules(world: WorldData) -> dict:
-    return world.constants.get("rune_system", {}).get("wear_and_refurb_rules", {})
+def _wear_rules(world: WorldData) -> dict[str, Any]:
+    return world.constants.get("runes", {}).get("wear_and_refurb_rules", {})
+
+
+def _is_real_compatible_item(world: WorldData, iid: str) -> bool:
+    art = world.story_artifacts.get(iid)
+    return art is not None and art.realm in ("real", "dual")
 
 
 def _apply_effects(
@@ -125,8 +174,16 @@ def _apply_effects(
                 )
 
         for iid in eff.add_items:
+            if ev.realm == "real" and not _is_real_compatible_item(world, iid):
+                errors.append(
+                    f"Realm isolation error at {ev.id} (realm=real): {eff.character_id} cannot acquire sim-only item {iid}"
+                )
             st.inventory[iid] = st.inventory.get(iid, 0) + 1
         for iid in eff.remove_items:
+            if ev.realm == "real" and not _is_real_compatible_item(world, iid):
+                errors.append(
+                    f"Realm isolation error at {ev.id} (realm=real): {eff.character_id} cannot consume sim-only item {iid}"
+                )
             st.inventory[iid] = st.inventory.get(iid, 0) - 1
             if st.inventory[iid] < 0:
                 errors.append(
@@ -136,11 +193,23 @@ def _apply_effects(
                 del st.inventory[iid]
 
         for sid in eff.add_skills:
+            if ev.realm == "real":
+                errors.append(
+                    f"Realm isolation error at {ev.id} (realm=real): {eff.character_id} cannot learn sim skill {sid}"
+                )
             st.skills.add(sid)
 
         for gid in eff.add_gear:
+            if ev.realm in ("sim", "trial"):
+                errors.append(
+                    f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot acquire real gear {gid}"
+                )
             st.gear[gid] = st.gear.get(gid, 0) + 1
         for gid in eff.remove_gear:
+            if ev.realm in ("sim", "trial"):
+                errors.append(
+                    f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot consume real gear {gid}"
+                )
             st.gear[gid] = st.gear.get(gid, 0) - 1
             if st.gear[gid] < 0:
                 errors.append(
@@ -150,6 +219,10 @@ def _apply_effects(
                 del st.gear[gid]
 
         for rc in eff.rune_changes:
+            if ev.realm in ("sim", "trial") and rc.action in REAL_ONLY_RUNE_ACTIONS:
+                errors.append(
+                    f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot {rc.action} physical rune {rc.rune_id}"
+                )
             r_def = world.runes[rc.rune_id]
             wear_key = TIER_TO_WEAR_KEY.get(r_def.grade, "tier1_basic")
             shutdown_floor = float(shutdown_floors.get(wear_key, 0.5))
@@ -219,13 +292,16 @@ def _apply_effects(
                 drop_key = f"{channel}_{'t3' if r_def.grade == '高等' else 't1_t2'}"
                 drop = float(eff_drops.get(drop_key, 0.06))
                 r_st.efficiency = round(max(0.0, r_st.efficiency - drop), 4)
-                r_st.status = "active"
+                if rc.integrity_after is None:
+                    r_st.integrity = 1.0
+                r_st.status = "destroyed" if r_st.efficiency <= 0.0 else "active"
 
             if rc.integrity_after is not None:
                 r_st.integrity = rc.integrity_after
-            if rc.action == "destroy":
+            if rc.action == "destroy" or r_st.efficiency <= 0.0:
                 r_st.status = "destroyed"
-                r_st.integrity = 0.0
+                if rc.action == "destroy":
+                    r_st.integrity = 0.0
             elif r_st.integrity < shutdown_floor:
                 r_st.status = "shutdown"
             elif r_st.status == "shutdown" and r_st.integrity >= shutdown_floor:

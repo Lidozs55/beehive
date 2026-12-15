@@ -21,6 +21,8 @@ DEFAULT_RUNE_LIFECYCLE_RATIOS: dict[str, list[float]] = {
     "private_rebind_fee": [0.15, 0.20],
 }
 
+DEFAULT_POOL_MULTIPLIERS: dict[int, float] = {6: 1.0, 12: 1.5, 18: 2.0}
+
 
 def calc_trial_reward(
     base_pool: int,
@@ -43,10 +45,13 @@ def calc_sim_card_price(
     base_price: int,
     phase: int,
     team_size_pool: int,
+    constants: dict[str, Any] | None = None,
 ) -> int:
     """Dynamic simulated team/intel card price by phase and pool scale (6/12/18)."""
-    phase_mult = 1.0 if phase <= 1 else 1.5
-    pool_mult = {6: 1.0, 12: 1.5, 18: 2.0}.get(team_size_pool, 1.0)
+    econ = constants.get("economy", {}) if constants else {}
+    phase_mult = 1.0 if phase <= 1 else float(econ.get("sim_card_p2_multiplier", 1.5))
+    pool_cfg = econ.get("sim_card_pool_multipliers", DEFAULT_POOL_MULTIPLIERS)
+    pool_mult = float(pool_cfg.get(team_size_pool, pool_cfg.get(str(team_size_pool), 1.0)))
     return int(round(base_price * phase_mult * pool_mult))
 
 
@@ -88,7 +93,29 @@ class MacroSteadyStateReport:
     power_margin_gw: float
     refurbish_cycle_ratio: float
     r3_penetration_rate: float
+    by_grade_consistent: bool
     healthy: bool
+
+
+def _check_by_grade_totals(rune_macro: dict[str, Any]) -> bool:
+    """Verify per-grade steady-state subtotals sum cleanly to top-level aggregates."""
+    by_grade = rune_macro.get("by_grade")
+    if not isinstance(by_grade, dict) or not by_grade:
+        return True
+    checks = (
+        ("annual_wear_demand", "annual_wear_demand"),
+        ("annual_official_refurbish", "annual_official_refurbish"),
+        ("annual_black_rebind", "annual_black_rebind"),
+        ("annual_new_fab_supply", "annual_new_fab"),
+        ("annual_raw_substrate_mining_kg", "annual_raw_mining_kg"),
+    )
+    for top_key, grade_key in checks:
+        if top_key not in rune_macro:
+            continue
+        sub_sum = sum(float(g.get(grade_key, 0)) for g in by_grade.values() if isinstance(g, dict))
+        if abs(sub_sum - float(rune_macro[top_key])) > 1e-6:
+            return False
+    return True
 
 
 def evaluate_macro_steady_state(constants: dict[str, Any]) -> MacroSteadyStateReport:
@@ -109,12 +136,14 @@ def evaluate_macro_steady_state(constants: dict[str, Any]) -> MacroSteadyStateRe
     refurb_ratio = refurb_supply / wear_demand
     closure_ratio = (refurb_supply + new_fab_supply) / wear_demand if new_fab_supply > 0 else refurb_ratio
     r3_penetration = float(sim_macro["expected_r3_penetration_rate"])
+    by_grade_ok = _check_by_grade_totals(rune_macro)
 
     healthy = (
         total_supply > total_consumption
         and 0.95 <= closure_ratio <= 1.05
         and 0.50 <= refurb_ratio <= 0.90
         and r3_penetration < 0.01
+        and by_grade_ok
     )
     return MacroSteadyStateReport(
         total_consumption_gw=total_consumption,
@@ -124,5 +153,6 @@ def evaluate_macro_steady_state(constants: dict[str, Any]) -> MacroSteadyStateRe
         power_margin_gw=margin,
         refurbish_cycle_ratio=round(refurb_ratio, 3),
         r3_penetration_rate=r3_penetration,
+        by_grade_consistent=by_grade_ok,
         healthy=healthy,
     )
