@@ -242,9 +242,9 @@ def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
 
     # 核心伏笔已改为引用 Event ID 并动态解析为事件章区间端点
     f_714 = world.foreshadowing["F-7-14"]
-    assert f_714.planted_event == "EV-V3-003B"
+    assert f_714.planted_event == "EV-V3-003A"
     assert f_714.payoff_event == "EV-V3-005"
-    assert f_714.resolve_planted_ch(ev_map) == ev_map["EV-V3-003B"].chapter_start
+    assert f_714.resolve_planted_ch(ev_map) == ev_map["EV-V3-003A"].chapter_start
     assert f_714.resolve_payoff_ch(ev_map) == ev_map["EV-V3-005"].chapter_end
 
     assert world.foreshadowing["F-7-13"].payoff_event == "EV-V3-003B"
@@ -253,8 +253,9 @@ def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
     assert world.foreshadowing["F-LAB0-1"].payoff_event == "EV-V3-004"
 
     # 动态跳转测试：修改 Event 章区间后，伏笔解析章号自动同步变化
-    shifted_ev = ev_map["EV-V3-003B"].model_copy(update={"chapter_start": 850, "chapter_end": 940})
-    shifted_map = {**ev_map, "EV-V3-003B": shifted_ev}
+    shifted_ev_a = ev_map["EV-V3-003A"].model_copy(update={"chapter_start": 850, "chapter_end": 870})
+    shifted_ev_b = ev_map["EV-V3-003B"].model_copy(update={"chapter_start": 900, "chapter_end": 940})
+    shifted_map = {**ev_map, "EV-V3-003A": shifted_ev_a, "EV-V3-003B": shifted_ev_b}
     assert f_714.resolve_planted_ch(shifted_map) == 850
     assert world.foreshadowing["F-7-13"].resolve_payoff_ch(shifted_map) == 940
 
