@@ -247,6 +247,7 @@ class SimulationResult:
     coherent_relay_score: float = 0.0
     total_power_multiplier: float = 1.0
     total_cooldown_multiplier: float = 1.0
+    sector_multipliers: Dict[str, Dict[str, float]] = field(default_factory=dict)
     medium_relay_details: List[Dict[str, Any]] = field(default_factory=list)
 
 
@@ -275,6 +276,28 @@ def validate_placements_against_world(
                 f"{p.rune_id}: 端口构型不匹配（SSOT={rune.port_pattern}, 摆盘={pat} {p.ports}）"
             )
     return errors
+
+
+def has_directed_cycle(flows: Set[Tuple[Coord, int, Coord]]) -> bool:
+    """Return True if the directed energy flow graph contains any cycle (Kahn topological sort)."""
+    if not flows:
+        return False
+    adj: Dict[Coord, Set[Coord]] = {}
+    indeg: Dict[Coord, int] = {}
+    for src_c, _d, dst_c in flows:
+        adj.setdefault(src_c, set()).add(dst_c)
+        indeg.setdefault(src_c, 0)
+        indeg[dst_c] = indeg.get(dst_c, 0) + 1
+    queue = [node for node, deg in indeg.items() if deg == 0]
+    visited = 0
+    while queue:
+        cur = queue.pop()
+        visited += 1
+        for nxt in adj.get(cur, ()):
+            indeg[nxt] -= 1
+            if indeg[nxt] == 0:
+                queue.append(nxt)
+    return visited < len(indeg)
 
 
 def simulate_board(
@@ -454,24 +477,8 @@ def simulate_board(
                 res.unpowered[c] = p
 
     # 2.5 DAG 无环校验：同一扇区内的能流必须构成有向无环图（Kahn 拓扑排序）
-    if res.flows:
-        adj: Dict[Coord, Set[Coord]] = {}
-        indeg: Dict[Coord, int] = {}
-        for src_c, _d, dst_c in res.flows:
-            adj.setdefault(src_c, set()).add(dst_c)
-            indeg.setdefault(src_c, 0)
-            indeg[dst_c] = indeg.get(dst_c, 0) + 1
-        queue = [node for node, deg in indeg.items() if deg == 0]
-        visited = 0
-        while queue:
-            cur = queue.pop()
-            visited += 1
-            for nxt in adj.get(cur, ()):
-                indeg[nxt] -= 1
-                if indeg[nxt] == 0:
-                    queue.append(nxt)
-        if visited < len(indeg):
-            res.errors.append("能流拓扑存在有向环路（违反 DAG 无环铁律，将触发自激短路）")
+    if has_directed_cycle(res.flows):
+        res.errors.append("能流拓扑存在有向环路（违反 DAG 无环铁律，将触发自激短路）")
 
     if res.errors:
         res.valid = False
@@ -495,6 +502,8 @@ def simulate_board(
         # 增益叠加规则：正向增益（功率提升）线性加算；负向缩减（冷却缩减）递减乘算（永不归零）
         power_bonus_sum = 0.0
         cooldown_mult = 1.0
+        sec_power: Dict[str, float] = {}
+        sec_cd: Dict[str, float] = {}
         for c, p in res.activated.items():
             if p.grade != "中等":
                 continue
@@ -505,6 +514,8 @@ def simulate_board(
             downstream_count = sum(1 for dst_c in outgoing_map.get(c, set()) if dst_c in res.activated)
             power_bonus_sum += bonus.power_gain_ratio - 1.0
             cooldown_mult *= (1.0 - bonus.cooldown_reduction_ratio)
+            sec_power[p.channel] = sec_power.get(p.channel, 0.0) + (bonus.power_gain_ratio - 1.0)
+            sec_cd[p.channel] = sec_cd.get(p.channel, 1.0) * (1.0 - bonus.cooldown_reduction_ratio)
             # 单枚贡献 = (功率净增益 + 冷却缩减 + 0.5*相位抗扰) * (1 + 0.25 * 下游直连激活数)
             relay_val = round(
                 ((bonus.power_gain_ratio - 1.0) + bonus.cooldown_reduction_ratio + 0.5 * bonus.phase_jitter_suppression)
@@ -526,6 +537,13 @@ def simulate_board(
         res.coherent_relay_score = round(total_score, 4)
         res.total_power_multiplier = round(1.0 + power_bonus_sum, 4)
         res.total_cooldown_multiplier = round(cooldown_mult, 4)
+        res.sector_multipliers = {
+            ch: {
+                "power_multiplier": round(1.0 + sec_power[ch], 4),
+                "cooldown_multiplier": round(sec_cd[ch], 4),
+            }
+            for ch in sec_power
+        }
 
     return res
 

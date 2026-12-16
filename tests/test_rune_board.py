@@ -395,25 +395,106 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
 
 
 def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
-    """Verify positive power gains stack additively, negative cooldown reductions stack multiplicatively, and char_state enforces stock."""
+    """Verify positive power gains stack additively, negative cooldown reductions stack multiplicatively, sector scoping, DAG cycle detection, and char_state stock check."""
+    from pathlib import Path
+    from engine.rune_board import (
+        BoardSlot,
+        DIRS,
+        HoneycombBoard,
+        PlacedRune,
+        classify_port_pattern,
+        has_directed_cycle,
+        opposite_dir,
+        simulate_board,
+        simulate_slots,
+    )
     from engine.schema import load_world
     from engine.timeline import CharacterState, RuneInstanceState
-    from engine.rune_board import BoardSlot, HoneycombBoard, PlacedRune, simulate_board, simulate_slots
-    from pathlib import Path
 
     world = load_world(Path(__file__).resolve().parents[1])
     board = HoneycombBoard(side_len=3)
-    # Verify multiplicative cooldown & additive power on a valid multi-medium layout
+
+    # 1. Stock rejection via simulate_slots
     m_runes = [r for r in world.runes.values() if r.channel == "精神" and r.grade == "中等" and r.coherent_relay_bonus]
     assert len(m_runes) >= 2
-    r1, r2 = m_runes[0], m_runes[1]
-    # Test char_state stock rejection via simulate_slots
+    r1 = m_runes[0]
     empty_char = CharacterState(character_id="CHR-TEST", name="Test")
-    res_no_stock = simulate_slots([BoardSlot(rune_id=r1.id, coord=(0, -2), ports=(0, 1, 2, 3))], world, board=board, char_state=empty_char)
+    res_no_stock = simulate_slots(
+        [BoardSlot(rune_id=r1.id, coord=(0, -2), ports=(0, 1, 2, 3))],
+        world,
+        board=board,
+        char_state=empty_char,
+    )
     assert not res_no_stock.valid
     assert any("库存不足" in e for e in res_no_stock.errors)
 
-    # Verify DAG cycle rejection helper logic via synthetic 2-node cycle in flows check
-    # (Wavefront prevents normal cycles, and Kahn check guards any cyclic flow graph.)
+    # 2. Multi-medium additive power & multiplicative cooldown across two sectors (精神 + 坚韧)
+    def build_one_medium_sector(channel: str):
+        borders = board.border_cells(channel)
+        inner = board.sector_cells[channel] - borders
+        med = next(r for r in world.runes.values() if r.channel == channel and r.grade == "中等" and r.coherent_relay_bonus)
+        for ic in sorted(inner):
+            adj_b = [
+                (d, (ic[0] + dq, ic[1] + dr))
+                for d, (dq, dr) in enumerate(DIRS)
+                if (ic[0] + dq, ic[1] + dr) in borders
+            ]
+            if len(adj_b) < 2:
+                continue
+            for i in range(len(adj_b)):
+                for j in range(i + 1, len(adj_b)):
+                    d1, nb1 = adj_b[i]
+                    d2, nb2 = adj_b[j]
+                    rem = [d for d in range(6) if d not in (d1, d2)]
+                    for oi in range(len(rem)):
+                        for oj in range(oi + 1, len(rem)):
+                            ports = tuple(sorted([d1, d2, rem[oi], rem[oj]]))
+                            if classify_port_pattern(ports) != med.port_pattern:
+                                continue
+                            # Ensure border runes don't point into center on out_dir
+                            b_slots = []
+                            ok = True
+                            for nb, in_d_at_med in ((nb1, d1), (nb2, d2)):
+                                c_dirs = board.center_facing_dirs(nb)
+                                out_d = opposite_dir(in_d_at_med)
+                                if not c_dirs or out_d in c_dirs:
+                                    ok = False
+                                    break
+                                c_dir = c_dirs[0]
+                                diff = min((out_d - c_dir) % 6, (c_dir - out_d) % 6)
+                                want_pat = {1: "邻", 2: "间", 3: "对"}[diff]
+                                t1 = next(
+                                    r for r in world.runes.values()
+                                    if r.channel == channel and r.grade == "初等" and r.port_pattern == want_pat
+                                )
+                                b_slots.append(PlacedRune(t1.id, channel, "初等", nb, (c_dir, out_d)))
+                            if ok:
+                                b_slots.append(PlacedRune(med.id, channel, "中等", ic, ports))
+                                return med, b_slots
+        raise AssertionError(f"Could not construct medium layout for {channel}")
+
+    med_a, tiles_a = build_one_medium_sector("精神")
+    med_b, tiles_b = build_one_medium_sector("坚韧")
+    res = simulate_board(tiles_a + tiles_b, board=board, world=world)
+    assert res.valid, f"Multi-medium board failed: {res.errors}"
+    exp_power = round(
+        1.0 + (med_a.coherent_relay_bonus.power_gain_ratio - 1.0) + (med_b.coherent_relay_bonus.power_gain_ratio - 1.0),
+        4,
+    )
+    exp_cd = round(
+        (1.0 - med_a.coherent_relay_bonus.cooldown_reduction_ratio)
+        * (1.0 - med_b.coherent_relay_bonus.cooldown_reduction_ratio),
+        4,
+    )
+    assert res.total_power_multiplier == exp_power
+    assert res.total_cooldown_multiplier == exp_cd
+    assert res.sector_multipliers["精神"]["power_multiplier"] == round(med_a.coherent_relay_bonus.power_gain_ratio, 4)
+    assert res.sector_multipliers["坚韧"]["cooldown_multiplier"] == round(1.0 - med_b.coherent_relay_bonus.cooldown_reduction_ratio, 4)
+
+    # 3. Direct DAG cycle detector verification
+    assert has_directed_cycle({((0, 0), 0, (1, 0)), ((1, 0), 3, (0, 0))}) is True
+    assert has_directed_cycle({((0, 0), 0, (1, 0)), ((1, 0), 0, (2, 0))}) is False
+
+    # 4. Active rune stock helper sanity
     empty_char.runes[r1.id] = [RuneInstanceState(rune_id=r1.id, instance_no=1, status="active")]
     assert len(empty_char.active_rune_instances(r1.id)) == 1

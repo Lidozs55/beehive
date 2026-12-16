@@ -21,6 +21,14 @@ VOLUME_LAYER_RE = re.compile(
     re.DOTALL,
 )
 
+ENTITY_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9_-])(IT-\d{3,}|SK-\d{3,}|RN-CUSTOM-\d{2,}|RN-\d{3,}|TG-\d{2,}|SP-\d{2,}|BLD-[A-Z0-9-]+|TTI-\d{3,}|ART-\d{2,}|CHR-[A-Z0-9-]+|LOC-[A-Z0-9-]+|F-[A-Z0-9-]+|EV-[A-Z0-9-]+)(?![A-Za-z0-9_-])"
+)
+PURCHASABLE_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9_-])(IT-\d{3,}|SK-\d{3,}|RN-CUSTOM-\d{2,}|RN-\d{3,}|TG-\d{2,})(?![A-Za-z0-9_-])"
+)
+TG_REF_RE = re.compile(r"(?<![A-Za-z0-9_-])(TG-\d{2,})(?![A-Za-z0-9_-])")
+
 
 class StrictModel(BaseModel):
     """Base model forbidding unregistered/misspelled fields so YAML data is never silently dropped."""
@@ -513,6 +521,21 @@ class WorldData(StrictModel):
     def events_by_id(self) -> dict[str, WorldEvent]:
         return {ev.id: ev for ev in self.events}
 
+    def volume_ranges(self) -> dict[int, tuple[int, int]]:
+        """Return {1: (1, v1_end), 2: (v1_end+1, v2_end), 3: (v2_end+1, total_ch)} from constants.yaml."""
+        tl = self.constants.get("timeline", {})
+        total_ch = int(tl.get("total_chapters", 1024))
+        vc = tl.get("volume_chapters", {})
+        v1_end = int(vc.get("vol1", 250))
+        v2_end = v1_end + int(vc.get("vol2", 454))
+        return {1: (1, v1_end), 2: (v1_end + 1, v2_end), 3: (v2_end + 1, total_ch)}
+
+    def volume_for_chapter(self, ch: int) -> int:
+        for vol, (lo, hi) in self.volume_ranges().items():
+            if lo <= ch <= hi:
+                return vol
+        return 3
+
     @model_validator(mode="after")
     def hydrate_foreshadowing_chapters(self) -> "WorldData":
         """Populate fallback chapter fields from referenced Event IDs on load for seamless attribute access."""
@@ -566,6 +589,11 @@ class WorldData(StrictModel):
                 errors.append(
                     f"ADR-011 violation: shop item {it.id} ({it.name}) references Phase 3/story relic unlock_rule"
                 )
+            if it.real_world_equivalent:
+                for m in TG_REF_RE.finditer(it.real_world_equivalent):
+                    tg_id = m.group(1)
+                    if tg_id not in self.gear:
+                        errors.append(f"Item {it.id} real_world_equivalent references unknown gear {tg_id}")
 
         for r in self.runes.values():
             if r.parent_rune_id and r.parent_rune_id not in self.runes:
@@ -601,9 +629,7 @@ class WorldData(StrictModel):
 
         seen_event_ids: set[str] = set()
         mounted_trials: set[str] = set()
-        entity_id_in_reason_re = re.compile(
-            r"(?<![A-Za-z0-9_-])(IT-\d{3}|SK-\d{3}|RN-CUSTOM-\d{2}|RN-\d{3}|TG-\d{2})(?![A-Za-z0-9_-])"
-        )
+
         for ev in self.events:
             if ev.id in seen_event_ids:
                 errors.append(f"Duplicate event id: {ev.id}")
@@ -627,9 +653,12 @@ class WorldData(StrictModel):
             for fid in ev.foreshadowing_refs:
                 if fid not in self.foreshadowing:
                     errors.append(f"Event {ev.id} references unknown foreshadowing {fid}")
+            participant_set = set(ev.participants)
             for eff in ev.entry_effects + ev.effects:
                 if eff.character_id not in char_ids:
                     errors.append(f"Event {ev.id} effect references unknown character {eff.character_id}")
+                elif participant_set and eff.character_id not in participant_set:
+                    errors.append(f"Event {ev.id} effect targets non-participant {eff.character_id}")
                 for iid in eff.add_items + eff.remove_items:
                     if (
                         iid not in self.items
@@ -657,7 +686,7 @@ class WorldData(StrictModel):
                 )
                 for cd in eff.currencies:
                     if cd.amount < 0 and any(kw in cd.reason for kw in ("购入", "首购", "合购", "自造", "买断")):
-                        for m in entity_id_in_reason_re.finditer(cd.reason):
+                        for m in PURCHASABLE_ID_RE.finditer(cd.reason):
                             mentioned = m.group(1)
                             if mentioned not in acquired_ids:
                                 errors.append(
@@ -676,6 +705,8 @@ class WorldData(StrictModel):
                     errors.append(f"Foreshadowing {f.id} references unknown reinforced_event {reid}")
             if f.payoff_event and f.payoff_event not in seen_event_ids:
                 errors.append(f"Foreshadowing {f.id} references unknown payoff_event {f.payoff_event}")
+            if f.truth_revealed_event and f.truth_revealed_event not in seen_event_ids:
+                errors.append(f"Foreshadowing {f.id} references unknown truth_revealed_event {f.truth_revealed_event}")
             if f.resolved_event and f.resolved_event not in seen_event_ids:
                 errors.append(f"Foreshadowing {f.id} references unknown resolved_event {f.resolved_event}")
             for cb in f.character_beliefs:

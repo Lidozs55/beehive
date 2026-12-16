@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from typing import Any
 
 from engine.schema import WorldData, load_frontmatter_md
@@ -101,22 +102,7 @@ def character_dossier(
         "name": st.name,
         "events_joined": events_joined,
         "co_participants": dict(sorted(co_participants.items(), key=lambda kv: -kv[1])),
-        "latest_state": {
-            "chapter": latest_ch,
-            "phase": st.phase,
-            "status": st.status,
-            "balances": st.balances,
-            "inventory": st.inventory,
-            "skills": sorted(st.skills),
-            "gear": st.gear,
-            "runes": {
-                rid: [
-                    {"instance": rs.instance_no, "status": rs.status, "integrity": rs.integrity}
-                    for rs in rlist
-                ]
-                for rid, rlist in st.runes.items()
-            },
-        },
+        "latest_state": st.to_dict(chapter=latest_ch),
     }
 
 
@@ -145,7 +131,8 @@ def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
                     "detail": f"已超过目标回收章 {payoff_ch}（逾期 {at_ch - payoff_ch} 章），需回收或更新目标章",
                 }
             )
-        elif payoff_ch is not None and 0 <= (payoff_ch - at_ch) <= 15:
+            continue
+        if payoff_ch is not None and 0 <= (payoff_ch - at_ch) <= 15:
             alerts.append(
                 {
                     "id": f.id,
@@ -154,7 +141,7 @@ def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
                     "detail": f"目标回收章 {payoff_ch}（距当前仅 {payoff_ch - at_ch} 章）",
                 }
             )
-        elif gap >= 120:
+        if gap >= 120:
             alerts.append(
                 {
                     "id": f.id,
@@ -166,16 +153,12 @@ def foreshadow_radar(world: WorldData, at_ch: int) -> list[dict[str, Any]]:
     return alerts
 
 
-
-
 def foreshadow_sweep(world: WorldData, checkpoints: list[int] | None = None) -> dict[str, Any]:
     """Run non-blocking SLA sweep across key chapters to surface OVERDUE / DUE_SOON / STALE threads."""
     max_ch = max((ev.chapter_end for ev in world.events), default=1024)
     if checkpoints is None:
-        vol_cfg = world.constants.get("timeline", {}).get("volume_chapters", {})
-        v1 = int(vol_cfg.get("vol1", 250))
-        v2 = v1 + int(vol_cfg.get("vol2", 454))
-        checkpoints = sorted({100, 200, v1, 400, 550, v2, 845, max_ch})
+        vr = world.volume_ranges()
+        checkpoints = sorted({100, 200, vr[1][1], 400, 550, vr[2][1], 845, max_ch})
     by_checkpoint: dict[str, list[dict[str, Any]]] = {}
     unique_stale: set[str] = set()
     unique_overdue: set[str] = set()
@@ -195,6 +178,18 @@ def foreshadow_sweep(world: WorldData, checkpoints: list[int] | None = None) -> 
     }
 
 
+def _extract_tail_prose(body: str, max_chars: int = 400) -> str:
+    """Extract clean trailing prose snapped to paragraph/line boundaries."""
+    prose = re.sub(r"<!--.*?-->", "", body, flags=re.DOTALL).strip()
+    if len(prose) <= max_chars:
+        return prose
+    tail = prose[-max_chars:]
+    nl = tail.find("\n")
+    if 0 <= nl < len(tail) - 40:
+        return tail[nl + 1 :].strip()
+    return tail.strip()
+
+
 def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any] | None:
     if root is None or chapter <= 1:
         return None
@@ -209,12 +204,10 @@ def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any
                 meta, body = load_frontmatter_md(path)
                 if meta.get("status") == "template":
                     return None
-                # Strip HTML comments to extract actual prose tail (~400 chars)
-                import re as _re
-                prose = _re.sub(r"<!--.*?-->", "", body, flags=_re.DOTALL).strip()
-                if prose:
+                tail = _extract_tail_prose(body)
+                if tail:
                     meta = dict(meta)
-                    meta["_tail_prose"] = prose[-400:]
+                    meta["_tail_prose"] = tail
                 return meta
             except ValueError:
                 return None
@@ -307,7 +300,7 @@ def build_context_pack(
                     lines.append(f"  - 场内限定临时件：{', '.join(t_names)}")
         active_chars = sorted(active_chars_set)
 
-    lines.extend(["", "## 二、出场角色战前状态（截至上一章结束）"])
+    lines.extend(["", "## 二、出场角色战前状态（截至本章开场，含入场变更、不含本章结算）"])
     for cid in active_chars:
         st = pre_snap.characters.get(cid)
         if not st:
