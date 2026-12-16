@@ -102,7 +102,7 @@ economy:
       primary_value: safety_and_endgame_weight
   sim_macro:
     expected_r3_penetration_rate: 0.004
-  real_team_card_balance_principle: 以能量点卡费与 2 窗口普适冷却平衡六人极高战力系数：六人队可进高危矿区将高风险高收益压为中风险中人均收益，若进单人可胜任区则转为低风险零超额收益；整体数值自洽，不设现金垫付。
+  real_team_card_balance_principle: 以能量点卡费与 2 窗口普适冷却平衡六人极高战力系数：六人队可进高危矿区将高风险高收益压为中风险中人均收益；浅区受限于矿脉稀疏与徒步迁移效率而非击杀效率，团队无法靠人数提高单位时间覆盖面积，进单人可胜任区无法吃满高阶组队卡人均封顶，仅转为低风险零超额收益；整体数值自洽，不设现金垫付。
   real_world_medical:
     billing_model: actual_repair_energy_cost
     basic_first_aid_ep: 0
