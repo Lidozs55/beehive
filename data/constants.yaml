@@ -1,0 +1,244 @@
+physics:
+  lost_star_gravity_g: 1.15
+  sim_to_real_time_ratio: 2.0
+  rationale: 1.15g 与 1:2 时间流速为全书硬科幻锚点，驱动真实界重力压迫与双界季节错位。
+energy:
+  total_consumption_gw: 1.84
+  crystal_supply_gw: 1.98
+  aux_supply_gw: 0.05
+  crystal_net_tj_per_kg: 0.544
+  ep_per_kg_standard_crystal: 200
+  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周热羽流方波脉冲，地表维持恒定
+    1.84 GW 隐蔽排热。
+timeline:
+  total_chapters: 1024
+  volume_chapters:
+    vol1: 250
+    vol2: 454
+    vol3: 320
+  phase2_cycle_citizen_weeks: 8
+  team_card_cooldown_windows: 2
+  phase_alignment_mode: forward_cycle_align
+  phase_align_max_delta_weeks: 4
+  phase2_min_crystal_kg_per_2_missions: 2.2
+  elastic_volume_split: true
+  rationale: 保留 1,024 章全书总数仪式感，取消 256/448/320 刚性配比：上卷 T06 匀出 10 章反哺休整④(+4)与中卷(+6)，下卷听证与主线弹性重排，终局收官锁定 36 章，兼顾 2^10 仪式感与叙事呼吸。
+trials:
+  t_lock_hours: 28
+  t_preview_hours: 24
+  concurrent_instances_range: 120-180
+  ab_rule_variants_enabled: true
+economy:
+  three_ledgers_isolated: true
+  sim_rating_multipliers:
+    S: 2.0
+    A: 1.5
+    B: 1.0
+    C: 0.7
+    D: 0.3
+  sim_tier_price_bands:
+    items:
+      R0:
+      - 20
+      - 100
+      R1:
+      - 150
+      - 400
+      R2:
+      - 600
+      - 1400
+      R3:
+      - 2000
+      - 4500
+    skills:
+      R0:
+      - 50
+      - 120
+      R1:
+      - 120
+      - 300
+      R2:
+      - 400
+      - 900
+      R3:
+      - 1400
+      - 3000
+  real_team_cards:
+    2:
+      price_ep: 120
+      cap_kg_per_person:
+      - 2.2
+      - 2.4
+      anchor_access: mid_extended
+      primary_value: duo_coordination
+    3:
+      price_ep: 240
+      cap_kg_per_person:
+      - 2.4
+      - 2.6
+      anchor_access: mid_extended
+      primary_value: tri_balance
+    4:
+      price_ep: 450
+      cap_kg_per_person:
+      - 2.8
+      - 3.0
+      anchor_access: edge_high_risk
+      primary_value: balanced_ep_and_safety
+    5:
+      price_ep: 800
+      cap_kg_per_person:
+      - 3.1
+      - 3.3
+      anchor_access: edge_high_risk
+      primary_value: high_safety_margin
+    6:
+      price_ep: 1280
+      cap_kg_per_person:
+      - 3.4
+      - 3.6
+      anchor_access: top_high_purity_and_squad_channel
+      primary_value: safety_and_endgame_weight
+  sim_macro:
+    expected_r3_penetration_rate: 0.004
+  real_team_card_balance_principle: 以能量点卡费与 2 窗口普适冷却平衡六人极高战力系数：六人队可进高危矿区将高风险高收益压为中风险中人均收益；浅区受限于矿脉稀疏与徒步迁移效率而非击杀效率，团队无法靠人数提高单位时间覆盖面积，进单人可胜任区无法吃满高阶组队卡人均封顶，仅转为低风险零超额收益；整体数值自洽，不设现金垫付。
+  real_world_medical:
+    billing_model: actual_repair_energy_cost
+    basic_first_aid_ep: 0
+    old_monthly_interest_rate:
+    - 0.02
+    - 0.04
+    new_charter_simple_interest_cap: 0.01
+    rationale: 全书以能量为统一结算口径：真实界基础止血清创归公共兜底（0 EP），凡涉及实体组织/器官/肢体修复均按实际修复所需能量与生物质耗量连续折算能量点结算，不人为划分死板收费档位；余额不足转再生债（旧制月息
+      2%–4%，新约封顶 1% 单利并确立伤残拒单不断供），无伤不硬塞医疗戏。
+runes:
+  overclock_integrity_floor: 0.75
+  no_singleton_policy: true
+  lifecycle_price_ratios:
+    new:
+    - 1.0
+    - 1.0
+    official_refurb:
+    - 0.65
+    - 0.7
+    black_raw:
+    - 0.35
+    - 0.45
+    private_rebind_fee:
+    - 0.15
+    - 0.2
+  steady_state:
+    annual_wear_demand: 11986
+    annual_refurbish_supply: 7968
+    annual_official_refurbish: 6866
+    annual_black_rebind: 1102
+    annual_permanent_loss: 4018
+    annual_new_fab_supply: 4018
+    annual_net_stock_delta: 0
+    annual_raw_substrate_mining_kg: 790
+    operative_avg_stock:
+      phase2_typical:
+      - 3
+      - 5
+      phase3_typical:
+      - 8
+      - 15
+      phase3_mean: 11
+      top_operative_resonance_target:
+      - 25
+      - 35
+    by_grade:
+      tier1_basic:
+        substrate_grade: M1
+        diegetic_ore_name: 碎脉石
+        mining_mode: low_noise_mechanical_with_guard_escort
+        annual_raw_mining_kg: 300
+        annual_new_fab: 2800
+        annual_official_refurbish: 5200
+        annual_black_rebind: 800
+        annual_permanent_loss: 2800
+        annual_wear_demand: 8800
+        typical_operative_stock:
+        - 6
+        - 12
+        notes: 独立 M1 碎脉石制件（浅区低噪机械采掘＋工蜂守卫/护航/排障衍生任务兜底），含边界转化膜；年新产严格对冲永久报废与战损。
+      tier2_medium:
+        substrate_grade: M2
+        diegetic_ore_name: 双脊石
+        mining_mode: hybrid_station_and_manual_extraction
+        annual_raw_mining_kg: 430
+        annual_new_fab: 1200
+        annual_official_refurbish: 1650
+        annual_black_rebind: 300
+        annual_permanent_loss: 1200
+        annual_wear_demand: 3150
+        typical_operative_stock:
+        - 2
+        - 5
+        notes: 独立 M2 双脊石制件（带三声学禁噪与带四强酸潮滩实行驻点轻机具＋工蜂混合精采/护卫），撑起 Phase 3 常规老兵 2–3 扇区构筑生态。
+      tier3_high:
+        substrate_grade: M3
+        diegetic_ore_name: 三心母晶
+        mining_mode: manual_nondestructive_extraction_only
+        annual_raw_mining_kg: 60
+        annual_new_fab: 18
+        annual_official_refurbish: 16
+        annual_black_rebind: 2
+        annual_permanent_loss: 18
+        annual_wear_demand: 36
+        hive_total_stock_range:
+        - 110
+        - 150
+        notes: 独立于 C4 储能晶的带五/带六 M3 三心母晶，严禁大型机械（防震裂晶核与热/电信号踩深空红线），仅由顶级工蜂小队手工无损剥离。
+  medium_coherent_relay:
+    power_gain_ratio:
+    - 1.2
+    - 1.3
+    cooldown_reduction_ratio:
+    - 0.15
+    - 0.25
+    phase_jitter_suppression: 0.35
+    pure_t1_hop_attenuation: 0.07
+    rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予下游链路 +20%–30% 功率增益、15%–25%
+      冷却缩减与 35% 相位抗扰；正向增益（如功率/攻击提高）线性加算，负向缩减（如减冷却）递减乘算（永不归零），且同一扇区严格满足 DAG 无环铁律，且能耗严格遵守能量守恒除以能量效率（废热直接驱动晶格完整度损耗）；纯初等串联每多跳
+      1 格产生约 7% 衰减与抖动累积。
+  realm_interop:
+    sim_rune_projection_enabled: true
+    sim_projection_requires_phase: 2
+    sim_projection_requires_real_ownership: true
+    sim_allowed_loadout_prefixes:
+    - IT-
+    - SK-
+    - RN-
+    real_allowed_loadout_prefixes:
+    - TG-
+    - RN-
+    real_world_sim_items_disabled: true
+    rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-*
+      + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-* + RN-*。
+  substrate_independent_of_energy_crystal: true
+  dag_acyclic_required: true
+  gain_stacking_mode: additive_positive_multiplicative_negative
+  positive_gain_stacking: additive_same_tier
+  negative_reduction_stacking: multiplicative_asymptotic
+  energy_accounting: conservation_divided_by_efficiency
+  wear_and_refurb_rules:
+    shutdown_integrity_floor:
+      tier1_basic: 0.5
+      tier2_medium: 0.5
+      tier3_high: 0.6
+    max_refurb_cycles:
+      tier1_basic: 3
+      tier2_medium: 3
+      tier3_high: 2
+    permanent_efficiency_drop_per_refurb:
+      official_t1_t2: 0.06
+      official_t3: 0.08
+      black_t1_t2: 0.1
+      black_t3: 0.12
+    routine_mission_wear_range:
+    - 0.006
+    - 0.015
+    combat_or_overclock_wear_range:
+    - 0.03
+    - 0.09

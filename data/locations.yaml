@@ -1,0 +1,329 @@
+- id: LOC-SIM-TAIHU
+  name: 太湖城（模拟世界）
+  realm: sim
+  zone: 模拟六城·综合居住文化城（原湖州—安吉区域）
+  gravity_g: 1.0
+  transit_notes: 城内以立体慢行绿廊、公共电助力单车、无人公共荚舱与低空 eVTOL 摆渡梭为主；太湖东枢纽低真空超导磁浮干线（1,000–1,200 km/h）直达雄安城，纯车程约 1.2–1.5 小时（门到门 2–2.5 小时）。
+  paper_policy: 实名无纸化门禁为主，手写纸册具反常留痕属性。
+  notes: 陆沉、沈知薇、林越成长地；三层格局（水网绿廊内环—丘陵居住中带—生态农业外环），含南岸水景片（苕溪湾/镜湖苑）与中心文教片（清河街区/太湖中学）。
+- id: LOC-SIM-TAIHU-OLDALLEY
+  name: 太湖北塘维护区与永安非遗老巷
+  realm: sim
+  zone: 太湖城·城北维护与非遗老巷
+  gravity_g: 1.0
+  transit_notes: 慢行客与无人公共荚舱静音穿行，非常规大件无人载具调度口密布。
+  paper_policy: 集体特许工艺金饰工坊与校准站保留局部纸质登记与工单。
+  notes: 市政设备维护站、共享手工维修工坊、集体特许工艺金饰合作工坊（姜家主坊）、非遗茶室与终端校准站集中带，线下灰区与 1g 素金豆周转掩护带。
+- id: LOC-SIM-TAIHU-FARM
+  name: 太湖西郊生态农业与桑园实训区
+  realm: sim
+  zone: 太湖城·安吉外环生态农业带
+  gravity_g: 1.0
+  transit_notes: 由无人公共荚舱接驳至太湖主城，外缘衔接荒废旧城边界与强制公共改造工区。
+  paper_policy: 育种试验田与农机调优站以电子台账为主，纸质农事录仅作个人留档。
+  notes: 生物育种试验田、无人农机群调优站与定向农业实训站（林越所在，大一寒假返乡首个礼拜天苗圃对账之约发生地）。
+- id: LOC-SIM-XIONGAN
+  name: 雄安城（模拟世界）
+  realm: sim
+  zone: 模拟六城·行政与高等院校城（华北平原白洋淀交汇处）
+  gravity_g: 1.0
+  transit_notes: 雄安东磁浮枢纽直通其余五城（至太湖纯车程 1.2–1.5 小时，至千山/大别/万绿/终南约 1–3 小时）；城内由地下无人快轨、无人公共荚舱与低空 eVTOL 摆渡梭串联。
+  paper_policy: 流程极度电子化、门禁全刷终端，唯有钢印正式文书与封存档案目录留纸；高校与科研节点集中，姜黎家族暗市枢纽。
+  notes: 雄安大学所在，中卷主角团五人及周衡线下汇聚节点；气候干冷清冽，公共屏密度显著高于太湖。
+- id: LOC-SIM-XIONGAN-UNI
+  name: 雄安大学九街区（3×3空间网格）
+  realm: sim
+  zone: 雄安城·高校核心区
+  gravity_g: 1.0
+  transit_notes: 跨城大学生全住校无日常走读，校内以慢行绿廊与公共单车通行。
+  paper_policy: 教学与宿舍全终端门禁；AI 学院开放课题组独立算力终端受限审计，沈知薇保持手写两栏册。
+  notes: 严格由教学 3 街区（AI 学院、生医临床楼、信管文献廊）、住宿 3 街区、生活 3 街区（体育馆与体能标定室、三座膳食中心）组成；陆沉、沈知薇、贺骁、姜黎大学生活主场。
+- id: LOC-SIM-XIONGAN-ADMIN
+  name: 雄安淀西行政与医疗司法带
+  realm: sim
+  zone: 雄安城·淀西行政医疗区
+  gravity_g: 1.0
+  transit_notes: 地下无人快轨直达雄安东枢纽与大学九街区。
+  paper_policy: 封存卡片目录与钢印正式文书保留纸质原件。
+  notes: 六城行政署雄安分署、雄安大学附属医院、一审 AI 政务受理中心、二审人类法官法庭与公共法律援助处毗邻而立；北环外接北淀帮扶站与指定回收中心隔离带。
+- id: LOC-SIM-XIONGAN-SOUTH
+  name: 雄安淀南老巷与产学外围带
+  realm: sim
+  zone: 雄安城·南淀工坊街与非遗茶巷
+  gravity_g: 1.0
+  transit_notes: 贴近高校外环，无人公共荚舱高频停靠，通宵茶室与地下管廊交错。
+  paper_policy: 屏蔽茶室与线下交接点普遍采用纸页与 1g 素金豆双盲交易以避开关键词抽检。
+  notes: 共享器材校准工坊、特许金饰协作网点、通宵非遗茶室与大件载具调度场；中卷主角团反审计脱网复盘及 W40–W41 初遇周衡（老周）暗线核心区域。
+- id: LOC-SIM-QIANSHAN
+  name: 千山城（模拟世界）
+  realm: sim
+  zone: 模拟六城·制造城
+  gravity_g: 1.0
+  transit_notes: 经低真空超导磁浮干线连接其余五城（1–3 小时）。
+  paper_policy: 高度自动化工业电子账本为主。
+  notes: 模拟世界工业制造与装备生产中心，亦设有高等院校与技术实训节点。
+- id: LOC-SIM-DABIE
+  name: 大别城（模拟世界）
+  realm: sim
+  zone: 模拟六城·科研教育城
+  gravity_g: 1.0
+  transit_notes: 经低真空超导磁浮干线连接其余五城（1–3 小时）。
+  paper_policy: 科研文献与基础学科档案电子化为主，旧馆藏保留纸质副本。
+  notes: 模拟世界基础科研与高等教育密集节点（六城均可设大学，大别为科研教育重镇）。
+- id: LOC-SIM-WANLV
+  name: 万绿城（模拟世界）
+  realm: sim
+  zone: 模拟六城·农业生物城
+  gravity_g: 1.0
+  transit_notes: 经低真空超导磁浮干线连接其余五城（1–3 小时）。
+  paper_policy: 生态与育种数据库集中管理。
+  notes: 模拟世界农业育种、生物工程与生态修复示范中心。
+- id: LOC-SIM-ZHONGNAN
+  name: 终南城（模拟世界）
+  realm: sim
+  zone: 模拟六城·仓储能源城
+  gravity_g: 1.0
+  transit_notes: 经低真空超导磁浮干线连接其余五城（1–3 小时），干线大宗物流枢纽。
+  paper_policy: 仓储与模拟能源调度日志全自动化记录。
+  notes: 模拟世界战略物资仓储与模拟内能源（水电/光伏等，仅为模拟社会生产表示，不为真实载体脑供电）调度中心。
+- id: LOC-SIM-LAB0
+  name: 0号实验室（封存历史索引节点）
+  realm: sim
+  zone: 跨城封存档案·非公开历史节点
+  gravity_g: 1.0
+  transit_notes: 无公开物理通勤入口，仅在政务/高校封存卡片目录及下卷地球存储件三分离权限中留存记录。
+  paper_policy: 原始纸质封存卡片目录与地球存储件三分离权限（只读原始载体 / 对侧副本 / 独立访问日志）为核心查证凭证。
+  notes: 负责人许雁主导的纯生物载体适配方案（针对高压维护者，六城各一名儿童后继者，行政伪记为“基因污染例外”）；陆沉身世与十年失眠基线核心暗线。
+- id: LOC-TRIAL-BIRTHDAY
+  name: 永暮雾宅（试炼空间）
+  realm: trial
+  zone: T01_birthday
+  gravity_g: 1.0
+  notes: 18:00 永暮天色、停电旧巷、三层砖木老宅，6 人入门场《生日快乐》主场景。
+- id: LOC-TRIAL-HONEY
+  name: 蜜城·六向蜂窝城邦（试炼空间）
+  realm: trial
+  zone: T02_honey_city
+  gravity_g: 1.0
+  notes: 垂直三层正六边形封闭城邦（上层假花园展厅、中层工坊街廊、下层冷凝排污管网通往城外北庭），T02 主场景。
+- id: LOC-TRIAL-MIRROR
+  name: 镜城·三环镜面司法古城（试炼空间）
+  realm: trial
+  zone: T03_mirror_city
+  gravity_g: 1.0
+  notes: 无星暗海中央的三环同心水银镜古城（外环千面回廊、中环听证广场与旧档案坊、核心城之心中央登记台），T03 主场景。
+- id: LOC-TRIAL-SILENT
+  name: 无声之城·失声石砌水城（试炼空间）
+  realm: trial
+  zone: T04_silent_city
+  gravity_g: 1.0
+  notes: 青铜共鸣管网上的阴雨失声水城（外城静默商埠与旧乐器坊、中城共鸣水渠、核心无声钟楼“终钟”），T04 主场景。
+- id: LOC-TRIAL-SALTRIME
+  name: 盐霜市·十三钟楼（试炼空间）
+  realm: trial
+  zone: T14_salt_rime_council
+  gravity_g: 1.0
+  notes: 高寒内陆死盐湖盆地热卤水静压平衡城邦（上城白盐议会与盐票金库、中立调钟人行会、下城灰卤坊与第十三号无名哑钟、二号/三号深层老卤井），T14 21天跨周长试炼主场景。
+- id: LOC-TRIAL-TRAIN
+  name: 零点列车·白昼十二号站台（试炼空间）
+  realm: trial
+  zone: T05_zero_train
+  gravity_g: 1.0
+  notes: 十二节混合专列、六座永夜雾中服务站环线及正午短时切入的“白昼十二号站台”虚拟调度大厅，T05 主场景。
+- id: LOC-TRIAL-FIELD3
+  name: 三号弹道工业试验场（试炼空间）
+  realm: trial
+  zone: T06_field_three
+  gravity_g: 1.0
+  notes: 废弃弹道工业试验场（外区旧装配廊与高压风洞、中区实弹弹道靶道与自动标定炮台阵、深区防爆测控闸室与回执终点），T06 主场景。
+- id: LOC-TRIAL-WINTER
+  name: 赤锈季风·活潮港（试炼空间）
+  realm: trial
+  zone: T12_winter_solstice
+  gravity_g: 1.0
+  notes: 42°C 高湿锈雨热带检疫废港，内设伪安全高地检疫仓、地下暗渠赤潮倒灌线与外堤三座手动泄洪闸，中卷 V1 主场景。
+- id: LOC-TRIAL-CORRIDOR
+  name: 无影回廊·纯白手术密室（试炼空间）
+  realm: trial
+  zone: T08_no_shadow_corridor
+  gravity_g: 1.0
+  notes: 全白无死角环形手术观察回廊，含六座透明生命维持舱、高能无影灯阵与备用手动推运廊，中卷 V2 主场景。
+- id: LOC-TRIAL-LINE
+  name: 静默双工业产线（试炼空间）
+  realm: trial
+  zone: T13_silent_production_line
+  gravity_g: 1.0
+  notes: 封闭七昼夜的甲队上料质检线与乙队总装排程线，仅以传料窗隔绝相连，中卷 V3 众包沙盘主场景。
+- id: LOC-TRIAL-CAISSON
+  name: 深海1200米双联耐压沉箱（试炼空间）
+  realm: trial
+  zone: T07_caisson_balance
+  gravity_g: 1.0
+  notes: 海下 1,200 米对称甲乙双沉箱、中央双向平衡管与三座黑箱外挂压舱箱，中卷 V4 主场景。
+- id: LOC-TRIAL-TOWER
+  name: 九十九层钢铁焚档塔（试炼空间）
+  realm: trial
+  zone: T10_archive_burning_tower
+  gravity_g: 1.0
+  notes: 自下而上逐层熔断的九十九层密闭钢铁档案塔，白昼焚毁态与黑夜警备态切换间存在 0.01 秒硬件互锁死区，中卷 V5 主场景。
+- id: LOC-TRIAL-STREET
+  name: 旧日赎回街·万象当铺（试炼空间）
+  realm: trial
+  zone: T09_old_redemption_street
+  gravity_g: 1.0
+  notes: 霓虹雨夜赛博古董街区、万象当铺及第三日强制开启的《红榜复核庭》公开听证场地，中卷 V6 主场景。
+- id: LOC-TRIAL-STATION
+  name: 逆潮站·巨型灾变车站（试炼空间）
+  realm: trial
+  zone: T11_counter_tide
+  gravity_g: 1.0
+  notes: 12 队 × 6 人 = 72 人封闭巨型车站，设 6 座单人避难席、6 处材料点及避难覆盖外核心缓冲区，中卷 V7 终期考核主场景。
+- id: LOC-REAL-OUTPOST
+  name: 蜂巢前哨基地（真实世界）
+  realm: real
+  zone: 古地盾核心带北缘（出口向南）
+  gravity_g: 1.15
+  transit_notes: 通过成对传送走廊/锚点向带一至带六投放外勤；常规每真实四周一轮（约 13 次/年）。
+  paper_policy: 官方任务与晶体入库全自动化记账，线下工牌核验单、验板单与《前哨新约》留存多方纸质/只读副本。
+  notes: 约 2,800 名 Phase 3 常驻工蜂生产社会（含外勤/失联总存量约 3,200 人），地下连结一亿载体脑培养深层与 1.84 GW 散热网络；存在效率派、保障派、负债小队与拾骨灰产四方分化。
+- id: LOC-REAL-OUTPOST-LIVING
+  name: 前哨生活区（三档隔间、团队套间与公共铺位）
+  realm: real
+  zone: 前哨基地·生活区
+  gravity_g: 1.15
+  transit_notes: 毗邻配给食堂、净水泵房与 0 级轮值岗入口，欠租宽限 30 真实天（出勤期暂停催缴，不强制拆队）。
+  notes: 公共兜底铺位（15 点/月，底层通风道旁）、三档个人单间（丙 45 / 乙 85 / 甲 140 点/月带工位）及 6 人独立团队套间（360–480 点/月，人均 60–80 点）；配给食堂供应合成蛋白块与反渗透定量淡水。
+- id: LOC-REAL-OUTPOST-MED
+  name: 前哨医疗区（免费急救大厅与组织再生舱）
+  realm: real
+  zone: 前哨基地·医疗区
+  gravity_g: 1.15
+  transit_notes: 外勤返舱过渡清消后可直入急救通道，由医院负责人季芩统筹轮值。
+  paper_policy: 基础急救零门槛登记；再生债务须签署电子知情屏，沈知薇另立纸质两栏临床随访档案（含陆照独立病历页）。
+  notes: 透明防菌玻璃隔开免费急救大厅（止血/清创/基础镇痛 0 点）与高昂组织再生区（全书以能量统一结算：凡实体组织/器官/肢体修复均按修复所需的实际能量与生物质耗量连续折算能量点，不设死板收费档位；余额不足转再生债，旧制月息 2%–4%，新约后封顶 1%/真实月单利并确立伤残拒单不断供）。
+- id: LOC-REAL-OUTPOST-BLACKMARKET
+  name: 前哨实体黑市与灰产巷道
+  realm: real
+  zone: 前哨基地·老检修廊道后巷与物流柜转角
+  gravity_g: 1.15
+  transit_notes: 紧贴前哨主厅自由市场后巷与废件堆场，跨人实物交割须走受监管物流柜（托管费 5–15 点/次，含称重/射线安检/时间戳）。
+  paper_policy: 第三方持证验板摊出具独立纸质/签名验板单；未经验板裸板一律折半或拒收。
+  notes: 集聚持证验板摊（25–250 点）、放电洗痕作坊（安全工位 15–30 点/h）、二手符文流转（官翻价 65%–70%，黑市裸板 35%–45% 落地 55%–65%）、1g 素金豆信用锚点及齐漠/裴坤拾骨灰产蹲点暗巷。
+- id: LOC-REAL-OUTPOST-INFORMAL
+  name: 前哨非正式生态节点（茶水间、靶场与检修廊道）
+  realm: real
+  zone: 前哨基地·公共非正式空间
+  gravity_g: 1.15
+  notes: 茶水间（磁力留白板匿名预警与压低嗓音消息网）、靶场与器械标定区（老手听呼吸节拍挑队员考场）、检修廊道与夜班维护通道（0 级净水/仓储/搬运/清消轮值工交汇及工程行话暗线）。
+- id: LOC-REAL-OUTPOST-DEEP
+  name: 前哨地下深层与1.84GW散热网络（地壳热沉工程点）
+  realm: real
+  zone: 前哨基地·地下维护竖井与决策穹顶
+  gravity_g: 1.15
+  transit_notes: 受限授权通道，含旧图封存维护竖井、地下决策穹顶与三分离地球存储件档案保全室。
+  notes: 承载一亿公民载体脑培养深层与 1.84 GW 集中散热回路；下卷第四单元爆发散热联锁危机（祁霁牺牲、RN-011 报废），终局据此推进阶梯式深层地壳热沉（地表红外压降 60%）与分布式隐蔽分巢。
+- id: LOC-REAL-T1-T2
+  name: 遗落之星·带一/带二浅中区
+  realm: real
+  zone: T1-T2（10–110 km）
+  gravity_g: 1.15
+  transit_notes: 常规传送走廊覆盖带一全境及带二东缘 70 km；Phase 2 单人常规锚点区，2–6 人真实界组队卡（T-28h 锁单，冷却 2 窗口）可合勤并按 ADR-006 放宽人均采晶封顶（单人 2.0 kg / 2人
+    2.2–2.4 kg / 3人 2.4–2.6 kg / 4人 2.8–3.0 kg / 5人 3.1–3.3 kg / 6人 3.4–3.6 kg）。
+  mining_cap_kg: 2.0
+  notes: Phase 2 常规单人锚点基准区（单人封顶 2.0 kg 标准等效晶）；持 4/5/6 人组队卡可逐级解锁高纯边缘矿区与编队信道（ADR-006）。
+- id: LOC-REAL-T1-GRAVEL
+  name: 带一·晶蚀戈壁与灰砾场（含尾闾盐沼）
+  realm: real
+  zone: T1（10–60 km，全走廊覆盖）
+  gravity_g: 1.15
+  transit_notes: 徒步/轻车直达；暖季 +36°C/+4°C（日间地表 >52°C）、0.85 atm，尘卷期能见度 <50 m。
+  mining_cap_kg: 2.0
+  notes: R1 首次真实外勤与 Phase 3 1 级近区采集区；产 C1 散晶与 SP-19 晶甲兽（C2），尾闾盐沼白色盐壳非晶体且暗藏泥陷与 SP-15 盐壳寄居蟹。
+- id: LOC-REAL-T2-MAGNET
+  name: 带二·静默磁暴盆地与磁岩荒原
+  realm: real
+  zone: T2（70–110 km，正式走廊仅达 70 km 东缘）
+  gravity_g: 1.15
+  transit_notes: 0.82 atm，强地磁异常致电子罗盘偏转与 AR 定位静默中断（缓存仍亮），须切换纯机械表盘（TG-18）与步态双校；持 4–6 人组队卡按 ADR-006 解锁西缘高纯边缘矿区（4人 2.8–3.0 kg
+    / 5人 3.1–3.3 kg / 6人 3.4–3.6 kg 及编队信道）。
+  mining_cap_kg: 3.0
+  notes: R3 磁岩边缘单勤与 R7 6 人卡合勤交界区；铁氧岩夹层伴生稳态 C2–C3 晶簇，游荡 SP-21 磁脊兽群与 T4 领主 SP-31 磁暴领主驼；R3 在此录得脱屏残像（F-7-7）。
+- id: LOC-REAL-T2-RUSTNEEDLE
+  name: 锈针坞（带二西缘盲谷无标隐蔽营地）
+  realm: real
+  zone: T2 西缘强磁盲谷（走廊 70 km 外）
+  gravity_g: 1.15
+  transit_notes: 无官方传送锚点，依托天然磁笼屏蔽前哨射频测向；入坞仅认素金豆、拆机件与实弹，实行“天亮前清场”冷酷行规。
+  notes: 流亡电子改机技师与断链老兵聚集的无标中继营地；R7 死战 SP-31 后周衡带队避险撞入此地并获得带三灰槽栈暗记。
+- id: LOC-REAL-T3-CANYON
+  name: 带三·沉降裂隙带与符文峡谷（原型一·阶梯符文工坊）
+  realm: real
+  zone: T3（谷口锚点 80 km + 谷内徒步 15–25 km）
+  gravity_g: 1.15
+  transit_notes: 谷底常年阴冷（+26°C/-2°C）、0.85 atm，狭管风强、春汛融雪封谷、声学放大达 3 km；持 5–6 人组队卡按 ADR-006 解锁深切边缘矿区（5人 3.1–3.3 kg / 6人 3.4–3.6
+    kg）。
+  mining_cap_kg: 3.3
+  notes: 带三原型一·阶梯符文工坊（重力水冷三级刻蚀台，繁育扇区永为实心盲槽）；纯物理机关为融雪静水压浮力石闸与 3 km 峡谷声学低噪约束（禁爆破，否则惊动 SP-10 回声蝠与 SP-11 拟晶螯蛛，上游交界有 SP-40 古晶龟静电迁徙道）；产出
+    F-7-8 成组顺逆序失败片（3%–8% 微阻抗差）与类猿耐高温晶格衬片，下游暗渠改建为灰槽栈。
+  required_in_events: true
+- id: LOC-REAL-T3-ASHSLOT
+  name: 灰槽栈（带三符文峡谷暗渠无标隐蔽营地）
+  realm: real
+  zone: T3 符文峡谷下游废弃暗槽（距谷口锚点步行 22 km）
+  gravity_g: 1.15
+  transit_notes: 依托原型一工坊暗渠改建，无官方锚点；入栈前严禁开启 TG-15 通讯器或遥测信标，春汛暴涨时封堵数周。
+  notes: 失联老兵与无证洗板技师盘踞地，靠古河暗渗滤水与石槽导热自持；下卷主角队在此以素金豆将 SP-31 散热瓣与类猿耐热衬片非标改入 TG-02/TG-11/TG-07。
+- id: LOC-REAL-T4-TIDAL
+  name: 带四·酸雾潮汐盐沼与母树潮滩
+  realm: real
+  zone: T4（高地硬基锚点 130 km + 涉滩 6–18 km）
+  gravity_g: 1.15
+  transit_notes: 湿度 >88%、0.86 atm 含硫化氢/有机酸雾，受约 16 小时卫星潮汐涨落与热逆温封顶制约；淤泥禁载 RN-028 重架；5–6 人卡按 ADR-006 享 3.1–3.6 kg 人均封顶梯度。
+  mining_cap_kg: 3.3
+  notes: R5 母树潮滩与 Phase 3 3 级季相区；以 SP-03 浮晶藻—SP-02 晶核母树（C2–C3 晶果）为生态底座，伴生 SP-20 棘卫兽、SP-09 雾噬与 SP-04 酸雾囊蕨；陆沉在此完成盲化对照（F-7-9/F-7-10）。
+- id: LOC-REAL-T5-T6
+  name: 遗落之星·带五结晶山脉与带六山南圣城高原
+  realm: real
+  zone: T5-T6（锚点 150–220 km + 高原无补给徒步）
+  gravity_g: 1.15
+  transit_notes: 仅限高阶小队或 6 人满编卡（ADR-006 最高采晶梯度 3.4–3.6 kg/人并开放高纯边缘矿区与编队信道）及 Phase 3 4–6 级小队进入；0.62–0.74 atm 低氧极寒。
+  mining_cap_kg: 3.6
+  notes: 高纯 C4 古沉积母晶与类猿文明遗迹核心区，0.62 atm 低氧极寒，零日常可食生物质补给。
+- id: LOC-REAL-T5-FROSTLINE
+  name: 带五·霜线、结晶山脉深窟矿脉与双门避难所
+  realm: real
+  zone: T5（北侧锚点 150 km，冬季霜线可南压至 55–90 km）
+  gravity_g: 1.15
+  transit_notes: 山地 +2°C/-38°C（深窟恒温 +8°C 局部热液 +65°C）、0.65–0.74 atm，暗冰裂隙与余震改道高发；R2 2 人卡人均 2.4 kg，6 人满编卡按 ADR-006 达 3.4–3.6
+    kg。
+  mining_cap_kg: 3.6
+  notes: 带五原型三·深窟双门避难所（紧贴沸泉窖热液腔与冷花岗岩断层，借自然热幕与导热石槽实现零红外排热）；纯物理机关为外门重力配重热封＋内门纯机械棘轮脱锁与红色剪断应急销（彻底取消外部锁死权限）；留有“先避难、后被穿透”分层物证及违规高功率开机点正上方的
+    38° 熔融穿刺孔。
+  required_in_events: true
+- id: LOC-REAL-T5-BOILINGSPRING
+  name: 沸泉窖（带五深窟热液支洞无标隐蔽营地）
+  realm: real
+  zone: T5 结晶山脉深窟热液断裂带（依托原型三外侧热液腔）
+  gravity_g: 1.15
+  transit_notes: 沿用类猿内开式配重石门，无官方锚点；陌生小队须门外卸重武并缴素金豆作热汤钱，靠热液温差低红外发电与蒸汽冷凝净水自持。
+  notes: 断链逃逸者与拾遗会三派核心（乔砚、陶烈、岑渡及迟客）接轨据点；提供巨兽/遗迹素材非标改装与深窟密图，但缺乏正规再生医疗。
+- id: LOC-REAL-T6-HOLYCITY
+  name: 带六·山南圣城高原（原型四天文碑林与原型五逆序校验室）
+  realm: real
+  zone: T6（旧锚点 220 km + 末端 20–35 km 无补给步行）
+  gravity_g: 1.15
+  transit_notes: 高原 +6°C/-32°C、0.62 atm 严酷低氧，暴风雪能见度 <10 m；出发前须锁死采样背负硬上限，Phase 3 5–6 级禁区。
+  mining_cap_kg: 3.6
+  notes: 带六原型四·天文碑林（36 座玄武岩观测碑，原为纯被动光学阵，末期被圣城集权派强加压电发射桩，遭 38° 轨道熔融切割精准拦腰斩断装晶碑而未伤纯石碑；伴生 SP-36 守石狮与寄生压电桩的 SP-41 谐振菌巢）与基岩下 60
+    m 原型五·逆序封印校验室（甲乙双基座 L=3 校验台，压电晶簧—凸轮顺序插销锁须严格按高等→中等→初等泄荷；乙台留有强行逆序抹痕触发 A-08 炸板残骸，甲台产出 F-7-12 双回路拓片与“返回端/回流口”纠错铁证；主梁存在热震假安全空鼓）。
+  required_in_events: true
+- id: LOC-REAL-T5-ENERGYWELL
+  name: 带五·地脉集能井（原型二·矿脉暗层深段）
+  realm: real
+  zone: T5 结晶山脉北侧暗层矿道（北侧锚点 150 km + 负压支洞下行 8–12 km）
+  gravity_g: 1.15
+  transit_notes: 0.68–0.72 atm，井口 -15°C 至井底热液渗透腔 +58°C 剧烈轴向温差；须经暗层矿道绳降切入，6 人满编卡适用 3.4–3.6 kg 人均采晶封顶。
+  mining_cap_kg: 3.6
+  notes: 类猿原型二·垂直阶梯式地脉集能井（深约 120–180 m）：上层留有早期浅层焦黑排热烟囱与 38° 井口玻璃化熔融切口，中层原位 C4 古沉积母晶剥蚀面证实 C4 不可再生，底层留有距深层承压冷含水层仅差数十米的未完工深层导热试井；物理机关为井壁晶岩热胀卡榫（须用
+    TG-09 分级泄荷降温脱锁）与空洞化矿脉的 A-08 长时低功率校正温升失控（F-7-11），直接证实类猿热沉工程死于热惯性时间差与集能/热沉同井混装失误。
+  required_in_events: true

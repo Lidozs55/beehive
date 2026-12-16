@@ -1,0 +1,28 @@
+name: Beehive World Engine CI
+
+on:
+  push:
+    branches: ["main", "feat/**", "arch/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: 1. Validate SSOT schema, foreign keys, replay causality & macro steady state
+        run: python -m engine.cli validate
+      - name: 2. Run pytest worldbuilding invariant tests
+        run: pytest -v
+      - name: 3. Lint data/ dual-mode Markdown docs
+        run: python -m engine.cli lint data/
+      - name: 4. Verify docs/ is 100% in sync with engine compiler
+        run: |
+          python -m engine.cli compile
+          git diff --exit-code docs/
