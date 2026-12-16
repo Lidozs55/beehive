@@ -22,8 +22,7 @@ timeline:
   phase_align_max_delta_weeks: 4
   phase2_min_crystal_kg_per_2_missions: 2.2
   elastic_volume_split: true
-  rationale: 保留 1,024 章全书总数仪式感，取消 256/448/320 刚性配比：上卷 T06 匀出 10 章反哺休整④(+4)与中卷(+6)，下卷听证匀出
-    16 章全部反哺终局(28→44 章)，兼顾 2^10 仪式感与叙事呼吸。
+  rationale: 保留 1,024 章全书总数仪式感，取消 256/448/320 刚性配比：上卷 T06 匀出 10 章反哺休整④(+4)与中卷(+6)，下卷听证与主线弹性重排，终局收官锁定 36 章，兼顾 2^10 仪式感与叙事呼吸。
 trials:
   t_lock_hours: 28
   t_preview_hours: 24

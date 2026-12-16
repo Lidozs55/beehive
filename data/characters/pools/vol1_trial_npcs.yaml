@@ -85,7 +85,7 @@
   name: 何竞
   role: "30岁社区竞技指导"
   debut_trial: T03_mirror_city
-  fate: "携带 IT-056 频闪灯与 IT-054 监测镜企图逼出同伴隐私换减刑，被精准却不完整的指控激怒攻击倒影致剥离加速；Phase 1 真死亡。"
+  fate: "携带 IT-056 频闪灯与 IT-054 监测镜企图逼出同伴隐私换减刑，落入陆沉金丝雀陷阱并因反向 3 秒剪影切片签下连带担保，被盲眼听证人老瞿凭物理痕迹证伪当庭处决；Phase 1 真死亡。"
   hooks: "讲公正时过分响亮；把杯子握得过紧。"
 
 - id: NPC-LIANG-YING
@@ -125,28 +125,28 @@
 - id: NPC-QIAO-SHEN
   name: 乔慎
   role: "31岁客服协调员"
-  debut_trial: T05_midnight_train
+  debut_trial: T05_zero_train
   fate: "从习惯代填退票单改为逐人解释并等待本人选择；通关。"
   hooks: "熟悉票面规则，却习惯替别人作主。"
 
 - id: NPC-GU-HUAN
   name: 顾环
   role: "23岁机电专业毕业生"
-  debut_trial: T05_midnight_train
+  debut_trial: T05_zero_train
   fate: "发现维修回程接口，不再把“司机不存在”当无证据结论；通关。"
   hooks: "随手画行车图，有时信图胜过眼前人；偏盲手拆装排障习惯；注意与顾汀区分。"
 
 - id: NPC-SHI-ZHENG
   name: 石铮
   role: "29岁设备搬运员"
-  debut_trial: T05_midnight_train
+  debut_trial: T05_zero_train
   fate: "停止硬闯驾驶室，转而守住允许退票的通道；通关。"
   hooks: "遇到关闭的门先推；包里有给家人的小礼物；注意与石野区分。"
 
 - id: NPC-CHENG-YE
   name: 程业
   role: "34岁采购审计员"
-  debut_trial: T05_midnight_train
+  debut_trial: T05_zero_train
   fate: "藏票导致误判后主动公开票据并承担失去优先权代价；通关（有自私行为者不必被必杀）。"
   hooks: "把筹码握在手里才安心；说话前捋袖口。"
 
