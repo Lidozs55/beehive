@@ -17,6 +17,7 @@ temp_items: [TTI-015, TTI-016]
 participants:
   - CHR-LU-CHEN
   - CHR-HE-XIAO
+  - CHR-ZHONG-LV
 deprecated_names: []
 ---
 

@@ -21,6 +21,7 @@ participants:
   - CHR-JIANG-LI
   - CHR-ZHOU-HENG
   - CHR-WEN-QING
+  - CHR-QI-JI
 deprecated_names: []
 ---
 
