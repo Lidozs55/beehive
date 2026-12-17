@@ -464,7 +464,7 @@
   week: W70-W73
   realm: real
   event_type: mission
-  location_id: LOC-REAL-T4-TIDAL
+  location_id: LOC-REAL-T5-ENERGYWELL
   participants:
   - CHR-LU-CHEN
   - CHR-SHEN-ZHIWEI
@@ -474,6 +474,7 @@
   - CHR-WEN-QING
   - CHR-XIE-CHENG
   foreshadowing_refs:
+  - F-7-11
   - F-7-13
   effects:
   - character_id: CHR-LU-CHEN

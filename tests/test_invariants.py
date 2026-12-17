@@ -183,3 +183,30 @@ def test_foreshadow_overdue_reachable_and_qi_ji_medical_debt():
     assert any(a["level"] == "OVERDUE" for a in alerts_late), "OVERDUE branch must be reachable for unwritten open threads"
     snap_774 = replay_until(world, until_ch=774)
     assert snap_774.characters["CHR-QI-JI"].balances["medical_debt"] > 0
+
+
+def test_inline_refs_synced_and_ape_ruin_locations_bound():
+    from engine.compiler import resolve_inline_ref, sync_inline_refs
+
+    w = load_world(ROOT)
+    # 1. All inline SSOT ref macros must resolve cleanly and be synced
+    stale, errors = sync_inline_refs(w, ROOT, check_only=True)
+    assert errors == [], f"Broken inline refs: {errors}"
+    assert stale == [], f"Stale inline refs (run `beehive compile`): {stale}"
+
+    # 2. Spot-check inline ref resolution directly from SSOT
+    assert resolve_inline_ref(w, "total_ch", "book") == "1,024"
+    assert resolve_inline_ref(w, "vol_count", "vol1") == "250"
+    assert resolve_inline_ref(w, "vol_count", "vol2") == "454"
+    assert resolve_inline_ref(w, "vol_count", "vol3") == "320"
+    assert resolve_inline_ref(w, "ch", "T06_field_three") == "205–243"
+    assert resolve_inline_ref(w, "price", "IT-015") == "60"
+    assert resolve_inline_ref(w, "price", "RN-059") == "215"
+    assert resolve_inline_ref(w, "skill", "SK-001") == "SK-001 多线注意分配"
+    assert resolve_inline_ref(w, "reward", "T05_zero_train") == "960"
+    assert resolve_inline_ref(w, "ev_count", "EV-V3-005") == "44"
+
+    # 3. Critical ape-ruin Prototype 2 location & F-7-11 must be bound on EV-V2-004C
+    ev_r6 = next(e for e in w.events if e.id == "EV-V2-004C")
+    assert ev_r6.location_id == "LOC-REAL-T5-ENERGYWELL"
+    assert "F-7-11" in ev_r6.foreshadowing_refs

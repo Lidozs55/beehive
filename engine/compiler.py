@@ -20,6 +20,116 @@ VOLUME_TRIAL_RE = re.compile(
     r"(<!--\s*AUTO-GEN:TRIAL:([A-Za-z0-9_-]+):VOLUME:START\s*-->)(.*?)(<!--\s*AUTO-GEN:TRIAL:\2:VOLUME:END\s*-->)",
     re.DOTALL,
 )
+INLINE_REF_RE = re.compile(
+    r"(<!--\s*ref:([a-z_]+):([A-Za-z0-9_-]+)\s*-->)(.*?)(<!--\s*/ref\s*-->)",
+    re.DOTALL,
+)
+
+
+def resolve_inline_ref(world: WorldData, kind: str, target_id: str) -> str | None:
+    """Resolve an idempotent inline SSOT reference macro `<!-- ref:kind:id -->value<!-- /ref -->`."""
+    if kind == "total_ch" and target_id == "book":
+        if not world.events:
+            return None
+        max_ch = max(ev.chapter_end for ev in world.events)
+        return f"{max_ch:,}"
+
+    if kind in ("vol_ch", "vol_count"):
+        vol_map = {"vol1": 1, "vol2": 2, "vol3": 3}
+        vnum = vol_map.get(target_id)
+        if vnum is None:
+            return None
+        evs = [ev for ev in world.events if ev.volume == vnum]
+        if not evs:
+            return None
+        lo = min(ev.chapter_start for ev in evs)
+        hi = max(ev.chapter_end for ev in evs)
+        return f"{lo}–{hi}" if kind == "vol_ch" else str(hi - lo + 1)
+
+    if kind in ("ch", "ch_count"):
+        tr = world.trials.get(target_id)
+        if tr is None:
+            return None
+        return f"{tr.chapter_start}–{tr.chapter_end}" if kind == "ch" else str(tr.chapter_end - tr.chapter_start + 1)
+
+    if kind in ("ev_ch", "ev_count"):
+        ev = next((e for e in world.events if e.id == target_id), None)
+        if ev is None:
+            return None
+        return f"{ev.chapter_start}–{ev.chapter_end}" if kind == "ev_ch" else str(ev.chapter_end - ev.chapter_start + 1)
+
+    if kind == "price":
+        if target_id in world.items:
+            return f"{world.items[target_id].price_hive_coin:,}"
+        if target_id in world.skills:
+            return f"{world.skills[target_id].price_hive_coin:,}"
+        if target_id in world.gear:
+            return f"{world.gear[target_id].price_ep:,}"
+        if target_id in world.runes:
+            rn = world.runes[target_id]
+            val = rn.price_refurb_ep if rn.price_refurb_ep is not None else rn.price_new_ep
+            return f"{val:,}" if val is not None else None
+        return None
+
+    if kind == "item":
+        it = world.items.get(target_id)
+        return f"{it.id} {it.name}" if it else None
+
+    if kind == "skill":
+        sk = world.skills.get(target_id)
+        return f"{sk.id} {sk.name}" if sk else None
+
+    if kind == "reward":
+        for ev in world.events:
+            if ev.trial_id == target_id:
+                total = 0
+                for eff in ev.effects:
+                    if eff.character_id == "CHR-LU-CHEN":
+                        for c in eff.currencies:
+                            if c.currency == "hive_coin" and c.amount > 0:
+                                total += c.amount
+                if total > 0:
+                    return f"{total:,}"
+        return None
+
+    return None
+
+
+def sync_inline_refs(
+    world: WorldData, root: Path, *, check_only: bool = False
+) -> tuple[list[Path], list[str]]:
+    """Synchronize all inline `<!-- ref:kind:id -->value<!-- /ref -->` macros from SSOT.
+
+    Scans `data/trials/*.md`, `outlines/*.md`, and `data/lore/*.md`.
+    Returns `(changed_or_stale_paths, broken_ref_errors)`.
+    """
+    changed: list[Path] = []
+    errors: list[str] = []
+    scan_dirs = [root / "data" / "trials", root / "outlines", root / "data" / "lore"]
+
+    for folder in scan_dirs:
+        if not folder.exists():
+            continue
+        for md_path in sorted(folder.glob("*.md")):
+            orig = md_path.read_text(encoding="utf-8")
+            if "<!-- ref:" not in orig and "<!--ref:" not in orig:
+                continue
+
+            def _replace(m: re.Match[str]) -> str:
+                kind, target_id = m.group(2), m.group(3)
+                resolved = resolve_inline_ref(world, kind, target_id)
+                if resolved is None:
+                    errors.append(f"{md_path.relative_to(root)}: unresolved inline ref {kind}:{target_id}")
+                    return m.group(0)
+                return f"{m.group(1)}{resolved}{m.group(5)}"
+
+            updated = INLINE_REF_RE.sub(_replace, orig)
+            if updated != orig:
+                changed.append(md_path)
+                if not check_only:
+                    md_path.write_text(updated, encoding="utf-8")
+
+    return changed, errors
 
 
 def _write(path: Path, content: str) -> None:
@@ -57,7 +167,14 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
     if not outlines_dir.exists():
         return []
 
-    changed: list[Path] = []
+    ref_changed, _ = sync_inline_refs(world, root, check_only=check_only)
+    if ref_changed and not check_only:
+        for p in ref_changed:
+            if p.parent.name == "trials":
+                for tr in world.trials.values():
+                    if tr.source_path == str(p.relative_to(root)):
+                        tr.body = p.read_text(encoding="utf-8").split("---", 2)[-1].lstrip()
+    changed: list[Path] = list(ref_changed)
     master_table = render_master_trials_table(world)
 
     for md_path in sorted(outlines_dir.glob("*.md")):
@@ -84,7 +201,8 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
             updated = VOLUME_TRIAL_RE.sub(_replace_vol_trial, updated)
 
         if updated != orig:
-            changed.append(md_path)
+            if md_path not in changed:
+                changed.append(md_path)
             if not check_only:
                 md_path.write_text(updated, encoding="utf-8")
 
