@@ -8,7 +8,8 @@ energy:
   aux_supply_gw: 0.05
   crystal_net_tj_per_kg: 0.544
   ep_per_kg_standard_crystal: 200
-  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周热羽流方波脉冲，地表维持恒定 1.84 GW 隐蔽排热。
+  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周热羽流方波脉冲，地表维持恒定
+    1.84 GW 隐蔽排热。
 timeline:
   total_chapters: 1024
   volume_chapters:
@@ -21,7 +22,8 @@ timeline:
   phase_align_max_delta_weeks: 4
   phase2_min_crystal_kg_per_2_missions: 2.2
   elastic_volume_split: true
-  rationale: 保留 1,024 章全书总数仪式感，取消 256/448/320 刚性配比：上卷 T06 匀出 10 章反哺休整④(+4)与中卷(+6)，下卷听证匀出 16 章全部反哺终局(28→44 章)，兼顾 2^10 仪式感与叙事呼吸。
+  rationale: 保留 1,024 章全书总数仪式感，取消 256/448/320 刚性配比：上卷 T06 匀出 10 章反哺休整④(+4)与中卷(+6)，下卷听证匀出
+    16 章全部反哺终局(28→44 章)，兼顾 2^10 仪式感与叙事呼吸。
 trials:
   t_lock_hours: 28
   t_preview_hours: 24
@@ -108,8 +110,8 @@ economy:
     - 0.02
     - 0.04
     new_charter_simple_interest_cap: 0.01
-    rationale: 全书以能量为统一结算口径：真实界基础止血清创归公共兜底（0 EP），凡涉及实体组织/器官/肢体修复均按实际修复所需能量与生物质耗量连续折算能量点结算，不人为划分死板收费档位；余额不足转再生债（旧制月息 2%–4%，新约封顶
-      1% 单利并确立伤残拒单不断供），无伤不硬塞医疗戏。
+    rationale: 全书以能量为统一结算口径：真实界基础止血清创归公共兜底（0 EP），凡涉及实体组织/器官/肢体修复均按实际修复所需能量与生物质耗量连续折算能量点结算，不人为划分死板收费档位；余额不足转再生债（旧制月息
+      2%–4%，新约封顶 1% 单利并确立伤残拒单不断供），无伤不硬塞医疗戏。
 runes:
   overclock_integrity_floor: 0.75
   no_singleton_policy: true
@@ -127,34 +129,68 @@ runes:
     - 0.15
     - 0.2
   steady_state:
-    annual_wear_demand: 4600
-    annual_refurbish_supply: 4450
-    annual_new_fab_supply: 1848
+    annual_wear_demand: 11986
+    annual_refurbish_supply: 7968
+    annual_official_refurbish: 6866
+    annual_black_rebind: 1102
+    annual_permanent_loss: 4018
+    annual_new_fab_supply: 4018
+    annual_net_stock_delta: 0
+    annual_raw_substrate_mining_kg: 790
+    operative_avg_stock:
+      phase2_typical:
+      - 4
+      - 6
+      phase3_typical:
+      - 10
+      - 20
+      phase3_mean: 15
+      top_operative_resonance_target:
+      - 25
+      - 35
     by_grade:
       tier1_basic:
-        annual_new_fab: 1400
-        annual_refurbish: 3350
-        annual_wear_demand: 3450
+        substrate_grade: M1
+        diegetic_ore_name: 碎脉石
+        mining_mode: low_noise_mechanical_with_guard_escort
+        annual_raw_mining_kg: 300
+        annual_new_fab: 2800
+        annual_official_refurbish: 5200
+        annual_black_rebind: 800
+        annual_permanent_loss: 2800
+        annual_wear_demand: 8800
         typical_operative_stock:
         - 8
         - 16
-        notes: 充裕制式件与边界转化件，覆盖日常多板排盘与耗损替换
+        notes: 独立 M1 碎脉石制件（浅区低噪机械采掘＋工蜂守卫/护航/排障衍生任务兜底），含边界转化膜；年新产严格对冲永久报废与战损。
       tier2_medium:
-        annual_new_fab: 430
-        annual_refurbish: 1085
-        annual_wear_demand: 1130
+        substrate_grade: M2
+        diegetic_ore_name: 双脊石
+        mining_mode: hybrid_station_and_manual_extraction
+        annual_raw_mining_kg: 430
+        annual_new_fab: 1200
+        annual_official_refurbish: 1650
+        annual_black_rebind: 300
+        annual_permanent_loss: 1200
+        annual_wear_demand: 3150
         typical_operative_stock:
         - 3
         - 6
-        notes: 95%+ 中坚战力的主力输出与功能引擎，稳定流转于官翻线与黑市
+        notes: 独立 M2 双脊石制件（带三声学禁噪与带四强酸潮滩实行驻点轻机具＋工蜂混合精采/护卫），撑起 Phase 3 常规老兵 2–3 扇区构筑生态。
       tier3_high:
+        substrate_grade: M3
+        diegetic_ore_name: 三心母晶
+        mining_mode: manual_nondestructive_extraction_only
+        annual_raw_mining_kg: 60
         annual_new_fab: 18
-        annual_refurbish: 15
-        annual_wear_demand: 20
+        annual_official_refurbish: 16
+        annual_black_rebind: 2
+        annual_permanent_loss: 18
+        annual_wear_demand: 36
         hive_total_stock_range:
         - 110
         - 150
-        notes: 受带五/带六 C4 古沉积母晶良率与相干刻蚀功耗硬锁的极度稀缺战略资产
+        notes: 独立于 C4 储能晶的带五/带六 M3 三心母晶，严禁大型机械（防震裂晶核与热/电信号踩深空红线），仅由顶级工蜂小队手工无损剥离。
   medium_coherent_relay:
     power_gain_ratio:
     - 1.2
@@ -164,8 +200,9 @@ runes:
     - 0.25
     phase_jitter_suppression: 0.35
     pure_t1_hop_attenuation: 0.07
-    rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予整条下游链路 +20%–30% 功率增益、15%–25% 冷却缩减与 35% 相位抗扰；纯初等串联每多跳 1 格产生约 7% 衰减与抖动累积，实战远逊于“边界初等转化
-      + 中等主干 + 初等转接”。
+    rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予下游链路 +20%–30% 功率增益、15%–25%
+      冷却缩减与 35% 相位抗扰；同等级增益严格采用线性加算（不可串联累乘），且能耗严格遵守能量守恒除以能量效率（废热直接驱动晶格完整度损耗）；纯初等串联每多跳
+      1 格产生约 7% 衰减与抖动累积。
   realm_interop:
     sim_rune_projection_enabled: true
     sim_projection_requires_phase: 2
@@ -178,5 +215,28 @@ runes:
     - TG-
     - RN-
     real_world_sim_items_disabled: true
-    rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-* + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-*
-      + RN-*。
+    rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-*
+      + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-* + RN-*。
+  substrate_independent_of_energy_crystal: true
+  gain_stacking_mode: additive_same_tier
+  energy_accounting: conservation_divided_by_efficiency
+  wear_and_refurb_rules:
+    shutdown_integrity_floor:
+      tier1_basic: 0.5
+      tier2_medium: 0.5
+      tier3_high: 0.6
+    max_refurb_cycles:
+      tier1_basic: 3
+      tier2_medium: 3
+      tier3_high: 2
+    permanent_efficiency_drop_per_refurb:
+      official_t1_t2: 0.06
+      official_t3: 0.08
+      black_t1_t2: 0.1
+      black_t3: 0.12
+    routine_mission_wear_range:
+    - 0.01
+    - 0.025
+    combat_or_overclock_wear_range:
+    - 0.05
+    - 0.15

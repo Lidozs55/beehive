@@ -204,3 +204,17 @@ def test_inline_refs_synced_and_required_locations_bound():
     assert len(req_locs) >= 1
     for loc in req_locs:
         assert loc.id in used_locs, f"Required location {loc.id} is not bound to any event"
+
+
+def test_chapter_doc_and_enriched_context_pack():
+    """ChapterDoc parses chapters/ch_0001.md cleanly and context-pack injects location constraints."""
+    from engine.schema import ChapterDoc, load_frontmatter_md
+
+    w = load_world(ROOT)
+    fm, body = load_frontmatter_md(ROOT / "chapters" / "ch_0001.md")
+    cdoc = ChapterDoc(**fm, body_md=body, source_path="chapters/ch_0001.md")
+    assert cdoc.chapter == 1
+    assert cdoc.pov in w.all_character_ids()
+
+    pack = build_context_pack(w, chapter=1, pov="CHR-LU-CHEN", root=ROOT)
+    assert "场景物理与社会硬约束" in pack
