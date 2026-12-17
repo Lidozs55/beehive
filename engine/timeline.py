@@ -22,7 +22,7 @@ TIER_TO_WEAR_KEY: dict[str, str] = {
     "高等": "tier3_high",
 }
 
-REAL_ONLY_RUNE_ACTIONS = frozenset({"acquire", "repair", "rebind", "modify"})
+REAL_ONLY_RUNE_ACTIONS = frozenset({"acquire", "repair", "modify"})
 
 
 @dataclass
@@ -132,7 +132,7 @@ def init_character_states(world: WorldData) -> dict[str, CharacterState]:
 
 
 def _wear_rules(world: WorldData) -> dict[str, Any]:
-    return world.constants.get("runes", {}).get("wear_and_refurb_rules", {})
+    return world.constants.get("runes", {}).get("damage_and_refurb_rules", {})
 
 
 def _is_real_compatible_item(world: WorldData, iid: str) -> bool:

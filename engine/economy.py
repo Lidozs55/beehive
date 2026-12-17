@@ -18,7 +18,7 @@ DEFAULT_RUNE_LIFECYCLE_RATIOS: dict[str, list[float]] = {
     "new": [1.00, 1.00],
     "official_refurb": [0.65, 0.70],
     "black_raw": [0.35, 0.45],
-    "private_rebind_fee": [0.15, 0.20],
+    "private_repair_fee": [0.15, 0.20],
 }
 
 DEFAULT_POOL_MULTIPLIERS: dict[int, float] = {6: 1.0, 12: 1.5, 18: 2.0}
@@ -67,20 +67,20 @@ def calc_rune_lifecycle_prices(
     )
     r_refurb = ratios["official_refurb"]
     r_black = ratios["black_raw"]
-    r_rebind = ratios["private_rebind_fee"]
+    r_repair = ratios["private_repair_fee"]
 
     refurb_lo = int(round(new_price_ep * float(r_refurb[0])))
     refurb_hi = int(round(new_price_ep * float(r_refurb[1])))
     black_raw_lo = int(round(new_price_ep * float(r_black[0])))
     black_raw_hi = int(round(new_price_ep * float(r_black[1])))
-    rebind_lo = int(round(new_price_ep * float(r_rebind[0])))
-    rebind_hi = int(round(new_price_ep * float(r_rebind[1])))
+    repair_lo = int(round(new_price_ep * float(r_repair[0])))
+    repair_hi = int(round(new_price_ep * float(r_repair[1])))
     return {
         "new": (new_price_ep, new_price_ep),
         "official_refurb": (refurb_lo, refurb_hi),
         "black_raw": (black_raw_lo, black_raw_hi),
-        "private_rebind_fee": (rebind_lo, rebind_hi),
-        "black_landed": (black_raw_lo + rebind_lo, black_raw_hi + rebind_hi),
+        "private_repair_fee": (repair_lo, repair_hi),
+        "black_landed": (black_raw_lo + repair_lo, black_raw_hi + repair_hi),
     }
 
 
@@ -103,9 +103,9 @@ def _check_by_grade_totals(rune_macro: dict[str, Any]) -> bool:
     if not isinstance(by_grade, dict) or not by_grade:
         return True
     checks = (
-        ("annual_wear_demand", "annual_wear_demand"),
+        ("annual_attrition_demand", "annual_attrition_demand"),
         ("annual_official_refurbish", "annual_official_refurbish"),
-        ("annual_black_rebind", "annual_black_rebind"),
+        ("annual_black_repair", "annual_black_repair"),
         ("annual_new_fab_supply", "annual_new_fab"),
         ("annual_raw_substrate_mining_kg", "annual_raw_mining_kg"),
     )
@@ -130,11 +130,11 @@ def evaluate_macro_steady_state(constants: dict[str, Any]) -> MacroSteadyStateRe
     total_supply = round(crystal_supply + aux_supply, 4)
     margin = round(total_supply - total_consumption, 4)
 
-    wear_demand = float(rune_macro["annual_wear_demand"])
+    attrition_demand = float(rune_macro["annual_attrition_demand"])
     refurb_supply = float(rune_macro["annual_refurbish_supply"])
     new_fab_supply = float(rune_macro.get("annual_new_fab_supply", 0))
-    refurb_ratio = refurb_supply / wear_demand
-    closure_ratio = (refurb_supply + new_fab_supply) / wear_demand if new_fab_supply > 0 else refurb_ratio
+    refurb_ratio = refurb_supply / attrition_demand
+    closure_ratio = (refurb_supply + new_fab_supply) / attrition_demand if new_fab_supply > 0 else refurb_ratio
     r3_penetration = float(sim_macro["expected_r3_penetration_rate"])
     by_grade_ok = _check_by_grade_totals(rune_macro)
 

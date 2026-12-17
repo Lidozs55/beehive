@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 
 from engine.economy import evaluate_macro_steady_state
+from engine.paths import compiled_dir, data_dir, lore_dir, outlines_dir
 from engine.graph import character_dossier
 from engine.schema import TrialDoc, WorldData
 from engine.timeline import replay_until
@@ -100,17 +101,17 @@ def sync_inline_refs(
 ) -> tuple[list[Path], list[str]]:
     """Synchronize all inline `<!-- ref:kind:id -->value<!-- /ref -->` macros from SSOT.
 
-    Scans `data/trials/*.md`, `outlines/*.md`, and `data/lore/*.md`.
+    Scans `data/trials/*.md`, `story/outlines/*.md`, and `story/lore/*.md`.
     Returns `(changed_or_stale_paths, broken_ref_errors)`.
     """
     changed: list[Path] = []
     errors: list[str] = []
-    scan_dirs = [root / "data" / "trials", root / "outlines", root / "data" / "lore"]
+    scan_dirs = [data_dir(root) / "trials", data_dir(root) / "characters", outlines_dir(root), lore_dir(root)]
 
     for folder in scan_dirs:
         if not folder.exists():
             continue
-        for md_path in sorted(folder.glob("*.md")):
+        for md_path in sorted(folder.rglob("*.md")):
             orig = md_path.read_text(encoding="utf-8")
             if "<!-- ref:" not in orig and "<!--ref:" not in orig:
                 continue
@@ -159,12 +160,12 @@ def render_master_trials_table(world: WorldData) -> str:
 def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool = False) -> list[Path]:
     """Propagate layered SSOT trial blocks from data/trials/*.md into outlines/00..03-*.md.
 
-    - `outlines/00-全书总纲.md`: updates `<!-- AUTO-GEN:MASTER-TRIALS-TABLE:START/END -->`
-    - `outlines/01..03-*大纲.md`: updates `<!-- AUTO-GEN:TRIAL:<tid>:VOLUME:START/END -->`
+    - `story/outlines/00-全书总纲.md`: updates `<!-- AUTO-GEN:MASTER-TRIALS-TABLE:START/END -->`
+    - `story/outlines/01..03-*大纲.md`: updates `<!-- AUTO-GEN:TRIAL:<tid>:VOLUME:START/END -->`
     Returns the list of modified (or stale, when check_only=True) outline paths.
     """
-    outlines_dir = root / "outlines"
-    if not outlines_dir.exists():
+    o_dir = outlines_dir(root)
+    if not o_dir.exists():
         return []
 
     ref_changed, ref_errors = sync_inline_refs(world, root, check_only=check_only)
@@ -179,7 +180,7 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
     changed: list[Path] = list(ref_changed)
     master_table = render_master_trials_table(world)
 
-    for md_path in sorted(outlines_dir.glob("*.md")):
+    for md_path in sorted(o_dir.glob("*.md")):
         orig = md_path.read_text(encoding="utf-8")
         updated = orig
 
@@ -193,10 +194,10 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
             tid = m.group(2)
             tr = world.trials.get(tid)
             if tr is None:
-                return m.group(0)
+                raise ValueError(f"{md_path.relative_to(root)}: unknown AUTO-GEN trial id `{tid}`")
             vol_body = tr.extract_volume_layer()
             if not vol_body:
-                return m.group(0)
+                raise ValueError(f"{md_path.relative_to(root)}: trial `{tid}` missing <!-- layer:volume:start/end --> block")
             return f"{m.group(1)}\n{vol_body}\n{m.group(4)}"
 
         if VOLUME_TRIAL_RE.search(updated):
@@ -211,8 +212,58 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
     return changed
 
 
+
+def render_outline_toc(root: Path) -> str:
+    """Dynamically compute LaTeX-style hierarchical section numbering from story/outlines/*.md."""
+    o_dir = outlines_dir(root)
+    lines = [
+        "# 全书大纲动态章节目录（L1 · 自动编号）",
+        "",
+        "本目录由 `engine/compiler.py` 动态扫描 `story/outlines/*.md` 的语义标题（`##` / `###`）实时计算层级编号，源大纲文件无需硬编码 `4.1A/4.1B` 等脆性编号。",
+        "",
+    ]
+    if not o_dir.exists():
+        return "\n".join(lines)
+
+    for md_path in sorted(o_dir.glob("*.md")):
+        lines.append(f"## {md_path.stem} (`{md_path.relative_to(root).as_posix()}`)")
+        sec_idx = 0
+        sub_idx = 0
+        for raw in md_path.read_text(encoding="utf-8").splitlines():
+            m2 = re.match(r"^##\s+(.+)$", raw)
+            m3 = re.match(r"^###\s+(.+)$", raw)
+            if m2:
+                sec_idx += 1
+                sub_idx = 0
+                lines.append(f"- **{sec_idx}.** {m2.group(1).strip()}")
+            elif m3:
+                sub_idx += 1
+                prefix = f"{sec_idx}.{sub_idx}" if sec_idx > 0 else f"0.{sub_idx}"
+                lines.append(f"  - **{prefix}** {m3.group(1).strip()}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def render_docs(world: WorldData, root: Path) -> dict[str, str]:
+    """Render all compiled/*.md views in memory as {relative_posix_path: full_content}."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp_root = Path(tmpdir)
+        # Symlink story/outlines so outline-toc renders identically in memory
+        src_outlines = outlines_dir(root)
+        if src_outlines.exists():
+            dst_outlines = outlines_dir(tmp_root)
+            dst_outlines.parent.mkdir(parents=True, exist_ok=True)
+            dst_outlines.symlink_to(src_outlines)
+        written = compile_docs(world, tmp_root)
+        c_dir = compiled_dir(tmp_root)
+        return {
+            p.relative_to(c_dir).as_posix(): p.read_text(encoding="utf-8")
+            for p in written
+        }
+
 def compile_docs(world: WorldData, root: Path) -> list[Path]:
-    docs_dir = root / "docs"
+    out_dir = compiled_dir(root)
     written: list[Path] = []
 
     # ------------------------------------------------------------------
@@ -232,13 +283,13 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         f"- 宏观稳态自检：总供能 `{macro.total_supply_gw} GW` vs 总耗能 `{macro.total_consumption_gw} GW`（裕度 `+{macro.power_margin_gw} GW`）｜官翻稳态比 `{macro.refurbish_cycle_ratio}`｜健康状态：`{'PASS' if macro.healthy else 'FAIL'}`",
         "",
         "## 分层阅读目录",
-        "- **L0 头卡**：`docs/01-BASELINE-CARD.md`",
-        "- **L1 领域总览**：`docs/overview/adr-decisions.md`、`docs/overview/economy-steady-state.md`、`docs/overview/character-matrix.md`、`docs/overview/foreshadowing-board.md`",
-        "- **L2 分类目录**：`docs/catalog/items-and-skills.md`、`docs/catalog/runes-and-gear.md`、`docs/catalog/trials.md`",
-        "- **散文世界观与写作规范（SSOT）**：`data/lore/sim-world-society.md`、`data/lore/real-world-and-history.md`、`data/lore/writing-guide.md`",
-        "- **全书大纲（试炼块由 `data/trials/` 自动分层编译）**：`outlines/00-全书总纲.md`、`outlines/01-上卷大纲.md`、`outlines/02-中卷大纲.md`、`outlines/03-下卷大纲.md`",
+        "- **L0 头卡**：`compiled/01-BASELINE-CARD.md`",
+        "- **L1 领域总览**：`compiled/overview/adr-decisions.md`、`compiled/overview/economy-steady-state.md`、`compiled/overview/character-matrix.md`、`compiled/overview/foreshadowing-board.md`、`compiled/overview/outline-toc.md`",
+        "- **L2 分类目录**：`compiled/catalog/items-and-skills.md`、`compiled/catalog/runes-and-gear.md`、`compiled/catalog/trials.md`",
+        "- **散文世界观与写作规范（SSOT）**：`story/lore/sim-world-society.md`、`story/lore/real-world-and-history.md`、`story/lore/writing-guide.md`",
+        "- **全书大纲（试炼块由 `data/trials/` 自动分层编译）**：`story/outlines/00-全书总纲.md`、`story/outlines/01-上卷大纲.md`、`story/outlines/02-中卷大纲.md`、`story/outlines/03-下卷大纲.md`",
     ]
-    p_index = docs_dir / "00-INDEX.md"
+    p_index = out_dir / "00-INDEX.md"
     _write(p_index, "\n".join(index_lines))
     written.append(p_index)
 
@@ -261,7 +312,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     for adr in world.decisions.values():
         detail = adr.decision.strip() if adr.decision else adr.rationale.strip()
         base_lines.append(f"- **`{adr.id}` [{adr.status}] {adr.title}**：{detail}")
-    p_base = docs_dir / "01-BASELINE-CARD.md"
+    p_base = out_dir / "01-BASELINE-CARD.md"
     _write(p_base, "\n".join(base_lines))
     written.append(p_base)
 
@@ -281,7 +332,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         if adr.impacts:
             adr_lines.append(f"- **影响模块**：`{', '.join(adr.impacts)}`")
         adr_lines.append("")
-    p_adr = docs_dir / "overview" / "adr-decisions.md"
+    p_adr = out_dir / "overview" / "adr-decisions.md"
     _write(p_adr, "\n".join(adr_lines))
     written.append(p_adr)
 
@@ -302,9 +353,9 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     ratios = world.constants["runes"]["lifecycle_price_ratios"]
     refurb_pct = f"{int(ratios['official_refurb'][0]*100)}%–{int(ratios['official_refurb'][1]*100)}%"
     black_pct = f"{int(ratios['black_raw'][0]*100)}%–{int(ratios['black_raw'][1]*100)}%"
-    rebind_pct = f"{int(ratios['private_rebind_fee'][0]*100)}%–{int(ratios['private_rebind_fee'][1]*100)}%"
-    landed_lo = int((ratios['black_raw'][0] + ratios['private_rebind_fee'][0]) * 100)
-    landed_hi = int((ratios['black_raw'][1] + ratios['private_rebind_fee'][1]) * 100)
+    repair_pct = f"{int(ratios['private_repair_fee'][0]*100)}%–{int(ratios['private_repair_fee'][1]*100)}%"
+    landed_lo = int((ratios['black_raw'][0] + ratios['private_repair_fee'][0]) * 100)
+    landed_hi = int((ratios['black_raw'][1] + ratios['private_repair_fee'][1]) * 100)
 
     econ_lines = [
         "# 经济公式与符文近稳态总览（L1）",
@@ -340,12 +391,12 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
             "",
             "## 3. 符文近稳态全流程（无孤品 · 高流通量初/中等板 + 稀缺高等板 + 双界连招边界）",
             "- **全新制式板（100%）**：蜂后深层洁净工坊常规量产初/中等板；高等（3 进 0 出）受独立 `M3` 三心母晶良率与能耗硬约束维持稀缺战略定位。",
-            f"- **官方翻新板（{refurb_pct}）**：蜂后自动化放电洗痕与晶格退火流水线回收翻新，免个人洗痕费、带基础质保。",
-            f"- **黑市裸板（{black_pct}）+ 私人洗痕重刻（{rebind_pct}）= 落地 `{landed_lo}%–{landed_hi}%`**：处理无登记黑板与非标改机。",
+            f"- **官方翻新板（{refurb_pct}）**：蜂后深层洁净工坊对战损裂板、超频残板与回收旧板执行放电泄荷与晶格退火修复，带基础质保（符文无认主设定，无需洗痕）。",
+            f"- **黑市裸板（{black_pct}）+ 私人修复改刻（{repair_pct}）= 落地 `{landed_lo}%–{landed_hi}%`**：处理无登记战损/遗物黑板与非标改机。",
             "- **双界连招边界**：Phase 2 接入符文盘后，**模拟世界内可使用 `IT-* + RN-*` 跨模连招**；进入**真实世界后模拟道具 `IT-*` 失效**，仅能使用 `TG-*` 实体装具与 `RN-*` 实体符文协同。",
         ]
     )
-    p_econ = docs_dir / "overview" / "economy-steady-state.md"
+    p_econ = out_dir / "overview" / "economy-steady-state.md"
     _write(p_econ, "\n".join(econ_lines))
     written.append(p_econ)
 
@@ -367,7 +418,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         char_lines.append(
             f"| `{cid}` | {c.name} | {c.role} | {c.faction} | {len(d['events_joined'])} | `{st['status']}` | {st['balances']['hive_coin']} | {st['balances']['energy_point']} | {active_r} |"
         )
-    p_char = docs_dir / "overview" / "character-matrix.md"
+    p_char = out_dir / "overview" / "character-matrix.md"
     _write(p_char, "\n".join(char_lines))
     written.append(p_char)
 
@@ -387,7 +438,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         fs_lines.append(
             f"| `{f.id}` | {f.title} | `{f.evidence_tier}` | {planted_ch} | {payoff_ch or '-'} | {f.truth_revealed_ch or '-'} | `{f.status}` |"
         )
-    p_fs = docs_dir / "overview" / "foreshadowing-board.md"
+    p_fs = out_dir / "overview" / "foreshadowing-board.md"
     _write(p_fs, "\n".join(fs_lines))
     written.append(p_fs)
 
@@ -432,7 +483,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         is_lines.append(
             f"| `{sk.id}` | {sk.name} | {sk.diegetic_hint} | `{sk.tier}` | {sk.price_hive_coin} |"
         )
-    p_is = docs_dir / "catalog" / "items-and-skills.md"
+    p_is = out_dir / "catalog" / "items-and-skills.md"
     _write(p_is, "\n".join(is_lines))
     written.append(p_is)
 
@@ -472,7 +523,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
             rg_lines.append(
                 f"| `{art.id}` | {art.name} | {art.diegetic_alias} | `{art.realm}` | {art.origin} |"
             )
-    p_rg = docs_dir / "catalog" / "runes-and-gear.md"
+    p_rg = out_dir / "catalog" / "runes-and-gear.md"
     _write(p_rg, "\n".join(rg_lines))
     written.append(p_rg)
 
@@ -486,8 +537,12 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         tr_lines.append(
             f"| `{t.id}` | {t.name} | {t.volume} | `{t.week}` | `{t.chapter_start}–{t.chapter_end}` | {t.team_structure} | {t.rounds_or_duration} | {t.difficulty_factor} |"
         )
-    p_tr = docs_dir / "catalog" / "trials.md"
+    p_tr = out_dir / "catalog" / "trials.md"
     _write(p_tr, "\n".join(tr_lines))
     written.append(p_tr)
+
+    p_toc = out_dir / "overview" / "outline-toc.md"
+    _write(p_toc, render_outline_toc(root))
+    written.append(p_toc)
 
     return written

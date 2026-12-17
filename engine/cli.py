@@ -6,9 +6,9 @@ import argparse
 import json
 from pathlib import Path
 import sys
-import tempfile
 
-from engine.compiler import compile_docs, sync_inline_refs, sync_outlines_from_trials
+from engine.chapters import audit_chapters
+from engine.compiler import compile_docs, render_docs, sync_inline_refs, sync_outlines_from_trials
 from engine.economy import evaluate_macro_steady_state
 from engine.graph import (
     build_context_pack,
@@ -18,8 +18,9 @@ from engine.graph import (
     trace_entity,
 )
 from engine.lint import lint_markdown_files, scan_deprecated_terms
-from engine.schema import ChapterDoc, WorldData, load_frontmatter_md, load_world
-from engine.timeline import TimelineReplayer, replay_until
+from engine.paths import AUDIT_SCAN_DIRS, chapters_dir, compiled_dir
+from engine.schema import WorldData, load_world
+from engine.timeline import replay_until
 
 
 def _repo_root() -> Path:
@@ -38,6 +39,8 @@ def cmd_validate(args: argparse.Namespace) -> int:
     macro = evaluate_macro_steady_state(world.constants)
     if not macro.healthy:
         errors.append(f"Macro steady-state check failed: {macro}")
+
+    errors.extend(audit_chapters(world, root))
 
     if errors:
         print("VALIDATION FAILED:", file=sys.stderr)
@@ -153,83 +156,6 @@ def cmd_simulate_board(args: argparse.Namespace) -> int:
     return 0 if res.valid and res.resonances else 1
 
 
-def _audit_chapters(world: WorldData, root: Path) -> list[str]:
-    """Validate Stage 4 chapters/ frontmatter, liveness, dual-realm isolation, and item ownership."""
-    ch_dir = root / "chapters"
-    if not ch_dir.exists():
-        return []
-
-    issues: list[str] = []
-    known_chars = world.all_character_ids()
-    known_locs = set(world.locations.keys())
-    known_fs = set(world.foreshadowing.keys())
-    known_items = (
-        set(world.items.keys())
-        | set(world.gear.keys())
-        | set(world.runes.keys())
-        | set(world.trial_temp_items.keys())
-        | set(world.story_artifacts.keys())
-        | set(world.skills.keys())
-    )
-
-    parsed: list[ChapterDoc] = []
-    for cf in sorted(ch_dir.glob("ch_*.md")):
-        try:
-            fm, body = load_frontmatter_md(cf)
-            parsed.append(ChapterDoc(**fm, body_md=body, source_path=cf.relative_to(root).as_posix()))
-        except Exception as exc:
-            issues.append(f"[CHAPTER-FM] {cf.relative_to(root).as_posix()}: {exc}")
-
-    parsed.sort(key=lambda c: c.chapter)
-    replayer = TimelineReplayer(world)
-    for cdoc in parsed:
-        if cdoc.pov and cdoc.pov not in known_chars:
-            issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown pov {cdoc.pov}")
-        if cdoc.location and cdoc.location not in known_locs:
-            issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown location {cdoc.location}")
-        elif cdoc.location:
-            loc_obj = world.locations[cdoc.location]
-            if cdoc.realm == "real" and loc_obj.realm != "real":
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: real-realm chapter uses non-real location {cdoc.location}")
-            elif cdoc.realm in ("sim", "trial") and loc_obj.realm == "real":
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: {cdoc.realm}-realm chapter uses real location {cdoc.location}")
-
-        # Entry snapshot (ch, 0) checks character liveness; settlement snapshot (ch, 1) allows same-chapter acquisitions.
-        snap_entry = replayer.advance_to(cdoc.chapter, include_settlement=False)
-        if cdoc.pov and cdoc.pov in snap_entry.characters and snap_entry.characters[cdoc.pov].status == "dead":
-            issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: dead pov {cdoc.pov} at ch {cdoc.chapter}")
-        for cid in cdoc.characters_present:
-            if cid not in known_chars:
-                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown character {cid}")
-            elif cid in snap_entry.characters and snap_entry.characters[cid].status == "dead":
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: dead character {cid} present at ch {cdoc.chapter}")
-
-        for fid in cdoc.all_foreshadowing_ids():
-            if fid not in known_fs:
-                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown foreshadowing {fid}")
-
-        scene_chars = {c for c in ([cdoc.pov] + list(cdoc.characters_present)) if c and c in snap_entry.characters}
-        held_items: set[str] = set()
-        for cid in scene_chars:
-            held_items.update(snap_entry.characters[cid].held_entity_ids())
-            held_items.update(snap_entry.characters[cid].skills)
-        snap_settle = replayer.advance_to(cdoc.chapter, include_settlement=True)
-        for cid in scene_chars:
-            held_items.update(snap_settle.characters[cid].held_entity_ids())
-            held_items.update(snap_settle.characters[cid].skills)
-
-        for iid in cdoc.items_used:
-            if iid not in known_items:
-                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown item/gear/rune {iid}")
-            elif cdoc.realm == "real" and iid.startswith(("IT-", "TTI-", "SK-")):
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: sim-only entity {iid} used in real-realm chapter")
-            elif cdoc.realm in ("sim", "trial") and iid.startswith("TG-"):
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: real gear {iid} used in {cdoc.realm}-realm chapter")
-            elif iid not in held_items:
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: {iid} not held by any present/pov character at ch {cdoc.chapter}")
-    return issues
-
-
 def cmd_audit_sync(args: argparse.Namespace) -> int:
     root = _repo_root()
     world = load_world(root)
@@ -237,7 +163,7 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
 
     # 1. Check SSOT blocking deprecated terms via shared lint helper
     scan_paths: list[Path] = []
-    for folder in ("data/characters", "data/entities", "data/events", "data/trials", "data/lore", "outlines", "chapters"):
+    for folder in AUDIT_SCAN_DIRS:
         p_dir = root / folder
         if p_dir.exists():
             scan_paths.extend(
@@ -247,20 +173,16 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
         issues.append(f"[DRIFT] {finding.path}:{finding.line}: {finding.message}")
 
     # 2. Check Stage 4 chapters/ frontmatter & causal sync
-    issues.extend(_audit_chapters(world, root))
+    issues.extend(audit_chapters(world, root))
 
-    # 3. Verify compiled docs/ are 100% fresh via temp compile diff
-    with tempfile.TemporaryDirectory() as tmpdir:
-        tmp_docs = Path(tmpdir) / "docs"
-        compile_docs(world, Path(tmpdir))
-        real_docs = root / "docs"
-        for gen_file in sorted(tmp_docs.rglob("*.md")):
-            rel = gen_file.relative_to(tmp_docs)
-            target = real_docs / rel
-            if not target.exists():
-                issues.append(f"[DOCS-SYNC] missing compiled file docs/{rel.as_posix()}")
-            elif target.read_text(encoding="utf-8") != gen_file.read_text(encoding="utf-8"):
-                issues.append(f"[DOCS-SYNC] stale compiled file docs/{rel.as_posix()} (run `beehive compile`)")
+    # 3. Verify compiled/ views are 100% fresh
+    real_compiled = compiled_dir(root)
+    for rel_posix, expected_text in sorted(render_docs(world, root).items()):
+        target = real_compiled / rel_posix
+        if not target.exists():
+            issues.append(f"[COMPILED-SYNC] missing compiled file compiled/{rel_posix}")
+        elif target.read_text(encoding="utf-8") != expected_text:
+            issues.append(f"[COMPILED-SYNC] stale compiled file compiled/{rel_posix} (run `beehive compile`)")
 
     # 4. Inline SSOT ref macro check (stale or unresolved)
     stale_refs, ref_errors = sync_inline_refs(world, root, check_only=True)
@@ -269,7 +191,7 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
     for sp in stale_refs:
         issues.append(f"[INLINE-REF-STALE] {sp.relative_to(root).as_posix()} (run `beehive compile`)")
 
-    # 5. Verify auto-generated trial blocks in outlines/ are 100% in sync with data/trials/
+    # 5. Verify auto-generated trial blocks in story/outlines/ are 100% in sync with data/trials/
     stale_ref_set = set(stale_refs)
     stale_outlines = [op for op in sync_outlines_from_trials(world, root, check_only=True) if op not in stale_ref_set]
     for op in stale_outlines:
@@ -286,7 +208,7 @@ def cmd_audit_sync(args: argparse.Namespace) -> int:
         for item in issues:
             print(f"  - {item}")
         return 1
-    print("AUDIT-SYNC PASSED: 0 cross-source drift issues across data/, outlines/, chapters/, and docs/.")
+    print("AUDIT-SYNC PASSED: 0 cross-source drift issues across data/, story/, and compiled/.")
     return 0
 
 
@@ -339,7 +261,7 @@ def cmd_chapter_new(args: argparse.Namespace) -> int:
     root = _repo_root()
     world = load_world(root)
     ch = args.ch
-    out_path = root / "chapters" / f"ch_{ch:04d}.md"
+    out_path = chapters_dir(root) / f"ch_{ch:04d}.md"
     if out_path.exists() and not args.force:
         print(f"ERROR: {out_path.relative_to(root)} already exists (pass --force to overwrite).")
         return 1
@@ -386,7 +308,7 @@ def main(argv: list[str] | None = None) -> int:
     p_val = sub.add_parser("validate", help="Validate schema, foreign keys, replay causality, and macro steady state")
     p_val.set_defaults(func=cmd_validate)
 
-    p_comp = sub.add_parser("compile", help="Compile data/ into read-only docs/ and sync layered trial blocks to outlines/")
+    p_comp = sub.add_parser("compile", help="Compile data/ into read-only compiled/ and sync layered trial blocks to story/outlines/")
     p_comp.set_defaults(func=cmd_compile)
 
     p_lint = sub.add_parser("lint", help="Lint Markdown files against glossary, diegetic rules, and IDs")
@@ -425,7 +347,7 @@ def main(argv: list[str] | None = None) -> int:
     p_sim.add_argument("--side-len", type=int, default=3)
     p_sim.set_defaults(func=cmd_simulate_board)
 
-    p_sync = sub.add_parser("audit-sync", help="Cross-source SSOT sync check across data/, outlines/, chapters/, docs/")
+    p_sync = sub.add_parser("audit-sync", help="Cross-source SSOT sync check across data/, story/outlines/, chapters/, compiled/")
     p_sync.set_defaults(func=cmd_audit_sync)
 
     p_pace = sub.add_parser("pacing", help="Report per-volume chapter coverage, event-type pacing shares, and non-action spans")
@@ -433,7 +355,7 @@ def main(argv: list[str] | None = None) -> int:
 
     p_ch = sub.add_parser("chapter", help="Stage 4 chapter drafting scaffold")
     ch_sub = p_ch.add_subparsers(dest="chapter_cmd", required=True)
-    ch_new = ch_sub.add_parser("new", help="Scaffold chapters/ch_NNNN.md prefilled from SSOT events")
+    ch_new = ch_sub.add_parser("new", help="Scaffold story/chapters/ch_NNNN.md prefilled from SSOT events")
     ch_new.add_argument("--ch", type=int, required=True)
     ch_new.add_argument("--pov", type=str, default="CHR-LU-CHEN")
     ch_new.add_argument("--title", type=str, default="")

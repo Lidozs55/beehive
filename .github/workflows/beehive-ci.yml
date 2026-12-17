@@ -14,13 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install dependencies
-        run: pip install -r requirements.txt pytest
-      - name: Validate SSOT schema, ledger, and causal invariants
-        run: python3 -m engine.cli validate
-      - name: Strict ID & diegetic lint across data/, outlines/, chapters/
-        run: python3 -m engine.cli lint --strict-ids data/ outlines/ chapters/
-      - name: Cross-source docs & outline sync audit
-        run: python3 -m engine.cli audit-sync
+      - name: Install package and dev dependencies
+        run: pip install -e ".[dev]"
+      - name: Validate SSOT schema, ledger, chapters, and causal invariants
+        run: beehive validate
+      - name: Strict ID & diegetic lint across data/ and story/
+        run: beehive lint --strict-ids data/ story/
+      - name: Cross-source compiled/ & outline sync audit
+        run: beehive audit-sync
       - name: Run full pytest suite
         run: pytest -v

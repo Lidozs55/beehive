@@ -160,7 +160,7 @@ def lint_markdown_files(
                     )
 
             # L1-A3: Real-realm chapter check (simulated items IT-* and their Chinese aliases do not function in real world)
-            if fm_meta.get("realm") == "real" and rel.startswith("chapters/"):
+            if fm_meta.get("realm") == "real" and rel.startswith("story/chapters/"):
                 for sim_it in re.finditer(r"(?<![A-Za-z0-9_-])(IT-\d{3,})(?![A-Za-z0-9_-])", line):
                     findings.append(
                         LintFinding(
@@ -182,6 +182,17 @@ def lint_markdown_files(
                                 message=f"真实世界章节疑似使用模拟道具 `{term}`（{iid}），模拟道具在真实世界失效",
                             )
                         )
+            if fm_meta.get("realm") in ("sim", "trial") and rel.startswith("story/chapters/"):
+                for real_tg in re.finditer(r"(?<![A-Za-z0-9_-])(TG-\d{2,})(?![A-Za-z0-9_-])", line):
+                    findings.append(
+                        LintFinding(
+                            level="WARN",
+                            path=rel,
+                            line=lineno,
+                            rule="L1-SIM-REALM-REAL-GEAR",
+                            message=f"模拟/试炼章节出现真实界装具编号 `{real_tg.group(1)}`，请核对是否为跨界对照语境",
+                        )
+                    )
 
             # L1-B: Dialogue check - advisory warning against direct code/skill-name/forbidden callouts
             for m in DIALOGUE_RE.finditer(line):

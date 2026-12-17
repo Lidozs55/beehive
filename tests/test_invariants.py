@@ -211,8 +211,8 @@ def test_chapter_doc_and_enriched_context_pack():
     from engine.schema import ChapterDoc, load_frontmatter_md
 
     w = load_world(ROOT)
-    fm, body = load_frontmatter_md(ROOT / "chapters" / "ch_0001.md")
-    cdoc = ChapterDoc(**fm, body_md=body, source_path="chapters/ch_0001.md")
+    fm, body = load_frontmatter_md(ROOT / "story" / "chapters" / "ch_0001.md")
+    cdoc = ChapterDoc(**fm, body_md=body, source_path="story/chapters/ch_0001.md")
     assert cdoc.chapter == 1
     assert cdoc.pov in w.all_character_ids()
 
@@ -304,8 +304,8 @@ def test_lint_honors_err_severity_and_real_realm_sim_aliases(tmp_path):
     from engine.lint import lint_markdown_files
 
     world = load_world(ROOT)
-    ch_dir = tmp_path / "chapters"
-    ch_dir.mkdir()
+    ch_dir = tmp_path / "story" / "chapters"
+    ch_dir.mkdir(parents=True)
     sample = ch_dir / "ch_0999.md"
     # Pick a real sim item with alias >= 3 chars not colliding with real gear
     sample_item = next(

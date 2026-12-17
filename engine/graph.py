@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from typing import Any
 
+from engine.paths import chapters_dir
 from engine.schema import WorldData, load_frontmatter_md
 from engine.timeline import TimelineSnapshot, replay_until
 
@@ -195,8 +196,8 @@ def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any
         return None
     prev = chapter - 1
     candidates = [
-        root / "chapters" / f"ch_{prev:04d}.md",
-        root / "chapters" / f"ch_{prev:03d}.md",
+        chapters_dir(root) / f"ch_{prev:04d}.md",
+        chapters_dir(root) / f"ch_{prev:03d}.md",
     ]
     for path in candidates:
         if path.exists():
@@ -262,7 +263,7 @@ def build_context_pack(
 
     if not active_events:
         lines.append("- 当前章暂未在 `data/events/` 中挂载具体事件，以下提供全书活跃主线与基线状态。")
-        active_chars = [pov] if pov and pov in pre_snap.characters else list(world.characters.keys())
+        active_chars = [pov] if pov and pov in pre_snap.characters else [cid for cid, c in world.characters.items() if c.tier == "core"]
     else:
         lines.append("## 一、本章时空与事件挂载")
         active_chars_set: set[str] = set()

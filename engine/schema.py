@@ -327,7 +327,7 @@ class CurrencyDelta(StrictModel):
 
 class RuneStateDelta(StrictModel):
     rune_id: str
-    action: Literal["acquire", "rebind", "modify", "overclock", "repair", "destroy"]
+    action: Literal["acquire", "modify", "overclock", "repair", "destroy"]
     instance_no: int | None = None
     refurb_channel: Literal["official", "black"] | None = None
     integrity_after: float | None = None
