@@ -126,13 +126,8 @@ def audit_chapters(world: WorldData, root: Path) -> list[str]:
         # Lightweight body-vs-frontmatter cross-check (ignore template HTML comments)
         prose = _strip_comments(cdoc.body_md).strip()
         if prose and cdoc.status != "template":
-            for cid, cstate in snap_entry.characters.items():
-                if cstate.status == "dead" and cid in world.characters:
-                    cname = world.characters[cid].name
-                    if cname and len(cname) >= 2 and cname in prose and cid not in cdoc.characters_present:
-                        issues.append(
-                            f"[CHAPTER-BODY] {cdoc.source_path}: prose mentions dead character {cname} ({cid}) at ch {cdoc.chapter}"
-                        )
+            # Note: mentioning a dead character by name in prose (memories/dialogue/mourning) is valid;
+            # physical presence of dead characters is strictly blocked via `pov` and `characters_present` above.
             for m in ENTITY_ID_RE.finditer(prose):
                 ref_id = m.group(0)
                 if ref_id.startswith(("IT-", "SK-", "RN-", "TG-")) and ref_id not in cdoc.items_used:

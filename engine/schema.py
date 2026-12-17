@@ -8,6 +8,8 @@ from typing import Any, Literal
 import re
 
 import yaml
+
+from engine.paths import data_dir as get_data_dir
 from pydantic import BaseModel, ConfigDict, Field, computed_field, field_validator, model_validator
 
 
@@ -22,7 +24,7 @@ VOLUME_LAYER_RE = re.compile(
 )
 
 ENTITY_ID_RE = re.compile(
-    r"(?<![A-Za-z0-9_-])(IT-\d{3,}|SK-\d{3,}|RN-CUSTOM-\d{2,}|RN-\d{3,}|TG-\d{2,}|SP-\d{2,}|BLD-[A-Z0-9-]+|TTI-\d{3,}|ART-\d{2,}|CHR-[A-Z0-9-]+|LOC-[A-Z0-9-]+|F-[A-Z0-9-]+|EV-[A-Z0-9-]+)(?![A-Za-z0-9_-])"
+    r"(?<![A-Za-z0-9_-])(IT-\d{3,}|SK-SIG-\d{2,}|SK-\d{3,}|RN-CUSTOM-\d{2,}|RN-\d{3,}|TG-\d{2,}|SP-\d{2,}|BLD-[A-Z0-9-]+|TTI-\d{3,}|ART-\d{2,}|CHR-[A-Z0-9-]+|LOC-[A-Z0-9-]+|F-[A-Z0-9-]+|EV-[A-Z0-9-]+)(?![A-Za-z0-9_-])"
 )
 PURCHASABLE_ID_RE = re.compile(
     r"(?<![A-Za-z0-9_-])(IT-\d{3,}|SK-\d{3,}|RN-CUSTOM-\d{2,}|RN-\d{3,}|TG-\d{2,})(?![A-Za-z0-9_-])"
@@ -186,6 +188,10 @@ class Rune(StrictModel):
     price_black_raw_ep: int | None = None
     integrity_floor_overclock: float = 0.75
     coherent_relay_bonus: CoherentRelayBonus | None = None
+    granted_capability: str = ""
+    heat_load: Literal["low", "medium", "high"] = "low"
+    is_cooling: bool = False
+    eci_weight: float = Field(default=1.0, ge=0.0, le=50.0)
     summary: str = ""
     rationale: str = ""
 
@@ -227,8 +233,9 @@ class TrialTempItem(StrictModel):
 
 class Gear(StrictModel):
     id: str
-    name: str
-    diegetic_alias: str
+    name: str = ""
+    diegetic_alias: str = ""
+    mirror_of: str | None = None
     category: str
     price_ep: int
     summary: str = ""
@@ -262,6 +269,7 @@ class Build(StrictModel):
 
 class CharacterDoc(StrictModel):
     id: str
+    tier: Literal["core", "key", "ally", "faction", "rival"] = "key"
     name: str
     role: str
     faction: str
@@ -742,25 +750,30 @@ def _load_merged_list_by_id(paths: list[Path], model_cls: type[Any]) -> dict[str
 
 
 def load_world(root: Path) -> WorldData:
-    data_dir = root / "data"
+    data_dir = get_data_dir(root)
     decisions = _load_list_by_id(data_dir / "decisions.yaml", DecisionRecord)
     constants = load_yaml(data_dir / "constants.yaml") or {}
     glossary = GlossaryData.model_validate(load_yaml(data_dir / "glossary.yaml") or {})
     locations = _load_list_by_id(data_dir / "locations.yaml", Location)
 
     ent_dir = data_dir / "entities"
-    items = _load_merged_list_by_id(
-        [ent_dir / "items.yaml", ent_dir / "weapons.yaml", ent_dir / "scenario_items.yaml"],
-        Item,
-    )
+    items = _load_list_by_id(ent_dir / "items.yaml", Item)
     story_artifacts = _load_list_by_id(ent_dir / "story_artifacts.yaml", StoryArtifact)
     skills = _load_list_by_id(ent_dir / "skills.yaml", Skill)
     runes = _load_list_by_id(ent_dir / "runes.yaml", Rune)
     trial_temp_items = _load_list_by_id(ent_dir / "trial_temp_items.yaml", TrialTempItem)
-    gear = _load_merged_list_by_id(
-        [ent_dir / "gear.yaml", ent_dir / "gear_weapons.yaml"],
-        Gear,
-    )
+    gear = _load_list_by_id(ent_dir / "gear.yaml", Gear)
+    for g in gear.values():
+        if g.mirror_of:
+            src = items.get(g.mirror_of)
+            if src is None:
+                raise ValueError(f"Gear {g.id}: mirror_of references unknown item {g.mirror_of}")
+            if not g.name:
+                g.name = src.name
+            if not g.diegetic_alias:
+                g.diegetic_alias = src.diegetic_alias
+        elif not g.name or not g.diegetic_alias:
+            raise ValueError(f"Gear {g.id}: must provide name & diegetic_alias or set mirror_of")
     species = _load_list_by_id(ent_dir / "species.yaml", Species)
     builds = _load_list_by_id(ent_dir / "builds.yaml", Build)
 

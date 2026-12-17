@@ -176,7 +176,7 @@ def sync_outlines_from_trials(world: WorldData, root: Path, *, check_only: bool 
             if p.parent.name == "trials":
                 for tr in world.trials.values():
                     if tr.source_path == str(p.relative_to(root)):
-                        tr.body_md = p.read_text(encoding="utf-8").split("---", 2)[-1].lstrip()
+                        _, tr.body_md = load_frontmatter_md(p)
     changed: list[Path] = list(ref_changed)
     master_table = render_master_trials_table(world)
 
@@ -245,24 +245,18 @@ def render_outline_toc(root: Path) -> str:
 
 
 def render_docs(world: WorldData, root: Path) -> dict[str, str]:
-    """Render all compiled/*.md views in memory as {relative_posix_path: full_content}."""
+    """Render all compiled/*.md views in memory as {relative_posix_path: full_content} (cross-platform, no symlinks)."""
     import tempfile
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp_root = Path(tmpdir)
-        # Symlink story/outlines so outline-toc renders identically in memory
-        src_outlines = outlines_dir(root)
-        if src_outlines.exists():
-            dst_outlines = outlines_dir(tmp_root)
-            dst_outlines.parent.mkdir(parents=True, exist_ok=True)
-            dst_outlines.symlink_to(src_outlines)
-        written = compile_docs(world, tmp_root)
+        written = compile_docs(world, tmp_root, outlines_source_root=root)
         c_dir = compiled_dir(tmp_root)
         return {
             p.relative_to(c_dir).as_posix(): p.read_text(encoding="utf-8")
             for p in written
         }
 
-def compile_docs(world: WorldData, root: Path) -> list[Path]:
+def compile_docs(world: WorldData, root: Path, *, outlines_source_root: Path | None = None) -> list[Path]:
     out_dir = compiled_dir(root)
     written: list[Path] = []
 
@@ -286,7 +280,14 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         "- **L0 头卡**：`compiled/01-BASELINE-CARD.md`",
         "- **L1 领域总览**：`compiled/overview/adr-decisions.md`、`compiled/overview/economy-steady-state.md`、`compiled/overview/character-matrix.md`、`compiled/overview/foreshadowing-board.md`、`compiled/overview/outline-toc.md`",
         "- **L2 分类目录**：`compiled/catalog/items-and-skills.md`、`compiled/catalog/runes-and-gear.md`、`compiled/catalog/trials.md`",
-        "- **散文世界观与写作规范（SSOT）**：`story/lore/sim-world-society.md`、`story/lore/real-world-and-history.md`、`story/lore/writing-guide.md`",
+        "- **散文世界观（SSOT）**：`story/lore/sim-world-society.md`、`story/lore/real-world-and-history.md`",
+        "- **写作元规范（独立于世界观 Lint）**：`docs/writing-guide.md`",
+        "",
+        "## 防误诊 SSOT 口径说明",
+        "- **全仓证据一键聚合**：审计任意实体、角色、试炼或专题前，运行 `beehive query dossier --topic <ID或关键词>` 收齐跨文件证据，避免漏看导致误诊。",
+        "- **伏笔状态口径**：`data/foreshadowing.yaml` 的 `status: open` / `resolved_ch: null` 追踪的是**已写正文进度**；大纲规划回收章由引擎从 `payoff_event` / `resolved_event` 动态解析。",
+        "- **军械单一事实源引用**：`data/entities/gear.yaml` 中 `TG-37..65` 通过 `mirror_of` 自动继承 `data/entities/items.yaml` 的名称与俗名，严禁双写。",
+        "- **角色扁平归档**：所有角色卡统一存放于 `data/characters/profiles/`，层级与定位由 frontmatter `tier`（`core`/`key`/`ally`/`faction`/`rival`）声明。",
         "- **全书大纲（试炼块由 `data/trials/` 自动分层编译）**：`story/outlines/00-全书总纲.md`、`story/outlines/01-上卷大纲.md`、`story/outlines/02-中卷大纲.md`、`story/outlines/03-下卷大纲.md`",
     ]
     p_index = out_dir / "00-INDEX.md"
@@ -304,7 +305,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
         f"- **并发试炼实例**：单周并发 `{world.constants['trials']['concurrent_instances_range']}` 个独立实例，共用有限模糊压力词库并附带 A/B 规则微变体",
         "",
         "## 三本账绝对物理隔离铁律（ADR-003）",
-        "- **信用点**（模拟公民账户） ⊥ **蜂巢币**（模拟端试炼账户） ⊥ **能量点**（真实端晶体入库账户，`1 kg = 200` 点）。",
+        f"- **信用点**（模拟公民账户） ⊥ **蜂巢币**（模拟端试炼账户） ⊥ **能量点**（真实端晶体入库账户，`1 kg = {world.constants['energy']['ep_per_kg_standard_crystal']}` 点）。",
         "- **彻底取消能量点→蜂巢币单向兑换**：零汇率、零跨界输血，模拟端与真实端完全独立闭环。",
         "",
         "## 已锁定核心 ADR 清单（仅作作者回溯，不注入正文写作简报）",
@@ -542,7 +543,7 @@ def compile_docs(world: WorldData, root: Path) -> list[Path]:
     written.append(p_tr)
 
     p_toc = out_dir / "overview" / "outline-toc.md"
-    _write(p_toc, render_outline_toc(root))
+    _write(p_toc, render_outline_toc(outlines_source_root or root))
     written.append(p_toc)
 
     return written

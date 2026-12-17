@@ -4,8 +4,8 @@ name: 三号场
 volume: 1
 phase: 1
 week: W26
-chapter_start: 205
-chapter_end: 243
+chapter_start: 193
+chapter_end: 223
 team_structure: "1队×6人（全陌生5人；仇明为真实人临接位高阶化身，不占6人参与席）"
 total_participants: 6
 rounds_or_duration: "72小时精准倒计时（废弃弹道工业试验场，自动标定炮台实时响应）"

@@ -1,8 +1,9 @@
-"""Centralized repository path layout for Beehive's four asset domains.
+"""Centralized repository path layout for Beehive's asset domains.
 
 Domains:
 - ``data/``: machine-validated SSOT (YAML + frontmatter character/trial cards)
 - ``story/``: human-authored narrative prose (``lore/``, ``outlines/``, ``chapters/``)
+- ``docs/``: author workflow & editorial meta-guides (excluded from in-universe lore lint)
 - ``compiled/``: auto-generated read-only views (never hand-edited)
 - ``engine/`` & ``tests/``: tooling and invariant tests
 """
@@ -16,6 +17,7 @@ STORY_REL = "story"
 LORE_REL = "story/lore"
 OUTLINES_REL = "story/outlines"
 CHAPTERS_REL = "story/chapters"
+DOCS_REL = "docs"
 COMPILED_REL = "compiled"
 
 AUDIT_SCAN_DIRS: tuple[str, ...] = (
@@ -47,6 +49,10 @@ def outlines_dir(root: Path) -> Path:
 
 def chapters_dir(root: Path) -> Path:
     return root / CHAPTERS_REL
+
+
+def docs_dir(root: Path) -> Path:
+    return root / DOCS_REL
 
 
 def compiled_dir(root: Path) -> Path:

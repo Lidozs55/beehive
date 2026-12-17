@@ -5,7 +5,7 @@ volume: 1
 phase: 0
 week: W0
 chapter_start: 2
-chapter_end: 16
+chapter_end: 8
 team_structure: "1队×6人（入门场，淘汰不真死）"
 total_participants: 6
 rounds_or_duration: "4–5轮循环"

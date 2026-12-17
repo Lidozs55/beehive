@@ -16,6 +16,9 @@
   - CHR-WEN-QING
   - CHR-YAN-KE
   - CHR-QI-JI
+  - CHR-QI-MO
+  - CHR-PEI-KUN
+  - CHR-QIU-MING
   foreshadowing_refs:
   - F-7-5
   summary: 下卷开篇即入 72 小时真实界矿道生存考核；沈知薇借急救大厅遗体衰变时间戳撕开制度破口，主角团在灰槽栈完成非标改机并反杀定向伏击。
@@ -30,10 +33,10 @@
       reason: 自造 RN-CUSTOM-02 双路相变散热微板耗材
     - currency: energy_point
       amount: -520
-      reason: 黑市裸板购入 RN-019 培养舱维稳板（中等繁育·邻）并灰槽栈自洗
+      reason: 黑市裸板购入 RN-019 培养舱维稳板（中等繁育·邻）并灰槽栈退火复原
     - currency: energy_point
       amount: -410
-      reason: 黑市裸板购入 RN-029 冲击吸收板（中等力量·邻）并灰槽栈自洗
+      reason: 黑市裸板购入 RN-029 冲击吸收板（中等力量·邻）并灰槽栈退火复原
     - currency: energy_point
       amount: -180
       reason: 黑市裸板购入 RN-015 催芽促根签（初等繁育·对）
@@ -51,23 +54,23 @@
     - rune_id: RN-019
       action: acquire
       integrity_after: 0.84
-      notes: 灰槽栈自洗重契，繁育扇区中等相干主干
+      notes: 灰槽栈退火复原，繁育扇区中等相干主干
     - rune_id: RN-029
       action: acquire
       integrity_after: 0.85
-      notes: 灰槽栈自洗重契，力量扇区中等相干主干
+      notes: 灰槽栈退火复原，力量扇区中等相干主干
     - rune_id: RN-015
       action: acquire
       integrity_after: 0.85
-      notes: 黑市裸板自洗，繁育备用初等板
+      notes: 黑市裸板退火复原，繁育备用初等板
     - rune_id: RN-026
       action: acquire
       integrity_after: 0.86
-      notes: 黑市裸板自洗，力量扇区边界转化件
+      notes: 黑市裸板退火复原，力量扇区边界转化件
     - rune_id: RN-027
       action: acquire
       integrity_after: 0.86
-      notes: 黑市裸板自洗，力量备用初等板
+      notes: 黑市裸板退火复原，力量备用初等板
   - character_id: CHR-QI-JI
     currencies:
     - currency: medical_debt
@@ -90,6 +93,12 @@
   - CHR-ZHOU-HENG
   - CHR-WEN-QING
   - CHR-JIN-RAN
+  - CHR-QUEEN
+  - CHR-CHI-KE
+  - CHR-XIE-CHENG
+  - CHR-QIAO-YAN
+  - CHR-TAO-LIE
+  - CHR-CEN-DU
   foreshadowing_refs:
   - F-7-16
   effects:
@@ -122,11 +131,11 @@
     - rune_id: RN-013
       action: acquire
       integrity_after: 0.86
-      notes: 黑市裸板自洗，繁育日常维持与备用件
+      notes: 黑市裸板退火复原，繁育日常维持与备用件
     - rune_id: RN-016
       action: acquire
       integrity_after: 0.86
-      notes: 黑市裸板自洗，繁育急救备用件
+      notes: 黑市裸板退火复原，繁育急救备用件
     - rune_id: RN-007
       action: acquire
       integrity_after: 0.85
@@ -161,7 +170,7 @@
   realm: real
   event_type: mission
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants: &id001
+  participants:
   - CHR-LU-CHEN
   - CHR-LU-ZHAO
   - CHR-SHEN-ZHIWEI
@@ -169,15 +178,13 @@
   - CHR-JIANG-LI
   - CHR-ZHOU-HENG
   - CHR-WEN-QING
-  - CHR-XIE-CHENG
-  - CHR-QUEEN
-  foreshadowing_refs: &id002
-  - F-CLK-1
-  - F-7-13
-  - F-7-14
-  - F-7-15
+  - CHR-QI-MO
+  - CHR-PEI-KUN
+  foreshadowing_refs:
+  - F-7-1
   effects: []
-  summary: Ch 845 严格锁死陆照成型（三符共鸣在位时解锁自由分合，成型后可按需拆卸——卸下任一枚仅禁止自由分合并移除该高等符文能力，陆照不消散，衍生兵分两路时拆借高等符文均衡战力的战术；分合无冷却但严付等额能量代价，借助 RN-022 可消耗能量进行肢体创生疗伤）；陆照第一幕独立成长（14 章：沈知薇独立建档、与本体首次现场判断分歧）并同步查证齐漠/裴坤收尸洗板残网。
+  summary: Ch 845 严格锁死陆照成型（三符共鸣在位时解锁自由分合，成型后可按需拆卸——卸下任一枚仅禁止自由分合并移除该高等符文能力，陆照不消散，衍生兵分两路时拆借高等符文均衡战力的战术；分合无冷却但严付等额能量代价，借助 RN-022
+    可消耗能量进行肢体创生疗伤）；陆照第一幕独立成长（14 章：沈知薇独立建档、与本体首次现场判断分歧）并同步查证齐漠/裴坤收尸抹号销赃残网。
   brief_start: 山南圣城归来后保守派暗中串联，陆沉在隐蔽点以 TG-07 均位 A 生命三元同时点亮 RN-011/RN-022/RN-033，诞生独立镜像陆照并展开双核隐秘磨合。
 - id: EV-V3-003A2
   title: 陆照战术变装暗换中继主板、矿道伏击双核反杀与裴坤清算
@@ -188,10 +195,21 @@
   realm: real
   event_type: mission
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants: *id001
-  foreshadowing_refs: *id002
+  participants:
+  - CHR-LU-CHEN
+  - CHR-LU-ZHAO
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-QI-MO
+  - CHR-PEI-KUN
+  - CHR-ZHONG-LV
+  foreshadowing_refs:
+  - F-7-15
   effects: []
-  summary: 陆照第二幕独立成长（14 章：战术变装过哨卡、外围独立跑腿、与文青/沈知薇建立非本体默契）；双核零通讯暗换同批次旧警报中继主板，矿道伏击战合分包抄血洗齐漠残部，裴坤因洗板收尸铁证被没收非法资产并编入 4% 月息欠债矿队自食其果。
+  summary: 陆照第二幕独立成长（14 章：战术变装过哨卡、外围独立跑腿、与文青/沈知薇建立非本体默契）；双核零通讯暗换同批次旧警报中继主板，矿道伏击战合分包抄血洗齐漠残部，裴坤因私拆倒卖铁证被没收非法资产并编入 4% 月息欠债矿队自食其果。
   brief_start: 保守派与齐漠残余加紧布控盯梢，陆沉与陆照切换形态过哨卡，借零通讯双线协同暗换旧警报中继主板并反杀矿道伏兵、彻底清算裴坤灰产网。
 - id: EV-V3-003B
   title: 90–120 分钟听证公审 E2 翻盘与陆照自主拒绝合并
@@ -202,13 +220,29 @@
   realm: real
   event_type: hearing
   location_id: LOC-REAL-OUTPOST-DEEP
-  participants: *id001
-  foreshadowing_refs: *id002
+  participants:
+  - CHR-LU-CHEN
+  - CHR-LU-ZHAO
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-XIE-CHENG
+  - CHR-CEN-DU
+  - CHR-MO-QING
+  - CHR-ZHONG-LV
+  - CHR-CHI-KE
+  - CHR-QUEEN
+  foreshadowing_refs:
+  - F-CLK-1
+  - F-7-13
+  - F-7-14
   effects:
   - character_id: CHR-LU-ZHAO
     set_phase: 3
     set_status: independent
-  summary: 陆照第三幕独立成长（12 章：脱离本体视角的外围独立取证与岑渡冷工位谈判）；陆照率队闯庭打出 E2 不可伪造因果指纹击穿保守派政变、当庭戳穿莫轻伪证使其跌落底层合规鉴伪，并暴露蜂后早年抹平日志残差；陆照于听证大胜后自主选择不再合并，成为完全独立的活人。
+  summary: 陆照第三幕独立成长（12 章：脱离本体视角的外围独立取证与岑渡冷工位谈判）；陆照率队闯庭打出旧警报中继主板 E2 底层硬件物理残差取证铁证击穿保守派政变、当庭戳穿莫轻伪证使其跌落底层合规鉴伪，并暴露蜂后早年抹平日志残差；陆照于听证大胜后自主选择不再合并，成为完全独立的活人。
   brief_start: 保守派伪造深空警报扣押陆沉公审，陆沉按离线死信约定在庭上硬拖 90–120 分钟，等待陆照携沈知薇、文青完成双机 TG-08 E2 物理复验。
   entry_effects: []
 - id: EV-V3-004
@@ -232,6 +266,7 @@
   - CHR-YAN-KE
   - CHR-QI-JI
   - CHR-QUEEN
+  - CHR-CHI-KE
   effects:
   - character_id: CHR-LU-CHEN
     rune_changes:
@@ -241,7 +276,9 @@
       notes: 主承压井最后 12 秒由陆照持 BLD-33B 主动超频烧毁，以瞬时极限冲量永久楔死千吨冷锻铁导流闸
   - character_id: CHR-QI-JI
     set_status: dead
-  summary: 铁器时代类猿冷锻铁地脉进入临界自激、深空清除者 38° 剪影回扫逼近；陆沉（BLD-33A 高频调谐塔持 RN-011 压频）与陆照（BLD-33B 主承压井持 RN-033 硬顶）主动拆符断合，谢澄立于 40 公里中点以均位 B 充当零无线电延迟相位桥，迟客携纯物理旧手轮与蓝图同心兜底；最后 12 秒陆照主动超频烧毁 RN-033 永久楔死冷铁闸门（三符缺一从此永久锁死分合），迟客替主井硬吃反冲濒死逼出蜂后人生首次因怕失去违背副脑撕开 0.8% 冷却缺口，陆沉无声抹平破绽骗过 38° 扫描；祁霁在旧管网泄压段牺牲、仇明重伤退勤，另接地球存储件与 0 号实验室身世闭合（共 68 章）。
+  summary: 铁器时代类猿冷锻铁地脉进入临界自激、深空清除者 38° 剪影回扫逼近；陆沉（BLD-33A 携现代仪器驻守类猿冷铁止震塔持 RN-011 改造压频）与陆照（BLD-33B 主承压井持 RN-033 硬顶）主动拆符断合，谢澄立于 40 公里中点以均位
+    B 充当零无线电延迟相位桥，迟客携纯物理旧手轮与蓝图同心兜底；最后 12 秒陆照主动超频烧毁 RN-033 永久楔死冷铁闸门（三符缺一从此永久锁死分合），迟客替主井硬吃反冲濒死逼出蜂后人生首次因怕失去违背副脑撕开 0.8% 冷却缺口，陆沉无声抹平破绽骗过
+    38° 扫描；祁霁在旧管网泄压段牺牲、仇明重伤退勤，另接地球存储件与 0 号实验室身世闭合（共 68 章）。
 - id: EV-V3-005
   title: 六边形房间三问、蓝色儿童画、“零”的命名与轮值新纪元
   volume: 3
@@ -261,6 +298,8 @@
   - CHR-WEN-QING
   - CHR-XIE-CHENG
   - CHR-QUEEN
+  - CHR-CHI-KE
   foreshadowing_refs:
   - F-7-16
-  summary: 以原初短篇《蜂巢》为魂的 36 章克制收官：陆沉与白裙淡金瞳的蜂后在六边形房间全息球体两侧完成三问对谈（“我们是火种，也是墓碑”、铁器类猿未激活繁育而人类激活带来的被看见风险、算力算不准的“不效率”人性与第六面墙深空剪影）；陆沉放下武器请她亲眼走向模拟世界那幅丑兮兮的蓝色儿童画；蜂后签署《前哨新约》开启低特征微脉冲地热网与分批有限轮值唤醒，删去“原型 0-0”低声命名自己为“零”，迟客留在地面记录普通降雨，陆沉与陆照作为两个各自独立的活人并肩迎向荒野新纪元。
+  summary: 以原初短篇《蜂巢》为魂的 36 章克制收官：陆沉与白裙淡金瞳的蜂后在六边形房间全息球体两侧完成三问对谈（“我们是火种，也是墓碑”、铁器类猿未激活繁育而人类激活带来的被看见风险、算力算不准的“不效率”人性与第六面墙深空剪影）；陆沉放下武器请她亲眼走向模拟世界那幅丑兮兮的蓝色儿童画；蜂后签署《前哨新约》开启低特征微脉冲地热网与分批有限轮值唤醒，删去“原型
+    0-0”低声命名自己为“零”，迟客留在地面记录普通降雨，陆沉与陆照作为两个各自独立的活人并肩迎向荒野新纪元。

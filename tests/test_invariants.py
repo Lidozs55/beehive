@@ -327,31 +327,71 @@ def test_lint_honors_err_severity_and_real_realm_sim_aliases(tmp_path):
         assert any(f.level == "ERR" and f.rule.startswith("L1-DEPRECATED") for f in findings2)
 
 
-def test_armory_1to1_mirror_and_split_entity_files():
-    """模拟端 weapons.yaml (IT-121..149) 与真实端 gear_weapons.yaml (TG-37..65) 必须严格 1:1 同型同款镜像。"""
+def test_armory_1to1_mirror_via_reference():
+    """真实端 TG-37..65 通过 mirror_of 单源引用 items.yaml (IT-121..149) 继承名称与俗名，消除双写与冗余分文件。"""
     import re
     import yaml
 
     ent_dir = ROOT / "data" / "entities"
-    sim_weapons = yaml.safe_load((ent_dir / "weapons.yaml").read_text(encoding="utf-8"))
-    real_weapons = yaml.safe_load((ent_dir / "gear_weapons.yaml").read_text(encoding="utf-8"))
-    real_by_id = {g["id"]: g for g in real_weapons}
+    assert not (ent_dir / "weapons.yaml").exists()
+    assert not (ent_dir / "gear_weapons.yaml").exists()
+    assert not (ent_dir / "scenario_items.yaml").exists()
 
-    assert len(sim_weapons) == len(real_weapons) == 29
-    matched_tgs: set[str] = set()
-    for it in sim_weapons:
-        m = re.search(r"前哨实装\s+(TG-\d+)\s+同型 1:1 练兵镜像", it["real_world_equivalent"])
-        assert m, f"{it['id']} missing explicit 1:1 TG-* mirror link"
-        tg_id = m.group(1)
-        assert tg_id in real_by_id, f"{it['id']} points to missing {tg_id}"
-        assert tg_id not in matched_tgs, f"Duplicate 1:1 mirror target {tg_id}"
-        matched_tgs.add(tg_id)
-        tg = real_by_id[tg_id]
-        assert it["name"] == tg["name"], f"Name mismatch: {it['id']}({it['name']}) vs {tg_id}({tg['name']})"
-        assert it["diegetic_alias"] == tg["diegetic_alias"], (
-            f"Alias mismatch: {it['id']}({it['diegetic_alias']}) vs {tg_id}({tg['diegetic_alias']})"
-        )
-    assert matched_tgs == set(real_by_id.keys())
+    raw_gear = yaml.safe_load((ent_dir / "gear.yaml").read_text(encoding="utf-8"))
+    mirrored_raw = [g for g in raw_gear if g.get("mirror_of")]
+    assert len(mirrored_raw) == 29
+    for g in mirrored_raw:
+        assert "name" not in g and "diegetic_alias" not in g, f"{g['id']} should inherit name/alias via mirror_of"
+
+    world = load_world(ROOT)
+    matched_its: set[str] = set()
+    for g in world.gear.values():
+        if not g.mirror_of:
+            continue
+        it = world.items[g.mirror_of]
+        assert g.name == it.name
+        assert g.diegetic_alias == it.diegetic_alias
+        m = re.search(r"(TG-\d+)", it.real_world_equivalent or "")
+        assert m and m.group(1) == g.id, f"{it.id} real_world_equivalent mismatch with {g.id}"
+        matched_its.add(it.id)
+    assert len(matched_its) == 29
+
+
+def test_v4_engine_bugfixes_and_topic_dossier(tmp_path):
+    """Regression tests for graph.tier fallback, timeline deepcopy, dead-char prose mention, and dossier."""
+    from engine.chapters import audit_chapters
+    from engine.graph import build_context_pack, build_topic_dossier
+    from engine.timeline import TimelineReplayer
+
+    world = load_world(ROOT)
+    # 1. Unmapped chapter without --pov must not crash on CharacterDoc.tier
+    cp = build_context_pack(world, 9999, pov=None, root=ROOT)
+    assert "未在" in cp and "陆沉" in cp
+
+    # 2. TimelineReplayer.advance_to must return deep-copied snapshots
+    replayer = TimelineReplayer(world)
+    s1 = replayer.advance_to(1, include_settlement=False)
+    s1_coins = s1.characters["CHR-LU-CHEN"].balances["hive_coin"]
+    s2 = replayer.advance_to(100, include_settlement=True)
+    assert s1.characters["CHR-LU-CHEN"].balances["hive_coin"] == s1_coins
+    assert s1.characters["CHR-LU-CHEN"] is not s2.characters["CHR-LU-CHEN"]
+
+    # 3. Mentioning a deceased character in prose (memories/dialogue) must NOT deadlock validation
+    ch_dir = tmp_path / "story" / "chapters"
+    ch_dir.mkdir(parents=True)
+    # Qi Ji dies in Vol 3; mentioning him in prose at ch 1020 without listing in characters_present must pass
+    (ch_dir / "ch_1020.md").write_text(
+        "---\nchapter: 1020\ntitle: 尾声测试\nvolume: 3\nweek: W108\nrealm: real\n"
+        "pov: CHR-LU-CHEN\nlocation: LOC-REAL-OUTPOST\ncharacters_present: [CHR-LU-CHEN]\n"
+        "status: draft\n---\n\n陆沉想起祁霁留在检修道上的那张回执，沉默了三秒。\n",
+        encoding="utf-8",
+    )
+    issues = audit_chapters(world, tmp_path)
+    assert not any("祁霁" in x for x in issues), f"Dead-char prose mention should not fail: {issues}"
+
+    # 4. Topic dossier aggregates cross-repo evidence
+    dossier = build_topic_dossier(world, ROOT, "RN-011")
+    assert "结构化 SSOT 定义" in dossier and "全仓文本命中" in dossier and "runes.yaml" in dossier
 
 
 def test_tier3_rune_wear_rules_and_dual_realm_isolation():

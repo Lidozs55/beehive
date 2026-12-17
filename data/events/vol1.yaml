@@ -18,13 +18,13 @@
   - F-LAB0-1
   - F-7-1
   brief_start: V10 2 月 15 日 03:59，18 岁生辰夜失眠未闭眼的陆沉清醒直击自己从床上直接瞬移至永暮雾宅生日蛋糕前。
-  summary: V10 2 月 15 日 03:59，第 1 章零铺垫硬切入局：陆沉清醒着从卧室瞬移至永暮雾宅长桌，零惊呼冷启动扫场锁定七碗六人、锯齿空相架与同桌五人（陈闻礼、沈知薇、周秀兰、小袁、佟泊），极简面板落下首条规则“家里不许撒谎”（埋下
+  summary: V10 2 月 15 日 03:59，第 1 章零铺垫硬切入局：陆沉清醒着从卧室瞬移至永暮雾宅长桌，零惊呼冷启动扫场锁定七碗六人、锯齿空相架与同桌五人（陈闻礼、沈知薇、周秀兰、小圆、佟泊），极简面板落下首条规则“家里不许撒谎”（埋下
     F-LAB0-1 / F-7-1）。
 - id: EV-V1-002
-  title: 入门场《生日快乐》：第 3 章反杀佟泊与 4–5 轮通关
+  title: 入门场《生日快乐》：8 章紧凑短本、第 3 章反杀佟泊与蓝窗记忆代价
   volume: 1
   chapter_start: 2
-  chapter_end: 16
+  chapter_end: 8
   week: W0
   realm: trial
   event_type: trial
@@ -57,19 +57,23 @@
     set_phase: 1
     add_items:
     - IT-201
+    add_skills:
+    - SK-SIG-01
   - character_id: CHR-SHEN-ZHIWEI
     currencies:
     - currency: hive_coin
       amount: 200
       reason: W0 入门场《生日快乐》通关结算
     set_phase: 1
+    add_skills:
+    - SK-SIG-02
   brief_start: 六名陌生人被拉入永暮雾宅，极简面板亮起首轮倒计时，撒谎将被抽走记忆。
   summary: 第 3 章诱敌入规则绞刑架并借 TTI-001/TTI-002 锁死物证反制佟泊；第 16 章通关晋级 Phase 1，获 200 蜂巢币与残缺索引票（F-SYS-0）。
 - id: EV-V1-003
   title: 首次开屏休整、重逢陈闻礼与《蜜城》前首购备战
   volume: 1
-  chapter_start: 17
-  chapter_end: 22
+  chapter_start: 9
+  chapter_end: 15
   week: W1-W4
   realm: sim
   event_type: rest
@@ -103,10 +107,10 @@
   brief_start: 回归太湖城周一 04:00 解锁完整 AR 面板与虚拟商店，陆沉用 200 蜂巢币为首场正式试炼备战。
   summary: 校园重逢陈闻礼证实入门淘汰者无真死；陆沉精算 200 币配齐战术直刀、手电、荧光喷漆与烟雾罐（合计 185 币，结余 15 币），第 23 章准时切入《蜜城》。
 - id: EV-V1-004
-  title: 《蜜城》：糖度规训异变与反杀邵开（A 级通关）
+  title: 《蜜城》：动态棘轮配额与失名空壳化与反杀邵开（A 级通关）
   volume: 1
-  chapter_start: 23
-  chapter_end: 44
+  chapter_start: 16
+  chapter_end: 37
   week: W5
   realm: trial
   event_type: trial
@@ -133,13 +137,13 @@
     set_status: dead
   - character_id: NPC-LUO-QIN
     set_status: dead
-  brief_start: 陆沉与五名陌生人踏入弥漫甜香的劳作城邦，甜度超标即被“糖化注销”。
+  brief_start: 陆沉与五名陌生人踏入弥漫甜香的劳作城邦，触碰配额红线或失名即沦为微笑空壳。
   summary: 陆沉借荧光喷漆、手电与烟雾罐在黑暗甜雾中反制邵开并破除《蜜城》糖度规训，拿下首次 Phase 1 高评级（A 级，600 蜂巢币）。
 - id: EV-V1-004B
   title: 《蜜城》战后休整、核实真死底线与备齐定标/复看组
   volume: 1
-  chapter_start: 45
-  chapter_end: 49
+  chapter_start: 38
+  chapter_end: 44
   week: W6-W8
   realm: sim
   event_type: rest
@@ -171,8 +175,8 @@
 - id: EV-V1-005
   title: 《镜城》：初遇贺骁、联手测绘员冯远破多镜盲区（A 级通关）
   volume: 1
-  chapter_start: 50
-  chapter_end: 77
+  chapter_start: 45
+  chapter_end: 72
   week: W9
   realm: trial
   event_type: trial
@@ -202,13 +206,12 @@
   - character_id: NPC-HE-JING
     set_status: dead
   brief_start: 陆沉在三环水银镜廊初遇贺骁与建筑测绘员冯远，全城明示 72 小时倒计时并每 24 小时开启 3 秒切片公审。
-  summary: 同场初遇贺骁并携手冯远造雾消像、借墙柱跳弹逼退何竞，设金丝雀陷阱与反向 3 秒切片诱何竞签连带担保由盲眼老瞿证伪当庭处决；零碎镜 A 级通关获
-    IT-203 与 +600 币，埋下 F-7-2。
+  summary: 同场初遇贺骁并携手冯远造雾消像、借墙柱跳弹逼退何竞，设金丝雀陷阱与反向 3 秒切片诱何竞签连带担保由盲眼老瞿证伪当庭处决；零碎镜 A 级通关获 IT-203 与 +600 币，埋下 F-7-2。
 - id: EV-V1-005-REST
   title: 休整③：生活档封顶、定标换装与训练馆结盟
   volume: 1
-  chapter_start: 78
-  chapter_end: 82
+  chapter_start: 73
+  chapter_end: 80
   week: W10-W13
   realm: sim
   event_type: rest
@@ -239,8 +242,8 @@
 - id: EV-V1-006
   title: 《无声之城》：声音阈值博弈与初遇姜黎、文青（S 级通关）
   volume: 1
-  chapter_start: 83
-  chapter_end: 110
+  chapter_start: 81
+  chapter_end: 108
   week: W14
   realm: trial
   event_type: trial
@@ -272,12 +275,11 @@
   - character_id: NPC-TAO-YUN
     set_status: dead
   brief_start: 进入明示 72 小时倒计时与实时分贝账本的阴雨石砌水城，超标击穿公共红线池即引哑兽定向爆仓清算。
-  summary: 陆沉与姜黎、文青组建静默卡特尔抽干杜垣额度，通风管远程拉动声源将 150dB 账单嫁祸杜垣触发哑兽清算，并以 IT-023 固体传声无声解开
-    65dB 共振锁，S 级通关获 +800 币。
+  summary: 零内鬼纯合作本：老电工杜垣压不住慢性咳喘主动塞回木楔退入暗渠引走哑兽悲壮牺牲，陆沉与姜黎、文青协作以 IT-023 固体传声无声解开 65dB 共振锁，S 级通关获 +800 币。
 - id: EV-V1-006-REST
   title: 休整④：高三分流笔试、谢澄擦肩与离线协作
   volume: 1
-  chapter_start: 111
+  chapter_start: 109
   chapter_end: 118
   week: W15-W16
   realm: sim
@@ -287,14 +289,17 @@
   - CHR-LU-CHEN
   - CHR-JIANG-LI
   - CHR-XIE-CHENG
+  - CHR-HE-XIAO
+  - CHR-WEN-QING
   effects: []
-  brief_start: 高三分流笔试刚结束，陆沉购入破障技能并在论坛并发变体复盘帖与终南城谢澄克制擦肩。
-  summary: 高三分流笔试落幕，陆沉在非遗茶室与姜黎建立离线协作，并于论坛并发变体复盘帖与终南城谢澄克制擦肩。
+  brief_start: 高三分流笔试刚结束，陆沉在非遗茶室与姜黎建立离线协作，并在论坛并发变体复盘帖与终南城谢澄克制擦肩。
+  summary: 高三分流笔试落幕，陆沉与沈知薇在太湖图书馆热饮口偶遇文青查温漂、在预约训练馆与贺骁实战校对短板、在非遗茶室与姜黎建立离线协作，并在论坛与终南城谢澄克制擦肩；账面 960 币明确采取“半数留待 T-24h 按词精准下单＋半数蓄
+    R2 技能”的前瞻保留策略。
 - id: EV-V1-006B
   title: 《盐霜议会·十三钟楼》21天跨周长试炼
   volume: 1
   chapter_start: 119
-  chapter_end: 154
+  chapter_end: 146
   week: W17-W18
   realm: trial
   event_type: trial
@@ -337,13 +342,13 @@
   - character_id: NPC-JI-WEI
     set_status: dead
   brief_start: 6 月 14 日高三毕业刚入暑假，陆沉单排切入罕见的 21 天死盐湖极寒长试炼。
-  summary: 陆沉跳出议会嘴炮，带庞岳暗修三号老井并发纸质供暖期权，经历陈安冻毙后在表决前 5 秒借 IT-202 蜡封章悬停 15 秒并网冲破 30% 热负荷激活联席否决权，借季微亲签条例冷血反锁并落地机械联锁宪章，获
-    S 级结算 +1,040 币与 IT-204。
+  summary: 陆沉跳出议会嘴炮，带庞岳暗修三号老井并发纸质供暖期权，经历陈安冻毙后在表决前 5 秒借 IT-202 蜡封章悬停 15 秒并网冲破 30% 热负荷激活联席否决权，借季微亲签条例冷血反锁并落地机械联锁宪章，获 S 级结算 +1,040
+    币与 IT-204。
 - id: EV-V1-006B-REST
   title: 休整⑤：夏至惊醒、“蒸发一周”毛边与 F-CLK-1 阶梯函数验证
   volume: 1
-  chapter_start: 155
-  chapter_end: 160
+  chapter_start: 147
+  chapter_end: 154
   week: W18-W21
   realm: sim
   event_type: rest
@@ -352,6 +357,7 @@
   - CHR-LU-CHEN
   - CHR-SHEN-ZHIWEI
   - CHR-JIANG-LI
+  - CHR-WEN-QING
   foreshadowing_refs:
   - F-CLK-1
   effects:
@@ -361,13 +367,12 @@
       amount: -325
       reason: 休整⑤向论坛 L1/L2 调取历年跨周试炼归档帖与训练馆体能复盘费用
   brief_start: 模拟躯体虽在回归瞬间无消耗复位，但夏至 34°C 酷暑中醒来的陆沉发现整整一个公民周（W17）被蒸发。
-  summary: 零穿帮托管因脑内未外显意图与冷归档口头约定露出双锁裂缝；陆沉联合沈知薇与姜黎清洗论坛跨周样本，绘出 (T, n) 不对称阶梯图推出 168h
-    冻结周缝隙（F-CLK-1）；支付调档与复盘费后余额维持 1,205 币。
+  summary: 零穿帮托管因脑内未外显意图与冷归档口头约定露出双锁裂缝；陆沉联合沈知薇与姜黎清洗论坛跨周样本，绘出 (T, n) 不对称阶梯图推出 168h 冻结周缝隙（F-CLK-1）；支付调档与复盘费后余额维持 1,205 币。
 - id: EV-V1-007
   title: 《零点列车 · 白昼十二号站台》高难度协同破局（S 级通关）
   volume: 1
-  chapter_start: 161
-  chapter_end: 198
+  chapter_start: 155
+  chapter_end: 184
   week: W22
   realm: trial
   event_type: trial
@@ -400,13 +405,13 @@
       amount: 960
       reason: W22《零点列车》高难度 S 级结算（400×1.2×2.0）
   brief_start: 陆沉与沈知薇再度同场登车，永夜环线专列明示 84 小时与整点甩厢倒计时，车票状态机暗藏垄断陷阱。
-  summary: 陆沉以 SK-059 金丝雀假票号锁死内鬼程业，展开 IT-203 盲文页撕碎伪造音频并在急弯拉住程业；构造零元循环退补票死锁瘫痪黑票车霸，车顶互换编号牌借整点脱钩铁律甩死强敌；沈知薇赢得归乡父亲撤单，陆沈首次牵手，6
-    名玩家全员生还获 S 级结算 +960 币。
+  summary: 陆沉以 SK-059 金丝雀假票号锁死内鬼程业，展开 IT-203 盲文页撕碎伪造音频并在急弯拉住程业；构造零元循环退补票死锁瘫痪黑票车霸，车顶互换编号牌借整点脱钩铁律甩死强敌；沈知薇赢得归乡父亲撤单，陆沈首次牵手，6 名玩家全员生还获
+    S 级结算 +960 币。
 - id: EV-V1-007-REST
   title: 休整⑥：豪赌 IT-061 凝滞箍压余 115 币与暗市悬赏变动
   volume: 1
-  chapter_start: 199
-  chapter_end: 204
+  chapter_start: 185
+  chapter_end: 192
   week: W23-W25
   realm: sim
   event_type: rest
@@ -415,6 +420,7 @@
   - CHR-LU-CHEN
   - CHR-SHEN-ZHIWEI
   - CHR-HE-XIAO
+  - CHR-WEN-QING
   effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -431,8 +437,8 @@
 - id: EV-V1-008
   title: 《三号场》裸装豪赌与仇明化身巅峰对决（S 级通关）
   volume: 1
-  chapter_start: 205
-  chapter_end: 243
+  chapter_start: 193
+  chapter_end: 223
   week: W26
   realm: trial
   event_type: trial
@@ -457,13 +463,13 @@
       amount: 1120
       reason: W26《三号场》高危 S 级通关结算（400×1.4×2.0）
   brief_start: 无情报卡裸装入场，废弃弹道工业试验场中遭遇降维试探的 Phase 3 老兵仇明临接位化身。
-  summary: 五名队友依法完成信标撤离后，陆沉独自登记附加挑战，从 0.1–0.2 秒帧率迟滞反推远程低带宽串流，拉爆喷淋、风洞金属箔片与烟雾造高熵粒子流塞爆仇明带宽，拉下实弹标定总闸引动自动炮台并在防爆门槛暗槽引爆
-    IT-061 凝滞箍完成绝杀，获 RN-011 实体提领凭证与 S 级结算 +1,120 币。
+  summary: 五名队友依法完成信标撤离后，陆沉独自登记附加挑战，从 0.1–0.2 秒帧率迟滞反推远程低带宽串流，拉爆喷淋、风洞金属箔片与烟雾造高熵粒子流塞爆仇明带宽，拉下实弹标定总闸引动自动炮台并在防爆门槛暗槽引爆 IT-061 凝滞箍完成绝杀，获
+    RN-011 实体提领凭证与 S 级结算 +1,120 币。
 - id: EV-V1-008-REST
   title: 休整⑦：W28 资格复核、雄安大学报到与购入 SK-063
   volume: 1
-  chapter_start: 244
-  chapter_end: 250
+  chapter_start: 224
+  chapter_end: 240
   week: W27-W29
   realm: sim
   event_type: rest
@@ -485,5 +491,5 @@
   - character_id: CHR-HE-XIAO
     set_phase: 2
   brief_start: 开学前夕，陆沉跨城赴雄安大学报到，同时迎来 W28 正式工蜂资格复核。
-  summary: 陆沉购入 SK-063，W26《三号场》提前取得预审资格、W28 完成资格复核兼大学报到，自 W26 起满 4 公民周标准培养后于 W30 正式步入
-    Phase 2 真实界（周衡于 W28 低调首勤，沈知薇与姜黎于 W30 取得资格、W34 首勤）。
+  summary: 陆沉购入 SK-063，W26《三号场》提前取得预审资格、W28 完成资格复核兼大学报到，自 W26 起满 4 公民周标准培养后于 W30 正式步入 Phase 2 真实界（周衡于 W28 低调首勤，沈知薇与姜黎于 W30
+    取得资格、W34 首勤）。

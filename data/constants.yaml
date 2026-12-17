@@ -1,6 +1,7 @@
 physics:
   lost_star_gravity_g: 1.15
   sim_to_real_time_ratio: 2.0
+  orbital_year_real_weeks: 80
   rationale: 1.15g 与 1:2 时间流速为全书硬科幻锚点，驱动真实界重力压迫与双界季节错位。
 energy:
   total_consumption_gw: 1.84
@@ -13,8 +14,8 @@ energy:
 timeline:
   total_chapters: 1024
   volume_chapters:
-    vol1: 250
-    vol2: 454
+    vol1: 240
+    vol2: 464
     vol3: 320
   phase2_cycle_citizen_weeks: 8
   team_card_cooldown_windows: 2

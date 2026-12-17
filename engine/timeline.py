@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -22,7 +23,7 @@ TIER_TO_WEAR_KEY: dict[str, str] = {
     "高等": "tier3_high",
 }
 
-REAL_ONLY_RUNE_ACTIONS = frozenset({"acquire", "repair", "modify"})
+REAL_ONLY_RUNE_ACTIONS = frozenset({"acquire", "repair", "modify", "destroy"})
 
 
 @dataclass
@@ -219,7 +220,10 @@ def _apply_effects(
                 del st.gear[gid]
 
         for rc in eff.rune_changes:
-            if ev.realm in ("sim", "trial") and rc.action in REAL_ONLY_RUNE_ACTIONS:
+            if ev.realm in ("sim", "trial") and (
+                rc.action in REAL_ONLY_RUNE_ACTIONS
+                or (rc.action == "overclock" and rc.integrity_after is not None)
+            ):
                 errors.append(
                     f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot {rc.action} physical rune {rc.rune_id}"
                 )
@@ -377,7 +381,7 @@ class TimelineReplayer:
 
         return TimelineSnapshot(
             until_ch=until_ch,
-            characters=self.states,
+            characters=copy.deepcopy(self.states),
             causal_errors=list(self.errors),
         )
 

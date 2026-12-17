@@ -8,12 +8,19 @@
 - 决策记录（ADR）：**13** 条（仅作作者决策回溯归档，不注入正文写作 Context Pack）
 - 核心角色卡：**28** 份｜试炼配角池：**67** 人
 - 试炼模板：**14** 场｜时间线事件：**38** 条｜伏笔链：**22** 条
-- 实体库：道具 `149` / 剧情非卖核心件 `1` / 技能 `66` / 符文 `69` / 装具 `65` / 物种 `42` / Build `35` / 场内临时件 `26`
+- 实体库：道具 `149` / 剧情非卖核心件 `1` / 技能 `72` / 符文 `69` / 装具 `65` / 物种 `42` / Build `36` / 场内临时件 `26`
 - 宏观稳态自检：总供能 `2.03 GW` vs 总耗能 `1.84 GW`（裕度 `+0.19 GW`）｜官翻稳态比 `0.632`｜健康状态：`PASS`
 
 ## 分层阅读目录
 - **L0 头卡**：`compiled/01-BASELINE-CARD.md`
 - **L1 领域总览**：`compiled/overview/adr-decisions.md`、`compiled/overview/economy-steady-state.md`、`compiled/overview/character-matrix.md`、`compiled/overview/foreshadowing-board.md`、`compiled/overview/outline-toc.md`
 - **L2 分类目录**：`compiled/catalog/items-and-skills.md`、`compiled/catalog/runes-and-gear.md`、`compiled/catalog/trials.md`
-- **散文世界观与写作规范（SSOT）**：`story/lore/sim-world-society.md`、`story/lore/real-world-and-history.md`、`story/lore/writing-guide.md`
+- **散文世界观（SSOT）**：`story/lore/sim-world-society.md`、`story/lore/real-world-and-history.md`
+- **写作元规范（独立于世界观 Lint）**：`docs/writing-guide.md`
+
+## 防误诊 SSOT 口径说明
+- **全仓证据一键聚合**：审计任意实体、角色、试炼或专题前，运行 `beehive query dossier --topic <ID或关键词>` 收齐跨文件证据，避免漏看导致误诊。
+- **伏笔状态口径**：`data/foreshadowing.yaml` 的 `status: open` / `resolved_ch: null` 追踪的是**已写正文进度**；大纲规划回收章由引擎从 `payoff_event` / `resolved_event` 动态解析。
+- **军械单一事实源引用**：`data/entities/gear.yaml` 中 `TG-37..65` 通过 `mirror_of` 自动继承 `data/entities/items.yaml` 的名称与俗名，严禁双写。
+- **角色扁平归档**：所有角色卡统一存放于 `data/characters/profiles/`，层级与定位由 frontmatter `tier`（`core`/`key`/`ally`/`faction`/`rival`）声明。
 - **全书大纲（试炼块由 `data/trials/` 自动分层编译）**：`story/outlines/00-全书总纲.md`、`story/outlines/01-上卷大纲.md`、`story/outlines/02-中卷大纲.md`、`story/outlines/03-下卷大纲.md`

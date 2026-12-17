@@ -59,6 +59,26 @@ GRADE_MAX_INPUTS: Dict[str, int] = {
     "高等": 3,
 }
 
+GRADE_DEFAULT_ECI: Dict[str, float] = {
+    "初等": 1.0,
+    "中等": 3.0,
+    "高等": 8.0,
+}
+
+HIGH_HEAT_ELEMENT_RUNES: Set[str] = {
+    "RN-056",
+    "RN-061",
+    "RN-063",
+    "RN-064",
+    "RN-065",
+    "RN-066",
+}
+
+COOLING_RUNES: Set[str] = {
+    "RN-059",
+    "RN-CUSTOM-02",
+}
+
 
 def opposite_dir(d: int) -> int:
     return (d + 3) % 6
@@ -249,6 +269,9 @@ class SimulationResult:
     total_cooldown_multiplier: float = 1.0
     sector_multipliers: Dict[str, Dict[str, float]] = field(default_factory=dict)
     medium_relay_details: List[Dict[str, Any]] = field(default_factory=list)
+    granted_capabilities: List[str] = field(default_factory=list)
+    eci: float = 0.0
+    thermal_warnings: List[str] = field(default_factory=list)
 
 
 def validate_placements_against_world(
@@ -544,6 +567,58 @@ def simulate_board(
             }
             for ch in sec_power
         }
+
+    # 5. 汇总已激活符文授予的能力列表（granted_capabilities，去重且按坐标序确定性排列）
+    terminal_coords = {p.coord for p in res.terminal_boosted}
+    seen_caps: Set[str] = set()
+    eci_raw = 0.0
+
+    for c, p in sorted(res.activated.items()):
+        r_def = world.runes.get(p.rune_id) if world is not None else None
+        if r_def is not None:
+            cap = getattr(r_def, "granted_capability", "") or r_def.name
+            if cap and cap not in seen_caps:
+                seen_caps.add(cap)
+                res.granted_capabilities.append(cap)
+            base_weight = float(getattr(r_def, "eci_weight", GRADE_DEFAULT_ECI.get(p.grade, 1.0)))
+        else:
+            base_weight = GRADE_DEFAULT_ECI.get(p.grade, 1.0)
+        eci_raw += base_weight * (1.25 if c in terminal_coords else 1.0)
+
+    # 6. 等效战力指数 ECI（综合激活符文权重、末端强化、中等相干中继与均位三符共鸣）
+    eci_raw += res.coherent_relay_score * 2.0 + len(res.resonances) * 10.0
+    res.eci = round(eci_raw, 2)
+
+    # 7. 热负荷与邻接散热检查：高热元素符文须紧邻至少 1 枚已激活散热符文（如 RN-059）
+    for c, p in sorted(res.activated.items()):
+        if p.channel != "元素":
+            continue
+        r_def = world.runes.get(p.rune_id) if world is not None else None
+        is_high_heat = (
+            getattr(r_def, "heat_load", "low") == "high"
+            if r_def is not None
+            else p.rune_id in HIGH_HEAT_ELEMENT_RUNES
+        )
+        if not is_high_heat:
+            continue
+        has_adj_cooling = False
+        for dq, dr in DIRS:
+            nb = (c[0] + dq, c[1] + dr)
+            nb_rune = res.activated.get(nb)
+            if nb_rune is None:
+                continue
+            nb_def = world.runes.get(nb_rune.rune_id) if world is not None else None
+            if (
+                bool(getattr(nb_def, "is_cooling", False))
+                if nb_def is not None
+                else nb_rune.rune_id in COOLING_RUNES
+            ):
+                has_adj_cooling = True
+                break
+        if not has_adj_cooling:
+            res.thermal_warnings.append(
+                f"{p.rune_id}@{c}: 高热元素符文缺少相邻已激活散热符文（如 RN-059 热流急冷鳞片），连续施法将触发热力学第二定律背板废热过载"
+            )
 
     return res
 

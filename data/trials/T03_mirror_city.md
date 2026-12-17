@@ -4,8 +4,8 @@ name: 镜城
 volume: 1
 phase: 1
 week: W9
-chapter_start: 50
-chapter_end: 77
+chapter_start: 45
+chapter_end: 72
 team_structure: "1队×6人（单队随机编排，陆沉单场初遇贺骁；正典上卷出场者为冯远而非周衡）"
 total_participants: 6
 rounds_or_duration: "72小时精准倒计时（每24小时开启一次镜庭3秒无声切片公审）"

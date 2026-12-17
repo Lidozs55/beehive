@@ -4,8 +4,8 @@ name: 无声之城
 volume: 1
 phase: 1
 week: W14
-chapter_start: 83
-chapter_end: 110
+chapter_start: 81
+chapter_end: 108
 team_structure: "1队×6人（单队随机编排，陆沉单场初遇姜黎、文青）"
 total_participants: 6
 rounds_or_duration: "72小时精准倒计时（每24小时刷新全城公共静默红线池）"

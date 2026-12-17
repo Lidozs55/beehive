@@ -1,11 +1,9 @@
-# 密钥与环境
-.env
-
-# 管线运行产物
-pipeline/runs/
-pipeline/__pycache__/
-
-# 临时与缓存
-.zcode-tmp-*
-*.pyc
 __pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+.venv/
+dist/
+build/
+.DS_Store

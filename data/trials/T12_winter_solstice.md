@@ -4,8 +4,8 @@ name: 赤锈季风：活潮港
 volume: 2
 phase: 2
 week: W34
-chapter_start: 287
-chapter_end: 310
+chapter_start: 283
+chapter_end: 306
 team_structure: "1队×6人=6人（V1 高难经典6人机制场①，未购卡单排；0队友，正面硬刚效率派榜主严恪）"
 total_participants: 6
 rounds_or_duration: "72小时精准赤锈风暴倒计时（AR 面板明示出港截止时间）"

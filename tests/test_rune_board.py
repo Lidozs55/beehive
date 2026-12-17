@@ -249,7 +249,7 @@ def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
 
     assert world.foreshadowing["F-7-13"].payoff_event == "EV-V3-003B"
     assert world.foreshadowing["F-SYS-0"].payoff_event == "EV-V2-003"
-    assert world.foreshadowing["F-7-15"].payoff_event == "EV-V3-003B"
+    assert world.foreshadowing["F-7-15"].payoff_event == "EV-V3-003A2"
     assert world.foreshadowing["F-LAB0-1"].payoff_event == "EV-V3-004"
 
     # 动态跳转测试：修改 Event 章区间后，伏笔解析章号自动同步变化
@@ -499,3 +499,115 @@ def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
     # 4. Active rune stock helper sanity
     empty_char.runes[r1.id] = [RuneInstanceState(rune_id=r1.id, instance_no=1, status="active")]
     assert len(empty_char.active_rune_instances(r1.id)) == 1
+
+
+def test_v43a_all_runes_have_capabilities_and_signature_skills_loaded():
+    """Verify V4.3a six-sector capability fields, Element Archmage runes, and SK-SIG-01..06."""
+    world = load_world(REPO_ROOT)
+    assert len(world.runes) == 69
+    for r in world.runes.values():
+        assert r.granted_capability.strip(), f"{r.id} missing granted_capability"
+        assert r.eci_weight > 0.0, f"{r.id} must have positive eci_weight"
+
+    assert world.runes["RN-056"].name == "爆燃火球符"
+    assert world.runes["RN-056"].heat_load == "high"
+    assert world.runes["RN-059"].name == "热流急冷鳞片"
+    assert world.runes["RN-059"].is_cooling is True
+    assert world.runes["RN-CUSTOM-02"].is_cooling is True
+    assert world.runes["RN-061"].name == "烈焰爆轰板·大火球"
+    assert world.runes["RN-061"].heat_load == "high"
+    assert world.runes["RN-062"].name == "低压风涡板"
+    assert world.runes["RN-063"].name == "极寒霜阵板"
+    assert world.runes["RN-064"].name == "连锁电弧板"
+    assert world.runes["RN-065"].name == "天穹雷暴盘"
+    assert world.runes["RN-066"].name == "传闻·“潮汐井”"
+
+    for i in range(1, 7):
+        sid = f"SK-SIG-0{i}"
+        assert sid in world.skills, f"Missing signature skill {sid}"
+        assert world.skills[sid].price_hive_coin == 0
+
+
+def test_v43a_granted_capabilities_and_eci():
+    """Verify granted_capabilities deduplication and ECI scaling on active rune boards."""
+    world = load_world(REPO_ROOT)
+    board = HoneycombBoard(side_len=3)
+    from engine.rune_board import DIRS
+
+    b_cells = sorted(board.border_cells("精神"))
+    c0, c1 = b_cells[0], b_cells[1]
+
+    def make_t1_slot(rid: str, coord):
+        c_dir = board.center_facing_dirs(coord)[0]
+        pat = world.runes[rid].port_pattern
+        step = {"邻": 1, "间": 2, "对": 3}[pat]
+        for cand in ((c_dir + step) % 6, (c_dir - step) % 6):
+            if cand not in board.center_facing_dirs(coord):
+                return BoardSlot(rune_id=rid, coord=coord, ports=(c_dir, cand))
+        raise AssertionError("No valid port found")
+
+    # Single RN-002
+    res1 = simulate_slots([make_t1_slot("RN-002", c0)], world=world, board=board)
+    assert res1.valid, res1.errors
+    assert res1.granted_capabilities == [world.runes["RN-002"].granted_capability]
+    assert res1.eci > 0.0
+
+    # Two identical RN-002 runes -> deduplicated capability, higher ECI
+    res2 = simulate_slots(
+        [make_t1_slot("RN-002", c0), make_t1_slot("RN-002", c1)],
+        world=world,
+        board=board,
+    )
+    assert res2.valid, res2.errors
+    assert res2.granted_capabilities == [world.runes["RN-002"].granted_capability]
+    assert res2.eci > res1.eci
+
+
+def test_v43a_thermal_warnings_for_uncooled_and_cooled_element_runes():
+    """Verify high-heat Element runes warn without adjacent cooling and clear when adjacent to RN-059."""
+    world = load_world(REPO_ROOT)
+    board = HoneycombBoard(side_len=3)
+    from engine.rune_board import DIRS
+
+    elem_borders = sorted(board.border_cells("元素"))
+    # Find two adjacent border cells in the 元素 sector
+    pair = None
+    for a in elem_borders:
+        for dq, dr in DIRS:
+            b = (a[0] + dq, a[1] + dr)
+            if b in elem_borders:
+                pair = (a, b)
+                break
+        if pair:
+            break
+    assert pair is not None, "Expected adjacent border cells in 元素 sector"
+    cell_hot, cell_cool = pair
+
+    def make_elem_border_slot(rid: str, coord, avoid_nb=None):
+        c_dir = board.center_facing_dirs(coord)[0]
+        pat = world.runes[rid].port_pattern
+        step = {"邻": 1, "间": 2, "对": 3}[pat]
+        for cand in ((c_dir + step) % 6, (c_dir - step) % 6):
+            if cand in board.center_facing_dirs(coord):
+                continue
+            nb = (coord[0] + DIRS[cand][0], coord[1] + DIRS[cand][1])
+            if avoid_nb is not None and nb == avoid_nb:
+                continue
+            if nb in board.sector_cells["元素"]:
+                return BoardSlot(rune_id=rid, coord=coord, ports=(c_dir, cand))
+        raise AssertionError(f"No valid port for {rid} at {coord}")
+
+    # 1. Uncooled RN-056 (爆燃火球符, heat_load=high) -> emits thermal warning
+    hot_slot = make_elem_border_slot("RN-056", cell_hot, avoid_nb=cell_cool)
+    res_uncooled = simulate_slots([hot_slot], world=world, board=board)
+    assert res_uncooled.valid, res_uncooled.errors
+    assert len(res_uncooled.thermal_warnings) == 1
+    assert "RN-056" in res_uncooled.thermal_warnings[0]
+
+    # 2. Add adjacent activated RN-059 (热流急冷鳞片, is_cooling=True) -> thermal warning cleared!
+    cool_slot = make_elem_border_slot("RN-059", cell_cool, avoid_nb=cell_hot)
+    res_cooled = simulate_slots([hot_slot, cool_slot], world=world, board=board)
+    assert res_cooled.valid, res_cooled.errors
+    assert res_cooled.thermal_warnings == []
+    assert world.runes["RN-056"].granted_capability in res_cooled.granted_capabilities
+    assert world.runes["RN-059"].granted_capability in res_cooled.granted_capabilities

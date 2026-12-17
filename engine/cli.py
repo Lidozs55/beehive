@@ -12,6 +12,7 @@ from engine.compiler import compile_docs, render_docs, sync_inline_refs, sync_ou
 from engine.economy import evaluate_macro_steady_state
 from engine.graph import (
     build_context_pack,
+    build_topic_dossier,
     character_dossier,
     foreshadow_radar,
     foreshadow_sweep,
@@ -129,6 +130,8 @@ def cmd_query(args: argparse.Namespace) -> int:
             print(json.dumps(foreshadow_radar(world, args.at_ch), ensure_ascii=False, indent=2))
     elif args.query_type == "context-pack":
         print(build_context_pack(world, args.ch, root=root, pov=args.pov))
+    elif args.query_type == "dossier":
+        print(build_topic_dossier(world, root, args.topic))
     return 0
 
 
@@ -151,6 +154,9 @@ def cmd_simulate_board(args: argparse.Namespace) -> int:
         "terminal_boosted_count": len(res.terminal_boosted),
         "central_intakes_used": res.central_intakes_used,
         "resonances": res.resonances,
+        "eci": res.eci,
+        "granted_capabilities": res.granted_capabilities,
+        "thermal_warnings": res.thermal_warnings,
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0 if res.valid and res.resonances else 1
@@ -340,6 +346,10 @@ def main(argv: list[str] | None = None) -> int:
     q_cp = q_sub.add_parser("context-pack", help="Generate Spoiler-Free Chapter Writing Brief")
     q_cp.add_argument("--ch", type=int, required=True)
     q_cp.add_argument("--pov", type=str, default=None, help="Filter character beliefs to POV character ID")
+
+    q_dos = q_sub.add_parser("dossier", help="Aggregate all cross-repo evidence for an ID or keyword")
+    q_dos.add_argument("--topic", type=str, required=True, help="Entity ID, character name, ADR, or keyword")
+    q_dos.set_defaults(func=cmd_query)
     q_cp.set_defaults(func=cmd_query)
 
     p_sim = sub.add_parser("simulate-board", help="Simulate L=3 7-zone honeycomb rune board triple resonance")

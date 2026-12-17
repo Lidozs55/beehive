@@ -8,11 +8,12 @@ import re
 
 import yaml
 
+from engine.paths import CHAPTERS_REL
 from engine.schema import ENTITY_ID_RE, WorldData
 
 
 ID_REF_RE = ENTITY_ID_RE
-DIALOGUE_RE = re.compile(r"“([^”]+)”|「([^」]+)」|『([^』]+)』|\"([^\"]+)\"")
+DIALOGUE_RE = re.compile(r"“([^”]+)”|「([^」]+)」|『([^』]+)』")
 
 
 @dataclass
@@ -160,8 +161,8 @@ def lint_markdown_files(
                     )
 
             # L1-A3: Real-realm chapter check (simulated items IT-* and their Chinese aliases do not function in real world)
-            if fm_meta.get("realm") == "real" and rel.startswith("story/chapters/"):
-                for sim_it in re.finditer(r"(?<![A-Za-z0-9_-])(IT-\d{3,})(?![A-Za-z0-9_-])", line):
+            if fm_meta.get("realm") == "real" and rel.startswith(f"{CHAPTERS_REL}/"):
+                for sim_it in re.finditer(r"(?<![A-Za-z0-9_-])((?:IT|TTI|SK)-\d{3,}|SK-SIG-\d{2,})(?![A-Za-z0-9_-])", line):
                     findings.append(
                         LintFinding(
                             level="WARN",
@@ -182,7 +183,7 @@ def lint_markdown_files(
                                 message=f"真实世界章节疑似使用模拟道具 `{term}`（{iid}），模拟道具在真实世界失效",
                             )
                         )
-            if fm_meta.get("realm") in ("sim", "trial") and rel.startswith("story/chapters/"):
+            if fm_meta.get("realm") in ("sim", "trial") and rel.startswith(f"{CHAPTERS_REL}/"):
                 for real_tg in re.finditer(r"(?<![A-Za-z0-9_-])(TG-\d{2,})(?![A-Za-z0-9_-])", line):
                     findings.append(
                         LintFinding(
@@ -219,7 +220,7 @@ def lint_markdown_files(
                             )
                         )
                 for cname, kw in active_forbidden:
-                    if re.search(kw, speech):
+                    if re.search(re.escape(kw), speech):
                         findings.append(
                             LintFinding(
                                 level="WARN",
