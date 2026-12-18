@@ -272,6 +272,8 @@ class SimulationResult:
     granted_capabilities: List[str] = field(default_factory=list)
     eci: float = 0.0
     thermal_warnings: List[str] = field(default_factory=list)
+    active_sector_counts: Dict[str, int] = field(default_factory=dict)
+    multi_sector_notes: List[str] = field(default_factory=list)
 
 
 def validate_placements_against_world(
@@ -618,6 +620,28 @@ def simulate_board(
         if not has_adj_cooling:
             res.thermal_warnings.append(
                 f"{p.rune_id}@{c}: 高热元素符文缺少相邻已激活散热符文（如 RN-059 热流急冷鳞片），连续施法将触发热力学第二定律背板废热过载"
+            )
+
+    # 8. 多扇区按需拼装工程提示（零人为位型数值增益，仅据实报告供能分流与单线程切频约束）
+    sector_counts: Dict[str, int] = {}
+    for ch in SECTOR_CHANNELS:
+        cnt = sum(1 for p in res.activated.values() if p.channel == ch)
+        if cnt > 0:
+            sector_counts[ch] = cnt
+    res.active_sector_counts = sector_counts
+
+    if len(sector_counts) >= 2:
+        total_intakes = sum(res.central_intakes_used.values())
+        sectors_desc = "、".join(f"{ch}({cnt})" for ch, cnt in sector_counts.items())
+        res.multi_sector_notes.append(
+            f"多系按需拼装（{len(sector_counts)} 区：{sectors_desc}），共占用 {total_intakes} 处中央供能入口："
+            f"多区并发将分流中央 19 格晶体峰值带宽，实战建议错峰切频调用。"
+        )
+        activated_ids = {p.rune_id for p in res.activated.values()}
+        has_group_b_sync = any("均位B" in r for r in res.resonances)
+        if "RN-006" not in activated_ids and not has_group_b_sync:
+            res.multi_sector_notes.append(
+                "多区操作未挂载 RN-006 双轨并行板（且未触发均位B同调）：跨扇区切换存在单线程切频空窗，需依赖固定肌肉记忆节拍或双板分兵化解。"
             )
 
     return res

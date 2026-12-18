@@ -157,6 +157,8 @@ def cmd_simulate_board(args: argparse.Namespace) -> int:
         "eci": res.eci,
         "granted_capabilities": res.granted_capabilities,
         "thermal_warnings": res.thermal_warnings,
+        "active_sector_counts": res.active_sector_counts,
+        "multi_sector_notes": res.multi_sector_notes,
     }
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     return 0 if res.valid and res.resonances else 1

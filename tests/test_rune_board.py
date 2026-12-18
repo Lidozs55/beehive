@@ -611,3 +611,120 @@ def test_v43a_thermal_warnings_for_uncooled_and_cooled_element_runes():
     assert res_cooled.thermal_warnings == []
     assert world.runes["RN-056"].granted_capability in res_cooled.granted_capabilities
     assert world.runes["RN-059"].granted_capability in res_cooled.granted_capabilities
+
+
+def test_v44_unbalanced_multi_sector_reporting_and_zero_positional_buff():
+    """Verify unbalanced 3-sector assembly reports factual engineering notes with zero artificial positional buffs."""
+    world = load_world(REPO_ROOT)
+    board = HoneycombBoard(side_len=3)
+    from engine.rune_board import DIRS
+
+    def pick_border_slot(channel: str, rid: str, idx: int = 0, avoid_nb=None):
+        borders = sorted(board.border_cells(channel))
+        coord = borders[idx]
+        c_dir = board.center_facing_dirs(coord)[0]
+        pat = world.runes[rid].port_pattern
+        step = {"邻": 1, "间": 2, "对": 3}[pat]
+        for cand in ((c_dir + step) % 6, (c_dir - step) % 6):
+            if cand in board.center_facing_dirs(coord):
+                continue
+            nb = (coord[0] + DIRS[cand][0], coord[1] + DIRS[cand][1])
+            if avoid_nb is not None and nb == avoid_nb:
+                continue
+            if nb in board.sector_cells[channel]:
+                return BoardSlot(rune_id=rid, coord=coord, ports=(c_dir, cand))
+        raise AssertionError(f"No valid port for {rid} in {channel} at {coord}")
+
+    # Single-sector baseline: 力量 1 枚初等
+    s_str = pick_border_slot("力量", "RN-023", idx=0)
+    res_single = simulate_slots([s_str], world=world, board=board)
+    assert res_single.valid, res_single.errors
+    assert res_single.active_sector_counts == {"力量": 1}
+    assert res_single.multi_sector_notes == []
+
+    # Unbalanced 3-sector loadout: 力量(1) + 元素(2: RN-056 + RN-059) + 精神(1: RN-002)
+    elem_borders = sorted(board.border_cells("元素"))
+    pair = None
+    for a in elem_borders:
+        for dq, dr in DIRS:
+            b = (a[0] + dq, a[1] + dr)
+            if b in elem_borders:
+                pair = (a, b)
+                break
+        if pair:
+            break
+    assert pair is not None
+    cell_hot, cell_cool = pair
+
+    def make_slot_at(channel: str, rid: str, coord, avoid_nb=None):
+        c_dir = board.center_facing_dirs(coord)[0]
+        pat = world.runes[rid].port_pattern
+        step = {"邻": 1, "间": 2, "对": 3}[pat]
+        for cand in ((c_dir + step) % 6, (c_dir - step) % 6):
+            if cand in board.center_facing_dirs(coord):
+                continue
+            nb = (coord[0] + DIRS[cand][0], coord[1] + DIRS[cand][1])
+            if avoid_nb is not None and nb == avoid_nb:
+                continue
+            if nb in board.sector_cells[channel]:
+                return BoardSlot(rune_id=rid, coord=coord, ports=(c_dir, cand))
+        raise AssertionError(f"No valid port for {rid} at {coord}")
+
+    s_hot = make_slot_at("元素", "RN-056", cell_hot, avoid_nb=cell_cool)
+    s_cool = make_slot_at("元素", "RN-059", cell_cool, avoid_nb=cell_hot)
+    s_spi = pick_border_slot("精神", "RN-002", idx=0)
+
+    res_elem = simulate_slots([s_hot, s_cool], world=world, board=board)
+    res_spi = simulate_slots([s_spi], world=world, board=board)
+    res_multi = simulate_slots([s_str, s_hot, s_cool, s_spi], world=world, board=board)
+
+    assert res_multi.valid, res_multi.errors
+    assert res_multi.thermal_warnings == []
+    assert res_multi.active_sector_counts == {"精神": 1, "力量": 1, "元素": 2}
+    # Zero artificial positional buff: combined ECI equals exact sum of independent sectors
+    assert abs(res_multi.eci - (res_single.eci + res_elem.eci + res_spi.eci)) <= 0.02
+    assert len(res_multi.multi_sector_notes) == 2
+    assert "3 区" in res_multi.multi_sector_notes[0]
+    assert "RN-006" in res_multi.multi_sector_notes[1]
+
+    # When RN-006 (双轨并行板) is active in 精神, single-thread switching advisory clears
+    spi_borders = sorted(board.border_cells("精神"))
+    spi_inner = None
+    in_pair = None
+    for c in sorted(board.sector_cells["精神"] - set(spi_borders)):
+        adj_b = [b for b in spi_borders if (c[0] - b[0], c[1] - b[1]) in DIRS]
+        if len(adj_b) >= 2:
+            spi_inner = c
+            in_pair = adj_b[:2]
+            break
+    assert spi_inner is not None and in_pair is not None
+
+    # Build 2 border intakes feeding RN-006 (中等, 邻: 2 empty adjacent edges -> 4 ports)
+    b1, b2 = in_pair
+    d1_to_inner = DIRS.index((spi_inner[0] - b1[0], spi_inner[1] - b1[1]))
+    d2_to_inner = DIRS.index((spi_inner[0] - b2[0], spi_inner[1] - b2[1]))
+    c1 = board.center_facing_dirs(b1)[0]
+    c2 = board.center_facing_dirs(b2)[0]
+    in_d1 = (d1_to_inner + 3) % 6
+    in_d2 = (d2_to_inner + 3) % 6
+    # Choose 4 ports for RN-006 containing in_d1 and in_d2 with two adjacent empty edges (邻)
+    rn006_ports = None
+    for e1 in range(6):
+        e2 = (e1 + 1) % 6
+        cand_ports = tuple(d for d in range(6) if d not in (e1, e2))
+        if in_d1 in cand_ports and in_d2 in cand_ports:
+            rn006_ports = cand_ports
+            break
+    assert rn006_ports is not None
+
+    rn006_placements = [
+        PlacedRune("RN-001", "精神", "初等", b1, (c1, d1_to_inner)),
+        PlacedRune("RN-002", "精神", "初等", b2, (c2, d2_to_inner)),
+        PlacedRune("RN-006", "精神", "中等", spi_inner, rn006_ports),
+        PlacedRune("RN-023", "力量", "初等", s_str.coord, s_str.ports),
+    ]
+    res_dual = simulate_board(rn006_placements, board=board)
+    assert res_dual.valid, res_dual.errors
+    assert res_dual.active_sector_counts == {"精神": 3, "力量": 1}
+    assert len(res_dual.multi_sector_notes) == 1
+    assert "2 区" in res_dual.multi_sector_notes[0]
