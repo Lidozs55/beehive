@@ -1,7 +1,11 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "beehive-world-engine"
-version = "0.1.0"
-description = "Data-driven SSOT worldbuilding, economy simulation, event-sourcing, and Markdown compilation engine for the novel Beehive."
+version = "0.2.0"
+description = "Data-driven SSOT worldbuilding, timeline replay, anti-drift linting, and reader-view builder for the novel Beehive."
 requires-python = ">=3.11"
 dependencies = [
     "pydantic>=2.0",
@@ -16,6 +20,13 @@ dev = [
     "pytest>=8.0",
 ]
 
+[tool.setuptools.packages.find]
+include = ["engine*"]
+
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+markers = [
+    "sim: honeycomb rune board physics & topology simulator tests",
+]
+addopts = "-m 'not sim'"

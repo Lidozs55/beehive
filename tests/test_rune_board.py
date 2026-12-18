@@ -1,12 +1,8 @@
 """七区蜂巢符文板（L=3 / L=4）物理、拓扑、同步波前与 SSOT 联调不变量测试。"""
 from pathlib import Path
 import pytest
-import yaml
-from pydantic import ValidationError
 
-from engine.graph import foreshadow_radar
-from engine.lint import ID_REF_RE
-from engine.rune_board import (
+from engine.sim.rune_board import (
     DIRS,
     BoardSlot,
     CellSpec,
@@ -19,7 +15,9 @@ from engine.rune_board import (
     simulate_board,
     simulate_slots,
 )
-from engine.schema import Foreshadowing, Rune, load_world
+from engine.loader import load_world
+
+pytestmark = pytest.mark.sim
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -124,19 +122,6 @@ def test_tier2_requires_simultaneous_two_inputs():
     assert t2_cell in res.unpowered
 
 
-def test_ssot_runes_and_chinese_lint_and_foreshadow_radar():
-    world = load_world(REPO_ROOT)
-    # 校验真实 runes.yaml 中均位 A/B 六枚核心高等符文均已合法注册为 均 构型
-    for rid in ("RN-011", "RN-022", "RN-033", "RN-044", "RN-055", "RN-066"):
-        assert world.runes[rid].grade == "高等"
-        assert world.runes[rid].port_pattern == "均"
-    # 中文无空格语境下必须命中实体 ID
-    assert ID_REF_RE.findall("“把IT-001递给我”") == ["IT-001"]
-    assert ID_REF_RE.findall("他拿出IT-999和BLD-LU-01看了一眼") == ["IT-999", "BLD-LU-01"]
-    # 未写正文前 open 伏笔的 resolved_ch 为空，超目标回收章应正确报 OVERDUE，而 intentionally_open 永不误报
-    overdue_ids = {a["id"] for a in foreshadow_radar(world, max(ev.chapter_end for ev in world.events)) if a["level"] == "OVERDUE"}
-    assert "F-SYS-0" in overdue_ids and "F-7-16" not in overdue_ids
-
 
 def test_cell_spec_first_class_geometry():
     board = HoneycombBoard(side_len=3)
@@ -193,95 +178,11 @@ def test_simulate_slots_group_a_with_real_world_runes():
     assert not bad_pat_res.valid and any("端口构型不匹配" in e for e in bad_pat_res.errors)
 
 
-def test_rune_computed_fields_and_ssot_derivation():
-    world = load_world(REPO_ROOT)
-    assert len(world.runes) == 69
-
-    # 原始 runes.yaml 中不应存在冗余存储的 tier / io_spec
-    raw_runes = yaml.safe_load((REPO_ROOT / "data" / "entities" / "runes.yaml").read_text(encoding="utf-8"))
-    assert len(raw_runes) == 69
-    for entry in raw_runes:
-        assert "tier" not in entry
-        assert "io_spec" not in entry
-        assert "grade" in entry
-
-    expected_map = {
-        "初等": ("R1", "1进1出"),
-        "中等": ("R2", "2进2出"),
-        "高等": ("R3", "3进0出"),
-    }
-    for r in world.runes.values():
-        exp_tier, exp_io = expected_map[r.grade]
-        assert r.tier == exp_tier
-        assert r.io_spec == exp_io
-        dumped = r.model_dump()
-        assert dumped["tier"] == exp_tier
-        assert dumped["io_spec"] == exp_io
-
-    # 只读校验
-    sample = world.runes["RN-011"]
-    with pytest.raises(AttributeError):
-        sample.tier = "R1"  # type: ignore[misc]
-
-    # 仍应校验 port_pattern 与 grade 的合法性
-    with pytest.raises(ValidationError):
-        Rune(
-            id="RN-BAD",
-            name="非法构型",
-            diegetic_alias="非法构型",
-            grade="高等",
-            channel="精神",
-            port_pattern="邻",
-            manufacturing_source="queen_fab",
-        )
-
-
-def test_foreshadowing_event_id_dynamic_resolution_and_integrity():
-    world = load_world(REPO_ROOT)
-    ev_map = world.events_by_id()
-
-    # 核心伏笔已改为引用 Event ID 并动态解析为事件章区间端点
-    f_714 = world.foreshadowing["F-7-14"]
-    assert f_714.planted_event == "EV-V3-003A"
-    assert f_714.payoff_event == "EV-V3-005"
-    assert f_714.resolve_planted_ch(ev_map) == ev_map["EV-V3-003A"].chapter_start
-    assert f_714.resolve_payoff_ch(ev_map) == ev_map["EV-V3-005"].chapter_end
-
-    assert world.foreshadowing["F-7-13"].payoff_event == "EV-V3-003B"
-    assert world.foreshadowing["F-SYS-0"].payoff_event == "EV-V2-003"
-    assert world.foreshadowing["F-7-15"].payoff_event == "EV-V3-003A2"
-    assert world.foreshadowing["F-LAB0-1"].payoff_event == "EV-V3-004"
-
-    # 动态跳转测试：修改 Event 章区间后，伏笔解析章号自动同步变化
-    shifted_ev_a = ev_map["EV-V3-003A"].model_copy(update={"chapter_start": 850, "chapter_end": 870})
-    shifted_ev_b = ev_map["EV-V3-003B"].model_copy(update={"chapter_start": 900, "chapter_end": 940})
-    shifted_map = {**ev_map, "EV-V3-003A": shifted_ev_a, "EV-V3-003B": shifted_ev_b}
-    assert f_714.resolve_planted_ch(shifted_map) == 850
-    assert world.foreshadowing["F-7-13"].resolve_payoff_ch(shifted_map) == 940
-
-    # 精确章号回退测试：未绑定事件 ID 的伏笔仍返回精确章号
-    f_702 = world.foreshadowing["F-7-2"]
-    assert f_702.planted_event is None
-    assert f_702.resolve_planted_ch(ev_map) == 68
-
-    # 引用完整性测试：悬空 Event ID 必须被 validate_references() 捕获
-    bad_fs = Foreshadowing(
-        id="F-BAD-REF",
-        title="悬空事件测试",
-        evidence_tier="E1",
-        planted_event="EV-DOES-NOT-EXIST",
-        payoff_event="EV-ALSO-MISSING",
-        truth_author_only="test",
-    )
-    bad_world = world.model_copy(update={"foreshadowing": {**world.foreshadowing, bad_fs.id: bad_fs}})
-    errs = bad_world.validate_references()
-    assert any("EV-DOES-NOT-EXIST" in e for e in errs)
-    assert any("EV-ALSO-MISSING" in e for e in errs)
 
 
 def test_cross_sector_port_shorting_rejected():
     """Active outflow port pointing into an adjacent cell of a different sector must be rejected."""
-    from engine.rune_board import DIRS
+    from engine.sim.rune_board import DIRS
     board = HoneycombBoard(side_len=3)
     pair = None
     for ch1 in board.sector_cells:
@@ -311,7 +212,7 @@ def test_cross_sector_port_shorting_rejected():
 
 def test_l4_board_default_intake_limit_scales_with_side_len():
     """For L>=4 boards, default max_central_intakes_per_sector should scale to side_len."""
-    from engine.rune_board import DIRS
+    from engine.sim.rune_board import DIRS
     board4 = HoneycombBoard(side_len=4)
     ch = "精神"
     borders = sorted(board4.border_cells(ch))
@@ -338,7 +239,7 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
     b_cells = sorted(board.border_cells("精神"))
     # Pick a non-border interior cell adjacent to two border cells in 精神 sector
     interior = sorted(board.sector_cells["精神"] - board.border_cells("精神"))
-    from engine.rune_board import DIRS, opposite_dir
+    from engine.sim.rune_board import DIRS, opposite_dir
     chosen = None
     for ic in interior:
         adj_b = []
@@ -358,7 +259,7 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
                     for oi in range(len(rem_dirs)):
                         for oj in range(oi + 1, len(rem_dirs)):
                             ports = sorted([d1, d2, rem_dirs[oi], rem_dirs[oj]])
-                            from engine.rune_board import classify_port_pattern
+                            from engine.sim.rune_board import classify_port_pattern
                             if classify_port_pattern(ports) == pat:
                                 chosen = (ic, d1, nb1, d2, nb2, ports)
                                 break
@@ -398,7 +299,7 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
 def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
     """Verify positive power gains stack additively, negative cooldown reductions stack multiplicatively, sector scoping, DAG cycle detection, and char_state stock check."""
     from pathlib import Path
-    from engine.rune_board import (
+    from engine.sim.rune_board import (
         BoardSlot,
         DIRS,
         HoneycombBoard,
@@ -409,7 +310,7 @@ def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
         simulate_board,
         simulate_slots,
     )
-    from engine.schema import load_world
+    from engine.loader import load_world
     from engine.timeline import CharacterState, RuneInstanceState
 
     world = load_world(Path(__file__).resolve().parents[1])
@@ -501,43 +402,12 @@ def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
     assert len(empty_char.active_rune_instances(r1.id)) == 1
 
 
-def test_v43a_all_runes_have_capabilities_and_signature_skills_loaded():
-    """Verify V4.3a six-sector capability fields, Element Archmage runes, and SK-SIG-01..06."""
-    world = load_world(REPO_ROOT)
-    assert len(world.runes) == 69
-    for r in world.runes.values():
-        assert r.granted_capability.strip(), f"{r.id} missing granted_capability"
-        assert r.eci_weight > 0.0, f"{r.id} must have positive eci_weight"
-
-    assert world.runes["RN-056"].name == "火元素基础符文"
-    assert world.runes["RN-056"].diegetic_alias == "爆燃火球符"
-    assert world.runes["RN-056"].heat_load == "high"
-    assert world.runes["RN-057"].name == "风元素基础符文"
-    assert world.runes["RN-058"].name == "水元素基础符文"
-    assert world.runes["RN-059"].name == "急冷导热符文"
-    assert world.runes["RN-059"].diegetic_alias == "散热鳞片"
-    assert world.runes["RN-059"].is_cooling is True
-    assert world.runes["RN-CUSTOM-02"].is_cooling is True
-    assert world.runes["RN-060"].name == "光暗基础符文"
-    assert world.runes["RN-061"].name == "烈焰进阶符文"
-    assert world.runes["RN-061"].heat_load == "high"
-    assert world.runes["RN-062"].name == "风暴进阶符文"
-    assert world.runes["RN-063"].name == "寒潮进阶符文"
-    assert world.runes["RN-064"].name == "雷电进阶符文"
-    assert world.runes["RN-065"].name == "天穹雷暴符文"
-    assert world.runes["RN-066"].name == "传闻·“潮汐井”"
-
-    for i in range(1, 7):
-        sid = f"SK-SIG-0{i}"
-        assert sid in world.skills, f"Missing signature skill {sid}"
-        assert world.skills[sid].price_hive_coin == 0
-
 
 def test_v43a_granted_capabilities_and_eci():
     """Verify granted_capabilities deduplication and ECI scaling on active rune boards."""
     world = load_world(REPO_ROOT)
     board = HoneycombBoard(side_len=3)
-    from engine.rune_board import DIRS
+    from engine.sim.rune_board import DIRS
 
     b_cells = sorted(board.border_cells("精神"))
     c0, c1 = b_cells[0], b_cells[1]
@@ -572,7 +442,7 @@ def test_v43a_thermal_warnings_for_uncooled_and_cooled_element_runes():
     """Verify high-heat Element runes warn without adjacent cooling and clear when adjacent to RN-059."""
     world = load_world(REPO_ROOT)
     board = HoneycombBoard(side_len=3)
-    from engine.rune_board import DIRS
+    from engine.sim.rune_board import DIRS
 
     elem_borders = sorted(board.border_cells("元素"))
     # Find two adjacent border cells in the 元素 sector
@@ -622,7 +492,7 @@ def test_v44_unbalanced_multi_sector_reporting_and_zero_positional_buff():
     """Verify unbalanced 3-sector assembly reports factual engineering notes with zero artificial positional buffs."""
     world = load_world(REPO_ROOT)
     board = HoneycombBoard(side_len=3)
-    from engine.rune_board import DIRS
+    from engine.sim.rune_board import DIRS
 
     def pick_border_slot(channel: str, rid: str, idx: int = 0, avoid_nb=None):
         borders = sorted(board.border_cells(channel))

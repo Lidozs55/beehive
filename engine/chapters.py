@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-import re
 from pathlib import Path
+import re
 
-from .paths import chapters_dir
-from .schema import ChapterDoc, ENTITY_ID_RE, WorldData, load_frontmatter_md
-from .timeline import TimelineReplayer
+from engine.loader import load_frontmatter_md
+from engine.models import ChapterDoc, ENTITY_ID_RE, WorldData
+from engine.paths import chapters_dir
+from engine.timeline import TimelineReplayer
+from engine.validators import Diagnostic, check_realm_entity_compat
 
 HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 
@@ -16,13 +18,13 @@ def _strip_comments(text: str) -> str:
     return HTML_COMMENT_RE.sub("", text)
 
 
-def audit_chapters(world: WorldData, root: Path) -> list[str]:
+def audit_chapters(world: WorldData, root: Path) -> list[Diagnostic]:
     """Validate Stage 4 story/chapters/ frontmatter, liveness, dual-realm isolation, body refs, and foreshadowing."""
     ch_dir = chapters_dir(root)
     if not ch_dir.exists():
         return []
 
-    issues: list[str] = []
+    diags: list[Diagnostic] = []
     known_chars = world.all_character_ids()
     known_locs = set(world.locations.keys())
     known_fs = set(world.foreshadowing.keys())
@@ -37,11 +39,12 @@ def audit_chapters(world: WorldData, root: Path) -> list[str]:
 
     parsed: list[ChapterDoc] = []
     for cf in sorted(ch_dir.glob("ch_*.md")):
+        rel = cf.relative_to(root).as_posix()
         try:
             fm, body = load_frontmatter_md(cf)
-            parsed.append(ChapterDoc(**fm, body_md=body, source_path=cf.relative_to(root).as_posix()))
+            parsed.append(ChapterDoc(**fm, body_md=body, source_path=rel))
         except Exception as exc:
-            issues.append(f"[CHAPTER-FM] {cf.relative_to(root).as_posix()}: {exc}")
+            diags.append(Diagnostic("ERR", "CHAPTER-FM", str(exc), rel))
 
     parsed.sort(key=lambda c: c.chapter)
     replayer = TimelineReplayer(world)
@@ -49,54 +52,43 @@ def audit_chapters(world: WorldData, root: Path) -> list[str]:
     paid_off_seen: dict[str, int] = {}
 
     for cdoc in parsed:
+        src = cdoc.source_path
         if cdoc.pov and cdoc.pov not in known_chars:
-            issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown pov {cdoc.pov}")
+            diags.append(Diagnostic("ERR", "CHAPTER-FM", f"unknown pov {cdoc.pov}", src))
         if cdoc.location and cdoc.location not in known_locs:
-            issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown location {cdoc.location}")
+            diags.append(Diagnostic("ERR", "CHAPTER-FM", f"unknown location {cdoc.location}", src))
         elif cdoc.location:
             loc_obj = world.locations[cdoc.location]
             if cdoc.realm == "real" and loc_obj.realm != "real":
-                issues.append(
-                    f"[CHAPTER-CAUSAL] {cdoc.source_path}: real-realm chapter uses non-real location {cdoc.location}"
-                )
+                diags.append(Diagnostic("ERR", "CHAPTER-CAUSAL", f"real-realm chapter uses non-real location {cdoc.location}", src))
             elif cdoc.realm in ("sim", "trial") and loc_obj.realm == "real":
-                issues.append(
-                    f"[CHAPTER-CAUSAL] {cdoc.source_path}: {cdoc.realm}-realm chapter uses real location {cdoc.location}"
-                )
+                diags.append(Diagnostic("ERR", "CHAPTER-CAUSAL", f"{cdoc.realm}-realm chapter uses real location {cdoc.location}", src))
 
-        # Entry snapshot (ch, 0) checks character liveness; settlement snapshot (ch, 1) allows same-chapter acquisitions.
         snap_entry = replayer.advance_to(cdoc.chapter, include_settlement=False)
         if cdoc.pov and cdoc.pov in snap_entry.characters and snap_entry.characters[cdoc.pov].status == "dead":
-            issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: dead pov {cdoc.pov} at ch {cdoc.chapter}")
+            diags.append(Diagnostic("ERR", "CHAPTER-CAUSAL", f"dead pov {cdoc.pov} at ch {cdoc.chapter}", src))
         for cid in cdoc.characters_present:
             if cid not in known_chars:
-                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown character {cid}")
+                diags.append(Diagnostic("ERR", "CHAPTER-FM", f"unknown character {cid}", src))
             elif cid in snap_entry.characters and snap_entry.characters[cid].status == "dead":
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: dead character {cid} present at ch {cdoc.chapter}")
+                diags.append(Diagnostic("ERR", "CHAPTER-CAUSAL", f"dead character {cid} present at ch {cdoc.chapter}", src))
 
         for fid in cdoc.all_foreshadowing_ids():
             if fid not in known_fs:
-                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown foreshadowing {fid}")
+                diags.append(Diagnostic("ERR", "CHAPTER-FM", f"unknown foreshadowing {fid}", src))
 
-        # Foreshadowing lifecycle checks on structured ops
         if cdoc.foreshadowing_ops:
             for fid in cdoc.foreshadowing_ops.plant:
                 if fid in paid_off_seen:
-                    issues.append(
-                        f"[CHAPTER-FS] {cdoc.source_path}: {fid} planted at ch {cdoc.chapter} after payoff at ch {paid_off_seen[fid]}"
-                    )
+                    diags.append(Diagnostic("ERR", "CHAPTER-FS", f"{fid} planted at ch {cdoc.chapter} after payoff at ch {paid_off_seen[fid]}", src))
                 planted_seen.setdefault(fid, cdoc.chapter)
             for fid in cdoc.foreshadowing_ops.payoff:
                 if fid in paid_off_seen:
-                    issues.append(
-                        f"[CHAPTER-FS] {cdoc.source_path}: duplicate payoff of {fid} (already paid off at ch {paid_off_seen[fid]})"
-                    )
+                    diags.append(Diagnostic("ERR", "CHAPTER-FS", f"duplicate payoff of {fid} (already paid off at ch {paid_off_seen[fid]})", src))
                 if fid in known_fs:
                     fs_obj = world.foreshadowing[fid]
                     if fs_obj.planted_ch is not None and cdoc.chapter < fs_obj.planted_ch:
-                        issues.append(
-                            f"[CHAPTER-FS] {cdoc.source_path}: {fid} paid off at ch {cdoc.chapter} before planted_ch {fs_obj.planted_ch}"
-                        )
+                        diags.append(Diagnostic("ERR", "CHAPTER-FS", f"{fid} paid off at ch {cdoc.chapter} before planted_ch {fs_obj.planted_ch}", src))
                 paid_off_seen[fid] = cdoc.chapter
 
         scene_chars = {c for c in ([cdoc.pov] + list(cdoc.characters_present)) if c and c in snap_entry.characters}
@@ -111,28 +103,19 @@ def audit_chapters(world: WorldData, root: Path) -> list[str]:
 
         for iid in cdoc.items_used:
             if iid not in known_items:
-                issues.append(f"[CHAPTER-FM] {cdoc.source_path}: unknown item/gear/rune {iid}")
-            elif cdoc.realm == "real" and iid.startswith(("IT-", "TTI-", "SK-")):
-                issues.append(f"[CHAPTER-CAUSAL] {cdoc.source_path}: sim-only entity {iid} used in real-realm chapter")
-            elif cdoc.realm in ("sim", "trial") and iid.startswith("TG-"):
-                issues.append(
-                    f"[CHAPTER-CAUSAL] {cdoc.source_path}: real gear {iid} used in {cdoc.realm}-realm chapter"
-                )
+                diags.append(Diagnostic("ERR", "CHAPTER-FM", f"unknown item/gear/rune {iid}", src))
+                continue
+            realm_err = check_realm_entity_compat(cdoc.realm, iid, world)
+            if realm_err:
+                diags.append(Diagnostic("ERR", "CHAPTER-CAUSAL", realm_err, src))
             elif iid not in held_items:
-                issues.append(
-                    f"[CHAPTER-CAUSAL] {cdoc.source_path}: {iid} not held by any present/pov character at ch {cdoc.chapter}"
-                )
+                diags.append(Diagnostic("ERR", "CHAPTER-CAUSAL", f"{iid} not held by any present/pov character at ch {cdoc.chapter}", src))
 
-        # Lightweight body-vs-frontmatter cross-check (ignore template HTML comments)
         prose = _strip_comments(cdoc.body_md).strip()
         if prose and cdoc.status != "template":
-            # Note: mentioning a dead character by name in prose (memories/dialogue/mourning) is valid;
-            # physical presence of dead characters is strictly blocked via `pov` and `characters_present` above.
             for m in ENTITY_ID_RE.finditer(prose):
                 ref_id = m.group(0)
                 if ref_id.startswith(("IT-", "SK-", "RN-", "TG-")) and ref_id not in cdoc.items_used:
-                    issues.append(
-                        f"[CHAPTER-BODY] {cdoc.source_path}: prose contains raw ID {ref_id} not declared in items_used"
-                    )
+                    diags.append(Diagnostic("ERR", "CHAPTER-BODY", f"prose contains raw ID {ref_id} not declared in items_used", src))
 
-    return issues
+    return diags
