@@ -1,0 +1,713 @@
+- id: EV-V2-001
+  title: R1 灰砾场首趟真实外勤与三本账确立
+  volume: 2
+  chapter_start: 241
+  chapter_end: 282
+  week: W30-W33
+  realm: real
+  event_type: mission
+  location_id: LOC-REAL-T1-GRAVEL
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-JIANG-LI
+  - CHR-HE-XIAO
+  - CHR-WEN-QING
+  foreshadowing_refs:
+  - F-7-6
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 155
+      reason: R1 灰砾场首趟净采晶入库（扣除制式耗材折旧后净得 +155 点）
+    - currency: energy_point
+      amount: 75
+      reason: R1 灰砾场补采高纯碎晶折现
+    - currency: energy_point
+      amount: -75
+      reason: 前瞻性购入首件低价零电耗永久科技件 TG-61 压电贴壁拾音片组
+    rune_changes:
+    - rune_id: RN-001
+      action: acquire
+      integrity_after: 1.0
+      notes: R1 正式工蜂首次出勤制式配发精神接口板
+    add_gear:
+    - TG-61
+  - character_id: CHR-SHEN-ZHIWEI
+    set_phase: 2
+  - character_id: CHR-JIANG-LI
+    set_phase: 2
+  - character_id: CHR-WEN-QING
+    set_phase: 2
+  brief_start: 陆沉首次在 1.15 g 重力下醒来，踏入灰砾场执行 R1 真实界外勤。
+  summary: 陆沉在 1.15 g 重力下完成真实界首战、领得制式初等精神板 RN-001 并确立三本账物理隔离认知；沈知薇、姜黎、贺骁同期步入 Phase 2。 同步凭上卷凭证领回带旧签名的死重态 RN-011（暂不可用，待 R4 改刻）。
+- id: EV-V2-001B
+  title: V1《赤锈季风：活潮港》：液氮破阵初战严恪
+  volume: 2
+  chapter_start: 283
+  chapter_end: 306
+  week: W34
+  realm: trial
+  event_type: trial
+  trial_id: T12_winter_solstice
+  location_id: LOC-TRIAL-WINTER
+  participants:
+  - CHR-LU-CHEN
+  - CHR-YAN-KE
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: 1300
+      reason: V1《赤锈季风：活潮港》S 级结算
+    remove_items:
+    - IT-058
+    add_items:
+    - IT-205
+  brief_start: 42°C 暗红锈雨热带废港，单排陆沉正面撞上效率派榜主严恪。
+  summary: 陆沉审计保单与通风口气压识破严恪抢占的高地棺材仓，做空仓单买断泥滩驳船并顺手用 IT-023 封死外墙泄压缝，风暴夜首秀 IT+SK+RN-001 跨模连招压下外堤三闸引定向水锤顶爆高地仓，迫严恪撤雷通关，获 S 级结算
+    +1,300 币与 IT-205。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: -225
+      reason: V1 基础环境情报卡（Phase 2 1.5×：150×1.5×1.0）
+    - currency: hive_coin
+      amount: -340
+      reason: 战前购入 IT-058 液氮速冻喷雾罐（碎严恪高湿菌墙）
+    - currency: hive_coin
+      amount: -50
+      reason: 战前购入 IT-010 防尘滤毒半面罩（应对 42°C 湿毒锈雨）
+    add_items:
+    - IT-058
+    - IT-010
+- id: EV-V2-001C
+  title: 休整与 R1/V1 复盘、雄安校园日常切片及双人卡筹备
+  week: W35-W37
+  chapter_start: 307
+  chapter_end: 318
+  realm: sim
+  event_type: rest
+  location_id: LOC-SIM-XIONGAN
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-LIN-YUE
+  brief_start: 陆沉与沈知薇复盘 R1 灰砾场与 V1 赤锈季风得失，确认必死试炼风险并调整“不死攒钱+以技能作实体符文教材”策略，穿插雄安校园休整。
+  summary: 补齐中卷 W35–W37 休整衔接段：陆沉整理双界消费观（对比工蜂极端攒钱派与极端月光派），敲定 R2 霜线 2 人组队卡与周期向前对齐方案。
+  entry_effects: []
+  effects: []
+  volume: 2
+- id: EV-V2-002
+  title: R2 霜线双人合勤（120 点组队卡 + 周期向前对齐）与雄安暗线再遇周衡
+  volume: 2
+  chapter_start: 319
+  chapter_end: 346
+  week: W38-W41
+  realm: real
+  event_type: mission
+  location_id: LOC-REAL-T5-FROSTLINE
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-HE-XIAO
+  foreshadowing_refs:
+  - F-REAL-1
+  - F-7-7
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: -60
+      reason: R2 两人真实界组队卡分摊（总价 120 点）
+    - currency: energy_point
+      amount: -75
+      reason: R2 霜线双人合勤弃晶保命耗材折损（含 60 点卡共净亏 -135 点）
+    team_card_used: real
+    phase_align_week: 38
+  - character_id: CHR-SHEN-ZHIWEI
+    currencies:
+    - currency: energy_point
+      amount: -60
+      reason: R2 两人真实界组队卡分摊（总价 120 点）
+    - currency: energy_point
+      amount: 440
+      reason: R2 霜线采晶入库
+    team_card_used: real
+    phase_align_week: 38
+  - character_id: CHR-ZHOU-HENG
+    set_phase: 2
+  brief_start: 沈知薇借双人卡实行周期向前对齐并入 W38，与陆沉奔赴霜线合勤。
+  summary: 陆沉与沈知薇霜线弃晶保命并带回非晶态异常残片；随后 W40–W41 休整期在雄安老城暗线再度撞见 39 岁排障技师周衡并肩脱险，对方暂拒深谈却以极老练的退路嗅觉赢得陆贺认可。
+  entry_effects:
+  - character_id: CHR-SHEN-ZHIWEI
+    currencies:
+    - currency: energy_point
+      amount: 320
+      reason: W34 首次真实界外勤采晶入库（R2 合勤前结存）
+- id: EV-V2-002B
+  title: V2《无影回廊》：熄灯密室拆穿伪装体征与不代签底线
+  volume: 2
+  chapter_start: 347
+  chapter_end: 372
+  week: W42
+  realm: trial
+  event_type: trial
+  trial_id: T08_no_shadow_corridor
+  location_id: LOC-TRIAL-CORRIDOR
+  participants:
+  - CHR-LU-CHEN
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: 900
+      reason: V2《无影回廊》A/S 级结算（消耗尽 IT-201 生日蛋糕）
+    remove_items:
+    - IT-201
+  brief_start: 纯白无影灯手术回廊，每两小时全黑熄灯十五分钟，陆沉零熟人单排入局。
+  summary: 陆沉借重亮瞬间毛细血管充盈残影拆穿宋栩 IT-088 假死贴片、当众触发无影灯制裁，确立‘算清最优解也无权替人代签’底线。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: -150
+      reason: 购入 SK-005 近距念力拨动（作精神接口板脉宽控制教材）
+    - currency: hive_coin
+      amount: -60
+      reason: 购入 SK-002 静噪定向滤波（作次级精神板耳压标定教材）
+    - currency: hive_coin
+      amount: -140
+      reason: 购入 SK-003 航迹回溯标定（作精神导航板磁漂移教材）
+    - currency: hive_coin
+      amount: -225
+      reason: V2 基础环境情报卡（Phase 2 1.5×：150×1.5×1.0）
+    - currency: hive_coin
+      amount: -270
+      reason: 战前购入 IT-042 生物活性微电极探针（拆穿宋栩假死）
+    add_skills:
+    - SK-005
+    - SK-002
+    - SK-003
+    add_items:
+    - IT-042
+- id: EV-V2-002C
+  title: R3 磁岩外勤、非晶态延迟回购、官翻换装与周衡正式入队
+  volume: 2
+  chapter_start: 373
+  chapter_end: 402
+  week: W46-W49
+  realm: real
+  event_type: mission
+  location_id: LOC-REAL-T2-MAGNET
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-HE-XIAO
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 105
+      reason: R3 常规外勤采晶净入
+    - currency: energy_point
+      amount: 480
+      reason: R3 返舱触发 R2 非晶态高价值残片延迟回购暴击
+    - currency: energy_point
+      amount: -215
+      reason: 蜂后官翻线购入 RN-059 热流急冷鳞片（67% 官翻价）
+    - currency: energy_point
+      amount: -165
+      reason: 前哨军需窗购入 TG-18 航迹仪及机械表盘组
+    - currency: energy_point
+      amount: -130
+      reason: 黑市裸板购入 RN-002 静噪滤波片（初等精神·间）并自校准
+    add_gear:
+    - TG-18
+    rune_changes:
+    - rune_id: RN-059
+      action: acquire
+      integrity_after: 0.92
+      notes: 蜂后自动化退火官翻板（67% 官翻价），用于 R4 峡谷与后续散热冗余
+    - rune_id: RN-002
+      action: acquire
+      integrity_after: 0.86
+      notes: R3 战后黑市裸板购入并自校准
+  brief_start: R3 磁岩外勤返舱，陆沉迎来 R2 残片复检回购并开始搭建初等精神符文库。
+  summary: R2 非晶态残片延迟回购暴击入账 +480 EP；陆沉购入官翻 RN-059、TG-18 与黑市裸板 RN-002。返舱交接与训练馆合练中周衡凭工程盾位与“进门先试内开”排险赢得全队认可，于 V3（W50）前正式汇入核心圈令主角六人组成型。
+- id: EV-V2-003
+  title: V3《静默产线七昼夜》：双 3 人卡撞车互认与回收 F-SYS-0
+  volume: 2
+  chapter_start: 403
+  chapter_end: 432
+  week: W50
+  realm: trial
+  event_type: trial
+  trial_id: T13_silent_production_line
+  location_id: LOC-TRIAL-LINE
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-WEN-QING
+  - CHR-JIANG-LI
+  - CHR-HE-XIAO
+  - CHR-ZHOU-HENG
+  - CHR-MO-QING
+  foreshadowing_refs:
+  - F-SYS-0
+  - F-CLK-1
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: 950
+      reason: V3《静默产线七昼夜》A/S 级结算
+    add_items:
+    - IT-206
+  - character_id: CHR-SHEN-ZHIWEI
+  - character_id: CHR-WEN-QING
+  - character_id: CHR-JIANG-LI
+  - character_id: CHR-HE-XIAO
+  - character_id: CHR-ZHOU-HENG
+  brief_start: 两支 3 人组队卡意外撞车七昼夜封闭双产线，在极端睡眠剥夺中展开盲盒谍战。
+  summary: 六人借细线螺丝与两栏笔迹惊艳隔窗互认、联手语音钓鱼逼退莫轻，并解码产线帧头揭破真人众包沙盘真相、正式回收 F-SYS-0（六人触发 2 轮模拟卡冷却）。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: -440
+      reason: 购入 SK-007 念力微束预演（作高等精神核心板束流衰减教材）
+    - currency: hive_coin
+      amount: -240
+      reason: 购入 SK-044 急冷蒸汽幕与背板散热（作热流急冷鳞片防炸板与蒸汽幕教材）
+    - currency: hive_coin
+      amount: -300
+      reason: V3《静默产线七昼夜》3 人模拟组队卡
+    - currency: hive_coin
+      amount: -338
+      reason: V3 基础环境情报卡（Phase 2 1.5× 12人池：150×1.5×1.5）
+    add_skills:
+    - SK-007
+    - SK-044
+    team_card_used: sim
+- id: EV-V2-003B
+  title: R4 峡谷遗迹采晶、购入 TG-08/RN-004/RN-005 与改刻 RN-011
+  volume: 2
+  chapter_start: 433
+  chapter_end: 466
+  week: W54-W57
+  realm: real
+  event_type: mission
+  location_id: LOC-REAL-T3-CANYON
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-WEN-QING
+  - CHR-ZHOU-HENG
+  foreshadowing_refs:
+  - F-7-8
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 740
+      reason: R4 峡谷采晶（+155）＋稀有残片二次回购（+420）＋类猿遗迹废料回收（+165）
+    - currency: energy_point
+      amount: -210
+      reason: 与文青合购 TG-08 便携双通道验板仪（全价 420 点各出 210 点）
+    - currency: energy_point
+      amount: -315
+      reason: 官翻线购入 RN-004 视场暂存片（官翻价 315 点）
+    - currency: energy_point
+      amount: -180
+      reason: 黑市裸板购入 RN-005 幻扰剥离片（初等精神·间）并退火复原
+    - currency: energy_point
+      amount: -120
+      reason: R4 峡谷工坊退火改刻 RN-011 耗材
+    add_gear:
+    - TG-08
+    rune_changes:
+    - rune_id: RN-004
+      action: acquire
+      integrity_after: 0.92
+      notes: 蜂后官翻线购入视场暂存片（67% 官翻价）
+    - rune_id: RN-005
+      action: acquire
+      integrity_after: 0.86
+      notes: 黑市裸板借 TG-08 验板退火复原
+    - rune_id: RN-011
+      action: acquire
+      integrity_after: 0.88
+      notes: 凭《三号场》提领凭证提取旧符文·高等精神核心板（非孤品）
+    - rune_id: RN-011
+      action: modify
+      integrity_after: 0.86
+      notes: 陆沉借验板仪完成逆向解析与低应力退火改刻
+  brief_start: R4 峡谷外勤归来，陆沉与文青合购验板仪，着手逆向解析 RN-011。
+  summary: 陆沉补齐 RN-004/RN-005，凭 TG-08 完成高等精神板 RN-011 的低应力退火改刻，精神系基础库存达 6 枚。
+- id: EV-V2-003C
+  title: V4《沉箱天平》：深海双舱零语言默契破盾
+  volume: 2
+  chapter_start: 467
+  chapter_end: 494
+  week: W58
+  realm: trial
+  event_type: trial
+  trial_id: T07_caisson_balance
+  location_id: LOC-TRIAL-CAISSON
+  participants:
+  - CHR-LU-CHEN
+  - CHR-HE-XIAO
+  - CHR-ZHONG-LV
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: 1450
+      reason: V4《沉箱天平》A/S 级结算
+  brief_start: 海下 1,200 米双联耐压沉箱，冷却期 1/2 单排的陆沉与贺骁隔窗异队偶遇。
+  summary: 陆沉与贺骁零语言隔窗协同，借绞盘拉索制造舱体物理倾斜力矩撞碎电子配重谎言迫钟律收盾，陆贺信任达全书顶峰（模拟卡冷却 2→1）。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: -160
+      reason: 购入 SK-011 缓长保鲜控窗（作繁育维稳板温湿耦合教材）
+    - currency: hive_coin
+      amount: -338
+      reason: V4 基础环境情报卡（Phase 2 1.5× 12人池：150×1.5×1.5）
+    - currency: hive_coin
+      amount: -300
+      reason: 战前购入 IT-048 棘轮倍力绞盘拉索（深海沉箱倾覆破盾）
+    add_skills:
+    - SK-011
+    add_items:
+    - IT-048
+- id: EV-V2-004
+  title: R5 母树潮滩采晶、购入 TG-07 蜂巢板与自造 RN-CUSTOM-01
+  volume: 2
+  chapter_start: 495
+  chapter_end: 526
+  week: W62-W65
+  realm: real
+  event_type: mission
+  location_id: LOC-REAL-T4-TIDAL
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  foreshadowing_refs:
+  - F-7-10
+  - F-7-11
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 800
+      reason: R5 母树潮滩高纯采晶与首批委托改板收益
+    - currency: energy_point
+      amount: -320
+      reason: 购入 TG-07 标准七区蜂巢符文板（L=3 密铺，133 格）
+    - currency: energy_point
+      amount: -250
+      reason: 自造低功耗组织维持器 RN-CUSTOM-01 耗材
+    - currency: energy_point
+      amount: -175
+      reason: 官翻线购入 RN-014 群感标定签（初等繁育·间）
+    add_gear:
+    - TG-07
+    rune_changes:
+    - rune_id: RN-CUSTOM-01
+      action: acquire
+      integrity_after: 0.95
+      notes: 陆沉自造低功耗专用维持小板并挂单回笼口碑
+    - rune_id: RN-014
+      action: acquire
+      integrity_after: 0.92
+      notes: 母树潮滩外勤配购官翻繁育边界板
+  brief_start: R5 母树潮滩高纯外勤，陆沉购入标准七区蜂巢板 TG-07 并着手自造专用维持小板。
+  summary: 陆沉购入 TG-07 并自造 RN-CUSTOM-01 回笼口碑，同时在 L=3 蜂巢板上注意到均位 120° 几何对称（埋下 F-7-10/11）。
+- id: EV-V2-004B
+  title: V5《零点零一秒的和平·焚档塔》：双态时钟竞态与残盘盲解抢证
+  volume: 2
+  chapter_start: 527
+  chapter_end: 556
+  week: W66
+  realm: trial
+  event_type: trial
+  trial_id: T10_archive_burning_tower
+  location_id: LOC-TRIAL-TOWER
+  participants:
+  - CHR-LU-CHEN
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: 850
+      reason: V5《焚档塔》6 人高压本单兵抢证结算
+    remove_items:
+    - IT-024
+    add_items:
+    - IT-207
+  brief_start: 九十九层双态切换钢铁焚档塔，陆沉冷却期末轮 2/2 单排入局。
+  summary: 废除内鬼套路与人肉心算，转为全塔双态时钟竞态死锁与全员工程协作；EMP 全黑障下陆沉凭 IT-204 听继电器预励磁微震、硬扛物理断格后主动超频试炸投影板破盾并抄起祝衡脱手的 IT-074 电磁铆钉卡死 0.01 秒双态光闸造
+    45 秒死机真空，给强敌贴销毁条码借全塔清场并践行“进门先试内开”抢出脱敏状态码孤证（模拟卡冷却 1→0）。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: -640
+      reason: 购入 SK-045 烈焰爆轰·风压增幅抛射（作元素高热负荷与七区蜂巢板散热错峰教材）
+    - currency: hive_coin
+      amount: -225
+      reason: V5 基础环境情报卡（Phase 2 1.5×：150×1.5×1.0）
+    - currency: hive_coin
+      amount: -30
+      reason: 战前购入 IT-002 折叠多功能工兵钳（探查防火闸内开拨销）
+    - currency: hive_coin
+      amount: -85
+      reason: 战前购入 IT-024 一次性散热贴与便携电池组（高温火塔应急）
+    add_skills:
+    - SK-045
+    add_items:
+    - IT-002
+    - IT-024
+- id: EV-V2-004B-REST
+  title: 休整⑤：端午校园小聚、湖畔双界真相错位验证与主力换装筹备
+  volume: 2
+  chapter_start: 557
+  chapter_end: 565
+  week: W67-W69
+  realm: sim
+  event_type: rest
+  location_id: LOC-SIM-XIONGAN
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  foreshadowing_refs:
+  - F-CLK-1
+  - F-SYS-1
+  brief_start: V5《焚档塔》归来恰逢端午，六人在雄安湿地骑行小聚，沈知薇凭两栏册独立推演双界本质。
+  summary: 前 4 章为端午骑行与校园呼吸；后 5 章湖畔长椅上沈知薇独立推出“荒野才是真实世界、丰裕之城是模拟层”的前半截真相，陆沉补上 Phase 2 老号失踪缺口与寒假先手布局，并结合 1:2 流速彻底印证 F-CLK-1 冻结周真相，敲定
+    R6 主力换装方案。
+  entry_effects: []
+  effects: []
+- id: EV-V2-004C
+  title: R6 高纯矿区主力换装与首块中等主干 RN-006 上盘
+  volume: 2
+  chapter_start: 566
+  chapter_end: 590
+  week: W70-W73
+  realm: real
+  event_type: mission
+  location_id: LOC-REAL-T5-ENERGYWELL
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-XIE-CHENG
+  foreshadowing_refs:
+  - F-7-11
+  - F-7-13
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 900
+      reason: R6 高纯矿区采晶（+150）＋RN-CUSTOM-01 受监管挂单与首批口碑定制收益（+750）
+    - currency: energy_point
+      amount: -145
+      reason: 黑市裸板购入 RN-003 航迹锚痕片（初等精神·对）并退火复原
+    - currency: energy_point
+      amount: -370
+      reason: 黑市裸板购入 RN-006 双轨并行板（中等精神·邻）并退火复原
+    - currency: energy_point
+      amount: -175
+      reason: 黑市裸板购入 RN-012 活体封口符（初等繁育·对）并退火复原
+    rune_changes:
+    - rune_id: RN-003
+      action: acquire
+      integrity_after: 0.85
+      notes: R6 战后黑市裸板购入并自校准，补齐精神初等转接
+    - rune_id: RN-006
+      action: acquire
+      integrity_after: 0.85
+      notes: 陆沉首块中等主力板：双轨并行板，黑市裸板退火复原
+    - rune_id: RN-012
+      action: acquire
+      integrity_after: 0.86
+      notes: 黑市裸板退火复原，兼作采晶封口与繁育扇区边界转换
+  - character_id: CHR-HE-XIAO
+    currencies:
+    - currency: energy_point
+      amount: 900
+      reason: R5/R6 采晶入库
+    - currency: energy_point
+      amount: -580
+      reason: 购入 TG-03 轻型外骨骼助力架
+    add_gear:
+    - TG-03
+  brief_start: R6 高纯矿区主力换装，全队为终期前最后冲刺补齐实体装具与中等符文主干。
+  summary: 陆沉上盘首块中等相干主干 RN-006 与初等板 RN-003、RN-012（自持符文达 11 枚，账面结余 275 点以备 R7 六人卡），贺骁换装 TG-03 轻型外骨骼。强磁暴数据延迟窗中与谢澄小队野外短暂照面，零寒暄默契分流兽潮；谢澄瞥见
+    TG-07 走线淡问一句“你选了生命三元？”，确立中期理性对照锚点。
+- id: EV-V2-005A
+  title: V6《红榜复核庭·旧日赎回街》：三方混战与陆沈确立关系
+  volume: 2
+  chapter_start: 591
+  chapter_end: 615
+  week: W74
+  realm: trial
+  event_type: trial
+  trial_id: T09_old_redemption_street
+  location_id: LOC-TRIAL-STREET
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-JIN-RAN
+  - CHR-PEI-KUN
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: 1200
+      reason: V6《旧日赎回街》A/S 级结算（消耗尽 IT-202 蜡封章）
+    add_items:
+    - IT-208
+    remove_items:
+    - IT-202
+  - character_id: CHR-SHEN-ZHIWEI
+  brief_start: 霓虹雨夜 18 人三方古董街混战，冷却结束的陆沉与沈知薇购 2 人卡共入青铜队。
+  summary: 陆沈反制靳燃与裴坤，当庭凭私人记忆细节共拒永生抵押契约，雨夜闸口正式确立亲密关系与‘风险透明告知’约定。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: -150
+      reason: V6 2 人模拟组队卡
+    - currency: hive_coin
+      amount: -450
+      reason: V6 基础环境情报卡（Phase 2 1.5× 18人池：150×1.5×2.0）
+    - currency: hive_coin
+      amount: -760
+      reason: 阶段性重仓购入 IT-066 神经反射超频颈环（18人混战瞬态演算主件）
+    add_items:
+    - IT-066
+    team_card_used: sim
+- id: EV-V2-005B
+  title: R7 六人满编卡死战锈针坞与力量区初等盘补齐
+  volume: 2
+  chapter_start: 616
+  chapter_end: 659
+  week: W78-W81
+  realm: real
+  event_type: mission
+  location_id: LOC-REAL-T2-RUSTNEEDLE
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: -220
+      reason: R7 六人真实界组队卡分摊（总价 1,280 点）
+    - currency: energy_point
+      amount: 820
+      reason: R7 6 人卡 3.4–3.6 kg 梯度封顶高纯采晶＋战利品折现（ADR-006）
+    - currency: energy_point
+      amount: -130
+      reason: 黑市裸板购入 RN-023 姿态增稳器（初等力量·间）
+    - currency: energy_point
+      amount: -145
+      reason: 黑市裸板购入 RN-024 缓冲垫符（初等力量·对）
+    - currency: energy_point
+      amount: -160
+      reason: 黑市裸板购入 RN-025 撬纹力矩符（初等力量·邻）
+    - currency: energy_point
+      amount: -180
+      reason: 自造 RN-CUSTOM-03 窄带相位标定小板（废旧初等基板重刻耗材）
+    rune_changes:
+    - rune_id: RN-023
+      action: acquire
+      integrity_after: 0.86
+      notes: R7 锈针坞战利品拆件退火复原
+    - rune_id: RN-024
+      action: acquire
+      integrity_after: 0.86
+      notes: 黑市裸板退火复原，力量区边界转换件
+    - rune_id: RN-025
+      action: acquire
+      integrity_after: 0.87
+      notes: 黑市裸板退火复原，力量区内圈转接件
+    - rune_id: RN-CUSTOM-03
+      action: acquire
+      integrity_after: 0.94
+      notes: 废旧 RN-001 基板自刻窄带相位标定小板
+    team_card_used: real
+    phase_align_week: 78
+  brief_start: 主角六人首次合购 6 人满编卡激活高纯边缘矿区与编队信道，奔赴锈针坞死战。
+  summary: 六人高协同合勤数据触发蜂后‘协调者编配实验’；陆沉战后补齐力量系初等三板并自刻 RN-CUSTOM-03（自持符文达 15 枚），休整 4 章切入终期考核。
+- id: EV-V2-005
+  title: V7《逆潮站》72 人终期考核与全员转入 Phase 3
+  volume: 2
+  chapter_start: 660
+  chapter_end: 704
+  week: W82
+  realm: trial
+  event_type: trial
+  trial_id: T11_counter_tide
+  location_id: LOC-TRIAL-STATION
+  participants:
+  - CHR-LU-CHEN
+  - CHR-SHEN-ZHIWEI
+  - CHR-HE-XIAO
+  - CHR-JIANG-LI
+  - CHR-ZHOU-HENG
+  - CHR-WEN-QING
+  - CHR-QI-JI
+  foreshadowing_refs:
+  - F-SYS-1
+  - F-SYS-2
+  effects:
+  - character_id: CHR-LU-CHEN
+    set_phase: 3
+  - character_id: CHR-SHEN-ZHIWEI
+    set_phase: 3
+  - character_id: CHR-HE-XIAO
+    set_phase: 3
+  - character_id: CHR-JIANG-LI
+    set_phase: 3
+  - character_id: CHR-ZHOU-HENG
+    set_phase: 3
+  - character_id: CHR-WEN-QING
+    set_phase: 3
+  brief_start: 72 人巨型灾变车站《逆潮站》开场，主角六人被蜂后正式同编入单元 00。
+  summary: 单元 00 全员托举单元 01 祁霁成为全场唯一正常通关者（1 通关 / 71 转任，零真实毁脑）；陆沉单人入核心缓冲区验证，苏醒廊道内陆贺埋下信任裂痕，全员正式步入 Phase 3。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: hive_coin
+      amount: -520
+      reason: 战前购入 SK-022 力量短爆发·标准拍（作力量冲击吸收板力学泄压协同教材）
+    add_skills:
+    - SK-022

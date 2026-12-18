@@ -1,6 +1,7 @@
 physics:
   lost_star_gravity_g: 1.15
   sim_to_real_time_ratio: 2.0
+  orbital_year_real_weeks: 80
   rationale: 1.15g 与 1:2 时间流速为全书硬科幻锚点，驱动真实界重力压迫与双界季节错位。
 energy:
   total_consumption_gw: 1.84
@@ -13,8 +14,8 @@ energy:
 timeline:
   total_chapters: 1024
   volume_chapters:
-    vol1: 250
-    vol2: 454
+    vol1: 240
+    vol2: 464
     vol3: 320
   phase2_cycle_citizen_weeks: 8
   team_card_cooldown_windows: 2
@@ -124,14 +125,14 @@ runes:
     black_raw:
     - 0.35
     - 0.45
-    private_rebind_fee:
+    private_repair_fee:
     - 0.15
     - 0.2
   steady_state:
-    annual_wear_demand: 11986
-    annual_refurbish_supply: 7968
-    annual_official_refurbish: 6866
-    annual_black_rebind: 1102
+    annual_attrition_demand: 10918
+    annual_refurbish_supply: 6900
+    annual_official_refurbish: 5900
+    annual_black_repair: 1000
     annual_permanent_loss: 4018
     annual_new_fab_supply: 4018
     annual_net_stock_delta: 0
@@ -154,10 +155,10 @@ runes:
         mining_mode: low_noise_mechanical_with_guard_escort
         annual_raw_mining_kg: 300
         annual_new_fab: 2800
-        annual_official_refurbish: 5200
-        annual_black_rebind: 800
+        annual_official_refurbish: 4400
+        annual_black_repair: 700
         annual_permanent_loss: 2800
-        annual_wear_demand: 8800
+        annual_attrition_demand: 7900
         typical_operative_stock:
         - 6
         - 12
@@ -168,10 +169,10 @@ runes:
         mining_mode: hybrid_station_and_manual_extraction
         annual_raw_mining_kg: 430
         annual_new_fab: 1200
-        annual_official_refurbish: 1650
-        annual_black_rebind: 300
+        annual_official_refurbish: 1484
+        annual_black_repair: 298
         annual_permanent_loss: 1200
-        annual_wear_demand: 3150
+        annual_attrition_demand: 2982
         typical_operative_stock:
         - 2
         - 5
@@ -183,9 +184,9 @@ runes:
         annual_raw_mining_kg: 60
         annual_new_fab: 18
         annual_official_refurbish: 16
-        annual_black_rebind: 2
+        annual_black_repair: 2
         annual_permanent_loss: 18
-        annual_wear_demand: 36
+        annual_attrition_demand: 36
         hive_total_stock_range:
         - 110
         - 150
@@ -200,7 +201,7 @@ runes:
     phase_jitter_suppression: 0.35
     pure_t1_hop_attenuation: 0.07
     rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予下游链路 +20%–30% 功率增益、15%–25%
-      冷却缩减与 35% 相位抗扰；正向增益（如功率/攻击提高）线性加算，负向缩减（如减冷却）递减乘算（永不归零），且同一扇区严格满足 DAG 无环铁律，且能耗严格遵守能量守恒除以能量效率（废热直接驱动晶格完整度损耗）；纯初等串联每多跳
+      冷却缩减与 35% 相位抗扰；正向增益（如功率/攻击提高）线性加算，负向缩减（如减冷却）递减乘算（永不归零），且同一扇区严格满足 DAG 无环铁律，且能耗严格遵守能量守恒除以能量效率（常态额定功率下零日常磨损，仅战损物理击穿、工蜂阵亡遗失与主动超频过载驱动离散损耗）；纯初等串联每多跳
       1 格产生约 7% 衰减与抖动累积。
   realm_interop:
     sim_rune_projection_enabled: true
@@ -222,7 +223,7 @@ runes:
   positive_gain_stacking: additive_same_tier
   negative_reduction_stacking: multiplicative_asymptotic
   energy_accounting: conservation_divided_by_efficiency
-  wear_and_refurb_rules:
+  damage_and_refurb_rules:
     shutdown_integrity_floor:
       tier1_basic: 0.5
       tier2_medium: 0.5
@@ -236,9 +237,29 @@ runes:
       official_t3: 0.08
       black_t1_t2: 0.1
       black_t3: 0.12
-    routine_mission_wear_range:
-    - 0.006
-    - 0.015
-    combat_or_overclock_wear_range:
+    combat_or_overclock_damage_range:
     - 0.03
     - 0.09
+project:
+  protagonist_id: CHR-LU-CHEN
+  default_locations_by_volume:
+    1: LOC-SIM-TAIHU
+compiled_notes:
+  baseline_physics:
+  - '**蜂巢双周均值耗能 / 供能**：`{total_consumption_gw} GW` 均值耗能 vs `{crystal_supply_gw} GW`（晶体可调峰）+ `{aux_supply_gw} GW`（辅机）= `{total_supply_gw} GW`（地下相变蓄热缓冲池削平运行/冻结周热羽流脉冲，地表维持恒定 `{total_consumption_gw} GW` 红外隐蔽排热）'
+  - '**时间流速**：模拟世界 `1` 公民年 = 真实世界 `2` 真实年（`1:2`）；Phase 2 为 `4` 公民周模拟 ↔ `4` 公民周真实（每 `8` 公民周 1 次真实外勤，组队合勤实行**周期向前对齐**）'
+  - '**真实界重力**：遗落之星地表重力 `{lost_star_gravity_g} g`'
+  - '**并发试炼实例**：单周并发 `{concurrent_instances_range}` 个独立实例，共用有限模糊压力词库并附带 A/B 规则微变体'
+  ledger_isolation:
+  - '**信用点**（模拟公民账户） ⊥ **蜂巢币**（模拟端试炼账户） ⊥ **能量点**（真实端晶体入库账户，`1 kg = {ep_per_kg_standard_crystal}` 点）。'
+  - '**彻底取消能量点→蜂巢币单向兑换**：零汇率、零跨界输血，模拟端与真实端完全独立闭环。'
+  sim_tier_descriptions:
+    R0: 基础工具与入门动作模板
+    R1: 常规主力战术件与过渡模板
+    R2: Build 核心引擎与配套拼图
+    R3: 破局底牌（仅 P2 高危 S 级极低概率刷新，防泛滥；严禁混入剧情核心件）
+  rune_lifecycle_notes:
+  - '**全新制式板（100%）**：蜂后深层洁净工坊常规量产初/中等板；高等（3 进 0 出）受独立 `M3` 三心母晶良率与能耗硬约束维持稀缺战略定位。'
+  - '**官方翻新板（{refurb_pct}）**：蜂后深层洁净工坊对战损裂板、超频残板与回收旧板执行放电泄荷与晶格退火修复，带基础质保（符文无认主设定，无需洗痕）。'
+  - '**黑市裸板（{black_pct}）+ 私人修复改刻（{repair_pct}）= 落地 `{landed_lo}%–{landed_hi}%`**：处理无登记战损/遗物黑板与非标改机。'
+  - '**双界连招边界**：Phase 2 接入符文盘后，**模拟世界内可使用 `IT-* + RN-*` 跨模连招**；进入**真实世界后模拟道具 `IT-*` 失效**，仅能使用 `TG-*` 实体装具与 `RN-*` 实体符文协同。'

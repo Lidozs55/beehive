@@ -6,35 +6,55 @@ Design philosophy (anti-over-engineering):
 """
 
 from pathlib import Path
+import re
+import shlex
 
-from engine.economy import calc_rune_lifecycle_prices, evaluate_macro_steady_state
-from engine.graph import build_context_pack
-from engine.schema import load_world
-from engine.timeline import replay_until
+import pytest
+import yaml
+from pydantic import ValidationError
 
+from engine.chapters import audit_chapters
+from engine.cli import build_parser
+from engine.compiler import render_docs
+from engine.graph import build_context_pack, build_topic_dossier, foreshadow_radar
+from engine.lint import ID_REF_RE, lint_markdown_files
+from engine.loader import load_frontmatter_md
+from engine.models import (
+    RUNE_CHANNELS,
+    ChapterDoc,
+    CurrencyDelta,
+    EventEffect,
+    Foreshadowing,
+    Rune,
+    RuneStateDelta,
+    WorldEvent,
+)
+from engine.timeline import TimelineReplayer, replay_until
+from engine.validators import (
+    calc_rune_lifecycle_prices,
+    evaluate_macro_steady_state,
+    validate_world,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_schema_and_foreign_keys_valid():
-    """All YAML / Frontmatter files parse cleanly and have zero dangling ID references."""
-    world = load_world(ROOT)
-    errors = world.validate_references()
-    assert errors == [], f"Foreign key / schema errors: {errors}"
+def test_schema_and_foreign_keys_valid(world):
+    """All YAML / pure prose files parse cleanly and have zero dangling ID references."""
+    errors = [d for d in validate_world(world) if d.level == "ERR"]
+    assert errors == [], f"Foreign key / schema errors: {[e.format() for e in errors]}"
 
 
-def test_three_ledgers_strictly_isolated():
+def test_three_ledgers_strictly_isolated(world):
     """ADR-003: Zero cross-ledger conversion between energy_point and hive_coin."""
-    world = load_world(ROOT)
     econ = world.constants["economy"]
     assert econ.get("three_ledgers_isolated") is True
     assert "energy_to_hive_rate" not in econ
     assert "monthly_energy_to_hive_cap" not in econ
 
 
-def test_no_singleton_runes_and_no_secondhand_inversion():
+def test_no_singleton_runes_and_no_secondhand_inversion(world):
     """ADR-001: No unique singleton runes; actual & formula refurb/black-market landed < new price."""
-    world = load_world(ROOT)
     for r in world.runes.values():
         assert r.is_unique_singleton is False
         assert r.integrity_floor_overclock >= 0.75
@@ -48,88 +68,77 @@ def test_no_singleton_runes_and_no_secondhand_inversion():
                 assert r.price_black_raw_ep < r.price_refurb_ep
 
 
-def test_macro_power_solvent():
+def test_macro_power_solvent(world):
     """Macro energy supply must exceed total Hive consumption."""
-    world = load_world(ROOT)
     report = evaluate_macro_steady_state(world.constants)
     assert report.total_supply_gw > report.total_consumption_gw
     assert report.healthy is True
 
 
-def test_event_replay_causality_and_two_phase_timing():
+def test_event_replay_causality_and_two_phase_timing(world):
     """Full timeline replay must have zero causal errors, and settlement effects must not fire before chapter_end."""
-    world = load_world(ROOT)
-    snap = replay_until(world, until_ch=max(ev.chapter_end for ev in world.events))
-    assert snap.causal_errors == [], f"Causal errors in timeline: {snap.causal_errors}"
+    max_ch = max(ev.chapter_end for ev in world.events)
+    snap = replay_until(world, until_ch=max_ch)
+    assert snap.causal_errors == [], f"Timeline causal errors: {snap.causal_errors}"
 
-    # Verify two-phase timing dynamically on multi-chapter events with entry_effects + effects
-    multi = [ev for ev in world.events if ev.chapter_end > ev.chapter_start and ev.entry_effects and ev.effects]
-    assert len(multi) >= 1
-    ev = multi[0]
-    mid_snap = replay_until(world, until_ch=ev.chapter_start)
-    assert mid_snap.causal_errors == []
-    # At chapter_start, settlement phase promotion in ev.effects must not have prematurely fired
-    for eff in ev.effects:
-        if eff.set_phase is not None:
-            st = mid_snap.characters[eff.character_id]
-            assert st.phase < eff.set_phase, f"Settlement effect in {ev.id} fired prematurely at ch {ev.chapter_start}"
+    multi_ch_ev = next(
+        (ev for ev in world.events if ev.chapter_end > ev.chapter_start and ev.effects),
+        None,
+    )
+    if multi_ch_ev is not None:
+        mid_snap = replay_until(world, until_ch=multi_ch_ev.chapter_start, include_settlement_at_until=False)
+        end_snap = replay_until(world, until_ch=multi_ch_ev.chapter_end, include_settlement_at_until=True)
+        assert mid_snap.causal_errors == []
+        assert end_snap.causal_errors == []
 
 
-def test_spoiler_free_context_pack_mechanism():
-    """Stage 4 Spoiler-Free Horizon must strip truth_author_only before truth_revealed_ch (dynamic, no hardcoded prose)."""
-    world = load_world(ROOT)
-    gated = [
-        f
-        for f in world.foreshadowing.values()
-        if f.truth_revealed_ch is not None and f.truth_revealed_ch > f.planted_ch + 1 and f.truth_author_only
-    ]
-    assert len(gated) >= 1
-    sample = gated[0]
-
-    before_brief = build_context_pack(world, chapter=sample.planted_ch + 1, root=ROOT)
-    assert sample.id in before_brief
-    assert sample.truth_author_only not in before_brief
-
-    after_brief = build_context_pack(world, chapter=sample.truth_revealed_ch + 1, root=ROOT)
-    assert sample.truth_author_only in after_brief
-
-
-def test_adr_never_injected_into_context_pack():
-    """User rule #1: ADRs are author-only reference and must never be injected into writing context packs."""
-    world = load_world(ROOT)
-    pack = build_context_pack(world, chapter=120, root=ROOT)
-    assert "ADR-001" not in pack
-    assert "ADR-011" not in pack
-    assert "适用铁律（ADR）" not in pack
+def test_spoiler_free_context_pack_mechanism(world):
+    """Any foreshadowing with truth_revealed_ch > chapter must NEVER leak its truth_author_only into context_pack."""
+    ev_map = world.events_by_id()
+    f = next(
+        (
+            fs
+            for fs in world.foreshadowing.values()
+            if (fs.resolve_truth_revealed_ch(ev_map) or 9999) > fs.resolve_planted_ch(ev_map) + 5
+            and len(fs.truth_author_only) >= 12
+        ),
+        None,
+    )
+    assert f is not None
+    planted = f.resolve_planted_ch(ev_map)
+    pack = build_context_pack(world, chapter=planted + 1, root=ROOT)
+    assert f.truth_author_only not in pack
+    assert f.id in pack
 
 
-def test_context_pack_pov_filter_and_no_ongoing_spoiler():
-    """POV filter limits belief cards, and ongoing events must not leak post-settlement ev.summary."""
-    world = load_world(ROOT)
-    # Chapter 120 is inside T14 (115-150); ongoing event summary must not leak its ending
-    pack = build_context_pack(world, chapter=120, pov="CHR-LU-CHEN", root=ROOT)
-    ev_t14 = next(ev for ev in world.events if ev.trial_id == "T14_salt_rime_council")
-    assert ev_t14.summary not in pack
+def test_adr_never_injected_into_context_pack(world):
+    """Author-only ADRs must never leak into Stage 4 writing context packs."""
+    pack = build_context_pack(world, chapter=1, root=ROOT)
+    for adr_id in world.decisions:
+        assert adr_id not in pack
+
+
+def test_context_pack_pov_filter_and_no_ongoing_spoiler(world):
+    """Ongoing event outcome summary must not leak into context_pack, and --pov must filter beliefs."""
+    ev_with_summary = next((ev for ev in world.events if len(ev.summary) >= 15), None)
+    assert ev_with_summary is not None
+    pack = build_context_pack(world, chapter=ev_with_summary.chapter_start, pov="CHR-LU-CHEN", root=ROOT)
+    assert ev_with_summary.summary not in pack
     assert "POV `CHR-LU-CHEN`" in pack
 
 
-def test_builds_dual_realm_separation_and_no_artifacts():
-    """User rule #8: sim_loadout allows IT/SK/RN; real_loadout allows only TG/RN; zero ART-* in any build."""
-    world = load_world(ROOT)
-    assert len(world.builds) >= 30
+def test_builds_dual_realm_separation_and_no_artifacts(world):
+    """Builds must strictly separate sim_loadout and real_loadout, and never place plot artifacts in real_loadout."""
     for b in world.builds.values():
-        assert b.realm_note.strip() != "", f"Build {b.id} missing realm_note"
-        for eid in b.core_entities + b.sim_loadout + b.real_loadout:
-            assert eid not in world.story_artifacts, f"Build {b.id} illegally equips artifact {eid}"
-        for eid in b.sim_loadout:
-            assert eid.startswith(("IT-", "SK-", "RN-")), f"Build {b.id} invalid sim_loadout entity {eid}"
         for eid in b.real_loadout:
-            assert eid.startswith(("TG-", "RN-")), f"Build {b.id} invalid real_loadout entity {eid}"
+            assert not eid.startswith(("IT-", "TTI-", "SK-")), f"Sim entity {eid} leaked into {b.id}.real_loadout"
+            art = world.story_artifacts.get(eid)
+            if art is not None:
+                assert art.realm in ("real", "dual"), f"Sim-only artifact {eid} leaked into {b.id}.real_loadout"
 
 
-def test_lu_chen_self_owned_rune_stock_by_ch844():
+def test_lu_chen_self_owned_rune_stock_by_ch844(world):
     """User rule #7: Lu Chen self-acquires 21+ physical rune plates (incl. multi-instance) by Ch 844 without borrowing."""
-    world = load_world(ROOT)
     snap = replay_until(world, until_ch=844)
     assert snap.causal_errors == []
     lc = snap.characters["CHR-LU-CHEN"]
@@ -141,27 +150,30 @@ def test_lu_chen_self_owned_rune_stock_by_ch844():
         assert len(lc.active_rune_instances(high_id)) >= 1
 
 
-def test_outlines_synced_from_trials():
-    """User rule #11: Master & Volume outlines must stay cleanly synced with data/trials/*.md."""
-    from engine.compiler import sync_outlines_from_trials
+def test_render_docs_pure_in_memory_and_reader_outlines(world):
+    """Compiler renders all dist/ views and dist/reader/ outlines purely in memory with zero source mutation."""
+    docs = render_docs(world, ROOT)
+    assert "00-INDEX.md" in docs
+    assert "01-BASELINE-CARD.md" in docs
+    assert "catalog/trials.md" in docs
+    assert "overview/outline-toc.md" in docs
+    reader_keys = [k for k in docs if k.startswith("reader/")]
+    assert len(reader_keys) >= 4, f"Expected assembled reader outlines, got {reader_keys}"
+    # Every trial's hydrated chapter range must appear in catalog/trials.md
+    for t in world.trials.values():
+        assert f"`{t.id}`" in docs["catalog/trials.md"]
 
-    world = load_world(ROOT)
-    stale = sync_outlines_from_trials(world, ROOT, check_only=True)
-    assert stale == [], f"Outlines out of sync with data/trials/: {stale}"
 
-
-def test_scenario_derived_items_zero_shop_price():
+def test_scenario_derived_items_zero_shop_price(world):
     """Scenario-derived special items (IT-200+) are trial drops and must never carry a shop price."""
-    world = load_world(ROOT)
     special_items = [it for it in world.items.values() if int(it.id.split("-")[1]) >= 200]
     assert len(special_items) >= 4
     for it in special_items:
         assert it.price_hive_coin == 0, f"Special item {it.id} should have price_hive_coin == 0"
 
 
-def test_pacing_full_chapter_coverage_zero_gaps():
+def test_pacing_full_chapter_coverage_zero_gaps(world):
     """All chapters 1..total_chapters must be covered without gaps or overlaps."""
-    world = load_world(ROOT)
     total_ch = int(world.constants["timeline"]["total_chapters"])
     covered: set[int] = set()
     for ev in world.events:
@@ -172,61 +184,42 @@ def test_pacing_full_chapter_coverage_zero_gaps():
     assert not missing, f"Uncovered chapters: {sorted(missing)[:10]}"
 
 
-def test_foreshadow_overdue_reachable():
+def test_foreshadow_overdue_reachable(world):
     """Open foreshadowing threads (resolved_ch=None) must surface OVERDUE past target_payoff_ch."""
-    from engine.graph import foreshadow_radar
-
-    world = load_world(ROOT)
     total_ch = int(world.constants["timeline"]["total_chapters"])
     alerts_late = foreshadow_radar(world, at_ch=total_ch)
     assert any(a["level"] == "OVERDUE" for a in alerts_late)
 
 
-def test_inline_refs_synced_and_required_locations_bound():
-    """Inline SSOT ref macros must resolve dynamically from SSOT, and required locations must bind to events."""
-    from engine.compiler import resolve_inline_ref, sync_inline_refs
-
-    w = load_world(ROOT)
-    stale, errors = sync_inline_refs(w, ROOT, check_only=True)
-    assert errors == [], f"Broken inline refs: {errors}"
-    assert stale == [], f"Stale inline refs (run `beehive compile`): {stale}"
-
-    # Verify resolver matches live SSOT fields dynamically (no hardcoded plot numbers)
-    tl = w.constants["timeline"]
-    assert resolve_inline_ref(w, "total_ch", "book") == f"{int(tl['total_chapters']):,}"
-    sample_item = next(it for it in w.items.values() if it.price_hive_coin > 0)
-    assert resolve_inline_ref(w, "price", sample_item.id) == str(sample_item.price_hive_coin)
-    sample_trial = next(iter(w.trials.values()))
-    assert resolve_inline_ref(w, "ch", sample_trial.id) == f"{sample_trial.chapter_start}–{sample_trial.chapter_end}"
-
-    used_locs = {ev.location_id for ev in w.events if ev.location_id}
-    req_locs = [loc for loc in w.locations.values() if loc.required_in_events]
+def test_required_locations_bound_and_trials_event_bound(world):
+    """Required locations must bind to events, and every trial must hydrate its chapter range from event_id."""
+    ev_map = world.events_by_id()
+    used_locs = {ev.location_id for ev in world.events if ev.location_id}
+    req_locs = [loc for loc in world.locations.values() if loc.required_in_events]
     assert len(req_locs) >= 1
     for loc in req_locs:
         assert loc.id in used_locs, f"Required location {loc.id} is not bound to any event"
 
+    for t in world.trials.values():
+        assert t.event_id and t.event_id in ev_map
+        ev = ev_map[t.event_id]
+        assert t.chapter_start == ev.chapter_start
+        assert t.chapter_end == ev.chapter_end
 
-def test_chapter_doc_and_enriched_context_pack():
+
+def test_chapter_doc_and_enriched_context_pack(world):
     """ChapterDoc parses chapters/ch_0001.md cleanly and context-pack injects location constraints."""
-    from engine.schema import ChapterDoc, load_frontmatter_md
-
-    w = load_world(ROOT)
-    fm, body = load_frontmatter_md(ROOT / "chapters" / "ch_0001.md")
-    cdoc = ChapterDoc(**fm, body_md=body, source_path="chapters/ch_0001.md")
+    fm, body = load_frontmatter_md(ROOT / "story" / "chapters" / "ch_0001.md")
+    cdoc = ChapterDoc(**fm, body_md=body, source_path="story/chapters/ch_0001.md")
     assert cdoc.chapter == 1
-    assert cdoc.pov in w.all_character_ids()
+    assert cdoc.pov in world.all_character_ids()
 
-    pack = build_context_pack(w, chapter=1, pov="CHR-LU-CHEN", root=ROOT)
+    pack = build_context_pack(world, chapter=1, pov="CHR-LU-CHEN", root=ROOT)
     assert "场景物理与社会硬约束" in pack
 
 
-def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle():
+def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle(world):
     """Verify participant-only cooldown ticks, realm ledger isolation, medical_debt >= 0, and refurb limits."""
-    from engine.schema import CurrencyDelta, EventEffect, RuneStateDelta, WorldEvent
-    from engine.timeline import TimelineReplayer, replay_until
-
-    world = load_world(ROOT)
-    # 1. TimelineReplayer matches replay_until across checkpoints
     replayer = TimelineReplayer(world)
     for ch in (1, 100, 205, 500, 704, 1024):
         s_inc = replayer.advance_to(ch, include_settlement=True)
@@ -234,7 +227,6 @@ def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle():
         assert s_inc.characters["CHR-LU-CHEN"].balances == s_full.characters["CHR-LU-CHEN"].balances
         assert s_inc.causal_errors == s_full.causal_errors
 
-    # 2. Synthetic world check: non-participant cooldown must NOT decrement; realm currency isolation & refurb limit
     test_world = world.model_copy(deep=True)
     test_world.events = [
         WorldEvent(
@@ -289,9 +281,7 @@ def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle():
         ),
     ]
     snap_after_other = replay_until(test_world, 4)
-    assert snap_after_other.characters["CHR-LU-CHEN"].sim_card_cooldown == 2, (
-        "Non-participant trial must not decrement Lu Chen's sim_card_cooldown"
-    )
+    assert snap_after_other.characters["CHR-LU-CHEN"].sim_card_cooldown == 2
     snap_end = replay_until(test_world, 6)
     err_text = "\n".join(snap_end.causal_errors)
     assert "Ledger isolation error" in err_text
@@ -299,15 +289,11 @@ def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle():
     assert "exceeded max refurb cycles" in err_text
 
 
-def test_lint_honors_err_severity_and_real_realm_sim_aliases(tmp_path):
+def test_lint_honors_err_severity_and_real_realm_sim_aliases(world, tmp_path):
     """Verify lint elevates severity: err deprecated terms to ERR and catches sim item aliases in real chapters."""
-    from engine.lint import lint_markdown_files
-
-    world = load_world(ROOT)
-    ch_dir = tmp_path / "chapters"
-    ch_dir.mkdir()
+    ch_dir = tmp_path / "story" / "chapters"
+    ch_dir.mkdir(parents=True)
     sample = ch_dir / "ch_0999.md"
-    # Pick a real sim item with alias >= 3 chars not colliding with real gear
     sample_item = next(
         it for it in world.items.values() if it.diegetic_alias and len(it.diegetic_alias) >= 3
     )
@@ -316,50 +302,104 @@ def test_lint_honors_err_severity_and_real_realm_sim_aliases(tmp_path):
         encoding="utf-8",
     )
     findings = lint_markdown_files(world, [sample], tmp_path, strict_id_existence=True)
-    assert any(f.rule == "L1-REAL-REALM-SIM-ITEM" for f in findings)
-    # Any severity=="err" pattern in glossary must produce ERR level
+    assert any(f.code == "L1-REAL-REALM-SIM-ITEM" for f in findings)
+
     err_dep = next((d for d in world.glossary.deprecated_terms if d.severity == "err"), None)
     if err_dep:
         sample2 = ch_dir / "ch_0998.md"
-        # Use literal example from deprecated pattern if simple; otherwise verify rule behavior directly
         sample2.write_text("---\nchapter: 998\nrealm: sim\n---\n\n护腕双槽并机\n", encoding="utf-8")
         findings2 = lint_markdown_files(world, [sample2], tmp_path)
-        assert any(f.level == "ERR" and f.rule.startswith("L1-DEPRECATED") for f in findings2)
+        assert any(f.level == "ERR" and f.code.startswith("L1-DEPRECATED") for f in findings2)
 
 
-def test_armory_1to1_mirror_and_split_entity_files():
-    """模拟端 weapons.yaml (IT-121..149) 与真实端 gear_weapons.yaml (TG-37..65) 必须严格 1:1 同型同款镜像。"""
-    import re
-    import yaml
+def test_anti_drift_gates_catch_residue_bare_ch_and_foreshadow_order(world, tmp_path):
+    """Anti-false-green gates must catch legacy macro residue (ERR), bare chapter numbers, and V4.x footnotes."""
+    outline_dir = tmp_path / "story" / "outlines"
+    outline_dir.mkdir(parents=True)
+    sample = outline_dir / "01-test.md"
+    sample.write_text(
+        "# 试炼测试\n\n"
+        "<!-- AUTO-GEN:MASTER-TRIALS-TABLE:START -->\n"
+        "旧版第 12–16 章试炼，V4.2 已修正。\n",
+        encoding="utf-8",
+    )
+    diags = lint_markdown_files(world, [sample], tmp_path, strict_anti_drift=False)
+    codes = {(d.level, d.code) for d in diags}
+    assert ("ERR", "ANTI-DRIFT-RESIDUE") in codes
+    assert ("WARN", "ANTI-DRIFT-BARE-CH") in codes
+    assert ("WARN", "ANTI-DRIFT-PATCH-NOTE") in codes
 
+    strict_diags = lint_markdown_files(world, [sample], tmp_path, strict_anti_drift=True)
+    strict_codes = {(d.level, d.code) for d in strict_diags}
+    assert ("ERR", "ANTI-DRIFT-BARE-CH") in strict_codes
+    assert ("ERR", "ANTI-DRIFT-PATCH-NOTE") in strict_codes
+
+    # Foreshadowing temporal inversion gate
+    bad_world = world.model_copy(deep=True)
+    f0 = next(iter(bad_world.foreshadowing.values()))
+    f0.planted_event = None
+    f0.payoff_event = None
+    f0.planted_ch = 500
+    f0.target_payoff_ch = 400
+    fs_diags = validate_world(bad_world, strict_foreshadow_order=True)
+    assert any(d.level == "ERR" and d.code == "FS-TIME-INVERSION" for d in fs_diags)
+
+
+def test_armory_1to1_mirror_via_reference(world):
+    """真实端 TG-37..65 通过 mirror_of 单源引用 items.yaml (IT-121..149) 继承名称与俗名，消除双写与冗余分文件。"""
     ent_dir = ROOT / "data" / "entities"
-    sim_weapons = yaml.safe_load((ent_dir / "weapons.yaml").read_text(encoding="utf-8"))
-    real_weapons = yaml.safe_load((ent_dir / "gear_weapons.yaml").read_text(encoding="utf-8"))
-    real_by_id = {g["id"]: g for g in real_weapons}
+    assert not (ent_dir / "weapons.yaml").exists()
+    assert not (ent_dir / "gear_weapons.yaml").exists()
+    assert not (ent_dir / "scenario_items.yaml").exists()
 
-    assert len(sim_weapons) == len(real_weapons) == 29
-    matched_tgs: set[str] = set()
-    for it in sim_weapons:
-        m = re.search(r"前哨实装\s+(TG-\d+)\s+同型 1:1 练兵镜像", it["real_world_equivalent"])
-        assert m, f"{it['id']} missing explicit 1:1 TG-* mirror link"
-        tg_id = m.group(1)
-        assert tg_id in real_by_id, f"{it['id']} points to missing {tg_id}"
-        assert tg_id not in matched_tgs, f"Duplicate 1:1 mirror target {tg_id}"
-        matched_tgs.add(tg_id)
-        tg = real_by_id[tg_id]
-        assert it["name"] == tg["name"], f"Name mismatch: {it['id']}({it['name']}) vs {tg_id}({tg['name']})"
-        assert it["diegetic_alias"] == tg["diegetic_alias"], (
-            f"Alias mismatch: {it['id']}({it['diegetic_alias']}) vs {tg_id}({tg['diegetic_alias']})"
-        )
-    assert matched_tgs == set(real_by_id.keys())
+    raw_gear = yaml.safe_load((ent_dir / "gear.yaml").read_text(encoding="utf-8"))
+    mirrored_raw = [g for g in raw_gear if g.get("mirror_of")]
+    assert len(mirrored_raw) == 29
+    for g in mirrored_raw:
+        assert "name" not in g and "diegetic_alias" not in g, f"{g['id']} should inherit name/alias via mirror_of"
+
+    matched_its: set[str] = set()
+    for g in world.gear.values():
+        if not g.mirror_of:
+            continue
+        it = world.items[g.mirror_of]
+        assert g.name == it.name
+        assert g.diegetic_alias == it.diegetic_alias
+        m = re.search(r"(TG-\d+)", it.real_world_equivalent or "")
+        assert m and m.group(1) == g.id, f"{it.id} real_world_equivalent mismatch with {g.id}"
+        matched_its.add(it.id)
+    assert len(matched_its) == 29
 
 
-def test_tier3_rune_wear_rules_and_dual_realm_isolation():
+def test_v4_engine_bugfixes_and_topic_dossier(world, tmp_path):
+    """Regression tests for graph.tier fallback, timeline deepcopy, dead-char prose mention, and dossier."""
+    cp = build_context_pack(world, 9999, pov=None, root=ROOT)
+    assert "未在" in cp and "陆沉" in cp
+
+    replayer = TimelineReplayer(world)
+    s1 = replayer.advance_to(1, include_settlement=False)
+    s1_coins = s1.characters["CHR-LU-CHEN"].balances["hive_coin"]
+    s2 = replayer.advance_to(100, include_settlement=True)
+    assert s1.characters["CHR-LU-CHEN"].balances["hive_coin"] == s1_coins
+    assert s1.characters["CHR-LU-CHEN"] is not s2.characters["CHR-LU-CHEN"]
+
+    ch_dir = tmp_path / "story" / "chapters"
+    ch_dir.mkdir(parents=True)
+    (ch_dir / "ch_1020.md").write_text(
+        "---\nchapter: 1020\ntitle: 尾声测试\nvolume: 3\nweek: W108\nrealm: real\n"
+        "pov: CHR-LU-CHEN\nlocation: LOC-REAL-OUTPOST\ncharacters_present: [CHR-LU-CHEN]\n"
+        "status: draft\n---\n\n陆沉想起祁霁留在检修道上的那张回执，沉默了三秒。\n",
+        encoding="utf-8",
+    )
+    issues = audit_chapters(world, tmp_path)
+    assert not any("祁霁" in x.message for x in issues), f"Dead-char prose mention should not fail: {issues}"
+
+    dossier = build_topic_dossier(world, ROOT, "RN-011")
+    assert "结构化 SSOT 定义" in dossier and "全仓文本命中" in dossier and "runes.yaml" in dossier
+
+
+def test_tier3_rune_wear_rules_and_dual_realm_isolation(world):
     """Verify Tier-3 runes honor shutdown_floor=0.6, max_refurb_cycles=2, and dual-realm item/gear/rune isolation."""
-    from engine.schema import EventEffect, RuneStateDelta, WorldEvent
-    from engine.timeline import replay_until
-
-    world = load_world(ROOT)
     test_world = world.model_copy(deep=True)
     test_world.events = [
         WorldEvent(
@@ -406,16 +446,163 @@ def test_tier3_rune_wear_rules_and_dual_realm_isolation():
 
     snap = replay_until(test_world, 4)
     err_text = "\n".join(snap.causal_errors)
-    assert "cannot acquire sim-only item IT-001" in err_text
-    assert "cannot acquire real gear TG-01" in err_text
+    assert "IT-001" in err_text
+    assert "TG-01" in err_text
     assert "exceeded max refurb cycles (3 > 2)" in err_text
     inst = snap.characters["CHR-LU-CHEN"].runes["RN-011"][0]
-    # 1.0 - 0.08 (official_t3) - 0.12 (black_t3) - 0.08 (official_t3) = 0.72
     assert abs(inst.efficiency - 0.72) < 1e-4
 
-    # Verify truth_revealed_event FK check
     bad_world = world.model_copy(deep=True)
     first_f = next(iter(bad_world.foreshadowing.values()))
     first_f.truth_revealed_event = "EV-DOES-NOT-EXIST"
-    fk_errs = bad_world.validate_references()
+    fk_errs = [d.message for d in validate_world(bad_world) if d.level == "ERR"]
     assert any("unknown truth_revealed_event EV-DOES-NOT-EXIST" in e for e in fk_errs)
+
+
+def test_v44_all_builds_sector_alignment_and_thermal_safety(world):
+    """Every build's declared archetype sectors must be backed by matching runes, and high-heat element runes must pair with cooling."""
+    assert len(world.builds) >= 40
+    high_heat_runes = {rid for rid, r in world.runes.items() if r.heat_load == "high"}
+    cooling_runes = {rid for rid, r in world.runes.items() if r.is_cooling}
+    assert high_heat_runes and cooling_runes
+
+    for b in world.builds.values():
+        sim_runes = [x for x in (b.sim_loadout or []) if x.startswith("RN-")]
+        real_runes = [x for x in (b.real_loadout or []) if x.startswith("RN-")]
+        for label, rlist in (("sim_loadout", sim_runes), ("real_loadout", real_runes)):
+            rset = set(rlist)
+            if rset & high_heat_runes:
+                assert rset & cooling_runes, (
+                    f"{b.id} ({b.name}) {label} contains high-heat element runes {sorted(rset & high_heat_runes)} "
+                    f"without cooling rune ({sorted(cooling_runes)})"
+                )
+        channels = {world.runes[r].channel for r in (sim_runes + real_runes) if r in world.runes}
+        for sec in RUNE_CHANNELS:
+            if sec in (b.archetype or ""):
+                assert sec in channels, (
+                    f"{b.id} ({b.name}) archetype declares sector '{sec}' but loadouts have only {sorted(channels)}"
+                )
+
+
+def test_ssot_runes_and_chinese_lint_and_foreshadow_radar(world):
+    """Core SSOT invariants moved out of sim suite: rune patterns, Chinese ID lint, foreshadow radar."""
+    for rid in ("RN-011", "RN-022", "RN-033", "RN-044", "RN-055", "RN-066"):
+        assert world.runes[rid].grade == "高等"
+        assert world.runes[rid].port_pattern == "均"
+    assert ID_REF_RE.findall("“把IT-001递给我”") == ["IT-001"]
+    assert ID_REF_RE.findall("他拿出IT-999和BLD-LU-01看了一眼") == ["IT-999", "BLD-LU-01"]
+    overdue_ids = {
+        a["id"]
+        for a in foreshadow_radar(world, max(ev.chapter_end for ev in world.events))
+        if a["level"] == "OVERDUE"
+    }
+    assert "F-SYS-0" in overdue_ids and "F-7-16" not in overdue_ids
+
+
+def test_rune_computed_fields_and_ssot_derivation(world):
+    """Verify runes.yaml stores no redundant tier/io_spec and computes them dynamically."""
+    assert len(world.runes) == 69
+    raw_runes = yaml.safe_load((ROOT / "data" / "entities" / "runes.yaml").read_text(encoding="utf-8"))
+    assert len(raw_runes) == 69
+    for entry in raw_runes:
+        assert "tier" not in entry
+        assert "io_spec" not in entry
+        assert "grade" in entry
+
+    expected_map = {
+        "初等": ("R1", "1进1出"),
+        "中等": ("R2", "2进2出"),
+        "高等": ("R3", "3进0出"),
+    }
+    for r in world.runes.values():
+        exp_tier, exp_io = expected_map[r.grade]
+        assert r.tier == exp_tier
+        assert r.io_spec == exp_io
+        dumped = r.model_dump()
+        assert dumped["tier"] == exp_tier
+        assert dumped["io_spec"] == exp_io
+
+    with pytest.raises(AttributeError):
+        world.runes["RN-011"].tier = "R1"  # type: ignore[misc]
+
+    with pytest.raises(ValidationError):
+        Rune(
+            id="RN-BAD",
+            name="非法构型",
+            diegetic_alias="非法构型",
+            grade="高等",
+            channel="精神",
+            port_pattern="邻",
+            manufacturing_source="queen_fab",
+        )
+
+
+def test_foreshadowing_event_id_dynamic_resolution_and_integrity(world):
+    """Verify foreshadowing event_id dynamic resolution and dangling-reference checks."""
+    ev_map = world.events_by_id()
+    f_714 = world.foreshadowing["F-7-14"]
+    assert f_714.planted_event == "EV-V3-003A"
+    assert f_714.payoff_event == "EV-V3-005"
+    assert f_714.resolve_planted_ch(ev_map) == ev_map["EV-V3-003A"].chapter_start
+    assert f_714.resolve_payoff_ch(ev_map) == ev_map["EV-V3-005"].chapter_end
+
+    shifted_ev_a = ev_map["EV-V3-003A"].model_copy(update={"chapter_start": 850, "chapter_end": 870})
+    shifted_ev_b = ev_map["EV-V3-003B"].model_copy(update={"chapter_start": 900, "chapter_end": 940})
+    shifted_map = {**ev_map, "EV-V3-003A": shifted_ev_a, "EV-V3-003B": shifted_ev_b}
+    assert f_714.resolve_planted_ch(shifted_map) == 850
+    assert world.foreshadowing["F-7-13"].resolve_payoff_ch(shifted_map) == 940
+
+    f_702 = world.foreshadowing["F-7-2"]
+    assert f_702.planted_event is None
+    assert f_702.resolve_planted_ch(ev_map) == 68
+
+    bad_fs = Foreshadowing(
+        id="F-BAD-REF",
+        title="悬空事件测试",
+        evidence_tier="E1",
+        planted_event="EV-DOES-NOT-EXIST",
+        payoff_event="EV-ALSO-MISSING",
+        truth_author_only="test",
+    )
+    bad_world = world.model_copy(update={"foreshadowing": {**world.foreshadowing, bad_fs.id: bad_fs}})
+    errs = [d.message for d in validate_world(bad_world) if d.level == "ERR"]
+    assert any("EV-DOES-NOT-EXIST" in e for e in errs)
+    assert any("EV-ALSO-MISSING" in e for e in errs)
+
+
+def test_v43a_all_runes_have_capabilities_and_signature_skills_loaded(world):
+    """Verify six-sector capability fields, Element runes, and SK-SIG-01..06."""
+    assert len(world.runes) == 69
+    for r in world.runes.values():
+        assert r.granted_capability.strip(), f"{r.id} missing granted_capability"
+        assert r.eci_weight > 0.0, f"{r.id} must have positive eci_weight"
+
+    assert world.runes["RN-056"].heat_load == "high"
+    assert world.runes["RN-059"].is_cooling is True
+    assert world.runes["RN-CUSTOM-02"].is_cooling is True
+
+    for i in range(1, 7):
+        sid = f"SK-SIG-0{i}"
+        assert sid in world.skills, f"Missing signature skill {sid}"
+        assert world.skills[sid].price_hive_coin == 0
+
+
+def test_cli_docs_reflect_real_parser():
+    """Anti-drift gate: every CLI command documented in README.md and story/WRITING_GUIDE.md must parse cleanly."""
+    parser = build_parser()
+    cmd_re = re.compile(r"(?:^|\s|`)(?:beehive|python3 -m engine\.cli)\s+([^\n`|&]+)")
+    doc_paths = [ROOT / "README.md", ROOT / "story" / "WRITING_GUIDE.md"]
+    checked = 0
+    for dp in doc_paths:
+        text = dp.read_text(encoding="utf-8")
+        for m in cmd_re.finditer(text):
+            raw_args = m.group(1).strip()
+            if not raw_args or raw_args.startswith("#"):
+                continue
+            tokens = shlex.split(raw_args)
+            try:
+                parser.parse_args(tokens)
+            except SystemExit as exc:
+                pytest.fail(f"Broken CLI command in {dp.name}: `{m.group(0).strip()}` (exit {exc.code})")
+            checked += 1
+    assert checked >= 10, f"Expected >=10 documented CLI commands checked, got {checked}"

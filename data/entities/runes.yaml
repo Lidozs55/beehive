@@ -12,6 +12,10 @@
   integrity_floor_overclock: 0.75
   summary: 出勤配发的基础精神执行基板，将脑神经微弱意向转为近距（≤2米）微力拨动与精细手部动作辅助（强度2）。 风险：供能脉宽拉长即引发太阳穴针刺痛与视觉失焦；新手常因分神导致指令漂移、把轻物推翻或误触开关。
   port_pattern: 邻
+  granted_capability: 近距念丝微操与精细动作辅助
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-002
   name: 静噪滤波片
   diegetic_alias: 静噪滤波片
@@ -26,6 +30,10 @@
   integrity_floor_overclock: 0.75
   summary: 对已进入耳蜗的声学神经信号做窄带压制，剥离背景白噪与机械轰鸣，突出人声或特定频段异响（强度1）。 风险：增益拉满会把微弱脚步声与环境风声一并滤成“死寂”，反致听觉剥夺与平衡感眩晕；持续超3小时耳鸣反噬。
   port_pattern: 间
+  granted_capability: 声学窄带滤波与微弱异响剥离
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.0
 - id: RN-003
   name: 航迹锚痕片
   diegetic_alias: 航迹锚痕片
@@ -40,6 +48,10 @@
   integrity_floor_overclock: 0.75
   summary: 将佩戴者本人走过的步态惯性与空间转向编码为可回溯的神经路径印记，用于复杂地形撤离（强度1）。 风险：只能记录已走路线，新手误当“实时导航”贸然探黑极易迷路；强磁或高频震动区会产生累积漂移，未复核即走偏。
   port_pattern: 对
+  granted_capability: 三维空间惯性航迹回溯
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.0
 - id: RN-004
   name: 视场暂存片
   diegetic_alias: 视场暂存片
@@ -54,6 +66,10 @@
   integrity_floor_overclock: 0.75
   summary: 将最近 5–10 秒内已进入视网膜的画面冻结并回放一帧或短片，供高速闪现后复核细节（强度1）。 风险：回放瞬间覆盖当前实时视野，新手在交火中乱按等于主动致盲 2 秒；连用三次以上诱发剧烈余像叠影与呕吐。
   port_pattern: 邻
+  granted_capability: 瞬态视觉帧冻结与细节回放
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-005
   name: 幻扰剥离片
   diegetic_alias: 幻扰剥离片
@@ -68,6 +84,10 @@
   integrity_floor_overclock: 0.75
   summary: 在感知输入端注入校验基准，削弱同强度（优先级≤3）光学/听觉幻象与认知诱导的干扰权重（强度2）。 风险：面对真实物理遮蔽（烟雾、强光）完全无效，新手误信滤镜反撞实墙；超优先级幻境下强催会导致视神经痉挛。
   port_pattern: 间
+  granted_capability: 感官校验与中低阶幻象剥离
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.2
 - id: RN-006
   name: 双轨并行板
   diegetic_alias: 双轨并行板
@@ -87,6 +107,10 @@
     cooldown_reduction_ratio: 0.242
     phase_jitter_suppression: 0.37
     downstream_synergy: 双轨并行板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+  granted_capability: 双线程并行意识与多符文同步操控
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.2
 - id: RN-007
   name: 念力微束板
   diegetic_alias: 念力微束板
@@ -106,6 +130,10 @@
     cooldown_reduction_ratio: 0.228
     phase_jitter_suppression: 0.39
     downstream_synergy: 念力微束板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+  granted_capability: 8米定向念力细束偏转与牵引
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.3
 - id: RN-008
   name: 主观变速板
   diegetic_alias: 主观变速板
@@ -125,6 +153,10 @@
     cooldown_reduction_ratio: 0.212
     phase_jitter_suppression: 0.37
     downstream_synergy: 主观变速板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+  granted_capability: 高采样率慢帧子弹时间视野
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.5
 - id: RN-009
   name: 信标拓扑板
   diegetic_alias: 信标拓扑板
@@ -144,6 +176,10 @@
     cooldown_reduction_ratio: 0.198
     phase_jitter_suppression: 0.39
     downstream_synergy: 信标拓扑板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+  granted_capability: 12点物理信标空间拓扑超感网
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.1
 - id: RN-010
   name: 零点破障板
   diegetic_alias: 零点破障板
@@ -158,6 +194,10 @@
   integrity_floor_overclock: 0.75
   summary: 三路同源精神供能合一，在 5 米半径内强行压制并撕碎一切同级及以下（优先级≤5）的感知扭曲、幻象与注意遮蔽（强度5）。 风险：三路输入只要有一路相位差超过阈值，能量直接内爆冲刷自身前额叶，引发持续数小时的失语与短时记忆空白。
   port_pattern: 连
+  granted_capability: 5米半径全域感知破障与反幻压制
+  heat_load: low
+  is_cooling: false
+  eci_weight: 8.2
 - name: 旧符文·高等精神核心板
   diegetic_alias: 精神核心板
   grade: 高等
@@ -169,10 +209,14 @@
   price_refurb_ep: 2150
   price_black_raw_ep: 1280
   integrity_floor_overclock: 0.75
-  summary: 仇明战利品来源的远古类猿残损高等精神板，经陆沉峡谷工坊重契重建（晶格完整度 >=75% 无微裂纹，仅效率折损）；下卷用于三符共鸣并在散热竖井 0.1 秒极限偏转后过载报废。
+  summary: 仇明战利品来源的远古类猿残损高等精神板，经陆沉峡谷工坊放电退火与改刻重建（晶格完整度 >=75% 无微裂纹，仅效率折损）；下卷用于三符共鸣与 BLD-33A 借类猿冷铁止震塔（加装现代人类仪器改造为宽频抑频锚点）持续压制高频电磁副产物，终局保留为理性抑频锚点。
   rationale: 修正原符文系统.md 中 RN-011/022/033 编号错位；非宇宙孤品，而是稀缺古遗迹拆件。
   id: RN-011
   port_pattern: 均
+  granted_capability: 高等精神统御与均位A生命三元共鸣核心
+  heat_load: low
+  is_cooling: false
+  eci_weight: 9.0
 - id: RN-012
   name: 活体封口符
   diegetic_alias: 活体封口符
@@ -185,8 +229,12 @@
   price_refurb_ep: 290
   price_black_raw_ep: 175
   integrity_floor_overclock: 0.75
-  summary: 激发专用有机封装剂快速交联固化，用于储能晶体密封、样片防漏或应急管道堵漏（强度1）。 风险：供能过急导致封装剂内部起泡开裂，晶体在出勤途中受潮失活；错沾皮肤会引发剧烈角质增生粘连。
+  summary: 激发活性菌丝与有机封装剂快速交联固化，既可在战地急救中封合渗血创口，也可用于储能晶体密封与应急堵漏（强度1）。风险：供能过急导致交联过脆开裂，且须消耗随身有机蛋白基底。
   port_pattern: 对
+  granted_capability: 活性菌丝快速交联封创与应急封堵
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-013
   name: 缓长保鲜片
   diegetic_alias: 缓长保鲜片
@@ -199,8 +247,12 @@
   price_refurb_ep: 305
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 压低接触生物样本、菌种或食材的代谢与细胞分裂速率，延长野外转运窗口（强度1）。 风险：温控与代谢抑制强耦合，一旦断供或超窗，样本会爆发“反噬性腐坏”，比不贴符烂得更快。
+  summary: 压低接触活体组织、生物样本或重伤肢体的局部代谢与细胞分裂速率，延缓失血坏死并延长转运窗口（强度1）。风险：与温控强耦合，断能瞬间易触发代谢反跳加重组织水肿。
   port_pattern: 邻
+  granted_capability: 接触目标局部细胞代谢缓滞与创面抑腐
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.0
 - id: RN-014
   name: 群感标定签
   diegetic_alias: 群感标定签
@@ -213,10 +265,14 @@
   price_refurb_ep: 175
   price_black_raw_ep: 105
   integrity_floor_overclock: 0.75
-  summary: 读取已提前标记的本土兽群或集群生物的应激水平与躁动阈值，用于野外采集避险（强度1）。 风险：仅对已标记个体生效，且“高应激≠必然攻击”，新手误判逃跑路线反而撞进兽群受惊冲锋的正面。
+  summary: 读取已标记本土兽群的应激阈值，并可标定零智探针微虫的回传脉冲，用于野外侦察与避险（强度1）。风险：仅对已标定个体有效，无法读取未标记陌生猛兽或高智生物。
   port_pattern: 间
+  granted_capability: 本土生物群应激读取与微虫探针标定
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-015
-  name: 催芽促根签
+  name: 定向促生符文
   diegetic_alias: 催芽促根签
   grade: 初等
   channel: 繁育
@@ -227,8 +283,12 @@
   price_refurb_ep: 305
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 定向加速植物种子萌发、根系穿刺或藤蔓局部伸长（强度1–2）。 风险：透支基床全部养分，连用两次即致土壤板结贫瘠；在无水无养分的岩缝强催只会催出一把焦黑枯芽。
+  summary: 繁育系初等促分化原语，消耗基床养分或营养胶囊，定向催发植物根系穿刺、藤蔓缠绕、活体掩体伸长或裂缝封堵（强度1–2）。风险：单次透支周边全部土壤养分，无活体植物或无孢子胶囊时彻底失效。
   port_pattern: 对
+  granted_capability: 消耗局部养分的植物与菌体定向高速促分化（穿刺、缠绕、掩体与封堵）
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.2
 - id: RN-016
   name: 浅创愈膜贴
   diegetic_alias: 浅创愈膜贴
@@ -241,8 +301,12 @@
   price_refurb_ep: 305
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 刺激清洁浅表创口的表皮与纤维蛋白快速交联封合，阻止继续渗血与污染（强度1）。 风险：未清创即强贴会把细菌和碎屑死死封在肉里引发深部化脓；对深创大出血与脏器伤完全无效，误用延误抢救。
+  summary: 刺激清洁创口的表皮与纤维蛋白快速交联成活性愈膜，瞬间止住表层渗血并隔绝污染（强度1）。风险：未清创强贴会把细菌和碎屑封入皮下引发深部脓肿，绝不凭空生肉。
   port_pattern: 邻
+  granted_capability: 表皮与纤维蛋白快速交联愈膜封创
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.2
 - id: RN-017
   name: 伤创促愈板
   diegetic_alias: 伤创促愈板
@@ -262,6 +326,10 @@
     cooldown_reduction_ratio: 0.223
     phase_jitter_suppression: 0.34
     downstream_synergy: 伤创促愈板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+  granted_capability: 浅中层生物组织加速再生与血管重排
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.2
 - id: RN-018
   name: 群驱导引板
   diegetic_alias: 群驱导引板
@@ -274,13 +342,17 @@
   price_refurb_ep: 615
   price_black_raw_ep: 370
   integrity_floor_overclock: 0.75
-  summary: 一路释放模拟头领节律、一路压制零星逃逸冲动，引导已建立协调关系的生物群体定向移动（强度3）。 风险：群体密度突变或遭遇巨响惊吓时极易“炸群”反噬操作者；对完全未驯化的野生异兽无效甚至激怒对方。
+  summary: 一路释放模拟头兽/信息素节律、一路压制逃逸冲动，既可驱使由蛋白胶囊孵化的低智微虫群探路扰敌，也可导引已建联生物群定向移动（强度3）。风险：微虫寿命极短且零自主智能，高密度干扰下易失控溃散。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.242
     cooldown_reduction_ratio: 0.208
     phase_jitter_suppression: 0.36
     downstream_synergy: 群驱导引板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+  granted_capability: 零智微虫孵化驱使与集群生物定向导引
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.3
 - id: RN-019
   name: 培养舱维稳板
   diegetic_alias: 培养维稳板
@@ -300,6 +372,10 @@
     cooldown_reduction_ratio: 0.193
     phase_jitter_suppression: 0.34
     downstream_synergy: 培养舱维稳板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+  granted_capability: 活体组织与特化菌群闭环维稳培育
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.0
 - id: RN-020
   name: 异化嫁接板
   diegetic_alias: 异化嫁接板
@@ -312,13 +388,17 @@
   price_refurb_ep: 685
   price_black_raw_ep: 410
   integrity_floor_overclock: 0.75
-  summary: 一路压制免疫排异、一路引导维管束/神经末梢跨体吻合，用于不同植株嫁接或特定生物传感件的活体接驳（强度3）。 风险：排异压制过头会让宿主瞬间被环境杂菌感染；吻合面未人工精准对齐时强催，会长出致命的畸形肿瘤状增生块。
+  summary: 一路压制免疫排异、一路引导维管束与神经末梢跨体吻合，用于短时肢体/表皮形态微改构或生物传感件活体接驳（强度3）。风险：排异压制一旦中断会引发剧烈过敏与局部坏死。
   port_pattern: 间
   coherent_relay_bonus:
     power_gain_ratio: 1.272
     cooldown_reduction_ratio: 0.178
     phase_jitter_suppression: 0.36
     downstream_synergy: 异化嫁接板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+  granted_capability: 低排异组织形态改构与生物传感件活体接驳
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.4
 - id: RN-021
   name: 孢子拟态盘
   diegetic_alias: 孢子拟态盘
@@ -333,6 +413,10 @@
   integrity_floor_overclock: 0.75
   summary: 三路同源供能触发特化真菌/孢子群的爆发式分化，30 秒内在 10 米内织成具备遮蔽热源与吸音功能的活体菌毯（强度5）。 风险：必须随身携带足量高能干燥孢子囊与水源；供能稍一过载，菌毯会无差别吞噬周围一切有机物（包括己方装备皮革与衣物）。
   port_pattern: 均
+  granted_capability: 30秒爆发织就10米隔热吸音活体拟态菌毯
+  heat_load: low
+  is_cooling: false
+  eci_weight: 8.2
 - name: 高等繁育接口板
   diegetic_alias: 繁育接口板
   grade: 高等
@@ -348,6 +432,10 @@
   rationale: 修正原编号错位并取消孤品设定，归入蜂后深层洁净工坊战略级高纯晶限产件。
   id: RN-022
   port_pattern: 均
+  granted_capability: 高等生物造物与均位A生命三元共鸣核心
+  heat_load: low
+  is_cooling: false
+  eci_weight: 9.0
 - id: RN-023
   name: 姿态增稳器
   diegetic_alias: 姿态增稳器
@@ -362,6 +450,10 @@
   integrity_floor_overclock: 0.75
   summary: 贴附于腰背或前臂，在搬运、射击或攀爬瞬间提供约 10% 的反倾覆与肌群稳态补偿（强度1）。 风险：供能按秒计费，新手全程常开几分钟就烧光晶芯；超载瞬时触发硬件自锁，反让人在半空僵直失衡。
   port_pattern: 间
+  granted_capability: 瞬间肌群稳态补偿与抗倾覆姿态锁稳
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-024
   name: 缓冲垫符
   diegetic_alias: 缓冲垫符
@@ -376,6 +468,10 @@
   integrity_floor_overclock: 0.75
   summary: 贴于鞋底、盾背或护肘，单次吸收并分散坠落或钝击的瞬时峰值动量（强度1–2）。 风险：仅卸去接触面峰值冲击，完全不保护内脏惯性震荡；新手高空直腿硬跳，鞋垫没坏、半月板和脾脏照样震裂。
   port_pattern: 对
+  granted_capability: 单次坠落与重击峰值动量接触面卸散
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-025
   name: 撬纹力矩符
   diegetic_alias: 撬纹力矩符
@@ -390,6 +486,10 @@
   integrity_floor_overclock: 0.75
   summary: 贴于撬棍、扳手或铁门铰链受力点，在有可靠支点时提供约 10%–15% 的杠杆力矩放大（强度1）。 风险：找不到可靠支点时完全无效；超力矩强拧会直接拧断螺栓、崩飞金属碎屑伤眼，或因反转扭断手腕。
   port_pattern: 邻
+  granted_capability: 支点杠杆力矩放大与结构强拆破门
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-026
   name: 后坐分散片
   diegetic_alias: 后坐分散片
@@ -404,6 +504,10 @@
   integrity_floor_overclock: 0.75
   summary: 将射击、破门锤或冲击钻产生的线性后坐力沿肩背骨骼与地面支撑点均匀导散（强度2）。 风险：必须贴身按骨架标定，借穿他人装备直接激发会把后坐力错误导进锁骨致骨折；连射过热即自锁停机。
   port_pattern: 间
+  granted_capability: 高后坐武器与破门锤反冲力骨骼导地
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.2
 - id: RN-027
   name: 缓降制动符
   diegetic_alias: 缓降制动符
@@ -418,6 +522,10 @@
   integrity_floor_overclock: 0.75
   summary: 配合绳索、钢缆或滑轨，提供可控的摩擦阻尼增益，实现单手悬吊与高速垂降急停（强度2）。 风险：制动力存在硬上限，超重或绳径不匹配直接打滑坠落；手套与绳索磨损率翻倍，新手急停极易烤断尼龙绳。
   port_pattern: 对
+  granted_capability: 高速垂降可控摩擦急停与单手悬吊锁止
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-028
   name: 承载外架板
   diegetic_alias: 承载外架板
@@ -437,6 +545,10 @@
     cooldown_reduction_ratio: 0.182
     phase_jitter_suppression: 0.33
     downstream_synergy: 承载外架板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+  granted_capability: 重装外架载荷导地与超人级爆发搬运
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.1
 - id: RN-029
   name: 冲击吸收板
   diegetic_alias: 冲击吸收板
@@ -456,6 +568,10 @@
     cooldown_reduction_ratio: 0.168
     phase_jitter_suppression: 0.35
     downstream_synergy: 冲击吸收板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+  granted_capability: 高能实体撞击动量吸收与震动排散
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.4
 - id: RN-030
   name: 基岩钎定板
   diegetic_alias: 基岩钎定板
@@ -475,8 +591,12 @@
     cooldown_reduction_ratio: 0.152
     phase_jitter_suppression: 0.33
     downstream_synergy: 基岩钎定板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+  granted_capability: 坚硬基岩瞬时剪切锚定与重击反冲支点
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.2
 - id: RN-031
-  name: 蹬踏助跃板
+  name: 爆发冲量符文
   diegetic_alias: 蹬踏助跃板
   grade: 中等
   channel: 力量
@@ -487,13 +607,17 @@
   price_refurb_ep: 730
   price_black_raw_ep: 435
   integrity_floor_overclock: 0.75
-  summary: 装于小腿与足跟护甲，一路蓄能压缩、一路瞬间定向释放，提供一次约 40% 增幅的爆发蹬踏（强度3）。 风险：悬空无支撑点绝对无效；两次激发间隔需冷却，连用极易导致跟腱撕裂或落地打滑摔断踝骨。
+  summary: 力量系中等双路冲量原语，一路蓄能压缩、一路定向瞬时释放（强度3）。具体用法取决于装配部位与体术手法：装于小腿与足跟踩实硬地可轰出 40% 增幅的爆发蹬踏或短距破甲突进；装于臂甲或支座则可打出短距爆发冲拳或瞬推重物。硬物理约束：悬空、软泥或冰面无反作用支点时完全失效，反冲力须靠骨骼与姿态稳态承接。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.3
     cooldown_reduction_ratio: 0.15
     phase_jitter_suppression: 0.35
     downstream_synergy: 蹬踏助跃板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+  granted_capability: 双路机械冲量蓄能与定向瞬时释放（支持硬地蹬踏助跃、爆发冲拳与破甲突进）
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.5
 - id: RN-032
   name: 矢量折返板
   diegetic_alias: 矢量折返板
@@ -508,6 +632,10 @@
   integrity_floor_overclock: 0.75
   summary: 三路同源供能构建高强度动量偏转面，将迎面袭来的高动量实体撞击或自身冲锋动量做至多 90° 的矢量折返（强度5，优先级5）。 风险：动量守恒铁律仍在，折返产生的合力全压在脚下支撑点！站姿稍歪或地面碎裂，施术者自身会被合力甩成陀螺重伤。
   port_pattern: 偏
+  granted_capability: 90度高动量撞击与冲锋矢量强制折返
+  heat_load: low
+  is_cooling: false
+  eci_weight: 8.4
 - name: 高等力量接口板
   diegetic_alias: 力量接口板
   grade: 高等
@@ -523,6 +651,10 @@
   rationale: 修正原编号错位并取消孤品设定，归入蜂后深层洁净工坊战略级限产件。
   id: RN-033
   port_pattern: 均
+  granted_capability: 高等物理爆发与均位A生命三元共鸣核心
+  heat_load: low
+  is_cooling: false
+  eci_weight: 9.0
 - id: RN-034
   name: 初等组织稳定器
   diegetic_alias: 组织稳定器
@@ -537,6 +669,10 @@
   integrity_floor_overclock: 0.75
   summary: 对受伤软组织施加温和低功率稳定场，减少转运期的二次撕裂与微循环渗血（强度1）。 风险：通用脉冲参数对不同体质适配度参差，未个体标定直接贴用可能引发局部组织水肿或麻木，售后退款率高。
   port_pattern: 邻
+  granted_capability: 创伤软组织低功率稳态维持与防二次撕裂
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-035
   name: 局部镇痛贴符
   diegetic_alias: 局部镇痛符
@@ -551,6 +687,10 @@
   integrity_floor_overclock: 0.75
   summary: 阻断贴敷区域外周痛觉神经传导，保住伤员短时行动力与操作稳定度（强度1）。 风险：严重掩盖伤情，新手贴完以为没事继续跑跳，直接把骨裂跑成粉碎性骨折；时限一到痛觉剧烈回流。
   port_pattern: 间
+  granted_capability: 局部外周痛觉神经阻断与短时保行动
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.0
 - id: RN-036
   name: 防渗封层符
   diegetic_alias: 防渗封层符
@@ -565,6 +705,10 @@
   integrity_floor_overclock: 0.75
   summary: 对帐篷布面、防护服接缝或容器表层施加致密分子屏障，临时阻断雨水、酸雾与毒尘渗透（强度1）。 风险：只补表层不修结构疲劳，遇到机械刮擦或暴雨冲刷时限直接减半；贴在透气阀上会导致人员舱内闷死。
   port_pattern: 对
+  granted_capability: 表层致密分子封膜防酸雾与毒尘渗透
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-037
   name: 强光/雪眩耐受片
   diegetic_alias: 强光耐受片
@@ -579,6 +723,10 @@
   integrity_floor_overclock: 0.75
   summary: 贴于眉骨或护目镜框，动态上调视网膜对雪滩强反光、闪光弹余晖的耐受阈值（强度1）。 风险：只缓不挡直视强源，直视电弧或高能激光照样永久灼伤眼底；明暗切换瞬间存在半秒延迟盲区，久用眼干刺痛。
   port_pattern: 邻
+  granted_capability: 视网膜动态抗强光与闪爆致盲耐受
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.0
 - id: RN-038
   name: 抗震夹持符
   diegetic_alias: 抗震夹持符
@@ -593,6 +741,10 @@
   integrity_floor_overclock: 0.75
   summary: 对精密仪器、易碎晶体容器或伤员骨折夹板施加均匀抗震预紧力，并在松脱时触觉报警（强度1–2）。 风险：必须逐件标定，撞上特定共振频段瞬间失效；用于骨折夹板时只预紧不复位，瞎绑照样压迫动脉致坏死。
   port_pattern: 间
+  granted_capability: 精密容器与骨折夹板均匀抗震预紧锁持
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-039
   name: 局部护壁板
   diegetic_alias: 局部护壁板
@@ -612,6 +764,10 @@
     cooldown_reduction_ratio: 0.202
     phase_jitter_suppression: 0.39
     downstream_synergy: 局部护壁板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+  granted_capability: 1平米刚性结构护壁硬抗弹片与冲击波
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.4
 - id: RN-040
   name: 恒温维生舱板
   diegetic_alias: 恒温维生板
@@ -631,6 +787,10 @@
     cooldown_reduction_ratio: 0.188
     phase_jitter_suppression: 0.41
     downstream_synergy: 恒温维生舱板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+  granted_capability: 密闭双回路极端温压耐受与伤员维生
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.0
 - id: RN-041
   name: 缺氧/严寒耐受板
   diegetic_alias: 严寒耐受板
@@ -650,6 +810,10 @@
     cooldown_reduction_ratio: 0.172
     phase_jitter_suppression: 0.39
     downstream_synergy: 缺氧/严寒耐受板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+  granted_capability: 压低核心耗氧与极寒缺氧环境生理耐受
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.2
 - id: RN-042
   name: 临时结构顶撑板
   diegetic_alias: 结构顶撑板
@@ -669,6 +833,10 @@
     cooldown_reduction_ratio: 0.158
     phase_jitter_suppression: 0.41
     downstream_synergy: 临时结构顶撑板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+  granted_capability: 塌方压应力导地与断梁小时级刚性顶撑
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.3
 - id: RN-043
   name: 逆冲硬化甲板
   diegetic_alias: 逆冲硬化板
@@ -683,6 +851,10 @@
   integrity_floor_overclock: 0.75
   summary: 三路同源供能将穿戴者体表护具瞬间转为非牛顿超高刚度态，硬抗单次致命穿甲或爆炸破片（强度5，优先级5）。 风险：激活瞬间护甲彻底锁死成铁棺材，人完全无法移动呼吸；若被火焰或持续高温包裹，板内“0出”散热直接把穿戴者烤熟。
   port_pattern: 连
+  granted_capability: 体表非牛顿瞬间岩化硬化硬抗穿甲破片
+  heat_load: low
+  is_cooling: false
+  eci_weight: 8.5
 - id: RN-044
   name: 传闻·“不灭椁”
   diegetic_alias: 不灭椁板
@@ -698,6 +870,10 @@
   summary: 【前哨传闻级·不可常规排期】 传闻可将濒死重伤员的躯体代谢与组织坏死强行冻结于极低耗停滞态，换取跨洲级后送医疗窗口（强度6）。 风险：严守死亡红线：绝不能逆转脑死亡，也不能替代大脑不可逆损毁后的死亡结算；强行塞入脑死躯体只会留下一具耗尽基地晶体的“鲜活空壳”。
   rationale: 原 R4 传闻孤品依 ADR-001 转为高等 R3 稀缺遗迹/战略拆件，取消宇宙唯一性并纳入官翻与黑市定价体系。
   port_pattern: 均
+  granted_capability: 濒死躯体低耗停滞与均位B同调三元共鸣核心
+  heat_load: low
+  is_cooling: false
+  eci_weight: 9.0
 - id: RN-045
   name: 情绪温标片
   diegetic_alias: 情绪温标片
@@ -712,6 +888,10 @@
   integrity_floor_overclock: 0.75
   summary: 面对面交流时粗略感知对方情绪波动的激烈程度与骤变节点，分低/中/高三档反馈（强度1）。 风险：误判率高（把紧张、生病或隐忍误判为敌意/撒谎）；隔着玻璃、屏幕或录音完全衰减失效；不可作为证据。
   port_pattern: 对
+  granted_capability: 面对面情绪烈度三档感知（不读具体念头）
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.0
 - id: RN-046
   name: 静心锚片
   diegetic_alias: 静心锚片
@@ -726,6 +906,10 @@
   integrity_floor_overclock: 0.75
   summary: 仅作用于佩戴者自身，短时压制肾上腺素飙升引发的恐慌、手抖与语无伦次（强度1）。 风险：不恢复任何精神疲惫（无精神恢复条目红线）；高频依赖会削弱自然情绪平复能力，停用期间焦虑加倍反扑。
   port_pattern: 邻
+  granted_capability: 佩戴者自身恐慌压制与操作镇定锚定
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-047
   name: 掩频贴符
   diegetic_alias: 掩频贴符
@@ -740,6 +924,10 @@
   integrity_floor_overclock: 0.75
   summary: 压低佩戴者自身情绪与注意力波动的外泄幅度，干扰敌方心灵探知或情绪温标片读取（强度1–2）。 风险：只能“降低外显”，不能彻底归零；面对高优先级心灵观察者时，刻意压平的“人工死水感”反而直接暴露自己在掩饰。
   port_pattern: 间
+  granted_capability: 压低情绪与注意外泄以反制心灵探知
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.2
 - id: RN-048
   name: 视线传讯签
   diegetic_alias: 视线传讯签
@@ -754,6 +942,10 @@
   integrity_floor_overclock: 0.75
   summary: 在近距视线内向已提前自愿配对的队友发送极低带宽的意向简码（如“撤/停/左/危”），无声无光（强度1）。 风险：带宽极窄，强塞复杂信息直接乱码；一有实墙遮挡即断连；受特定试炼/前哨通信风控规则约束。
   port_pattern: 对
+  granted_capability: 近距视线内自愿队友无声意向简码传讯
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.1
 - id: RN-049
   name: 示警唤念签
   diegetic_alias: 示警唤念签
@@ -768,6 +960,10 @@
   integrity_floor_overclock: 0.75
   summary: 睡眠或潜伏值守时，仅在捕捉到已约定的特定危险信号或队友唤念时瞬间刺醒佩戴者（强度1）。 风险：极度深疲劳状态下彻底失效；新手误以为贴了它就不用排警戒哨，结果在被偷袭时全员睡死。
   port_pattern: 邻
+  granted_capability: 约定危险信号与队友唤念瞬时刺醒
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.0
 - id: RN-050
   name: 会谈屏蔽帘
   diegetic_alias: 会谈屏蔽帘
@@ -787,6 +983,10 @@
     cooldown_reduction_ratio: 0.25
     phase_jitter_suppression: 0.35
     downstream_synergy: 会谈屏蔽帘双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+  granted_capability: 20平米室内心灵情绪白噪屏蔽静区
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.1
 - id: RN-051
   name: 士气锚板
   diegetic_alias: 士气锚板
@@ -806,6 +1006,10 @@
     cooldown_reduction_ratio: 0.247
     phase_jitter_suppression: 0.37
     downstream_synergy: 士气锚板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+  granted_capability: 6人自愿签约小队集体恐慌阻尼与士气维稳
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.2
 - id: RN-052
   name: 隔障简码板
   diegetic_alias: 隔障简码板
@@ -825,6 +1029,10 @@
     cooldown_reduction_ratio: 0.232
     phase_jitter_suppression: 0.35
     downstream_synergy: 隔障简码板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+  granted_capability: 150米轻墙穿透自愿队友短语级战术简码
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.2
 - id: RN-053
   name: 注意偏置板
   diegetic_alias: 注意偏置板
@@ -837,13 +1045,17 @@
   price_refurb_ep: 825
   price_black_raw_ep: 490
   integrity_floor_overclock: 0.75
-  summary: 一路捕捉目标当前注意焦点、一路注入微弱侧向牵引，诱导目标在 1–2 秒内忽略某处细节或看偏方向（强度3，优先级4）。 风险：属灰色高危件，存在明显识别时间与高误判率；目标一旦察觉违和感，会立刻触发警觉反扑并直接锁定施术者方向。
+  summary: 一路捕捉目标注意焦点、一路在余光盲角注入微弱声光错觉与侧向牵引，诱导目标 1–2 秒内看偏或误判掩体方位（强度3，优先级4）。风险：严守不读心红线，对无意识机械传感器与高阶精神破障完全无效。
   port_pattern: 间
   coherent_relay_bonus:
     power_gain_ratio: 1.252
     cooldown_reduction_ratio: 0.217
     phase_jitter_suppression: 0.37
     downstream_synergy: 注意偏置板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+  granted_capability: 余光盲角瞬态幻影与1–2秒战术注意偏置（不读心）
+  heat_load: low
+  is_cooling: false
+  eci_weight: 3.5
 - id: RN-054
   name: 群噪失谐盘
   diegetic_alias: 群噪失谐盘
@@ -858,6 +1070,10 @@
   integrity_floor_overclock: 0.75
   summary: 三路同源供能向 15 米锥形区广播低频情绪失谐波，打乱敌方多人协作默契、诱发猜忌与口令误解（强度5，优先级5）。 风险：敌我不分！己方队友若未提前佩戴同频屏蔽件或离开锥形区同样中招；面对高度机械化指令或单人独狼敌人效果大打折扣。
   port_pattern: 均
+  granted_capability: 15米锥形区低频情绪失谐瓦解敌方协作
+  heat_load: low
+  is_cooling: false
+  eci_weight: 8.3
 - id: RN-055
   name: 传闻·“回声廊”
   diegetic_alias: 回声廊板
@@ -873,9 +1089,13 @@
   summary: 【类猿工坊传闻级·不可常规排期】 传闻可从密闭场所残留的强烈群体应激场中提取模糊的情绪倾向残响（强度6）。 风险：严守心灵红线：绝不读取完整记忆、对话或人名，仅是高度失真且混杂不同时间层的情绪杂波，极易诱发使用者认知污染与严重误判。
   rationale: 原 R4 传闻孤品依 ADR-001 转为高等 R3 稀缺遗迹/战略拆件，取消宇宙唯一性并纳入官翻与黑市定价体系。
   port_pattern: 均
+  granted_capability: 密闭场所群体情绪残响提取与均位B共鸣核心
+  heat_load: low
+  is_cooling: false
+  eci_weight: 9.0
 - id: RN-056
-  name: 定域照明符石
-  diegetic_alias: 定域照明石
+  name: 火元素基础符文
+  diegetic_alias: 爆燃火球符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -885,11 +1105,16 @@
   price_refurb_ep: 175
   price_black_raw_ep: 105
   integrity_floor_overclock: 0.75
-  summary: 将电能或微晶能高效转为可控色温的稳定光域，无频闪、耐潮湿（强度1）。 风险：光域固定，在暗区点亮等于大喊“我在这里”自曝方位；低电量时亮度骤降而非缓暗，新手常在关键时刻瞬间抓瞎。
+  summary: 火系底层基础符文，以 0.544 TJ/kg 高密度晶能激发局域热燃与膨胀（强度2）。具体用法取决于操控手法：可手头小半径蓄能后弹道抛射火球至 15–20 米（飞行期不额外耗能但留有闪避窗口），亦可贴身瞬发以极低晶耗压穿敌方反应窗，或用于近距引燃与热震加热。硬物理约束：远距强行扩容或制导时晶耗陡增；背板剧烈产废热，无邻接 RN-059 急冷导热符文严禁连发；密闭缺氧室威力骤降且易致窒息；宏场释放强红外暴露。
   port_pattern: 间
+  rationale: 火元素底层基础原语：兼容中距弹道火球、贴身近战瞬爆与热震破甲等多种衍生技法，严守能量、散热与氧气介质铁律。
+  granted_capability: 火元素基础激发与局域燃爆（支持抛射火球、贴身瞬爆与热震加热）
+  heat_load: high
+  is_cooling: false
+  eci_weight: 1.5
 - id: RN-057
-  name: 单介质探测签
-  diegetic_alias: 单介质探签
+  name: 风元素基础符文
+  diegetic_alias: 涡流风切符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -899,11 +1124,16 @@
   price_refurb_ep: 200
   price_black_raw_ep: 120
   integrity_floor_overclock: 0.75
-  summary: 贴近墙面、地面或管道，对单一已标定介质（如金属、液态水或空腔）做浅层（≤1.5米）近距探测（强度1）。 风险：必须逐介质标定，高矿化岩石或钢筋网会产生大量杂波误报；探测深度极浅，新手拿它找深层暗室纯属浪费时间。
+  summary: 风系底层基础符文，在 12 米内压缩并加速环境大气形成定向气流或高速涡流（强度2）。具体用法由操控技能决定：中距可凝成风切偏转轻型弹道、吹散烟雾或构建助燃风道；近距可贴身格挡偏转兵刃、扫起盐雾水膜，熟练者亦可抵近体表借线性后坐反冲实现空中无支点急折变向。硬物理约束：严格依赖大气介质（真空或极稀薄处失效），发射存在线性反冲须稳态承力。
   port_pattern: 对
+  rationale: 风元素底层基础原语：打破单一风刃技能化，涵盖气动偏转、风道助燃与反冲机动等多种实战应用。
+  granted_capability: 风元素基础操控与定向气流（支持风刃、偏转、助燃风道与反冲折向）
+  heat_load: medium
+  is_cooling: false
+  eci_weight: 1.3
 - id: RN-058
-  name: 躯干保温符
-  diegetic_alias: 躯干保温符
+  name: 水元素基础符文
+  diegetic_alias: 水冰符 / 相变冰棱符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -913,9 +1143,14 @@
   price_refurb_ep: 220
   price_black_raw_ep: 130
   integrity_floor_overclock: 0.75
-  summary: 锁住衣物或容器内已有热量减少辐射散失，并微幅补热维持核心温区（强度1）。 风险：供能严格按覆盖面积计，敞开衣领或开关舱门热量瞬间归零失稳；严禁与干燥片同处密闭叠加，否则互相干扰过热。
+  summary: 水系底层基础符文，急抽环境水汽或随身水囊液态水，实现液态牵引与相变凝冰双态调控（强度2）。具体用法由操控手法决定：液态下可牵引高压水束、拉起阻热/导电水幕或湿润地面；急抽显热相变后可在 0.4 秒内凝结 2–3 枚冰棱弹道射出（15 米有效穿刺），亦可贴身瞬冻敌方护甲锁扣、液压关节或浅水表面。硬物理约束：强依赖水汽或自带水源，干燥荒漠无水即失效；相变凝冰时能量守恒决定背板同步释放等量排热，连发需防灼伤。
   port_pattern: 邻
-- name: 散热鳞片符文板
+  rationale: 水元素底层基础原语：补齐水元素生态位并天然涵盖相变冰结，贯通控水、导电铺路、冰棱穿刺与贴身脆甲多种技法。
+  granted_capability: 水元素基础操控与相变凝冰（支持水流牵引、水幕导电与凝冰穿刺脆化）
+  heat_load: medium
+  is_cooling: false
+  eci_weight: 1.4
+- name: 急冷导热符文
   diegetic_alias: 散热鳞片
   grade: 初等
   channel: 元素
@@ -926,13 +1161,18 @@
   price_refurb_ep: 215
   price_black_raw_ep: 130
   integrity_floor_overclock: 0.75
-  summary: 常规辅助散热板；下卷 2.2 反杀靳燃时首次完整演出湿布贴合相变急冷蒸汽幕名场面。
+  summary: 元素热流调控的底层散热基石：定向导散邻格高热元素符文（RN-056/061/063/064/065）的背板废热防止热崩（强度2）。衍生用法包括：贴合湿布触发瞬态相变急冷蒸汽幕遮蔽光学与热成像（下卷 2.2 陆沉反杀靳燃名场面），或将邻格背板废热定向导流至金属刃面打贴身热震。
   id: RN-059
   port_pattern: 间
   sub_role: 散热/辅助
+  rationale: 热流传导与相变散热底层原语：既是高热元素符文的刚需热力学锚点，也可通过操控手法衍生蒸汽幕与废热导流。
+  granted_capability: 邻格高热符文背板急冷导热、废热导流与湿布相变蒸汽幕
+  heat_load: low
+  is_cooling: true
+  eci_weight: 1.2
 - id: RN-060
-  name: 局部干燥/凝水双态片
-  diegetic_alias: 干湿双态片
+  name: 光暗基础符文
+  diegetic_alias: 瞬光暗幕符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -942,11 +1182,16 @@
   price_refurb_ep: 305
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 依据背面供能极性，对空气中已有水汽做除湿干燥（产热）或冷面凝结取水（吸热）（强度1）。 风险：只能调度已有水汽，在极端干燥戈壁产出几乎为零；低温环境凝水极易结霜自停，除湿态忘散热会烤焦相邻晶体。
+  summary: 光暗系底层基础符文，按背板极性切换双态：正向触发瞬时高流明强光爆闪致盲无防护视网膜，反向在 6 米半径内扭曲吸收散射光形成 3 秒低可见度暗幕（强度2）。老手亦可通过正反极性快切卡死防眩目镜（如 RN-037）的明暗切换盲窗。硬物理约束：暗幕不挡红外与声呐，强光爆闪在真实界同样暴露位置。
   port_pattern: 对
+  rationale: 光暗元素底层基础原语：兼顾突击闪爆、暗区掩护与反防闪节奏博弈。
+  granted_capability: 光学辐射与折射双态调控（强光瞬爆致盲与6米半径短时光学暗幕）
+  heat_load: medium
+  is_cooling: false
+  eci_weight: 1.2
 - id: RN-061
-  name: 温区维持板
-  diegetic_alias: 温区维持板
+  name: 烈焰进阶符文
+  diegetic_alias: 烈焰爆轰板
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -956,16 +1201,21 @@
   price_refurb_ep: 670
   price_black_raw_ep: 400
   integrity_floor_overclock: 0.75
-  summary: 一路主动泵热、一路构建隔热边界，在小房间或车厢内维持稳定温带（强度3）。 风险：体积、能耗与散热三上限死死咬合，超容积硬开直接烧毁供能回路；门窗破损漏风时能耗翻三倍。
+  summary: 火系中等双路进阶符文（一路压缩富氧燃气核、一路高压引爆，强度4）。具体用法随流派分化：阵地炮台派（如文青）将其向 40–60 米抛射为爆心半径 6 米的大火球（顺负压进气口二次放大清场）；攻坚破障派则用于近距定向高温熔穿钢板与工事。硬物理约束：单发晶耗极高；背板废热剧烈必须紧邻 RN-059 急冷导热符文否则熔板反噬；强后坐反冲且宏场释放热信号百米可见。
   port_pattern: 对
   coherent_relay_bonus:
-    power_gain_ratio: 1.238
-    cooldown_reduction_ratio: 0.223
-    phase_jitter_suppression: 0.34
-    downstream_synergy: 温区维持板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
+    power_gain_ratio: 1.26
+    cooldown_reduction_ratio: 0.16
+    phase_jitter_suppression: 0.3
+    downstream_synergy: 为下游元素重火力/高等雷暴盘稳态预压热流通道，降低高热背板过载概率
+  rationale: 火元素中等双路深化原语，直观兑现 0.544 TJ/kg 晶能的宏观毁伤上限，同时保留文青大火球炮台与破障熔穿双线用法。
+  granted_capability: 火元素双路高压爆轰（支持40–60米大火球清场与近距定向熔穿破障）
+  heat_load: high
+  is_cooling: false
+  eci_weight: 3.8
 - id: RN-062
-  name: 漫光聚束板
-  diegetic_alias: 漫光聚束板
+  name: 风暴进阶符文
+  diegetic_alias: 低压风涡板
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -975,16 +1225,21 @@
   price_refurb_ep: 725
   price_black_raw_ep: 430
   integrity_floor_overclock: 0.75
-  summary: 一路广角收集环境已有漫射光、一路透镜式汇聚为高亮度工作光斑或强眩光束（强度3）。 风险：只能聚已有光，纯黑无光地下室彻底变砖头；强光束本身就像黑暗中的灯塔，瞬间暴露己方坐标。
+  summary: 风系中等双路进阶符文（一路抽空靶心气压形成低压井、一路构建外缘旋流墙，强度3）。具体用法随距离与操控分化：30 米内非弹道远程耦合可维持 3 秒强低压风涡聚敌并打开向心负压进气口放大火势（文青标准连携）；压近至 1.2 米内瞬抽断能则可借外界大气压毫秒级回填打出无火光空化激波。硬物理约束：远距维持气压井的晶耗随作用距离显著上升；严格依赖大气介质，密闭巷道误算易回卷失控。
   port_pattern: 邻
   coherent_relay_bonus:
-    power_gain_ratio: 1.252
-    cooldown_reduction_ratio: 0.208
-    phase_jitter_suppression: 0.36
-    downstream_synergy: 漫光聚束板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
+    power_gain_ratio: 1.24
+    cooldown_reduction_ratio: 0.18
+    phase_jitter_suppression: 0.32
+    downstream_synergy: 为下游元素火/电符文提供稳定低压进气风道与气动聚焦增益
+  rationale: 风元素中等双路深化原语，统一远程低压聚敌助燃与极近距大气空化内爆两种战术流派。
+  granted_capability: 风元素双路气压与涡旋操控（支持30米低压风涡聚敌与近距空化内爆）
+  heat_load: medium
+  is_cooling: false
+  eci_weight: 3.4
 - id: RN-063
-  name: 导流排水板
-  diegetic_alias: 导流排水板
+  name: 寒潮进阶符文
+  diegetic_alias: 极寒霜阵板
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -994,16 +1249,21 @@
   price_refurb_ep: 825
   price_black_raw_ep: 490
   integrity_floor_overclock: 0.75
-  summary: 一路施加流体定向推力、一路稳固水路边界，用于巷道排水、引渠或涉水开路（强度3）。 风险：严格服从重力与地形，不能违背势能无限逆坡抽水；泥沙杂物极易淤堵流道引发过载跳停。
+  summary: 水/冰系中等双路进阶符文（一路定向高功率抽离靶区显热、一路催化水汽过冷结晶与导流凝冰，强度3–4）。具体用法随流派分化：阵地派可在 10 米半径铺开极寒霜阵封路减速；近战派可压至 1.5 米内定点冻脆敌方外架锁扣与液压管，并把背板等量排热导入紧邻 RN-059 炸出蒸汽幕。硬物理约束：热力学第二定律决定前冰后热，必须紧邻 RN-059 急冷排散，否则反烧佩戴者。
   port_pattern: 间
   coherent_relay_bonus:
-    power_gain_ratio: 1.268
-    cooldown_reduction_ratio: 0.193
-    phase_jitter_suppression: 0.34
-    downstream_synergy: 导流排水板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
+    power_gain_ratio: 1.25
+    cooldown_reduction_ratio: 0.17
+    phase_jitter_suppression: 0.3
+    downstream_synergy: 为下游元素符文稳定相变热梯度并放大冰火热震脆裂效果
+  rationale: 水/冰元素中等双路深化原语，以“前冰后热”能量守恒杜绝廉价无限冰冻，同时支持阵地霜阵与贴身热泵拆锁。
+  granted_capability: 水冰双路深度相变与高功率抽热（支持10米极寒霜阵与贴身定点脆甲）
+  heat_load: high
+  is_cooling: false
+  eci_weight: 3.5
 - id: RN-064
-  name: 恒流送风/配电双用工位板
-  diegetic_alias: 送风配电板
+  name: 雷电进阶符文
+  diegetic_alias: 连锁电弧板
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1013,16 +1273,21 @@
   price_refurb_ep: 870
   price_black_raw_ep: 520
   integrity_floor_overclock: 0.75
-  summary: 野外抢修核心板：可配置为狭长井巷定向送风（不产氧，仅换已有空气）或临时直流整流配电（强度3）。 风险：配电态总功率超限即硬跳断，雷暴与进水严禁使用且整流噪声干扰精密仪器；送风态若回风口布错会把毒烟倒灌回己方阵地。
+  summary: 雷电系中等双路进阶符文（一路建立高压电离/导通通道、一路泄放高密度晶能，强度4）。具体用法随介质与功率分化：常规可在 25 米内释放跳跃 3–5 个目标的连锁高压电弧击穿电子件与金属甲胄；配合水元素湿雾/积水与绝缘护膜（如 RN-036）可免去高昂空气电离耗能实现贴地绕盾逆导，或降频近距脉冲锁死外骨骼伺服。硬物理约束：严格服从最小电阻接地路径（自身涉水易反噬）、背板废热高须邻接 RN-059、宏场强 EMP 极易暴露坐标。
   port_pattern: 对
   coherent_relay_bonus:
-    power_gain_ratio: 1.282
-    cooldown_reduction_ratio: 0.178
-    phase_jitter_suppression: 0.36
-    downstream_synergy: 恒流送风/配电双用工位板双路相干中继：双路热电/相变导流增强下游能流转化效率，抑制温漂尖峰
+    power_gain_ratio: 1.27
+    cooldown_reduction_ratio: 0.16
+    phase_jitter_suppression: 0.34
+    downstream_synergy: 为下游高等元素雷暴盘建立预电离导通通道并抑制高压相位抖动
+  rationale: 雷电元素中等双路深化原语，兼容强攻连锁电弧、借水低耗逆导与反机械/反电子战术。
+  granted_capability: 雷电双路高压电离与介质导通（支持25米连锁电弧、涉水逆导与近距电麻）
+  heat_load: high
+  is_cooling: false
+  eci_weight: 3.6
 - id: RN-065
-  name: 瞬态电弧放散板
-  diegetic_alias: 电弧放散板
+  name: 天穹雷暴符文
+  diegetic_alias: 天穹雷暴盘
   grade: 高等
   channel: 元素
   manufacturing_source: hybrid
@@ -1032,8 +1297,13 @@
   price_refurb_ep: 1740
   price_black_raw_ep: 1040
   integrity_floor_overclock: 0.75
-  summary: 三路同源供能将高密度晶体能转化为受控定向电弧或高频电磁脉冲，击穿 8 米内导电目标与无屏蔽电子件（强度5，优先级5）。 风险：电流永远走电阻最小路径！雨天湿身或脚下有积水时强放，电弧直接回跳电死施术者自己；单发后板面炽热如炭。
+  summary: 雷风系高等三路合一符文，锚定高空电位差与大气电荷，在 80 米视野内引导受控高能天穹雷暴劈落，兼具毁灭级物理冲击、高温熔穿与全域电磁瘫痪（强度5，优先级5）。硬物理约束：需露天或高穹顶电荷介质；单次晶耗惊人且背板废热达物理极限（必须邻接多枚 RN-059/RN-CUSTOM-02 强冷）；真实界释放将触发百公里级电磁/热红外告警。
   port_pattern: 偏
+  rationale: 元素系高等终极宏尺度原语，兑现六系高等符文同格级的神明级伟力。
+  granted_capability: 雷风宏尺度高空电位耦合与受控天穹雷暴引导（80米全域电磁毁伤）
+  heat_load: high
+  is_cooling: false
+  eci_weight: 9.0
 - id: RN-066
   name: 传闻·“潮汐井”
   diegetic_alias: 潮汐井核心
@@ -1046,9 +1316,13 @@
   price_refurb_ep: 2440
   price_black_raw_ep: 1455
   integrity_floor_overclock: 0.75
-  summary: 【遗迹传闻级·不可常规排期】 传闻为前哨集中转换站级别的超大尺度能流调度核心，可统筹整片区域的风、水、热与晶能转换（强度6）。 风险：非便携工程级设施，绝对无法随身携带或临时拿来当个人战斗外挂；一旦三路同源同步失衡，整座站点会瞬间陷入热失控灾难。
-  rationale: 原 R4 传闻孤品依 ADR-001 转为高等 R3 稀缺遗迹/战略拆件，取消宇宙唯一性并纳入官翻与黑市定价体系。
+  summary: 【遗迹传闻级·不可常规排期】传闻为远古前哨集中转换站级别的超大尺度元素能流调度核心，可统筹整片区域的风压、水汽、热流与雷电势能，亦是均位 B 同调三元共鸣的元素核心（强度6）。风险：极度罕见且热负荷恐怖，无整套散热阵列与三符共鸣稳压必致整板热崩。
+  rationale: 保留“潮汐井”传闻级高等元素核心定位，并与均位 B（坚韧+心灵+元素）三符共鸣严格对齐。
   port_pattern: 均
+  granted_capability: 大尺度区域风热电要素统筹与均位B同调三元共鸣核心
+  heat_load: high
+  is_cooling: false
+  eci_weight: 9.5
 - id: RN-CUSTOM-01
   name: 陆沉改良·低功耗组织维持器
   diegetic_alias: 低功耗维持板
@@ -1066,6 +1340,10 @@
   rationale: 陆沉凭超人思维推导出受伤组织低功率维持脉冲占空比最优解（焊装封装交由文青/工坊落地），实现 8%–12% 晶体节流。
   port_pattern: 邻
   sub_role: 医疗/维持
+  granted_capability: 低晶耗创伤组织长效稳态维持
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.3
 - id: RN-CUSTOM-02
   name: 陆沉改刻·双路相变散热微板
   diegetic_alias: 相变散热微板
@@ -1083,6 +1361,10 @@
   rationale: 陆沉超人思维拓扑散热优化方案：以局部工况特化换取七区蜂巢符文板高负载安全裕度。
   port_pattern: 间
   sub_role: 散热/辅助
+  granted_capability: 蜂巢板元素区邻格双路微通道相变急冷导热
+  heat_load: low
+  is_cooling: true
+  eci_weight: 1.4
 - id: RN-CUSTOM-03
   name: 陆沉改刻·窄带相位标定小板
   diegetic_alias: 相位标定小板
@@ -1100,3 +1382,7 @@
   rationale: ADR-001 陆沉逆向解析—改刻—自造闭环的工程工具板，不可用于远程攻击。
   port_pattern: 对
   sub_role: 检测/校相
+  granted_capability: 三符共鸣相位差侦听与中继残差标定
+  heat_load: low
+  is_cooling: false
+  eci_weight: 1.3

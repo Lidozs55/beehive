@@ -6,7 +6,9 @@ from pathlib import Path
 import re
 from typing import Any
 
-from engine.schema import WorldData, load_frontmatter_md
+from engine.paths import chapters_dir
+from engine.loader import load_frontmatter_md
+from engine.models import WorldData
 from engine.timeline import TimelineSnapshot, replay_until
 
 
@@ -195,8 +197,8 @@ def _load_prev_chapter_handoff(root: Path | None, chapter: int) -> dict[str, Any
         return None
     prev = chapter - 1
     candidates = [
-        root / "chapters" / f"ch_{prev:04d}.md",
-        root / "chapters" / f"ch_{prev:03d}.md",
+        chapters_dir(root) / f"ch_{prev:04d}.md",
+        chapters_dir(root) / f"ch_{prev:03d}.md",
     ]
     for path in candidates:
         if path.exists():
@@ -262,7 +264,7 @@ def build_context_pack(
 
     if not active_events:
         lines.append("- 当前章暂未在 `data/events/` 中挂载具体事件，以下提供全书活跃主线与基线状态。")
-        active_chars = [pov] if pov and pov in pre_snap.characters else list(world.characters.keys())
+        active_chars = [pov] if pov and pov in pre_snap.characters else [cid for cid, c in world.characters.items() if c.tier == "core"]
     else:
         lines.append("## 一、本章时空与事件挂载")
         active_chars_set: set[str] = set()
@@ -392,4 +394,116 @@ def build_context_pack(
         for a in radar_alerts:
             lines.append(f"- **[{a['level']}] `{a['id']}` {a['title']}**：{a['detail']}")
 
+    return "\n".join(lines) + "\n"
+
+def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_per_file: int = 8) -> str:
+    """Aggregate all cross-repo evidence for an entity ID, character, trial, ADR, or keyword.
+
+    Designed to prevent scattered-evidence misdiagnosis by collecting structured SSOT definitions,
+    related events/builds/foreshadowing, and prose mentions across data/, story/, and docs/ in one view.
+    """
+    from engine.paths import AUDIT_SCAN_DIRS
+
+    q = topic.strip()
+    lines: list[str] = [f"# 全仓证据聚合简报：`{q}`", ""]
+
+    # 1. Exact ID match in structured SSOT
+    exact_hits: list[str] = []
+    if q in world.decisions:
+        d = world.decisions[q]
+        exact_hits.append(f"- **ADR `{d.id}` [{d.status}] {d.title}**：{d.decision or d.rationale}")
+    if q in world.items:
+        it = world.items[q]
+        exact_hits.append(f"- **模拟道具 `{it.id}`｜{it.name}（俗名：{it.diegetic_alias}）**：`{it.tier}` · `{it.price_hive_coin}` 蜂巢币 · 等效真实件 `{it.real_world_equivalent or '无'}` — {it.summary}")
+    if q in world.gear:
+        gr = world.gear[q]
+        mirror_note = f"（`mirror_of: {gr.mirror_of}` 自动继承名/俗名）" if gr.mirror_of else ""
+        exact_hits.append(f"- **真实装具 `{gr.id}`｜{gr.name}（俗名：{gr.diegetic_alias}）**{mirror_note}：`{gr.price_ep}` 能量点 — {gr.summary}")
+    if q in world.runes:
+        rn = world.runes[q]
+        exact_hits.append(f"- **符文 `{rn.id}`｜{rn.name}（俗名：{rn.diegetic_alias}）**：`{rn.grade}/{rn.channel}/{rn.io_spec}` — {rn.summary}")
+    if q in world.skills:
+        sk = world.skills[q]
+        exact_hits.append(f"- **技能 `{sk.id}`｜{sk.name}**：`{sk.tier}` · `{sk.price_hive_coin}` 蜂巢币 — {sk.limitations}")
+    if q in world.builds:
+        b = world.builds[q]
+        exact_hits.append(f"- **Build `{b.id}`｜{b.name}**：{b.archetype}｜核心实体 `{', '.join(b.core_entities)}`｜{b.summary}")
+    if q in world.characters:
+        c = world.characters[q]
+        exact_hits.append(f"- **角色 `{c.id}`｜{c.name}**（`tier:{c.tier}` · `{c.role}` · 阵营：{c.faction} · 源文件：`{c.source_path}`）")
+    if q in world.trials:
+        tr = world.trials[q]
+        exact_hits.append(f"- **试炼 `{tr.id}`｜{tr.name}**（卷 {tr.volume} · `{tr.week}` · 第 `{tr.chapter_start}–{tr.chapter_end}` 章 · 源文件：`{tr.source_path}`）")
+    if q in world.foreshadowing:
+        fs = world.foreshadowing[q]
+        lines_note = f"埋设 Ch {fs.planted_ch}｜规划回收 Ch {fs.target_payoff_ch}（`{fs.payoff_event or '未绑定'}`）｜正文状态 `{fs.status}`"
+        exact_hits.append(f"- **伏笔 `{fs.id}`｜{fs.title}**：{lines_note} — {fs.truth_author_only}")
+
+    if exact_hits:
+        lines.append("## 一、结构化 SSOT 定义")
+        lines.extend(exact_hits)
+        lines.append("")
+
+    # 2. Structured entity / character trace (safe fallback for non-entity IDs or free keywords)
+    try:
+        traced = trace_entity(world, q)
+    except KeyError:
+        traced = {}
+    appearances = list(traced.get("appearances", []))
+    used_in_builds = list(traced.get("used_in_builds", []))
+    if not appearances and q in world.all_character_ids():
+        cdos = character_dossier(world, q)
+        appearances = cdos.get("events_joined", [])
+    related_fs = [
+        fs.id
+        for fs in world.foreshadowing.values()
+        if q in fs.title
+        or q in fs.truth_author_only
+        or q == fs.payoff_event
+        or q == fs.planted_event
+        or q == fs.resolved_event
+    ]
+    if appearances or used_in_builds or related_fs:
+        lines.append("## 二、因果图谱引用（事件 / Build / 伏笔）")
+        if appearances:
+            lines.append(f"- **涉及事件（{len(appearances)}）**：" + "、".join(f"`{e['event_id']}`(Ch {e['chapters']})" for e in appearances))
+        if used_in_builds:
+            lines.append(
+                f"- **涉及 Build（{len(used_in_builds)}）**："
+                + "、".join(f"`{bid}`({world.builds[bid].name})" for bid in used_in_builds if bid in world.builds)
+            )
+        if related_fs:
+            lines.append(f"- **涉及伏笔（{len(related_fs)}）**：" + "、".join(f"`{fid}`" for fid in related_fs))
+        lines.append("")
+
+    # 3. Full-repo text grep across data/, story/, docs/
+    lines.append("## 三、全仓文本命中（data/ · story/）")
+    scan_roots = list(AUDIT_SCAN_DIRS)
+    total_files = 0
+    total_lines = 0
+    for rel_dir in scan_roots:
+        d = root / rel_dir
+        if not d.exists():
+            continue
+        for p in sorted(d.rglob("*")):
+            if not p.is_file() or p.suffix not in (".md", ".yaml", ".yml"):
+                continue
+            hits = []
+            for lineno, raw in enumerate(p.read_text(encoding="utf-8").splitlines(), start=1):
+                if q in raw:
+                    hits.append((lineno, raw.strip()))
+            if hits:
+                total_files += 1
+                total_lines += len(hits)
+                rel_p = p.relative_to(root).as_posix()
+                lines.append(f"- **`{rel_p}`**（命中 {len(hits)} 处）：")
+                for ln, txt in hits[:max_hits_per_file]:
+                    lines.append(f"  - L{ln}: {txt[:140]}")
+                if len(hits) > max_hits_per_file:
+                    lines.append(f"  - …其余 {len(hits) - max_hits_per_file} 处省略")
+    if total_files == 0:
+        lines.append("- 未在 `data/`、`story/` 中检索到文本命中。")
+    else:
+        lines.append("")
+        lines.append(f"> 共在 **{total_files}** 个文件命中 **{total_lines}** 处。")
     return "\n".join(lines) + "\n"
