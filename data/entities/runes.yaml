@@ -1,4 +1,3 @@
-# 六系 66 枚制式/传闻符文 + 3 枚主角改刻定制符文（V4.3a 六系对称能力驱动重构 + 元素大法师体系）
 - id: RN-001
   name: 制式精神接口板
   diegetic_alias: 精神接口板
@@ -273,7 +272,7 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-015
-  name: 催芽促根签
+  name: 定向促生符文
   diegetic_alias: 催芽促根签
   grade: 初等
   channel: 繁育
@@ -284,9 +283,9 @@
   price_refurb_ep: 305
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 消耗基床养分或营养胶囊，定向催发植物根系穿刺、藤蔓缠绕或短时活体掩体伸长（强度1–2）。风险：单次透支周边全部土壤养分，无活体植物或无孢子胶囊时彻底失效。
+  summary: 繁育系初等促分化原语，消耗基床养分或营养胶囊，定向催发植物根系穿刺、藤蔓缠绕、活体掩体伸长或裂缝封堵（强度1–2）。风险：单次透支周边全部土壤养分，无活体植物或无孢子胶囊时彻底失效。
   port_pattern: 对
-  granted_capability: 定向植物根藤爆发穿刺与掩体催生
+  granted_capability: 消耗局部养分的植物与菌体定向高速促分化（穿刺、缠绕、掩体与封堵）
   heat_load: low
   is_cooling: false
   eci_weight: 1.2
@@ -597,7 +596,7 @@
   is_cooling: false
   eci_weight: 3.2
 - id: RN-031
-  name: 蹬踏助跃板
+  name: 爆发冲量符文
   diegetic_alias: 蹬踏助跃板
   grade: 中等
   channel: 力量
@@ -608,14 +607,14 @@
   price_refurb_ep: 730
   price_black_raw_ep: 435
   integrity_floor_overclock: 0.75
-  summary: 装于小腿与足跟护甲，一路蓄能压缩、一路定向释放，踩实硬地可轰出 40% 增幅的爆发蹬踏或短距破甲冲击（强度3）。风险：悬空、软泥或冰面无反作用支点时完全失效，落地反冲易伤膝踝。
+  summary: 力量系中等双路冲量原语，一路蓄能压缩、一路定向瞬时释放（强度3）。具体用法取决于装配部位与体术手法：装于小腿与足跟踩实硬地可轰出 40% 增幅的爆发蹬踏或短距破甲突进；装于臂甲或支座则可打出短距爆发冲拳或瞬推重物。硬物理约束：悬空、软泥或冰面无反作用支点时完全失效，反冲力须靠骨骼与姿态稳态承接。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.3
     cooldown_reduction_ratio: 0.15
     phase_jitter_suppression: 0.35
     downstream_synergy: 蹬踏助跃板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
-  granted_capability: 硬地蹬踏爆发助跃与短距破甲突进
+  granted_capability: 双路机械冲量蓄能与定向瞬时释放（支持硬地蹬踏助跃、爆发冲拳与破甲突进）
   heat_load: low
   is_cooling: false
   eci_weight: 3.5
@@ -1095,7 +1094,7 @@
   is_cooling: false
   eci_weight: 9.0
 - id: RN-056
-  name: 爆燃火球符
+  name: 火元素基础符文
   diegetic_alias: 爆燃火球符
   grade: 初等
   channel: 元素
@@ -1106,15 +1105,15 @@
   price_refurb_ep: 175
   price_black_raw_ep: 105
   integrity_floor_overclock: 0.75
-  summary: 以 0.544 TJ/kg 高密度晶能瞬时汽化并引燃近距空气，可手头小半径蓄能后弹道抛射至 15–20 米（直径 0.6 米爆燃火球、半径 2.5 米热浪，飞行期不额外耗能但留有闪避窗口），亦可贴身瞬发以极低晶耗压穿敌方反应时间（强度2）。硬物理约束：远距强行扩大覆盖或制导修正时晶耗陡增；热力学第二定律决定背板剧烈产废热，无邻接 RN-059 急冷鳞片严禁连发；密闭缺氧室威力骤降且易致施法者窒息；真实界强红外特征极易暴露。
+  summary: 火系底层基础符文，以 0.544 TJ/kg 高密度晶能激发局域热燃与膨胀（强度2）。具体用法取决于操控手法：可手头小半径蓄能后弹道抛射火球至 15–20 米（飞行期不额外耗能但留有闪避窗口），亦可贴身瞬发以极低晶耗压穿敌方反应窗，或用于近距引燃与热震加热。硬物理约束：远距强行扩容或制导时晶耗陡增；背板剧烈产废热，无邻接 RN-059 急冷导热符文严禁连发；密闭缺氧室威力骤降且易致窒息；宏场释放强红外暴露。
   port_pattern: 间
-  rationale: 元素系初等核心火系输出：兼顾中距弹道投射与近战点破派贴身低耗瞬爆，受作用距离耗能、背板废热、氧气介质与真实界热暴露四重硬物理定律锁死。
-  granted_capability: 15–20米爆燃火球投射与2.5米热浪清障
+  rationale: 火元素底层基础原语：兼容中距弹道火球、贴身近战瞬爆与热震破甲等多种衍生技法，严守能量、散热与氧气介质铁律。
+  granted_capability: 火元素基础激发与局域燃爆（支持抛射火球、贴身瞬爆与热震加热）
   heat_load: high
   is_cooling: false
   eci_weight: 1.5
 - id: RN-057
-  name: 涡流风切符
+  name: 风元素基础符文
   diegetic_alias: 涡流风切符
   grade: 初等
   channel: 元素
@@ -1125,16 +1124,16 @@
   price_refurb_ep: 200
   price_black_raw_ep: 120
   integrity_floor_overclock: 0.75
-  summary: 在 12 米内压缩环境空气形成高速剪切涡流刃，中距可偏转轻型弹道、吹散毒烟或构建助燃风道，贴身近距可瞬时格挡偏转兵刃、割裂绳索与破开重心（强度2）。硬物理约束：严格依赖大气介质（真空或极稀薄处失效），发射瞬间存在明显线性后坐反冲，需下肢或掩体稳态承力。
+  summary: 风系底层基础符文，在 12 米内压缩并加速环境大气形成定向气流或高速涡流（强度2）。具体用法由操控技能决定：中距可凝成风切偏转轻型弹道、吹散烟雾或构建助燃风道；近距可贴身格挡偏转兵刃、扫起盐雾水膜，熟练者亦可抵近体表借线性后坐反冲实现空中无支点急折变向。硬物理约束：严格依赖大气介质（真空或极稀薄处失效），发射存在线性反冲须稳态承力。
   port_pattern: 对
-  rationale: 元素系初等风系机动、偏转与控场符文，阵地炮台派与近战点破派均高频选用。
-  granted_capability: 12米高速涡流风刃偏转弹道与吹散烟幕
+  rationale: 风元素底层基础原语：打破单一风刃技能化，涵盖气动偏转、风道助燃与反冲机动等多种实战应用。
+  granted_capability: 风元素基础操控与定向气流（支持风刃、偏转、助燃风道与反冲折向）
   heat_load: medium
   is_cooling: false
   eci_weight: 1.3
 - id: RN-058
-  name: 相变冰棱符
-  diegetic_alias: 相变冰棱符
+  name: 水元素基础符文
+  diegetic_alias: 水冰符 / 相变冰棱符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1144,14 +1143,14 @@
   price_refurb_ep: 220
   price_black_raw_ep: 130
   integrity_floor_overclock: 0.75
-  summary: 急抽环境水汽或随身水囊液态水，0.4 秒内相变凝结为 2–3 枚高硬冰棱弹道射出（15 米有效穿刺），亦可贴身瞬冻敌方护甲锁扣、关节或浅水表面（强度2）。硬物理约束：强依赖水汽介质，干燥荒漠无水源时失效；能量守恒决定背板同步释放等量排热，连发需防灼伤。
+  summary: 水系底层基础符文，急抽环境水汽或随身水囊液态水，实现液态牵引与相变凝冰双态调控（强度2）。具体用法由操控手法决定：液态下可牵引高压水束、拉起阻热/导电水幕或湿润地面；急抽显热相变后可在 0.4 秒内凝结 2–3 枚冰棱弹道射出（15 米有效穿刺），亦可贴身瞬冻敌方护甲锁扣、液压关节或浅水表面。硬物理约束：强依赖水汽或自带水源，干燥荒漠无水即失效；相变凝冰时能量守恒决定背板同步释放等量排热，连发需防灼伤。
   port_pattern: 邻
-  rationale: 元素系初等冰系穿刺、脆化与环境控场符文，严格服从相变潜热与水汽守恒。
-  granted_capability: 相变凝结高速冰棱齐射与浅水瞬冻
+  rationale: 水元素底层基础原语：补齐水元素生态位并天然涵盖相变冰结，贯通控水、导电铺路、冰棱穿刺与贴身脆甲多种技法。
+  granted_capability: 水元素基础操控与相变凝冰（支持水流牵引、水幕导电与凝冰穿刺脆化）
   heat_load: medium
   is_cooling: false
   eci_weight: 1.4
-- name: 热流急冷鳞片
+- name: 急冷导热符文
   diegetic_alias: 散热鳞片
   grade: 初等
   channel: 元素
@@ -1162,17 +1161,17 @@
   price_refurb_ep: 215
   price_black_raw_ep: 130
   integrity_floor_overclock: 0.75
-  summary: 元素高热体系的必配散热基石：定向导散邻格高热元素符文（RN-056/061/063/064/065）的背板废热防止热崩；湿布贴合时可触发瞬态相变急冷蒸汽幕，遮蔽视线与热成像（下卷 2.2 陆沉反杀靳燃名场面，强度2）。
+  summary: 元素热流调控的底层散热基石：定向导散邻格高热元素符文（RN-056/061/063/064/065）的背板废热防止热崩（强度2）。衍生用法包括：贴合湿布触发瞬态相变急冷蒸汽幕遮蔽光学与热成像（下卷 2.2 陆沉反杀靳燃名场面），或将邻格背板废热定向导流至金属刃面打贴身热震。
   id: RN-059
   port_pattern: 间
   sub_role: 散热/辅助
-  rationale: 保留散热鳞片＋湿布蒸汽幕核心戏剧资产，同时升级为全元素系高热符文的刚需热力学散热锚点。
-  granted_capability: 邻格高热符文背板急冷散热与湿布相变蒸汽幕遮蔽
+  rationale: 热流传导与相变散热底层原语：既是高热元素符文的刚需热力学锚点，也可通过操控手法衍生蒸汽幕与废热导流。
+  granted_capability: 邻格高热符文背板急冷导热、废热导流与湿布相变蒸汽幕
   heat_load: low
   is_cooling: true
   eci_weight: 1.2
 - id: RN-060
-  name: 瞬光暗幕符
+  name: 光暗基础符文
   diegetic_alias: 瞬光暗幕符
   grade: 初等
   channel: 元素
@@ -1183,15 +1182,15 @@
   price_refurb_ep: 305
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 按背板极性切换双态：正向触发瞬时高流明强光爆闪致盲无防护视网膜，反向在 6 米半径内扭曲吸收散射光形成 3 秒低可见度暗幕（强度2）。硬物理约束：暗幕不挡红外与声呐，强光爆闪在真实界同样暴露位置。
+  summary: 光暗系底层基础符文，按背板极性切换双态：正向触发瞬时高流明强光爆闪致盲无防护视网膜，反向在 6 米半径内扭曲吸收散射光形成 3 秒低可见度暗幕（强度2）。老手亦可通过正反极性快切卡死防眩目镜（如 RN-037）的明暗切换盲窗。硬物理约束：暗幕不挡红外与声呐，强光爆闪在真实界同样暴露位置。
   port_pattern: 对
-  rationale: 元素初等光学控场与脱战符文，兼顾突击闪爆与暗区掩护。
-  granted_capability: 强光瞬爆致盲与6米半径短时光学暗幕遮蔽
+  rationale: 光暗元素底层基础原语：兼顾突击闪爆、暗区掩护与反防闪节奏博弈。
+  granted_capability: 光学辐射与折射双态调控（强光瞬爆致盲与6米半径短时光学暗幕）
   heat_load: medium
   is_cooling: false
   eci_weight: 1.2
 - id: RN-061
-  name: 烈焰爆轰板·大火球
+  name: 烈焰进阶符文
   diegetic_alias: 烈焰爆轰板
   grade: 中等
   channel: 元素
@@ -1202,20 +1201,20 @@
   price_refurb_ep: 670
   price_black_raw_ep: 400
   integrity_floor_overclock: 0.75
-  summary: 双路供能（一路压缩富氧燃气核、一路高压引爆），向 40–60 米抛射高能烈焰爆轰大火球（爆心半径 6 米，顺负压进气口可二次放大清场，强度4）。硬物理约束：单发晶耗极高；热力学第二定律背板废热剧烈，必须紧邻 RN-059 散热鳞片否则熔板反噬；强后坐反冲且真实界热信号百米可见。
+  summary: 火系中等双路进阶符文（一路压缩富氧燃气核、一路高压引爆，强度4）。具体用法随流派分化：阵地炮台派（如文青）将其向 40–60 米抛射为爆心半径 6 米的大火球（顺负压进气口二次放大清场）；攻坚破障派则用于近距定向高温熔穿钢板与工事。硬物理约束：单发晶耗极高；背板废热剧烈必须紧邻 RN-059 急冷导热符文否则熔板反噬；强后坐反冲且宏场释放热信号百米可见。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.26
     cooldown_reduction_ratio: 0.16
     phase_jitter_suppression: 0.3
     downstream_synergy: 为下游元素重火力/高等雷暴盘稳态预压热流通道，降低高热背板过载概率
-  rationale: 元素系中等重火力核心与文青阵地炮台主力板，以大半径 AOE 覆盖对冲远程反应窗，直观兑现 0.544 TJ/kg 晶能的宏观毁伤上限。
-  granted_capability: 40–60米高能烈焰爆轰大火球与6米半径清场
+  rationale: 火元素中等双路深化原语，直观兑现 0.544 TJ/kg 晶能的宏观毁伤上限，同时保留文青大火球炮台与破障熔穿双线用法。
+  granted_capability: 火元素双路高压爆轰（支持40–60米大火球清场与近距定向熔穿破障）
   heat_load: high
   is_cooling: false
   eci_weight: 3.8
 - id: RN-062
-  name: 低压风涡板
+  name: 风暴进阶符文
   diegetic_alias: 低压风涡板
   grade: 中等
   channel: 元素
@@ -1226,20 +1225,20 @@
   price_refurb_ep: 725
   price_black_raw_ep: 430
   integrity_floor_overclock: 0.75
-  summary: 一路抽空靶心气压形成低压井、一路构建外缘旋流墙，在 30 米内非弹道远程耦合制造持续 3 秒的强低压风涡，吸附聚拢轻中量目标与杂物，并形成向心负压进气口放大下游爆燃火球威力（强度3）。硬物理约束：远距维持气压井耦合的晶耗随作用距离显著上升；依赖大气介质与地形风道，狭窄密闭巷道误算易引发回卷失控。
+  summary: 风系中等双路进阶符文（一路抽空靶心气压形成低压井、一路构建外缘旋流墙，强度3）。具体用法随距离与操控分化：30 米内非弹道远程耦合可维持 3 秒强低压风涡聚敌并打开向心负压进气口放大火势（文青标准连携）；压近至 1.2 米内瞬抽断能则可借外界大气压毫秒级回填打出无火光空化激波。硬物理约束：远距维持气压井的晶耗随作用距离显著上升；严格依赖大气介质，密闭巷道误算易回卷失控。
   port_pattern: 邻
   coherent_relay_bonus:
     power_gain_ratio: 1.24
     cooldown_reduction_ratio: 0.18
     phase_jitter_suppression: 0.32
     downstream_synergy: 为下游元素火/电符文提供稳定低压进气风道与气动聚焦增益
-  rationale: 元素系中等控场与战术聚敌核心，与 RN-061 构成文青标志性的“低压风涡聚敌→大火球顺负压清场”连携。
-  granted_capability: 30米强低压风涡聚敌与负压助燃风道构建
+  rationale: 风元素中等双路深化原语，统一远程低压聚敌助燃与极近距大气空化内爆两种战术流派。
+  granted_capability: 风元素双路气压与涡旋操控（支持30米低压风涡聚敌与近距空化内爆）
   heat_load: medium
   is_cooling: false
   eci_weight: 3.4
 - id: RN-063
-  name: 极寒霜阵板
+  name: 寒潮进阶符文
   diegetic_alias: 极寒霜阵板
   grade: 中等
   channel: 元素
@@ -1250,20 +1249,20 @@
   price_refurb_ep: 825
   price_black_raw_ep: 490
   integrity_floor_overclock: 0.75
-  summary: 一路定向热泵急抽靶区显热、一路触发水汽过冷结晶，在 10 米半径铺开极寒霜阵，瞬冻地面并低温脆化轻金属与液压管线（强度3–4）。硬物理约束：热力学第二定律决定靶区急冷的同时背板同步释放等量高热废流，必须紧邻 RN-059 急冷排散，否则反烧佩戴者。
+  summary: 水/冰系中等双路进阶符文（一路定向高功率抽离靶区显热、一路催化水汽过冷结晶与导流凝冰，强度3–4）。具体用法随流派分化：阵地派可在 10 米半径铺开极寒霜阵封路减速；近战派可压至 1.5 米内定点冻脆敌方外架锁扣与液压管，并把背板等量排热导入紧邻 RN-059 炸出蒸汽幕。硬物理约束：热力学第二定律决定前冰后热，必须紧邻 RN-059 急冷排散，否则反烧佩戴者。
   port_pattern: 间
   coherent_relay_bonus:
     power_gain_ratio: 1.25
     cooldown_reduction_ratio: 0.17
     phase_jitter_suppression: 0.3
     downstream_synergy: 为下游元素符文稳定相变热梯度并放大冰火热震脆裂效果
-  rationale: 元素系中等区域冰控与环境构筑核心，以热量守恒的“前冰后热”硬物理机制杜绝廉价无限冰冻。
-  granted_capability: 10米半径极寒霜阵冻结地面与低温脆化减速
+  rationale: 水/冰元素中等双路深化原语，以“前冰后热”能量守恒杜绝廉价无限冰冻，同时支持阵地霜阵与贴身热泵拆锁。
+  granted_capability: 水冰双路深度相变与高功率抽热（支持10米极寒霜阵与贴身定点脆甲）
   heat_load: high
   is_cooling: false
   eci_weight: 3.5
 - id: RN-064
-  name: 连锁电弧板
+  name: 雷电进阶符文
   diegetic_alias: 连锁电弧板
   grade: 中等
   channel: 元素
@@ -1274,20 +1273,20 @@
   price_refurb_ep: 870
   price_black_raw_ep: 520
   integrity_floor_overclock: 0.75
-  summary: 一路高压电离空气路径、一路泄放高密度晶能，在 25 米内释放可在 3–5 个导电/潮湿目标间跳跃的连锁高压电弧，击穿无屏蔽电子件与金属甲胄（强度4）。硬物理约束：严格服从最小电阻接地路径（自身涉水易反噬）、背板废热高须邻接 RN-059 散热、真实界强电磁脉冲（EMP）极易暴露坐标。
+  summary: 雷电系中等双路进阶符文（一路建立高压电离/导通通道、一路泄放高密度晶能，强度4）。具体用法随介质与功率分化：常规可在 25 米内释放跳跃 3–5 个目标的连锁高压电弧击穿电子件与金属甲胄；配合水元素湿雾/积水与绝缘护膜（如 RN-036）可免去高昂空气电离耗能实现贴地绕盾逆导，或降频近距脉冲锁死外骨骼伺服。硬物理约束：严格服从最小电阻接地路径（自身涉水易反噬）、背板废热高须邻接 RN-059、宏场强 EMP 极易暴露坐标。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.27
     cooldown_reduction_ratio: 0.16
     phase_jitter_suppression: 0.34
     downstream_synergy: 为下游高等元素雷暴盘建立预电离导通通道并抑制高压相位抖动
-  rationale: 元素系中等电磁输出核心，兼具对群杀伤、近距麻痹破甲与反机械/反电子战术价值。
-  granted_capability: 25米多目标跳跃连锁高压电弧与电子件击穿
+  rationale: 雷电元素中等双路深化原语，兼容强攻连锁电弧、借水低耗逆导与反机械/反电子战术。
+  granted_capability: 雷电双路高压电离与介质导通（支持25米连锁电弧、涉水逆导与近距电麻）
   heat_load: high
   is_cooling: false
   eci_weight: 3.6
 - id: RN-065
-  name: 天穹雷暴盘
+  name: 天穹雷暴符文
   diegetic_alias: 天穹雷暴盘
   grade: 高等
   channel: 元素
@@ -1298,10 +1297,10 @@
   price_refurb_ep: 1740
   price_black_raw_ep: 1040
   integrity_floor_overclock: 0.75
-  summary: 三路同源元素供能合一，锚定高空电位差与大气电荷，在 80 米视野内引导受控高能天穹雷暴劈落，兼具毁灭级物理冲击、高温熔穿与全域电磁瘫痪（强度5，优先级5）。硬物理约束：需露天或高穹顶电荷介质；单次晶耗惊人且背板废热达物理极限（必须邻接多枚 RN-059/RN-CUSTOM-02 强冷）；真实界释放将触发百公里级电磁/热红外告警。
+  summary: 雷风系高等三路合一符文，锚定高空电位差与大气电荷，在 80 米视野内引导受控高能天穹雷暴劈落，兼具毁灭级物理冲击、高温熔穿与全域电磁瘫痪（强度5，优先级5）。硬物理约束：需露天或高穹顶电荷介质；单次晶耗惊人且背板废热达物理极限（必须邻接多枚 RN-059/RN-CUSTOM-02 强冷）；真实界释放将触发百公里级电磁/热红外告警。
   port_pattern: 偏
-  rationale: 元素系高等终极战术威慑盘，兑现六系高等符文同格级的神明级伟力。
-  granted_capability: 80米受控高能天穹雷暴引导与全域电磁毁伤
+  rationale: 元素系高等终极宏尺度原语，兑现六系高等符文同格级的神明级伟力。
+  granted_capability: 雷风宏尺度高空电位耦合与受控天穹雷暴引导（80米全域电磁毁伤）
   heat_load: high
   is_cooling: false
   eci_weight: 9.0

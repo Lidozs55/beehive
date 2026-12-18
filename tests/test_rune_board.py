@@ -509,17 +509,22 @@ def test_v43a_all_runes_have_capabilities_and_signature_skills_loaded():
         assert r.granted_capability.strip(), f"{r.id} missing granted_capability"
         assert r.eci_weight > 0.0, f"{r.id} must have positive eci_weight"
 
-    assert world.runes["RN-056"].name == "爆燃火球符"
+    assert world.runes["RN-056"].name == "火元素基础符文"
+    assert world.runes["RN-056"].diegetic_alias == "爆燃火球符"
     assert world.runes["RN-056"].heat_load == "high"
-    assert world.runes["RN-059"].name == "热流急冷鳞片"
+    assert world.runes["RN-057"].name == "风元素基础符文"
+    assert world.runes["RN-058"].name == "水元素基础符文"
+    assert world.runes["RN-059"].name == "急冷导热符文"
+    assert world.runes["RN-059"].diegetic_alias == "散热鳞片"
     assert world.runes["RN-059"].is_cooling is True
     assert world.runes["RN-CUSTOM-02"].is_cooling is True
-    assert world.runes["RN-061"].name == "烈焰爆轰板·大火球"
+    assert world.runes["RN-060"].name == "光暗基础符文"
+    assert world.runes["RN-061"].name == "烈焰进阶符文"
     assert world.runes["RN-061"].heat_load == "high"
-    assert world.runes["RN-062"].name == "低压风涡板"
-    assert world.runes["RN-063"].name == "极寒霜阵板"
-    assert world.runes["RN-064"].name == "连锁电弧板"
-    assert world.runes["RN-065"].name == "天穹雷暴盘"
+    assert world.runes["RN-062"].name == "风暴进阶符文"
+    assert world.runes["RN-063"].name == "寒潮进阶符文"
+    assert world.runes["RN-064"].name == "雷电进阶符文"
+    assert world.runes["RN-065"].name == "天穹雷暴符文"
     assert world.runes["RN-066"].name == "传闻·“潮汐井”"
 
     for i in range(1, 7):
