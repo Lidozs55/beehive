@@ -7,7 +7,8 @@ import re
 from typing import Any
 
 from engine.paths import chapters_dir
-from engine.schema import WorldData, load_frontmatter_md
+from engine.loader import load_frontmatter_md
+from engine.models import WorldData
 from engine.timeline import TimelineSnapshot, replay_until
 
 
@@ -401,7 +402,7 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
     Designed to prevent scattered-evidence misdiagnosis by collecting structured SSOT definitions,
     related events/builds/foreshadowing, and prose mentions across data/, story/, and docs/ in one view.
     """
-    from engine.paths import AUDIT_SCAN_DIRS, DOCS_REL
+    from engine.paths import AUDIT_SCAN_DIRS
 
     q = topic.strip()
     lines: list[str] = [f"# 全仓证据聚合简报：`{q}`", ""]
@@ -476,8 +477,8 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
         lines.append("")
 
     # 3. Full-repo text grep across data/, story/, docs/
-    lines.append("## 三、全仓文本命中（data/ · story/ · docs/）")
-    scan_roots = list(AUDIT_SCAN_DIRS) + [DOCS_REL]
+    lines.append("## 三、全仓文本命中（data/ · story/）")
+    scan_roots = list(AUDIT_SCAN_DIRS)
     total_files = 0
     total_lines = 0
     for rel_dir in scan_roots:
@@ -501,7 +502,7 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
                 if len(hits) > max_hits_per_file:
                     lines.append(f"  - …其余 {len(hits) - max_hits_per_file} 处省略")
     if total_files == 0:
-        lines.append("- 未在 `data/`、`story/`、`docs/` 中检索到文本命中。")
+        lines.append("- 未在 `data/`、`story/` 中检索到文本命中。")
     else:
         lines.append("")
         lines.append(f"> 共在 **{total_files}** 个文件命中 **{total_lines}** 处。")

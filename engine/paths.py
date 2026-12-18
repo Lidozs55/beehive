@@ -1,11 +1,10 @@
 """Centralized repository path layout for Beehive's asset domains.
 
 Domains:
-- ``data/``: machine-validated SSOT (YAML + frontmatter character/trial cards)
-- ``story/``: human-authored narrative prose (``lore/``, ``outlines/``, ``chapters/``)
-- ``docs/``: author workflow & editorial meta-guides (excluded from in-universe lore lint)
-- ``compiled/``: auto-generated read-only views (never hand-edited)
-- ``engine/`` & ``tests/``: tooling and invariant tests
+- ``data/``: 100% structured YAML SSOT (zero long-form Markdown prose)
+- ``story/``: 100% human-authored Markdown (``lore/``, ``outlines/``, ``characters/``, ``trials/``, ``chapters/``, ``WRITING_GUIDE.md``)
+- ``dist/``: gitignored on-demand read-only views built by ``beehive build``
+- ``engine/`` & ``tests/``: lean tooling, anti-drift gates, and invariant tests (optional ``engine/sim/``)
 """
 
 from __future__ import annotations
@@ -16,18 +15,29 @@ DATA_REL = "data"
 STORY_REL = "story"
 LORE_REL = "story/lore"
 OUTLINES_REL = "story/outlines"
+CHARACTERS_STORY_REL = "story/characters"
+TRIALS_STORY_REL = "story/trials"
 CHAPTERS_REL = "story/chapters"
-DOCS_REL = "docs"
-COMPILED_REL = "compiled"
+WRITING_GUIDE_REL = "story/WRITING_GUIDE.md"
+DIST_REL = "dist"
 
 AUDIT_SCAN_DIRS: tuple[str, ...] = (
-    "data/characters",
     "data/entities",
     "data/events",
-    "data/trials",
+    "data/npcs",
     LORE_REL,
     OUTLINES_REL,
+    CHARACTERS_STORY_REL,
+    TRIALS_STORY_REL,
     CHAPTERS_REL,
+)
+
+# Narrative files checked for bare chapter numbers & version patch footnotes (exempts chapters/ prose)
+NARRATIVE_ANTI_DRIFT_PATHS: tuple[str, ...] = (
+    OUTLINES_REL,
+    TRIALS_STORY_REL,
+    CHARACTERS_STORY_REL,
+    WRITING_GUIDE_REL,
 )
 
 
@@ -47,13 +57,21 @@ def outlines_dir(root: Path) -> Path:
     return root / OUTLINES_REL
 
 
+def story_characters_dir(root: Path) -> Path:
+    return root / CHARACTERS_STORY_REL
+
+
+def story_trials_dir(root: Path) -> Path:
+    return root / TRIALS_STORY_REL
+
+
 def chapters_dir(root: Path) -> Path:
     return root / CHAPTERS_REL
 
 
-def docs_dir(root: Path) -> Path:
-    return root / DOCS_REL
+def writing_guide_path(root: Path) -> Path:
+    return root / WRITING_GUIDE_REL
 
 
-def compiled_dir(root: Path) -> Path:
-    return root / COMPILED_REL
+def dist_dir(root: Path) -> Path:
+    return root / DIST_REL

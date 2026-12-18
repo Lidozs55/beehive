@@ -6,7 +6,8 @@ import copy
 from dataclasses import dataclass, field
 from typing import Any
 
-from engine.schema import EventEffect, WorldData, WorldEvent
+from engine.models import EventEffect, WorldData, WorldEvent
+from engine.validators import check_realm_entity_compat
 
 
 NON_NEGATIVE_CURRENCIES = ("credit", "hive_coin", "energy_point", "medical_debt")
@@ -136,11 +137,6 @@ def _wear_rules(world: WorldData) -> dict[str, Any]:
     return world.constants.get("runes", {}).get("damage_and_refurb_rules", {})
 
 
-def _is_real_compatible_item(world: WorldData, iid: str) -> bool:
-    art = world.story_artifacts.get(iid)
-    return art is not None and art.realm in ("real", "dual")
-
-
 def _apply_effects(
     world: WorldData,
     ev: WorldEvent,
@@ -175,16 +171,14 @@ def _apply_effects(
                 )
 
         for iid in eff.add_items:
-            if ev.realm == "real" and not _is_real_compatible_item(world, iid):
-                errors.append(
-                    f"Realm isolation error at {ev.id} (realm=real): {eff.character_id} cannot acquire sim-only item {iid}"
-                )
+            reason = check_realm_entity_compat(ev.realm, iid, world)
+            if reason:
+                errors.append(f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot acquire {iid} ({reason})")
             st.inventory[iid] = st.inventory.get(iid, 0) + 1
         for iid in eff.remove_items:
-            if ev.realm == "real" and not _is_real_compatible_item(world, iid):
-                errors.append(
-                    f"Realm isolation error at {ev.id} (realm=real): {eff.character_id} cannot consume sim-only item {iid}"
-                )
+            reason = check_realm_entity_compat(ev.realm, iid, world)
+            if reason:
+                errors.append(f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot consume {iid} ({reason})")
             st.inventory[iid] = st.inventory.get(iid, 0) - 1
             if st.inventory[iid] < 0:
                 errors.append(
@@ -194,23 +188,20 @@ def _apply_effects(
                 del st.inventory[iid]
 
         for sid in eff.add_skills:
-            if ev.realm == "real":
-                errors.append(
-                    f"Realm isolation error at {ev.id} (realm=real): {eff.character_id} cannot learn sim skill {sid}"
-                )
+            reason = check_realm_entity_compat(ev.realm, sid, world)
+            if reason:
+                errors.append(f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot learn {sid} ({reason})")
             st.skills.add(sid)
 
         for gid in eff.add_gear:
-            if ev.realm in ("sim", "trial"):
-                errors.append(
-                    f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot acquire real gear {gid}"
-                )
+            reason = check_realm_entity_compat(ev.realm, gid, world)
+            if reason:
+                errors.append(f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot acquire {gid} ({reason})")
             st.gear[gid] = st.gear.get(gid, 0) + 1
         for gid in eff.remove_gear:
-            if ev.realm in ("sim", "trial"):
-                errors.append(
-                    f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot consume real gear {gid}"
-                )
+            reason = check_realm_entity_compat(ev.realm, gid, world)
+            if reason:
+                errors.append(f"Realm isolation error at {ev.id} (realm={ev.realm}): {eff.character_id} cannot consume {gid} ({reason})")
             st.gear[gid] = st.gear.get(gid, 0) - 1
             if st.gear[gid] < 0:
                 errors.append(
@@ -403,7 +394,6 @@ class TimelineReplayer:
                 self.world, ev, ev.effects, self.states, self.errors, self._used_cards
             )
 
-        # Decrement team-card cooldown strictly for event participants who did NOT use that card here.
         if ev.event_type == "trial":
             for pid in ev.participants:
                 st = self.states.get(pid)
@@ -438,9 +428,3 @@ def replay_until(
         until_ch,
         include_settlement=include_settlement_at_until,
     )
-
-
-def next_real_mission_week(current_week: int, phase_mod8: int) -> int:
-    """Compute the next real-world mission week >= current_week under 8-citizen-week cycle."""
-    rem = (phase_mod8 - (current_week % 8)) % 8
-    return current_week + rem
