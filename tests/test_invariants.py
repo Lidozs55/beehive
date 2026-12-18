@@ -459,3 +459,28 @@ def test_tier3_rune_wear_rules_and_dual_realm_isolation():
     first_f.truth_revealed_event = "EV-DOES-NOT-EXIST"
     fk_errs = bad_world.validate_references()
     assert any("unknown truth_revealed_event EV-DOES-NOT-EXIST" in e for e in fk_errs)
+
+
+def test_v44_all_builds_sector_alignment_and_thermal_safety():
+    """Every build's declared archetype sectors must be backed by matching runes, and high-heat element runes must pair with cooling."""
+    from engine.rune_board import COOLING_RUNES, HIGH_HEAT_ELEMENT_RUNES, SECTOR_CHANNELS
+
+    world = load_world(ROOT)
+    assert len(world.builds) >= 40
+
+    for b in world.builds.values():
+        sim_runes = [x for x in (b.sim_loadout or []) if x.startswith("RN-")]
+        real_runes = [x for x in (b.real_loadout or []) if x.startswith("RN-")]
+        for label, rlist in (("sim_loadout", sim_runes), ("real_loadout", real_runes)):
+            rset = set(rlist)
+            if rset & HIGH_HEAT_ELEMENT_RUNES:
+                assert rset & COOLING_RUNES, (
+                    f"{b.id} ({b.name}) {label} contains high-heat element runes {sorted(rset & HIGH_HEAT_ELEMENT_RUNES)} "
+                    f"without cooling rune ({sorted(COOLING_RUNES)})"
+                )
+        channels = {world.runes[r].channel for r in (sim_runes + real_runes) if r in world.runes}
+        for sec in SECTOR_CHANNELS:
+            if sec in (b.archetype or ""):
+                assert sec in channels, (
+                    f"{b.id} ({b.name}) archetype declares sector '{sec}' but loadouts have only {sorted(channels)}"
+                )
