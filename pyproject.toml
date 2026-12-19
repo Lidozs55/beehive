@@ -21,11 +21,11 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["engine*"]
+include = ["engine*", "tools*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["tests"]
+testpaths = ["tests", "tools/rune_board_sim"]
 markers = [
     "sim: honeycomb rune board physics & topology simulator tests",
 ]

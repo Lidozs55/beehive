@@ -17,7 +17,7 @@ TRIAL_LINK_RE = re.compile(r"^>\s*试炼详设见\s*\[`([A-Za-z0-9_-]+)\.md`\]\(
 
 
 def render_master_trials_table(world: WorldData) -> str:
-    """Compile the master trial overview table directly from data/trials.yaml + data/events/."""
+    """Compile the master trial overview table directly from data/narrative/trials.yaml + data/narrative/events/."""
     lines = [
         "| 卷 / 周次 | 副本名（章区间） | 人数编制 | 核心出场与对手 | 核心机制与关键推进 |",
         "|---|---|---|---|---|",
@@ -115,7 +115,7 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
         docs[rel_posix] = HEADER_BANNER + content.strip() + "\n"
 
     macro = evaluate_macro_steady_state(world.constants)
-    notes = world.constants.get("compiled_notes", {})
+    notes = world.compiled_notes or world.constants.get("compiled_notes", {})
 
     # L0: 00-INDEX.md
     index_lines = [
@@ -135,7 +135,7 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
         "- **L1 领域总览**：`dist/overview/adr-decisions.md`、`dist/overview/economy-steady-state.md`、`dist/overview/character-matrix.md`、`dist/overview/foreshadowing-board.md`、`dist/overview/outline-toc.md`",
         "- **L2 分类目录**：`dist/catalog/items-and-skills.md`、`dist/catalog/runes-and-gear.md`、`dist/catalog/trials.md`",
         "- **通读拼装大纲**：`dist/reader/00-全书总纲.md` ~ `dist/reader/03-下卷大纲.md`",
-        "- **人工创作源码**：`story/lore/`、`story/outlines/`、`story/characters/`、`story/trials/`、`story/chapters/`、`story/WRITING_GUIDE.md`",
+        "- **人工创作源码**：`story/lore/`、`story/outlines/`、`story/characters/`、`story/trials/`、`story/chapters/`、`docs/WRITING_GUIDE.md`",
     ]
     put("00-INDEX.md", "\n".join(index_lines))
 

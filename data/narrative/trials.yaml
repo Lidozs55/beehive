@@ -2,7 +2,6 @@
   name: 生日快乐
   volume: 1
   phase: 0
-  week: W0
   event_id: EV-V1-002
   team_structure: 1队×6人（入门场，淘汰不真死）
   total_participants: 6
@@ -14,20 +13,12 @@
   temp_items:
   - TTI-001
   - TTI-002
-  participants:
-  - CHR-LU-CHEN
-  - CHR-SHEN-ZHIWEI
-  - NPC-CHEN-WENLI
-  - NPC-ZHOU-XIULAN
-  - NPC-XIAOYUAN
-  - NPC-TONG-BO
   deprecated_names: []
   prose_path: story/trials/T01_birthday.md
 - id: T02_honey_city
   name: 蜜城
   volume: 1
   phase: 1
-  week: W5
   event_id: EV-V1-004
   team_structure: 1队×6人（Phase 1 首场正式模拟试炼，全陌生人随机编排）
   total_participants: 6
@@ -39,15 +30,12 @@
   temp_items:
   - TTI-003
   - TTI-004
-  participants:
-  - CHR-LU-CHEN
   deprecated_names: []
   prose_path: story/trials/T02_honey_city.md
 - id: T03_mirror_city
   name: 镜城
   volume: 1
   phase: 1
-  week: W9
   event_id: EV-V1-005
   team_structure: 1队×6人（单队随机编排，陆沉单场初遇贺骁；正典上卷出场者为冯远而非周衡）
   total_participants: 6
@@ -55,21 +43,15 @@
   difficulty_factor: 1.0
   slot_label: 上卷 Phase 1 ② · W9
   roster_summary: 陆沉、贺骁（初遇）、冯远、梁萤、孙逸、何竞
-  master_summary: 光学成像规则×舆论公审反杀：造雾消像免碎镜反伤+跳弹绕镜压制，用金丝雀陷阱与反向3秒切片诱何竞签连带担保被公审处决；零碎镜触发
-    `IT-203` 并埋下 `F-7-2`
+  master_summary: 光学成像规则×舆论公审反杀：造雾消像免碎镜反伤+跳弹绕镜压制，用金丝雀陷阱与反向3秒切片诱何竞签连带担保被公审处决；零碎镜触发 `IT-203` 并埋下 `F-7-2`
   temp_items:
   - TTI-005
-  participants:
-  - CHR-LU-CHEN
-  - CHR-HE-XIAO
-  - CHR-FENG-YUAN
   deprecated_names: []
   prose_path: story/trials/T03_mirror_city.md
 - id: T04_silent_city
   name: 无声之城
   volume: 1
   phase: 1
-  week: W14
   event_id: EV-V1-006
   team_structure: 1队×6人（单队随机编排，陆沉单场初遇姜黎、文青）
   total_participants: 6
@@ -77,21 +59,15 @@
   difficulty_factor: 1.0
   slot_label: 上卷 Phase 1 ③ · W14
   roster_summary: 陆沉、姜黎（初遇）、文青（初遇）、于沛、杜垣、陶芸
-  master_summary: 悲壮无内鬼合作本×声学工程：6人暴雨无声同步拉闸，患旧肺伤老电工杜垣压不住咳嗽主动塞回木楔退入暗渠引走哑兽真死，震撼姜黎首次免费公开全城路线，文青＋陆沉以固体传声＋水柱阻尼腔开锁；埋下
-    `F-7-3`
+  master_summary: 悲壮无内鬼合作本×声学工程：6人暴雨无声同步拉闸，患旧肺伤老电工杜垣压不住咳嗽主动塞回木楔退入暗渠引走哑兽真死，震撼姜黎首次免费公开全城路线，文青＋陆沉以固体传声＋水柱阻尼腔开锁；埋下 `F-7-3`
   temp_items:
   - TTI-007
-  participants:
-  - CHR-LU-CHEN
-  - CHR-JIANG-LI
-  - CHR-WEN-QING
   deprecated_names: []
   prose_path: story/trials/T04_silent_city.md
 - id: T05_zero_train
   name: 零点列车·白昼十二号站台
   volume: 1
   phase: 1
-  week: W22
   event_id: EV-V1-007
   team_structure: 1队×6人（蜂后一次局部匹配干预，陆沉与沈知薇再次同场）
   total_participants: 6
@@ -99,21 +75,16 @@
   difficulty_factor: 1.2
   slot_label: 上卷 Phase 1 ⑤ · W22
   roster_summary: 陆沉、沈知薇（蜂后局部匹配重逢）、乔慎、顾环、石铮、程业
-  master_summary: 票务有限状态机卡Bug×金丝雀反杀：假票号抓内鬼+`IT-203`盲文页当庭撕碎剪辑音频，构造零元补票死锁瘫痪垄断，车顶互换编号牌借脱钩规则甩死黑票车霸，急弯拉住程业全员生还、陆沈首次牵手；埋下
-    `F-7-4`
+  master_summary: 票务有限状态机卡Bug×金丝雀反杀：假票号抓内鬼+`IT-203`盲文页当庭撕碎剪辑音频，构造零元补票死锁瘫痪垄断，车顶互换编号牌借脱钩规则甩死黑票车霸，急弯拉住程业全员生还、陆沈首次牵手；埋下 `F-7-4`
   temp_items:
   - TTI-008
   - TTI-009
-  participants:
-  - CHR-LU-CHEN
-  - CHR-SHEN-ZHIWEI
   deprecated_names: []
   prose_path: story/trials/T05_zero_train.md
 - id: T06_field_three
   name: 三号场
   volume: 1
   phase: 1
-  week: W26
   event_id: EV-V1-008
   team_structure: 1队×6人（全陌生5人；仇明为真实人临接位高阶化身，不占6人参与席）
   total_participants: 6
@@ -121,20 +92,15 @@
   difficulty_factor: 1.4
   slot_label: 上卷 Phase 1 ⑥ · W26
   roster_summary: 陆沉＋5 陌生人 vs 仇明化身（不占席）
-  master_summary: 不对称反猎杀×临接位带宽爆破：裸装零情报卡，从0.1s帧率迟滞反推远程低带宽串流，造高熵粒子流打爆仇明带宽，借自动标定炮台＋`IT-061`凝滞箍绝杀夺
-    `RN-011`；误判 `F-7-5`
+  master_summary: 不对称反猎杀×临接位带宽爆破：裸装零情报卡，从0.1s帧率迟滞反推远程低带宽串流，造高熵粒子流打爆仇明带宽，借自动标定炮台＋`IT-061`凝滞箍绝杀夺 `RN-011`；误判 `F-7-5`
   temp_items:
   - TTI-010
-  participants:
-  - CHR-LU-CHEN
-  - CHR-QIU-MING
   deprecated_names: []
   prose_path: story/trials/T06_field_three.md
 - id: T07_caisson_balance
   name: 沉箱天平
   volume: 2
   phase: 2
-  week: W58
   event_id: EV-V2-003C
   team_structure: 2队×6人=12人（V4 大型多队众包沙盘②；陆沉甲舱 vs 贺骁乙舱，模拟组队卡冷却期 1/2 纯单排异队偶遇）
   total_participants: 12
@@ -146,17 +112,12 @@
   temp_items:
   - TTI-015
   - TTI-016
-  participants:
-  - CHR-LU-CHEN
-  - CHR-HE-XIAO
-  - CHR-ZHONG-LV
   deprecated_names: []
   prose_path: story/trials/T07_caisson_balance.md
 - id: T08_no_shadow_corridor
   name: 无影回廊
   volume: 2
   phase: 2
-  week: W42
   event_id: EV-V2-002B
   team_structure: 1队×6人=6人（V2 高难经典6人机制场②，纯陌生零熟人封闭密室，未购卡单排）
   total_participants: 6
@@ -164,20 +125,16 @@
   difficulty_factor: 1.5
   slot_label: 中卷 V2 · W42
   roster_summary: 陆沉＋5 陌生工蜂（宋栩、叶旻、林漱、岑朔、罗芷）
-  master_summary: 连坐稳态两难＋首次惨胜逃生：无影潜行者逆向学习陆沉步态逼至耗材打空濒死，叶旻主动带电拉爆主供电支路虚拟死亡劈出 3 秒血路，陆沉低评价惨胜逃生；宋栩拒撤代签自噬转
-    Phase 3，立下不代签铁律
+  master_summary: 连坐稳态两难＋首次惨胜逃生：无影潜行者逆向学习陆沉步态逼至耗材打空濒死，叶旻主动带电拉爆主供电支路虚拟死亡劈出 3 秒血路，陆沉低评价惨胜逃生；宋栩拒撤代签自噬转 Phase 3，立下不代签铁律
   temp_items:
   - TTI-013
   - TTI-014
-  participants:
-  - CHR-LU-CHEN
   deprecated_names: []
   prose_path: story/trials/T08_no_shadow_corridor.md
 - id: T09_old_redemption_street
   name: 红榜复核庭·旧日赎回街
   volume: 2
   phase: 2
-  week: W74
   event_id: EV-V2-005A
   team_structure: 3队×6人=18人（V6 大型多队众包沙盘③；冷却结束，陆沉与沈知薇于 T-28h 购置 2 人付费模拟组队卡编入青铜队）
   total_participants: 18
@@ -185,23 +142,16 @@
   difficulty_factor: 1.8
   slot_label: 中卷 V6 · W74
   roster_summary: 陆沉＋沈知薇（2 人卡青铜队）vs 裴坤（灰雾队）vs 靳燃（红灯队）
-  master_summary: 规则失控下与虎谋皮灰度结盟＋情感听证：典当行失控清场迫使陆沉与疯狗宿敌靳燃背靠背硬扛 12 小时，契约最后 30 秒互捅触发 `IT-104`
-    碎刀反杀，反借孢子罩拖垮裴坤；当庭凭私人记忆细节共拒永生抵押正式确立关系
+  master_summary: 规则失控下与虎谋皮灰度结盟＋情感听证：典当行失控清场迫使陆沉与疯狗宿敌靳燃背靠背硬扛 12 小时，契约最后 30 秒互捅触发 `IT-104` 碎刀反杀，反借孢子罩拖垮裴坤；当庭凭私人记忆细节共拒永生抵押正式确立关系
   temp_items:
   - TTI-019
   - TTI-020
-  participants:
-  - CHR-LU-CHEN
-  - CHR-SHEN-ZHIWEI
-  - CHR-JIN-RAN
-  - CHR-PEI-KUN
   deprecated_names: []
   prose_path: story/trials/T09_old_redemption_street.md
 - id: T10_crimson_bay
   name: 赤日湾：五星通缉
   volume: 2
   phase: 2
-  week: W66
   event_id: EV-V2-004B
   team_structure: 1队×6人=6人（V5 高难经典6人机制场③；模拟组队卡冷却期末轮 2/2 纯单排，全陌生5人）
   total_participants: 6
@@ -209,13 +159,10 @@
   difficulty_factor: 1.7
   slot_label: 中卷 V5 · W66
   roster_summary: 陆沉（单排冷却期 2/2）＋5 陌生工蜂（祝衡、苏敏、康予等）
-  master_summary: 热带艳阳大都会劫案×多方黑吃黑×跨海大桥超频冲卡：借金融洗钱链与假警报挑唆帮派和敌对工蜂小队互咬，凭“进门先试内开”识破金库假逃生通道抢出
-    TTI-017 离线异常码原件；五星重装封锁跨海大桥时，陆沉赌无长后效性首次在模拟场放手超频炸毁投影符文板硬穿封锁，但结算后蜂后按实战报废规则直接没收对应实体符文板
+  master_summary: 热带艳阳大都会劫案×多方黑吃黑×跨海大桥超频冲卡：借金融洗钱链与假警报挑唆帮派和敌对工蜂小队互咬，凭“进门先试内开”识破金库假逃生通道抢出 TTI-017 离线异常码原件；五星重装封锁跨海大桥时，陆沉赌无长后效性首次在模拟场放手超频炸毁投影符文板硬穿封锁，但结算后蜂后按实战报废规则直接没收对应实体符文板
   temp_items:
   - TTI-017
   - TTI-018
-  participants:
-  - CHR-LU-CHEN
   deprecated_names:
   - 零点零一秒的和平·焚档塔
   - 焚档塔
@@ -224,7 +171,6 @@
   name: 逆潮站（终期考核）
   volume: 2
   phase: 2
-  week: W82
   event_id: EV-V2-005
   team_structure: 12队×6人=72人（V7 终期考核；每6公民周汇总一期攒池开场；蜂后启动“协调者编配实验”将主角六人正式同编入单元00）
   total_participants: 72
@@ -236,21 +182,12 @@
   temp_items:
   - TTI-021
   - TTI-022
-  participants:
-  - CHR-LU-CHEN
-  - CHR-SHEN-ZHIWEI
-  - CHR-HE-XIAO
-  - CHR-JIANG-LI
-  - CHR-ZHOU-HENG
-  - CHR-WEN-QING
-  - CHR-QI-JI
   deprecated_names: []
   prose_path: story/trials/T11_counter_tide.md
 - id: T12_winter_solstice
   name: 赤锈季风：活潮港
   volume: 2
   phase: 2
-  week: W34
   event_id: EV-V2-001B
   team_structure: 1队×6人=6人（V1 高难经典6人机制场①，未购卡单排；0队友，正面硬刚效率派榜主严恪）
   total_participants: 6
@@ -258,13 +195,9 @@
   difficulty_factor: 1.4
   slot_label: 中卷 V1 · W34
   roster_summary: 陆沉 vs 严恪（`BLD-01` 初交锋）＋4 陌生工蜂
-  master_summary: 港口走私商战×双界跨模连招首秀：审计保单＋流体气压识破严恪抢占的高地棺材仓，做空仓单顺手帮敌封缝，首秀 `IT+SK+RN-001`
-    跨模连招压下泄洪闸引发水锤顶爆高地仓
+  master_summary: 港口走私商战×双界跨模连招首秀：审计保单＋流体气压识破严恪抢占的高地棺材仓，做空仓单顺手帮敌封缝，首秀 `IT+SK+RN-001` 跨模连招压下泄洪闸引发水锤顶爆高地仓
   temp_items:
   - TTI-012
-  participants:
-  - CHR-LU-CHEN
-  - CHR-YAN-KE
   deprecated_names:
   - 双钟孤城：冬至（旧极寒方案，因与 T14 盐霜议会热力学撞车已彻底重构为热带锈雨废港）
   - 旧草案09
@@ -273,7 +206,6 @@
   name: 静默产线七昼夜
   volume: 2
   phase: 2
-  week: W50
   event_id: EV-V2-003
   team_structure: 2队×6人=12人（V3 大型多队众包沙盘①；两支3人付费模拟组队卡意外撞车，六人同步触发2次模拟窗口冷却）
   total_participants: 12
@@ -281,19 +213,10 @@
   difficulty_factor: 1.6
   slot_label: 中卷 V3 · W50
   roster_summary: 主角六人双 3 人卡意外撞车 vs 暗市掮客莫轻（`BLD-15`）
-  master_summary: 双线硬隔离＋乙线队友封神破局本：第三夜细线螺丝互认，第四夜甲线毒气封锁失能，乙线姜黎识破莫轻假音频、周衡半截粉笔识破活棺材检修舱徒手撬旁通阀、贺骁兜底，陆沉放弃控制欲盲信周衡粉笔暗号同步泄压；回收
-    `F-SYS-0`
+  master_summary: 双线硬隔离＋乙线队友封神破局本：第三夜细线螺丝互认，第四夜甲线毒气封锁失能，乙线姜黎识破莫轻假音频、周衡半截粉笔识破活棺材检修舱徒手撬旁通阀、贺骁兜底，陆沉放弃控制欲盲信周衡粉笔暗号同步泄压；回收 `F-SYS-0`
   temp_items:
   - TTI-023
   - TTI-024
-  participants:
-  - CHR-LU-CHEN
-  - CHR-SHEN-ZHIWEI
-  - CHR-WEN-QING
-  - CHR-JIANG-LI
-  - CHR-HE-XIAO
-  - CHR-ZHOU-HENG
-  - CHR-MO-QING
   deprecated_names:
   - 旧草案11（已废弃淘汰，由正典V3静默产线七昼夜替代）
   prose_path: story/trials/T13_silent_production_line.md
@@ -301,7 +224,6 @@
   name: 盐霜议会·十三钟楼
   volume: 1
   phase: 1
-  week: W17-W18
   event_id: EV-V1-006B
   team_structure: 1队×6人（Phase 1 罕见21天跨周长试炼；陆沉＋5陌生人：谢临川、温如许、庞岳、季微、陈安）
   total_participants: 6
@@ -313,12 +235,5 @@
   temp_items:
   - TTI-025
   - TTI-026
-  participants:
-  - CHR-LU-CHEN
-  - NPC-XIE-LINCHUAN
-  - NPC-WEN-RUXU
-  - NPC-PANG-YUE
-  - NPC-JI-WEI
-  - NPC-CHEN-AN
   deprecated_names: []
   prose_path: story/trials/T14_salt_rime_council.md

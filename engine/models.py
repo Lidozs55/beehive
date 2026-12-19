@@ -277,7 +277,7 @@ class TrialDoc(StrictModel):
     name: str
     volume: Literal[1, 2, 3]
     phase: int
-    week: str
+    week: str = ""
     event_id: str = ""
     chapter_start: int = 0
     chapter_end: int = 0
@@ -482,6 +482,8 @@ class ChapterDoc(StrictModel):
 class WorldData(StrictModel):
     decisions: dict[str, DecisionRecord]
     constants: dict[str, Any]
+    project: dict[str, Any] = Field(default_factory=dict)
+    compiled_notes: dict[str, Any] = Field(default_factory=dict)
     glossary: GlossaryData
     locations: dict[str, Location]
     items: dict[str, Item]
@@ -502,11 +504,12 @@ class WorldData(StrictModel):
         return {ev.id: ev for ev in self.events}
 
     def protagonist_id(self) -> str:
-        proj = self.constants.get("project", {})
+        proj = self.project or self.constants.get("project", {})
         return str(proj.get("protagonist_id", "CHR-LU-CHEN"))
 
     def default_location_for_volume(self, vol: int) -> str:
-        locs = self.constants.get("project", {}).get("default_locations_by_volume", {})
+        proj = self.project or self.constants.get("project", {})
+        locs = proj.get("default_locations_by_volume", {})
         return str(locs.get(vol, locs.get(str(vol), "")))
 
     def volume_ranges(self) -> dict[int, tuple[int, int]]:
@@ -514,7 +517,7 @@ class WorldData(StrictModel):
         total_ch = int(tl.get("total_chapters", 1024))
         vc = tl.get("volume_chapters", {})
         v1_end = int(vc.get("vol1", 240))
-        v2_end = v1_end + int(vc.get("vol2", 464))
+        v2_end = v1_end + int(vc.get("vol2", 514))
         return {1: (1, v1_end), 2: (v1_end + 1, v2_end), 3: (v2_end + 1, total_ch)}
 
     def volume_for_chapter(self, ch: int) -> int:
@@ -532,6 +535,8 @@ class WorldData(StrictModel):
                 ev = ev_map[tr.event_id]
                 tr.chapter_start = ev.chapter_start
                 tr.chapter_end = ev.chapter_end
+                tr.week = ev.week
+                tr.participants = list(ev.participants)
         for f in self.foreshadowing.values():
             if f.planted_event and f.planted_event in ev_map:
                 f.planted_ch = ev_map[f.planted_event].chapter_start

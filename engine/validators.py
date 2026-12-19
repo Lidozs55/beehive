@@ -166,54 +166,67 @@ def validate_world(world: WorldData, *, strict_foreshadow_order: bool = False) -
 
     econ = world.constants.get("economy", {})
     if "energy_to_hive_rate" in econ or "monthly_energy_to_hive_cap" in econ:
-        err("ADR-003", "cross-ledger energy_to_hive rate found in constants.yaml", "data/constants.yaml")
+        err("ADR-003", "cross-ledger energy_to_hive rate found in constants.yaml", "data/world/constants.yaml")
 
     macro = evaluate_macro_steady_state(world.constants)
     if not macro.healthy:
-        err("MACRO-STEADY-STATE", f"Macro steady-state check failed: {macro}", "data/constants.yaml")
+        err("MACRO-STEADY-STATE", f"Macro steady-state check failed: {macro}", "data/world/constants.yaml")
+
+    vol_ranges = world.volume_ranges()
+    for vol_num, (expected_start, expected_end) in vol_ranges.items():
+        vol_evs = [ev for ev in world.events if ev.volume == vol_num]
+        if vol_evs:
+            actual_start = min(ev.chapter_start for ev in vol_evs)
+            actual_end = max(ev.chapter_end for ev in vol_evs)
+            if (actual_start, actual_end) != (expected_start, expected_end):
+                err(
+                    "VOL-SPAN-DRIFT",
+                    f"Volume {vol_num} constants span ({expected_start}-{expected_end}) disagrees with events span ({actual_start}-{actual_end})",
+                    "data/world/constants.yaml",
+                )
 
     for it in world.items.values():
         if "Phase 3" in it.unlock_rule:
-            err("ADR-011", f"shop item {it.id} ({it.name}) references Phase 3/story relic unlock_rule", "data/entities/items.yaml")
+            err("ADR-011", f"shop item {it.id} ({it.name}) references Phase 3/story relic unlock_rule", "data/world/entities/items.yaml")
         if it.real_world_equivalent:
             for m in TG_REF_RE.finditer(it.real_world_equivalent):
                 tg_id = m.group(1)
                 if tg_id not in world.gear:
-                    err("FK-MISSING", f"Item {it.id} real_world_equivalent references unknown gear {tg_id}", "data/entities/items.yaml")
+                    err("FK-MISSING", f"Item {it.id} real_world_equivalent references unknown gear {tg_id}", "data/world/entities/items.yaml")
 
     for r in world.runes.values():
         if r.parent_rune_id and r.parent_rune_id not in world.runes:
-            err("FK-MISSING", f"Rune {r.id} references unknown parent_rune_id {r.parent_rune_id}", "data/entities/runes.yaml")
+            err("FK-MISSING", f"Rune {r.id} references unknown parent_rune_id {r.parent_rune_id}", "data/world/entities/runes.yaml")
 
     for ti in world.trial_temp_items.values():
         if ti.trial_id not in world.trials:
-            err("FK-MISSING", f"TrialTempItem {ti.id} references unknown trial_id {ti.trial_id}", "data/entities/trial_temp_items.yaml")
+            err("FK-MISSING", f"TrialTempItem {ti.id} references unknown trial_id {ti.trial_id}", "data/narrative/trial_temp_items.yaml")
 
     for t in world.trials.values():
         if not t.event_id:
-            err("TRIAL-NO-EVENT", f"Trial {t.id} missing required event_id anchor", "data/trials.yaml")
+            err("TRIAL-NO-EVENT", f"Trial {t.id} missing required event_id anchor", "data/narrative/trials.yaml")
         elif t.event_id not in ev_map:
-            err("FK-MISSING", f"Trial {t.id} references unknown event_id {t.event_id}", "data/trials.yaml")
+            err("FK-MISSING", f"Trial {t.id} references unknown event_id {t.event_id}", "data/narrative/trials.yaml")
         for pid in t.participants:
             if pid not in char_ids:
-                err("FK-MISSING", f"Trial {t.id} references unknown participant {pid}", "data/trials.yaml")
+                err("FK-MISSING", f"Trial {t.id} references unknown participant {pid}", "data/narrative/trials.yaml")
         for tid in t.temp_items:
             if tid not in world.trial_temp_items:
-                err("FK-MISSING", f"Trial {t.id} references unknown temp_item {tid}", "data/trials.yaml")
+                err("FK-MISSING", f"Trial {t.id} references unknown temp_item {tid}", "data/narrative/trials.yaml")
 
     for c in world.characters.values():
         for did in c.decisions:
             if did not in world.decisions:
-                err("FK-MISSING", f"Character {c.id} references unknown decision {did}", "data/characters.yaml")
+                err("FK-MISSING", f"Character {c.id} references unknown decision {did}", "data/world/characters.yaml")
 
     for b in world.builds.values():
         for eid in b.core_entities + b.sim_loadout + b.real_loadout:
             if eid not in ent_ids:
-                err("FK-MISSING", f"Build {b.id} references unknown entity {eid}", "data/entities/builds.yaml")
+                err("FK-MISSING", f"Build {b.id} references unknown entity {eid}", "data/world/entities/builds.yaml")
         for eid in b.real_loadout:
             reason = check_realm_entity_compat("real", eid, world)
             if reason:
-                err("REALM-ISOLATION", f"Build {b.id} real_loadout illegally contains {eid} ({reason})", "data/entities/builds.yaml")
+                err("REALM-ISOLATION", f"Build {b.id} real_loadout illegally contains {eid} ({reason})", "data/world/entities/builds.yaml")
 
     seen_event_ids: set[str] = set()
     mounted_trials: set[str] = set()
@@ -221,45 +234,45 @@ def validate_world(world: WorldData, *, strict_foreshadow_order: bool = False) -
 
     for ev in world.events:
         if ev.id in seen_event_ids:
-            err("DUP-EVENT", f"Duplicate event id: {ev.id}", "data/events/")
+            err("DUP-EVENT", f"Duplicate event id: {ev.id}", "data/narrative/events/")
         seen_event_ids.add(ev.id)
         if ev.trial_id:
             if ev.trial_id not in world.trials:
-                err("FK-MISSING", f"Event {ev.id} references unknown trial_id {ev.trial_id}", "data/events/")
+                err("FK-MISSING", f"Event {ev.id} references unknown trial_id {ev.trial_id}", "data/narrative/events/")
             else:
                 mounted_trials.add(ev.trial_id)
                 tr = world.trials[ev.trial_id]
                 if tr.event_id and tr.event_id != ev.id:
-                    err("TRIAL-EVENT-MISMATCH", f"Event {ev.id} mounts {tr.id}, but trial.event_id is {tr.event_id}", "data/events/")
+                    err("TRIAL-EVENT-MISMATCH", f"Event {ev.id} mounts {tr.id}, but trial.event_id is {tr.event_id}", "data/narrative/events/")
         if ev.location_id:
             if ev.location_id not in world.locations:
-                err("FK-MISSING", f"Event {ev.id} references unknown location_id {ev.location_id}", "data/events/")
+                err("FK-MISSING", f"Event {ev.id} references unknown location_id {ev.location_id}", "data/narrative/events/")
             else:
                 used_locs.add(ev.location_id)
         for pid in ev.participants:
             if pid not in char_ids:
-                err("FK-MISSING", f"Event {ev.id} references unknown participant {pid}", "data/events/")
+                err("FK-MISSING", f"Event {ev.id} references unknown participant {pid}", "data/narrative/events/")
         for fid in ev.foreshadowing_refs:
             if fid not in world.foreshadowing:
-                err("FK-MISSING", f"Event {ev.id} references unknown foreshadowing {fid}", "data/events/")
+                err("FK-MISSING", f"Event {ev.id} references unknown foreshadowing {fid}", "data/narrative/events/")
         participant_set = set(ev.participants)
         for eff in ev.entry_effects + ev.effects:
             if eff.character_id not in char_ids:
-                err("FK-MISSING", f"Event {ev.id} effect references unknown character {eff.character_id}", "data/events/")
+                err("FK-MISSING", f"Event {ev.id} effect references unknown character {eff.character_id}", "data/narrative/events/")
             elif participant_set and eff.character_id not in participant_set:
-                err("EVENT-PARTICIPANT", f"Event {ev.id} effect targets non-participant {eff.character_id}", "data/events/")
+                err("EVENT-PARTICIPANT", f"Event {ev.id} effect targets non-participant {eff.character_id}", "data/narrative/events/")
             for iid in eff.add_items + eff.remove_items:
                 if iid not in world.items and iid not in world.trial_temp_items and iid not in world.story_artifacts:
-                    err("FK-MISSING", f"Event {ev.id} references unknown item {iid}", "data/events/")
+                    err("FK-MISSING", f"Event {ev.id} references unknown item {iid}", "data/narrative/events/")
             for sid in eff.add_skills:
                 if sid not in world.skills:
-                    err("FK-MISSING", f"Event {ev.id} references unknown skill {sid}", "data/events/")
+                    err("FK-MISSING", f"Event {ev.id} references unknown skill {sid}", "data/narrative/events/")
             for gid in eff.add_gear + eff.remove_gear:
                 if gid not in world.gear:
-                    err("FK-MISSING", f"Event {ev.id} references unknown gear {gid}", "data/events/")
+                    err("FK-MISSING", f"Event {ev.id} references unknown gear {gid}", "data/narrative/events/")
             for rc in eff.rune_changes:
                 if rc.rune_id not in world.runes:
-                    err("FK-MISSING", f"Event {ev.id} references unknown rune {rc.rune_id}", "data/events/")
+                    err("FK-MISSING", f"Event {ev.id} references unknown rune {rc.rune_id}", "data/narrative/events/")
 
             acquired_ids = (
                 set(eff.add_items)
@@ -275,33 +288,33 @@ def validate_world(world: WorldData, *, strict_foreshadow_order: bool = False) -
                             err(
                                 "LEDGER-MISMATCH",
                                 f"At {ev.id} ({eff.character_id}): paid {cd.amount} {cd.currency} for {mentioned} ('{cd.reason}') without acquiring it",
-                                "data/events/",
+                                "data/narrative/events/",
                             )
 
     for tid in sorted(set(world.trials.keys()) - mounted_trials):
-        err("UNMOUNTED-TRIAL", f"Trial {tid} is not mounted by any WorldEvent.trial_id", "data/trials.yaml")
+        err("UNMOUNTED-TRIAL", f"Trial {tid} is not mounted by any WorldEvent.trial_id", "data/narrative/trials.yaml")
 
     for loc in world.locations.values():
         if loc.required_in_events and loc.id not in used_locs:
-            err("UNREFERENCED-LOC", f"required location {loc.id} ({loc.name}) is not bound to any event", "data/locations.yaml")
+            err("UNREFERENCED-LOC", f"required location {loc.id} ({loc.name}) is not bound to any event", "data/world/locations.yaml")
 
     # Foreshadowing FK + Temporal Monotonicity Gate
     fs_emit = err if strict_foreshadow_order else warn
     for f in world.foreshadowing.values():
         if f.planted_event and f.planted_event not in seen_event_ids:
-            err("FK-MISSING", f"Foreshadowing {f.id} references unknown planted_event {f.planted_event}", "data/foreshadowing.yaml")
+            err("FK-MISSING", f"Foreshadowing {f.id} references unknown planted_event {f.planted_event}", "data/narrative/foreshadowing.yaml")
         for reid in f.reinforced_events:
             if reid not in seen_event_ids:
-                err("FK-MISSING", f"Foreshadowing {f.id} references unknown reinforced_event {reid}", "data/foreshadowing.yaml")
+                err("FK-MISSING", f"Foreshadowing {f.id} references unknown reinforced_event {reid}", "data/narrative/foreshadowing.yaml")
         if f.payoff_event and f.payoff_event not in seen_event_ids:
-            err("FK-MISSING", f"Foreshadowing {f.id} references unknown payoff_event {f.payoff_event}", "data/foreshadowing.yaml")
+            err("FK-MISSING", f"Foreshadowing {f.id} references unknown payoff_event {f.payoff_event}", "data/narrative/foreshadowing.yaml")
         if f.truth_revealed_event and f.truth_revealed_event not in seen_event_ids:
-            err("FK-MISSING", f"Foreshadowing {f.id} references unknown truth_revealed_event {f.truth_revealed_event}", "data/foreshadowing.yaml")
+            err("FK-MISSING", f"Foreshadowing {f.id} references unknown truth_revealed_event {f.truth_revealed_event}", "data/narrative/foreshadowing.yaml")
         if f.resolved_event and f.resolved_event not in seen_event_ids:
-            err("FK-MISSING", f"Foreshadowing {f.id} references unknown resolved_event {f.resolved_event}", "data/foreshadowing.yaml")
+            err("FK-MISSING", f"Foreshadowing {f.id} references unknown resolved_event {f.resolved_event}", "data/narrative/foreshadowing.yaml")
         for cb in f.character_beliefs:
             if cb.character_id not in char_ids:
-                err("FK-MISSING", f"Foreshadowing {f.id} belief references unknown character {cb.character_id}", "data/foreshadowing.yaml")
+                err("FK-MISSING", f"Foreshadowing {f.id} belief references unknown character {cb.character_id}", "data/narrative/foreshadowing.yaml")
 
         # Temporal monotonicity checks (catches planted > payoff / payoff > truth_revealed inversions)
         try:
@@ -314,19 +327,19 @@ def validate_world(world: WorldData, *, strict_foreshadow_order: bool = False) -
             fs_emit(
                 "FS-TIME-INVERSION",
                 f"Foreshadowing {f.id}: planted_ch ({planted}) > target_payoff_ch ({payoff})",
-                "data/foreshadowing.yaml",
+                "data/narrative/foreshadowing.yaml",
             )
         if truth is not None and planted > truth:
             fs_emit(
                 "FS-TIME-INVERSION",
                 f"Foreshadowing {f.id}: planted_ch ({planted}) > truth_revealed_ch ({truth})",
-                "data/foreshadowing.yaml",
+                "data/narrative/foreshadowing.yaml",
             )
         if payoff is not None and truth is not None and payoff < truth:
             fs_emit(
                 "FS-TIME-ORDER",
                 f"Foreshadowing {f.id}: target_payoff_ch ({payoff}) < truth_revealed_ch ({truth})",
-                "data/foreshadowing.yaml",
+                "data/narrative/foreshadowing.yaml",
             )
 
     return diags

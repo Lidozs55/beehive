@@ -347,7 +347,7 @@ def test_anti_drift_gates_catch_residue_bare_ch_and_foreshadow_order(world, tmp_
 
 def test_armory_1to1_mirror_via_reference(world):
     """真实端 TG-37..65 通过 mirror_of 单源引用 items.yaml (IT-121..149) 继承名称与俗名，消除双写与冗余分文件。"""
-    ent_dir = ROOT / "data" / "entities"
+    ent_dir = ROOT / "data" / "world" / "entities"
     assert not (ent_dir / "weapons.yaml").exists()
     assert not (ent_dir / "gear_weapons.yaml").exists()
     assert not (ent_dir / "scenario_items.yaml").exists()
@@ -502,7 +502,7 @@ def test_ssot_runes_and_chinese_lint_and_foreshadow_radar(world):
 def test_rune_computed_fields_and_ssot_derivation(world):
     """Verify runes.yaml stores no redundant tier/io_spec and computes them dynamically."""
     assert len(world.runes) == 69
-    raw_runes = yaml.safe_load((ROOT / "data" / "entities" / "runes.yaml").read_text(encoding="utf-8"))
+    raw_runes = yaml.safe_load((ROOT / "data" / "world" / "entities" / "runes.yaml").read_text(encoding="utf-8"))
     assert len(raw_runes) == 69
     for entry in raw_runes:
         assert "tier" not in entry
@@ -588,10 +588,10 @@ def test_v43a_all_runes_have_capabilities_and_signature_skills_loaded(world):
 
 
 def test_cli_docs_reflect_real_parser():
-    """Anti-drift gate: every CLI command documented in README.md and story/WRITING_GUIDE.md must parse cleanly."""
+    """Anti-drift gate: every CLI command documented in README.md and docs/WRITING_GUIDE.md must parse cleanly."""
     parser = build_parser()
     cmd_re = re.compile(r"(?:^|\s|`)(?:beehive|python3 -m engine\.cli)\s+([^\n`|&]+)")
-    doc_paths = [ROOT / "README.md", ROOT / "story" / "WRITING_GUIDE.md"]
+    doc_paths = [ROOT / "README.md", ROOT / "docs" / "WRITING_GUIDE.md"]
     checked = 0
     for dp in doc_paths:
         text = dp.read_text(encoding="utf-8")

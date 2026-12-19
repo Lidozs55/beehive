@@ -9,21 +9,21 @@ energy:
   aux_supply_gw: 0.05
   crystal_net_tj_per_kg: 0.544
   ep_per_kg_standard_crystal: 200
-  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周方波脉冲，单点恒定
-    1.84 GW 低品位热羽流借天然温泉裂隙伪装并导入深层承压冷含水层热沉网（40 km 冷锻铁地脉为重力热虹吸衬里，非实心导热）；轨道清除者主判据为高能相干符文/电磁频谱通量，低品位热羽流降为次级交叉核验项。
+  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周方波脉冲，单点恒定 1.84 GW 低品位热羽流借天然温泉裂隙伪装并导入深层承压冷含水层热沉网（40
+    km 冷锻铁地脉为重力热虹吸衬里，非实心导热）；轨道清除者主判据为高能相干符文/电磁频谱通量，低品位热羽流降为次级交叉核验项。
 timeline:
   total_chapters: 1024
   volume_chapters:
     vol1: 240
-    vol2: 464
-    vol3: 320
+    vol2: 514
+    vol3: 270
   phase2_cycle_citizen_weeks: 8
   team_card_cooldown_windows: 2
   phase_alignment_mode: forward_cycle_align
   phase_align_max_delta_weeks: 4
   phase2_min_crystal_kg_per_2_missions: 2.2
   elastic_volume_split: true
-  rationale: 保留 1,024 章全书总数仪式感，取消 256/448/320 刚性配比：上卷 T06 匀出 10 章反哺休整④(+4)与中卷(+6)，下卷听证与主线弹性重排，终局收官锁定 36 章，兼顾 2^10 仪式感与叙事呼吸。
+  rationale: 保留 1,024 章全书总数仪式感，采用弹性分卷（240 / 514 / 270）：上卷 240 章、中卷 514 章（含 80 章 21 天《逆潮站》史诗收官）、下卷 270 章（含 36 章地脉抢渡与 18 章六边形房间终局），与底层事件账本严格一致。
 trials:
   t_lock_hours: 28
   t_preview_hours: 24
@@ -110,8 +110,8 @@ economy:
     - 0.02
     - 0.04
     new_charter_simple_interest_cap: 0.01
-    rationale: 全书以能量为统一结算口径：真实界基础止血清创归公共兜底（0 EP），凡涉及实体组织/器官/肢体修复均按实际修复所需能量与生物质耗量连续折算能量点结算，不人为划分死板收费档位；余额不足转再生债（旧制月息
-      2%–4%，新约封顶 1% 单利并确立伤残拒单不断供），无伤不硬塞医疗戏。
+    rationale: 全书以能量为统一结算口径：真实界基础止血清创归公共兜底（0 EP），凡涉及实体组织/器官/肢体修复均按实际修复所需能量与生物质耗量连续折算能量点结算，不人为划分死板收费档位；余额不足转再生债（旧制月息 2%–4%，新约封顶
+      1% 单利并确立伤残拒单不断供），无伤不硬塞医疗戏。
 runes:
   overclock_integrity_floor: 0.75
   no_singleton_policy: true
@@ -200,9 +200,8 @@ runes:
     - 0.25
     phase_jitter_suppression: 0.35
     pure_t1_hop_attenuation: 0.07
-    rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予下游链路 +20%–30% 功率增益、15%–25%
-      冷却缩减与 35% 相位抗扰；正向增益（如功率/攻击提高）线性加算，负向缩减（如减冷却）递减乘算（永不归零），且同一扇区严格满足 DAG 无环铁律，且能耗严格遵守能量守恒除以能量效率（常态额定功率下零日常磨损，仅战损物理击穿、工蜂阵亡遗失与主动超频过载驱动离散损耗）；纯初等串联每多跳
-      1 格产生约 7% 衰减与抖动累积。
+    rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予下游链路 +20%–30% 功率增益、15%–25% 冷却缩减与 35% 相位抗扰；正向增益（如功率/攻击提高）线性加算，负向缩减（如减冷却）递减乘算（永不归零），且同一扇区严格满足
+      DAG 无环铁律，且能耗严格遵守能量守恒除以能量效率（常态额定功率下零日常磨损，仅战损物理击穿、工蜂阵亡遗失与主动超频过载驱动离散损耗）；纯初等串联每多跳 1 格产生约 7% 衰减与抖动累积。
   realm_interop:
     sim_rune_projection_enabled: true
     sim_projection_requires_phase: 2
@@ -215,8 +214,8 @@ runes:
     - TG-
     - RN-
     real_world_sim_items_disabled: true
-    rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-*
-      + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-* + RN-*。
+    rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-* + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-*
+      + RN-*。
   substrate_independent_of_energy_crystal: true
   dag_acyclic_required: true
   gain_stacking_mode: additive_positive_multiplicative_negative
@@ -240,26 +239,3 @@ runes:
     combat_or_overclock_damage_range:
     - 0.03
     - 0.09
-project:
-  protagonist_id: CHR-LU-CHEN
-  default_locations_by_volume:
-    1: LOC-SIM-TAIHU
-compiled_notes:
-  baseline_physics:
-  - '**蜂巢双周均值耗能 / 供能**：`{total_consumption_gw} GW` 均值耗能 vs `{crystal_supply_gw} GW`（晶体可调峰）+ `{aux_supply_gw} GW`（辅机）= `{total_supply_gw} GW`（地下相变蓄热缓冲池削平运行/冻结周热羽流脉冲，地表维持恒定 `{total_consumption_gw} GW` 红外隐蔽排热）'
-  - '**时间流速**：模拟世界 `1` 公民年 = 真实世界 `2` 真实年（`1:2`）；Phase 2 为 `4` 公民周模拟 ↔ `4` 公民周真实（每 `8` 公民周 1 次真实外勤，组队合勤实行**周期向前对齐**）'
-  - '**真实界重力**：遗落之星地表重力 `{lost_star_gravity_g} g`'
-  - '**并发试炼实例**：单周并发 `{concurrent_instances_range}` 个独立实例，共用有限模糊压力词库并附带 A/B 规则微变体'
-  ledger_isolation:
-  - '**信用点**（模拟公民账户） ⊥ **蜂巢币**（模拟端试炼账户） ⊥ **能量点**（真实端晶体入库账户，`1 kg = {ep_per_kg_standard_crystal}` 点）。'
-  - '**彻底取消能量点→蜂巢币单向兑换**：零汇率、零跨界输血，模拟端与真实端完全独立闭环。'
-  sim_tier_descriptions:
-    R0: 基础工具与入门动作模板
-    R1: 常规主力战术件与过渡模板
-    R2: Build 核心引擎与配套拼图
-    R3: 破局底牌（仅 P2 高危 S 级极低概率刷新，防泛滥；严禁混入剧情核心件）
-  rune_lifecycle_notes:
-  - '**全新制式板（100%）**：蜂后深层洁净工坊常规量产初/中等板；高等（3 进 0 出）受独立 `M3` 三心母晶良率与能耗硬约束维持稀缺战略定位。'
-  - '**官方翻新板（{refurb_pct}）**：蜂后深层洁净工坊对战损裂板、超频残板与回收旧板执行放电泄荷与晶格退火修复，带基础质保（符文无认主设定，无需洗痕）。'
-  - '**黑市裸板（{black_pct}）+ 私人修复改刻（{repair_pct}）= 落地 `{landed_lo}%–{landed_hi}%`**：处理无登记战损/遗物黑板与非标改机。'
-  - '**双界连招边界**：Phase 2 接入符文盘后，**模拟世界内可使用 `IT-* + RN-*` 跨模连招**；进入**真实世界后模拟道具 `IT-*` 失效**，仅能使用 `TG-*` 实体装具与 `RN-*` 实体符文协同。'

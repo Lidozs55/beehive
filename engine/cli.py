@@ -70,7 +70,7 @@ def cmd_check(args: argparse.Namespace) -> int:
     latest_ch = max((ev.chapter_end for ev in world.events), default=0)
     snap = replay_until(world, latest_ch)
     for err_msg in snap.causal_errors:
-        diags.append(Diagnostic("ERR", "TIMELINE-CAUSAL", err_msg, "data/events/"))
+        diags.append(Diagnostic("ERR", "TIMELINE-CAUSAL", err_msg, "data/narrative/events/"))
 
     # 3. Stage 4 chapters frontmatter & causal audit
     diags.extend(audit_chapters(world, root))
@@ -237,7 +237,7 @@ def cmd_chapter_new(args: argparse.Namespace) -> int:
 
 
 def cmd_sim_board(args: argparse.Namespace) -> int:
-    from engine.sim.rune_board import HoneycombBoard, demo_triple_resonance_layout, simulate_board
+    from tools.rune_board_sim.rune_board import HoneycombBoard, demo_triple_resonance_layout, simulate_board
 
     board = HoneycombBoard(side_len=args.side_len)
     placements = demo_triple_resonance_layout(group=args.group, board=board)

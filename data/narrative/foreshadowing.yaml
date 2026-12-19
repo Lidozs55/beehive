@@ -196,7 +196,7 @@
   - 510
   - 640
   - 770
-  - 845
+  - 895
   last_reinforced_ch: 895
   payoff_event: EV-V3-003A
 - id: F-7-2
@@ -444,15 +444,15 @@
   last_reinforced_ch: 970
   payoff_event: EV-V3-005
   truth_revealed_ch: 970
-  truth_author_only: 七区蜂巢符文板（L=3 密铺，无需额外底座）均位 A 三符共鸣（RN-011/RN-022/RN-033）于 Ch 845
+  truth_author_only: 七区蜂巢符文板（L=3 密铺，无需额外底座）均位 A 三符共鸣（RN-011/RN-022/RN-033）于 Ch 895
     生成的镜像体陆照虽可随时合分且双向主控，但在分开经历后迅速产生独立体征节律与价值分叉；这是人格连续性问题，不用于证明自由意志物理起源。陆照在沈知薇独立建档支持下主动选择不再合并，并在散热危机与尾声以独立个体走向荒野分巢线。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 845
+    from_ch: 895
     to_ch: 919
     belief: 陆照由均位 A 三符共鸣诞生，与我共享起点记忆且可随时合分，但分开行动时已显露独立判断与节律分叉，尊重其现场决策权。
   - character_id: CHR-SHEN-ZHIWEI
-    from_ch: 870
+    from_ch: 900
     to_ch: 1024
     belief: 陆照的静息心率、握笔落力与睡眠曲线已真实分叉，她不是附属影子，理应拥有独立临床档案与自主选择权。
   - character_id: CHR-LU-CHEN

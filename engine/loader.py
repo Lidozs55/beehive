@@ -28,7 +28,7 @@ from engine.models import (
     WorldData,
     WorldEvent,
 )
-from engine.paths import data_dir as get_data_dir
+from engine.paths import config_data_dir, narrative_data_dir, templates_dir, world_data_dir
 
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", re.DOTALL)
@@ -78,18 +78,28 @@ def _load_list_by_id(path: Path, model_cls: type[BaseModel]) -> dict[str, Any]:
 
 
 def load_world(root: Path) -> WorldData:
-    d_dir = get_data_dir(root)
-    decisions = _load_list_by_id(d_dir / "decisions.yaml", DecisionRecord)
-    constants = load_yaml(d_dir / "constants.yaml") or {}
-    glossary = GlossaryData.model_validate(load_yaml(d_dir / "glossary.yaml") or {})
-    locations = _load_list_by_id(d_dir / "locations.yaml", Location)
+    w_dir = world_data_dir(root)
+    n_dir = narrative_data_dir(root)
+    c_dir = config_data_dir(root)
+    t_dir = templates_dir(root)
 
-    ent_dir = d_dir / "entities"
+    decisions = _load_list_by_id(c_dir / "decisions.yaml", DecisionRecord)
+    glossary = GlossaryData.model_validate(load_yaml(c_dir / "glossary.yaml") or {})
+    project = load_yaml(c_dir / "project.yaml") or {} if (c_dir / "project.yaml").exists() else {}
+    compiled_notes = (
+        load_yaml(t_dir / "compiled_notes.yaml") or {}
+        if (t_dir / "compiled_notes.yaml").exists()
+        else {}
+    )
+
+    constants = load_yaml(w_dir / "constants.yaml") or {}
+    locations = _load_list_by_id(w_dir / "locations.yaml", Location)
+
+    ent_dir = w_dir / "entities"
     items = _load_list_by_id(ent_dir / "items.yaml", Item)
     story_artifacts = _load_list_by_id(ent_dir / "story_artifacts.yaml", StoryArtifact)
     skills = _load_list_by_id(ent_dir / "skills.yaml", Skill)
     runes = _load_list_by_id(ent_dir / "runes.yaml", Rune)
-    trial_temp_items = _load_list_by_id(ent_dir / "trial_temp_items.yaml", TrialTempItem)
     gear = _load_list_by_id(ent_dir / "gear.yaml", Gear)
     for g in gear.values():
         if g.mirror_of:
@@ -105,7 +115,7 @@ def load_world(root: Path) -> WorldData:
     species = _load_list_by_id(ent_dir / "species.yaml", Species)
     builds = _load_list_by_id(ent_dir / "builds.yaml", Build)
 
-    characters: dict[str, CharacterDoc] = _load_list_by_id(d_dir / "characters.yaml", CharacterDoc)
+    characters: dict[str, CharacterDoc] = _load_list_by_id(w_dir / "characters.yaml", CharacterDoc)
     for c in characters.values():
         if c.prose_path:
             p = root / c.prose_path
@@ -114,7 +124,7 @@ def load_world(root: Path) -> WorldData:
                 c.body_md = p.read_text(encoding="utf-8").strip()
 
     npcs: dict[str, NpcPoolEntry] = {}
-    npcs_dir = d_dir / "npcs"
+    npcs_dir = w_dir / "npcs"
     if npcs_dir.exists():
         for yp in sorted(npcs_dir.glob("*.yaml")):
             for k, v in _load_list_by_id(yp, NpcPoolEntry).items():
@@ -122,7 +132,8 @@ def load_world(root: Path) -> WorldData:
                     raise ValueError(f"Duplicate NPC ID {k}")
                 npcs[k] = v
 
-    trials: dict[str, TrialDoc] = _load_list_by_id(d_dir / "trials.yaml", TrialDoc)
+    trial_temp_items = _load_list_by_id(n_dir / "trial_temp_items.yaml", TrialTempItem)
+    trials: dict[str, TrialDoc] = _load_list_by_id(n_dir / "trials.yaml", TrialDoc)
     for tr in trials.values():
         if tr.prose_path:
             p = root / tr.prose_path
@@ -131,7 +142,7 @@ def load_world(root: Path) -> WorldData:
                 tr.body_md = p.read_text(encoding="utf-8").strip()
 
     events: list[WorldEvent] = []
-    events_dir = d_dir / "events"
+    events_dir = n_dir / "events"
     if events_dir.exists():
         for yp in sorted(events_dir.glob("*.yaml")):
             raw = load_yaml(yp) or []
@@ -139,11 +150,13 @@ def load_world(root: Path) -> WorldData:
                 events.append(WorldEvent.model_validate(entry))
     events.sort(key=lambda e: (e.chapter_start, e.chapter_end, e.id))
 
-    foreshadowing = _load_list_by_id(d_dir / "foreshadowing.yaml", Foreshadowing)
+    foreshadowing = _load_list_by_id(n_dir / "foreshadowing.yaml", Foreshadowing)
 
     return WorldData(
         decisions=decisions,
         constants=constants,
+        project=project,
+        compiled_notes=compiled_notes,
         glossary=glossary,
         locations=locations,
         items=items,
