@@ -214,7 +214,7 @@ runes:
     - TG-
     - RN-
     real_world_sim_items_disabled: true
-    rationale: Phase 2 接入全躯体接入舱后，模拟层 1:1 映射投影该工蜂真实界已登记标定的实体符文板，故模拟世界合法支持 IT-* + SK-* + RN-* 跨模连招；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-*
+    rationale: Phase 2 接入全躯体接入舱后，系统将工蜂真实界已登记标定的实体符文板以近似模型 1:1 映射至试炼场，故试炼场合法支持 IT-* + SK-* + RN-* 跨模连招；若在试炼场强行超频炸毁符文，工蜂视角下该符文永久报废灭失（蜂巢静默将对应实体板回收入深层工坊，以维持无破绽的真实感）；进入真实界后全部 IT-* 模拟道具失效，仅限 TG-*
       + RN-*。
   substrate_independent_of_energy_crystal: true
   dag_acyclic_required: true

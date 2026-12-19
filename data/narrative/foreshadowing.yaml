@@ -25,10 +25,11 @@
   planted_event: EV-V1-006B
   reinforced_events:
   - EV-V2-003
-  payoff_event: EV-V3-003B
-  truth_revealed_ch: 570
+  - EV-V3-003B
+  payoff_event: EV-V3-005
+  truth_revealed_ch: 1007
   truth_author_only: 蜂巢为将一亿载体脑平均功耗压至 7W（运行周 12W 与冻结周 2W 交替），每运行 168h 即全体冻结 168h，故试炼窗口容积呈不对称阶梯函数：0~168h（≤7天）占1个冻结周蒸发0周；168~504h（7<T≤21天，无论10/14/21天）跨1运行周+前后2冻结周蒸发1周；504~840h（21<T≤35天）跨2运行周+3冻结周蒸发2周（每多跨1运行周容积+336h）。中卷
-    V3 产线日志与湖畔推演印证时间倍率，下卷听证与深层核查彻底闭环回收。
+    V3 产线日志与湖畔核对仅实证 1:2 时间倍率与 168h 周期空白，关于“一亿载体脑节能冻结”的终极真相严密封锁至六边形房间三问（EV-V3-005）方才揭晓。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 147
@@ -41,8 +42,12 @@
     belief: 核对 W17 终端消息记录发现托管体语气习惯零穿帮，唯独没接住两人高三校门口纯口头约定的错字暗号，从而与陆沉交叉确认 W17 整周被系统无缝代管且运行周之间存在未知停顿缝隙。
   - character_id: CHR-LU-CHEN
     from_ch: 560
+    to_ch: 1006
+    belief: 结合湖畔核对与荒野 1:2 时间流速，确认 168h 空白缝隙与双界时间差严格同构，心中暗存关于两界虚实关系的未言明疑窦，但在终局六边形房间前既无铁证也不向任何人挑明。
+  - character_id: CHR-LU-CHEN
+    from_ch: 1007
     to_ch: 1024
-    belief: 结合湖畔双界推演与真实界 1:2 时间流速，彻底确认 168h 空白缝隙正是载体脑为节能实行的周期性低功耗冻结周。
+    belief: 在六边形房间三问中彻底印证 168h 空白缝隙正是一亿沉睡载体脑为压低平均功耗实行的周期性低功耗冻结周。
   status: open
   resolved_ch: null
   reinforced_chs:
@@ -114,7 +119,7 @@
   - character_id: CHR-SHEN-ZHIWEI
     from_ch: 560
     to_ch: 699
-    belief: 凭两栏册独立推出荒野才是真实世界、丰裕之城是模拟层，且系统正在锻造高协同 6 人采晶体系。
+    belief: 凭两栏册独立推出荒野具备不可重置的恒常物理、除符文外无任何超自然力量，且系统正在锻造高协同 6 人采晶体系；结合老号失踪缺口，判断资深工蜂极可能被永久调往荒野前线而非全数阵亡（留存未挑明的深层疑窦，不提前下“模拟层”定论）。
   - character_id: CHR-JIANG-LI
     from_ch: 480
     to_ch: 699
@@ -135,7 +140,7 @@
   last_reinforced_ch: 620
   payoff_event: EV-V2-005
   truth_revealed_ch: 572
-  truth_author_only: 陆沉早于 V11 春节返乡时便通过双界账本与老号断层推演到模拟层随时可能被迫永久断联，提前办妥弹性休学/封闭科研预备案与家人自动续期，至
+  truth_author_only: 陆沉早于 V11 春节返乡时便通过双界账本与老号断层推演到自己随时可能被迫永久滞留荒野、与丰裕之城断联，提前办妥弹性休学/封闭科研预备案与家人自动续期，至
     W82 逆潮站切断公民身份时彻底生效。
   character_beliefs:
   - character_id: CHR-LU-CHEN
@@ -207,7 +212,7 @@
   target_payoff_ch: 965
   truth_revealed_ch: 965
   resolved_ch: null
-  truth_author_only: 当规则成像与常规感官信号在瞬时归零的缝隙里，陆沉首次捕捉到一丝关不掉的微弱本底余温与边缘微光；此时仅默记为异常感官毛边，尚未联想到六神之外的宇宙本底能量（第七底噪）。
+  truth_author_only: 当模拟层视觉与常规感官信号瞬时归零、遮蔽层短暂褪去的缝隙里，陆沉的现实物理载体大脑直接感知到一丝关不掉的真实宇宙背景微温与底噪（与十年失眠同源，绝非模拟软件凭空渲染出的噪声）；此时他仅默记为异常感官毛边，尚未联想到六神之外的宇宙本底能量。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 68
@@ -234,7 +239,7 @@
   target_payoff_ch: 528
   truth_revealed_ch: 528
   resolved_ch: null
-  truth_author_only: 当一切常规声波被静默规则强行清零时，陆沉仍隐约听见一丝无源、无方位的低频背景嗡鸣——并非哑兽线索，而是宇宙本底能量在绝对静默下永不归零的微弱底噪回响。
+  truth_author_only: 当模拟声学通道被静默规则强行清零时，外部信号遮蔽撤除，陆沉的物理载体大脑直接感知到一丝无源、无方位的低频背景嗡鸣——并非软件模拟音效，亦非哑兽线索，而是真实宇宙本底能量在绝对静默下永不归零的微弱底噪回响。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 106
@@ -250,8 +255,8 @@
   evidence_tier: E0
   last_reinforced_ch: 436
   resolved_ch: null
-  truth_author_only: “第七终点站”只是剧本虚构的站名，宇宙里本就不存在第七个神明王座；但在指令彻底清空、规则回归空白的一刹那，陆沉仍感到 1–2
-    秒无名本底微震，属于信号清空瞬间对宇宙本底底噪的微弱感应。
+  truth_author_only: “第七终点站”只是剧本虚构的站名，宇宙里本就不存在第七个神明王座；但在指令彻底清空、模拟感官信号瞬间归零的一刹那，陆沉的物理载体大脑直接感到 1–2
+    秒无名本底微震，属于信号清空瞬间对真实宇宙本底底噪的直接脑感知。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 190

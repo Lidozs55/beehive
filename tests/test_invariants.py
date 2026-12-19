@@ -442,15 +442,36 @@ def test_tier3_rune_wear_rules_and_dual_realm_isolation(world):
                 )
             ],
         ),
+        WorldEvent(
+            id="EV-TRIAL-DESTROY",
+            title="Trial overclock destruction permanently consumes rune",
+            volume=2,
+            chapter_start=5,
+            chapter_end=6,
+            week="W32",
+            realm="trial",
+            event_type="trial",
+            participants=["CHR-LU-CHEN"],
+            effects=[
+                EventEffect(
+                    character_id="CHR-LU-CHEN",
+                    rune_changes=[
+                        RuneStateDelta(rune_id="RN-011", action="destroy", integrity_after=0.0),
+                    ],
+                )
+            ],
+        ),
     ]
 
-    snap = replay_until(test_world, 4)
+    snap = replay_until(test_world, 6)
     err_text = "\n".join(snap.causal_errors)
     assert "IT-001" in err_text
     assert "TG-01" in err_text
     assert "exceeded max refurb cycles (3 > 2)" in err_text
+    assert "EV-TRIAL-DESTROY" not in err_text
     inst = snap.characters["CHR-LU-CHEN"].runes["RN-011"][0]
     assert abs(inst.efficiency - 0.72) < 1e-4
+    assert inst.status == "destroyed"
 
     bad_world = world.model_copy(deep=True)
     first_f = next(iter(bad_world.foreshadowing.values()))
