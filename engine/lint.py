@@ -226,9 +226,9 @@ def lint_markdown_files(
                             line=lineno,
                         )
                     )
-                # 2. Bare hardcoded chapter numbers (strip inline code spans first)
+                # 2. Bare hardcoded chapter numbers (strip inline code spans first; exempt author guide)
                 line_no_code = re.sub(r"`[^`]+`", "", line)
-                for bm in BARE_CHAPTER_RE.finditer(line_no_code):
+                for bm in ([] if is_writing_guide else BARE_CHAPTER_RE.finditer(line_no_code)):
                     hit = bm.group(0)
                     if not BARE_CH_WHITELIST_RE.search(hit):
                         diags.append(

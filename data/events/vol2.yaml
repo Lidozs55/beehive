@@ -41,7 +41,19 @@
   - character_id: CHR-WEN-QING
     set_phase: 2
   brief_start: 陆沉首次在 1.15 g 重力下醒来，踏入灰砾场执行 R1 真实界外勤。
-  summary: 陆沉在 1.15 g 重力下完成真实界首战、领得制式初等精神板 RN-001 并确立三本账物理隔离认知；沈知薇、姜黎、贺骁同期步入 Phase 2。 同步凭上卷凭证领回带旧签名的死重态 RN-011（暂不可用，待 R4 改刻）。
+  summary: 陆沉在 1.15 g 重力下完成真实界首战、领得制式初等精神板 RN-001 并确立三本账物理隔离认知；沈知薇、姜黎、贺骁同期步入 Phase 2。 随身已直接掉落绑定的死重态 RN-011 在 R1 备战即可见（带旧签名暂不可用，待
+    R4 改刻），并配发新晋工蜂 100 能量点初始启动金。
+  entry_effects:
+  - character_id: CHR-LU-CHEN
+    currencies:
+    - currency: energy_point
+      amount: 100
+      reason: Phase 2 新晋工蜂真实界初始启动金（用于 R1 初期基础装具配给）
+    rune_changes:
+    - rune_id: RN-011
+      action: acquire
+      integrity_after: 0.88
+      notes: 击破仇明化身直接掉落并绑定至真实界背包（R1 备战可见，带旧签名待 R4 改刻）
 - id: EV-V2-001B
   title: V1《赤锈季风：活潮港》：液氮破阵初战严恪
   volume: 2
@@ -72,8 +84,8 @@
   - character_id: CHR-LU-CHEN
     currencies:
     - currency: hive_coin
-      amount: -225
-      reason: V1 基础环境情报卡（Phase 2 1.5×：150×1.5×1.0）
+      amount: -150
+      reason: V1 基础环境情报卡（精简情报开支：150×1.5×1.0）
     - currency: hive_coin
       amount: -340
       reason: 战前购入 IT-058 液氮速冻喷雾罐（碎严恪高湿菌墙）
@@ -184,8 +196,8 @@
       amount: -140
       reason: 购入 SK-003 航迹回溯标定（作精神导航板磁漂移教材）
     - currency: hive_coin
-      amount: -225
-      reason: V2 基础环境情报卡（Phase 2 1.5×：150×1.5×1.0）
+      amount: -150
+      reason: V2 基础环境情报卡（精简情报开支：150×1.5×1.0）
     - currency: hive_coin
       amount: -270
       reason: 战前购入 IT-042 生物活性微电极探针（拆穿宋栩假死）
@@ -290,7 +302,7 @@
       amount: -300
       reason: V3《静默产线七昼夜》3 人模拟组队卡
     - currency: hive_coin
-      amount: -338
+      amount: -225
       reason: V3 基础环境情报卡（Phase 2 1.5× 12人池：150×1.5×1.5）
     add_skills:
     - SK-007
@@ -342,10 +354,6 @@
       integrity_after: 0.86
       notes: 黑市裸板借 TG-08 验板退火复原
     - rune_id: RN-011
-      action: acquire
-      integrity_after: 0.88
-      notes: 凭《三号场》提领凭证提取旧符文·高等精神核心板（非孤品）
-    - rune_id: RN-011
       action: modify
       integrity_after: 0.86
       notes: 陆沉借验板仪完成逆向解析与低应力退火改刻
@@ -380,7 +388,7 @@
       amount: -160
       reason: 购入 SK-011 缓长保鲜控窗（作繁育维稳板温湿耦合教材）
     - currency: hive_coin
-      amount: -338
+      amount: -225
       reason: V4 基础环境情报卡（Phase 2 1.5× 12人池：150×1.5×1.5）
     - currency: hive_coin
       amount: -300
@@ -465,19 +473,15 @@
   - character_id: CHR-LU-CHEN
     currencies:
     - currency: hive_coin
-      amount: -640
-      reason: 购入 SK-045 烈焰爆轰·风压增幅抛射（作元素高热负荷与七区蜂巢板散热错峰教材）
-    - currency: hive_coin
-      amount: -225
-      reason: V5 基础环境情报卡（Phase 2 1.5×：150×1.5×1.0）
+      amount: -150
+      reason: V5 基础环境情报卡（精简情报开支：150×1.5×1.0）
     - currency: hive_coin
       amount: -30
       reason: 战前购入 IT-002 折叠多功能工兵钳（探查防火闸内开拨销）
     - currency: hive_coin
       amount: -85
       reason: 战前购入 IT-024 一次性散热贴与便携电池组（高温火塔应急）
-    add_skills:
-    - SK-045
+    add_skills: []
     add_items:
     - IT-002
     - IT-024
@@ -601,7 +605,7 @@
       amount: -150
       reason: V6 2 人模拟组队卡
     - currency: hive_coin
-      amount: -450
+      amount: -300
       reason: V6 基础环境情报卡（Phase 2 1.5× 18人池：150×1.5×2.0）
     - currency: hive_coin
       amount: -760

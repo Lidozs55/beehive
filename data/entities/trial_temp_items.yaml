@@ -68,12 +68,6 @@
   consumable: true
   summary: "《三号场》主线护送核心标的，无电磁屏蔽（忌 EMP 毁损），送抵地铁终点入槽生成回执即可完成主线通关。"
 
-- id: TTI-011
-  name: 附加挑战独立登记回执与旧符文提领凭证
-  trial_id: T06_field_three
-  tier: R1
-  consumable: true
-  summary: "《三号场》登记解除仇明化身控制权后生效的首次致死保护凭证，以及击破化身掉落的 RN-011 真实界提领凭证。"
 
 - id: TTI-012
   name: 活潮港泄洪铜栓
@@ -150,7 +144,7 @@
   trial_id: T11_counter_tide
   tier: R1
   consumable: true
-  summary: "《逆潮站》单人避难席正常通关凭证；陆沉让渡生还路径后由单元 01 祁霁入席留存，并在下卷成为制度铁证。"
+  summary: "《逆潮站》单人避难席正常通关凭证（仅限模拟场内生效，严禁物理纸质跨界）；陆沉让渡生还路径后由单元 01 祁霁入席留存。"
 
 - id: TTI-023
   name: 静默产线双源检修日志本

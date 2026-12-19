@@ -66,6 +66,8 @@ def render_outline_toc(root: Path) -> str:
     return "\n".join(lines)
 
 
+_EV_ANNOTATE_RE = re.compile(r"`?(EV-V[1-3]-[A-Z0-9-]+)`?(?!（Ch)")
+
 def render_reader_outlines(world: WorldData, root: Path) -> dict[str, str]:
     """Assemble reader-friendly outlines into dist/reader/ with live chapter badges & embedded trial summaries."""
     o_dir = outlines_dir(root)
@@ -93,7 +95,15 @@ def render_reader_outlines(world: WorldData, root: Path) -> dict[str, str]:
                         out_lines.append(summary_block)
                     continue
             out_lines.append(line)
-        result[f"reader/{md_path.name}"] = HEADER_BANNER + "\n".join(out_lines).strip() + "\n"
+        ev_map = world.events_by_id()
+        def _annot_ev(m: re.Match[str]) -> str:
+            ev = ev_map.get(m.group(1))
+            if not ev:
+                return m.group(0)
+            ch_txt = f"Ch {ev.chapter_start}" if ev.chapter_start == ev.chapter_end else f"Ch {ev.chapter_start}–{ev.chapter_end}"
+            return f"`{ev.id}`（{ch_txt}）"
+        assembled = HEADER_BANNER + "\n".join(out_lines).strip() + "\n"
+        result[f"reader/{md_path.name}"] = _EV_ANNOTATE_RE.sub(_annot_ev, assembled)
     return result
 
 

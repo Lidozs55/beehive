@@ -173,14 +173,13 @@
   planted_event: EV-V1-001
   reinforced_events:
   - EV-V1-002
-  target_payoff_ch: 866
-  truth_revealed_ch: 880
+  truth_revealed_ch: 866
   resolved_ch: null
-  truth_author_only: 第七个孩子（老七闻小满）并非宇宙额外超自然人，而是“记录之外的人仍值得被承认”的叙事镜像，不可计为物理物证；遥呼下卷镜像体陆照的独立人格争议。
+  truth_author_only: “第七”隐喻（非陆照，亦非额外超自然人）：老宅第七格空相架与第七副微温瓷碗仅隐喻“第七”这一贯穿全书的规则与记录盲区母题，不可计为物理物证。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 1
-    to_ch: 16
+    to_ch: 8
     belief: 老宅缺失的第七格是被系统抹去记录的失踪幼子，需靠物理旧账与剪口残照补全承认。
   - character_id: CHR-SHEN-ZHIWEI
     from_ch: 1
@@ -246,10 +245,7 @@
 - id: F-7-4
   title: 《零点列车》撤销虚假终点后的本体感觉延迟回退
   evidence_tier: E0
-  planted_ch: 190
   last_reinforced_ch: 430
-  target_payoff_ch: 520
-  truth_revealed_ch: 520
   resolved_ch: null
   truth_author_only: “第七终点站”只是剧本设定而非第七空间；撤销目的地指令时地图已清除而陆沉空间朝向与肌肉张力滞后 1–2 秒回退（锚点 A-06），属接口撤销态路径残差，中卷明确将剧本意象与物理残差两类线索剥离，绝不强行合并。
   character_beliefs:
@@ -265,17 +261,19 @@
   reinforced_chs:
   - 315
   - 430
+  planted_event: EV-V1-007
+  payoff_event: EV-V2-004
+  truth_revealed_event: EV-V2-004
 - id: F-7-5
   title: 《三号场》0.3 秒停顿与“第七统一假说”证伪
   evidence_tier: E1
-  planted_ch: 240
   last_reinforced_ch: 615
   payoff_event: EV-V3-001
   truth_revealed_ch: 730
   truth_author_only: 上卷《三号场》中出现的 0.3 秒空窗并非陆沉触发了“第七”超自然力量，而是仇明执行件换路时的物理间隙，下卷 1.2 节由仇明亲口验板证伪。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 245
+    from_ch: 223
     to_ch: 729
     belief: 高度怀疑自己在高压极限下触碰到了神秘的“第七”异常效应，并据此做多组对照实验。
   status: open
@@ -284,6 +282,7 @@
   - 365
   - 495
   - 615
+  planted_event: EV-V1-008
 - id: F-7-6
   title: R1 初入真实·实景 AR 帧时延对照（常规工程排错基线）
   evidence_tier: E1
@@ -374,9 +373,7 @@
 - id: F-7-11
   title: R6 矿脉暗层·长时低功率校正能耗尖峰与温升失控
   evidence_tier: E1
-  planted_ch: 576
   last_reinforced_ch: 815
-  target_payoff_ch: 920
   truth_revealed_ch: 578
   resolved_ch: null
   truth_author_only: 即使不提升功率，长时间低功率多通道耦合也会积累冗余校正开销并突发非线性能耗尖峰与温升失控（锚点 A-08），停机后衰减仍需时间；陆沉果断主动停机止损，为下卷拒绝残差放大试验提供铁证预算。
@@ -389,6 +386,8 @@
   reinforced_chs:
   - 700
   - 815
+  planted_event: EV-V2-004C
+  payoff_event: EV-V3-003B
 - id: F-7-12
   title: 下卷·类猿逆序泄荷石室与“返回端/回流口”纠错铁证
   evidence_tier: E2
@@ -411,12 +410,11 @@
 - id: F-7-13
   title: 旧警报中继主板底层硬件取证（E2 物理残差）
   evidence_tier: E2
-  planted_ch: 520
   last_reinforced_ch: 860
   payoff_event: EV-V3-003B
   truth_revealed_ch: 915
-  truth_author_only: 纯粹的双机硬件底层取证：即使后台软件抹平维护日志时间戳，同批次旧警报中继主板在固件篡改后仍会保留亚毫秒时序漂移、热历史滞回阶跃与 3%–8% 顺逆序微阻抗残差，在陆沉完全不在场的条件下由陆照、沈知薇与文青借两台物理隔离 TG-08 交叉复验升格
-    E2（彻底去天选化与去玄学化，与类猿壁画 F-7-12 相互独立），成为听证会当庭公审击穿保守派伪造警报政变的核心物理铁证。
+  truth_author_only: 纯粹的双机硬件底层取证：即使后台软件抹平维护日志时间戳，同批次旧警报中继主板在固件篡改后仍会保留亚毫秒时序漂移、热历史滞回阶跃与 3%–8% 顺逆序微阻抗残差，在陆沉完全不在场的条件下由陆照、沈知薇与文青借两台物理隔离
+    TG-08 交叉复验升格 E2（彻底去天选化与去玄学化，与类猿壁画 F-7-12 相互独立），成为听证会当庭公审击穿保守派伪造警报政变的核心物理铁证。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 520
@@ -436,6 +434,7 @@
   - 640
   - 760
   - 860
+  planted_event: EV-V2-004
 - id: F-7-14
   title: 下卷·三符共鸣镜像体“陆照”的独立人格分叉
   evidence_tier: E1
@@ -462,19 +461,18 @@
 - id: F-7-15
   title: 下卷·受控残差放大试验反噬与主动拉闸冻停
   evidence_tier: E2
-  planted_ch: 908
-  last_reinforced_ch: 920
+  last_reinforced_ch: 888
   payoff_event: EV-V3-003A2
-  truth_revealed_ch: 920
-  truth_author_only: 听证大胜后部分激进者企图放大路径残差一劳永逸瘫痪系统监控；陆沉亲自做受控阶跃试验即触发校正能耗非线性飙升、周边符文互扰跳断、签名泄漏增大与真身神经剧痛反噬（锚点 A-08），无任何隐藏增益，遂当场拉闸彻底冻停放大试验，守住绝不拿一亿公民当试验品的底线。
+  truth_revealed_ch: 888
+  truth_author_only: 听证公审前夕（临时定位于矿道反杀后）部分激进者企图放大路径残差一劳永逸瘫痪系统监控；陆沉亲自做受控阶跃试验即触发校正能耗非线性飙升、周边符文互扰跳断、签名泄漏增大与真身神经剧痛反噬（锚点 A-08），无任何隐藏增益，遂当场拉闸彻底冻停放大试验，守住绝不拿一亿公民当试验品的底线。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 918
+    from_ch: 888
     to_ch: 1024
     belief: 强行放大残差只会招致能耗飙升、物理失稳与真身反噬，绝不能把一亿公民押上危险的放大试验台。
   status: open
   resolved_ch: null
-  target_payoff_ch: 888
+  planted_event: EV-V3-003A2
 - id: F-7-16
   title: 深空巡视者统计周期与文明存续边界
   evidence_tier: E2
