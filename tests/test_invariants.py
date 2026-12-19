@@ -139,7 +139,7 @@ def test_builds_dual_realm_separation_and_no_artifacts(world):
 
 def test_lu_chen_self_owned_rune_stock_by_ch844(world):
     """User rule #7: Lu Chen self-acquires 21+ physical rune plates (incl. multi-instance) by Ch 844 without borrowing."""
-    snap = replay_until(world, until_ch=844)
+    snap = replay_until(world, until_ch=next(e.chapter_end for e in world.events if e.id == "EV-V3-002"))
     assert snap.causal_errors == []
     lc = snap.characters["CHR-LU-CHEN"]
     assert lc.total_active_runes() >= 21, f"Expected >=21 active runes, got {lc.total_active_runes()}"
@@ -347,7 +347,7 @@ def test_anti_drift_gates_catch_residue_bare_ch_and_foreshadow_order(world, tmp_
 
 def test_armory_1to1_mirror_via_reference(world):
     """真实端 TG-37..65 通过 mirror_of 单源引用 items.yaml (IT-121..149) 继承名称与俗名，消除双写与冗余分文件。"""
-    ent_dir = ROOT / "data" / "entities"
+    ent_dir = ROOT / "data" / "world" / "entities"
     assert not (ent_dir / "weapons.yaml").exists()
     assert not (ent_dir / "gear_weapons.yaml").exists()
     assert not (ent_dir / "scenario_items.yaml").exists()
@@ -442,15 +442,36 @@ def test_tier3_rune_wear_rules_and_dual_realm_isolation(world):
                 )
             ],
         ),
+        WorldEvent(
+            id="EV-TRIAL-DESTROY",
+            title="Trial overclock destruction permanently consumes rune",
+            volume=2,
+            chapter_start=5,
+            chapter_end=6,
+            week="W32",
+            realm="trial",
+            event_type="trial",
+            participants=["CHR-LU-CHEN"],
+            effects=[
+                EventEffect(
+                    character_id="CHR-LU-CHEN",
+                    rune_changes=[
+                        RuneStateDelta(rune_id="RN-011", action="destroy", integrity_after=0.0),
+                    ],
+                )
+            ],
+        ),
     ]
 
-    snap = replay_until(test_world, 4)
+    snap = replay_until(test_world, 6)
     err_text = "\n".join(snap.causal_errors)
     assert "IT-001" in err_text
     assert "TG-01" in err_text
     assert "exceeded max refurb cycles (3 > 2)" in err_text
+    assert "EV-TRIAL-DESTROY" not in err_text
     inst = snap.characters["CHR-LU-CHEN"].runes["RN-011"][0]
     assert abs(inst.efficiency - 0.72) < 1e-4
+    assert inst.status == "destroyed"
 
     bad_world = world.model_copy(deep=True)
     first_f = next(iter(bad_world.foreshadowing.values()))
@@ -502,7 +523,7 @@ def test_ssot_runes_and_chinese_lint_and_foreshadow_radar(world):
 def test_rune_computed_fields_and_ssot_derivation(world):
     """Verify runes.yaml stores no redundant tier/io_spec and computes them dynamically."""
     assert len(world.runes) == 69
-    raw_runes = yaml.safe_load((ROOT / "data" / "entities" / "runes.yaml").read_text(encoding="utf-8"))
+    raw_runes = yaml.safe_load((ROOT / "data" / "world" / "entities" / "runes.yaml").read_text(encoding="utf-8"))
     assert len(raw_runes) == 69
     for entry in raw_runes:
         assert "tier" not in entry
@@ -588,10 +609,10 @@ def test_v43a_all_runes_have_capabilities_and_signature_skills_loaded(world):
 
 
 def test_cli_docs_reflect_real_parser():
-    """Anti-drift gate: every CLI command documented in README.md and story/WRITING_GUIDE.md must parse cleanly."""
+    """Anti-drift gate: every CLI command documented in README.md and docs/WRITING_GUIDE.md must parse cleanly."""
     parser = build_parser()
     cmd_re = re.compile(r"(?:^|\s|`)(?:beehive|python3 -m engine\.cli)\s+([^\n`|&]+)")
-    doc_paths = [ROOT / "README.md", ROOT / "story" / "WRITING_GUIDE.md"]
+    doc_paths = [ROOT / "README.md", ROOT / "docs" / "WRITING_GUIDE.md"]
     checked = 0
     for dp in doc_paths:
         text = dp.read_text(encoding="utf-8")

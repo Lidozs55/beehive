@@ -17,7 +17,7 @@ TRIAL_LINK_RE = re.compile(r"^>\s*试炼详设见\s*\[`([A-Za-z0-9_-]+)\.md`\]\(
 
 
 def render_master_trials_table(world: WorldData) -> str:
-    """Compile the master trial overview table directly from data/trials.yaml + data/events/."""
+    """Compile the master trial overview table directly from data/narrative/trials.yaml + data/narrative/events/."""
     lines = [
         "| 卷 / 周次 | 副本名（章区间） | 人数编制 | 核心出场与对手 | 核心机制与关键推进 |",
         "|---|---|---|---|---|",
@@ -66,6 +66,8 @@ def render_outline_toc(root: Path) -> str:
     return "\n".join(lines)
 
 
+_EV_ANNOTATE_RE = re.compile(r"`?(EV-V[1-3]-[A-Z0-9-]+)`?(?!（Ch)")
+
 def render_reader_outlines(world: WorldData, root: Path) -> dict[str, str]:
     """Assemble reader-friendly outlines into dist/reader/ with live chapter badges & embedded trial summaries."""
     o_dir = outlines_dir(root)
@@ -93,7 +95,15 @@ def render_reader_outlines(world: WorldData, root: Path) -> dict[str, str]:
                         out_lines.append(summary_block)
                     continue
             out_lines.append(line)
-        result[f"reader/{md_path.name}"] = HEADER_BANNER + "\n".join(out_lines).strip() + "\n"
+        ev_map = world.events_by_id()
+        def _annot_ev(m: re.Match[str]) -> str:
+            ev = ev_map.get(m.group(1))
+            if not ev:
+                return m.group(0)
+            ch_txt = f"Ch {ev.chapter_start}" if ev.chapter_start == ev.chapter_end else f"Ch {ev.chapter_start}–{ev.chapter_end}"
+            return f"`{ev.id}`（{ch_txt}）"
+        assembled = HEADER_BANNER + "\n".join(out_lines).strip() + "\n"
+        result[f"reader/{md_path.name}"] = _EV_ANNOTATE_RE.sub(_annot_ev, assembled)
     return result
 
 
@@ -105,7 +115,7 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
         docs[rel_posix] = HEADER_BANNER + content.strip() + "\n"
 
     macro = evaluate_macro_steady_state(world.constants)
-    notes = world.constants.get("compiled_notes", {})
+    notes = world.compiled_notes or world.constants.get("compiled_notes", {})
 
     # L0: 00-INDEX.md
     index_lines = [
@@ -125,7 +135,7 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
         "- **L1 领域总览**：`dist/overview/adr-decisions.md`、`dist/overview/economy-steady-state.md`、`dist/overview/character-matrix.md`、`dist/overview/foreshadowing-board.md`、`dist/overview/outline-toc.md`",
         "- **L2 分类目录**：`dist/catalog/items-and-skills.md`、`dist/catalog/runes-and-gear.md`、`dist/catalog/trials.md`",
         "- **通读拼装大纲**：`dist/reader/00-全书总纲.md` ~ `dist/reader/03-下卷大纲.md`",
-        "- **人工创作源码**：`story/lore/`、`story/outlines/`、`story/characters/`、`story/trials/`、`story/chapters/`、`story/WRITING_GUIDE.md`",
+        "- **人工创作源码**：`story/lore/`、`story/outlines/`、`story/characters/`、`story/trials/`、`story/chapters/`、`docs/WRITING_GUIDE.md`",
     ]
     put("00-INDEX.md", "\n".join(index_lines))
 

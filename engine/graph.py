@@ -160,7 +160,7 @@ def foreshadow_sweep(world: WorldData, checkpoints: list[int] | None = None) -> 
     max_ch = max((ev.chapter_end for ev in world.events), default=1024)
     if checkpoints is None:
         vr = world.volume_ranges()
-        checkpoints = sorted({100, 200, vr[1][1], 400, 550, vr[2][1], 845, max_ch})
+        checkpoints = sorted({100, 200, vr[1][1], 400, 550, vr[2][1], 895, max_ch})
     by_checkpoint: dict[str, list[dict[str, Any]]] = {}
     unique_stale: set[str] = set()
     unique_overdue: set[str] = set()
@@ -263,7 +263,7 @@ def build_context_pack(
         lines.append("")
 
     if not active_events:
-        lines.append("- 当前章暂未在 `data/events/` 中挂载具体事件，以下提供全书活跃主线与基线状态。")
+        lines.append("- 当前章暂未在 `data/narrative/events/` 中挂载具体事件，以下提供全书活跃主线与基线状态。")
         active_chars = [pov] if pov and pov in pre_snap.characters else [cid for cid, c in world.characters.items() if c.tier == "core"]
     else:
         lines.append("## 一、本章时空与事件挂载")

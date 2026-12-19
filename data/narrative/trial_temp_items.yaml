@@ -68,12 +68,6 @@
   consumable: true
   summary: "《三号场》主线护送核心标的，无电磁屏蔽（忌 EMP 毁损），送抵地铁终点入槽生成回执即可完成主线通关。"
 
-- id: TTI-011
-  name: 附加挑战独立登记回执与旧符文提领凭证
-  trial_id: T06_field_three
-  tier: R1
-  consumable: true
-  summary: "《三号场》登记解除仇明化身控制权后生效的首次致死保护凭证，以及击破化身掉落的 RN-011 真实界提领凭证。"
 
 - id: TTI-012
   name: 活潮港泄洪铜栓
@@ -111,18 +105,18 @@
   summary: "《沉箱天平》每名参与者持有的独立阀门核验账页，须结清认领阀门真实读数方可随双舱同步上浮验收。"
 
 - id: TTI-017
-  name: 焚档塔合规封存章与碳纸原件
-  trial_id: T10_archive_burning_tower
+  name: 赤日湾离线金库封存账册与异常状态码原件
+  trial_id: T10_crimson_bay
   tier: R0
   consumable: true
-  summary: "《焚档塔》下层撤销件碳纸副本与合规封存印鉴，可在 0.01 秒切换窗触发清零执行官暂停抹除，底栏残留两组脱敏冷硬状态码（注销接入编号在底层维持配额表中未同步归零，无中文直译，对读者保持悬念）。"
+  summary: "《赤日湾：五星通缉》高安保离线金库夺出的纸质封存账册原件，底栏残留两组脱敏冷硬状态码（注销接入编号在底层维持配额表中未同步归零，无中文直译，对读者保持悬念）。"
 
 - id: TTI-018
   name: 三时间戳异议签名核验链
-  trial_id: T10_archive_burning_tower
+  trial_id: T10_crimson_bay
   tier: R0
   consumable: true
-  summary: "《焚档塔》记录原始登记、裁定签发与实际执行三组时序的纸质核验卷宗，缺损即致个人验收链断裂。"
+  summary: "《赤日湾：五星通缉》记录金库封存、海港离境核验与洗钱链路三组时序的纸质卷宗，缺损即致离境验收链断裂。"
 
 - id: TTI-019
   name: 万象当铺半截脆性典当存根
@@ -150,7 +144,7 @@
   trial_id: T11_counter_tide
   tier: R1
   consumable: true
-  summary: "《逆潮站》单人避难席正常通关凭证；陆沉让渡生还路径后由单元 01 祁霁入席留存，并在下卷成为制度铁证。"
+  summary: "《逆潮站》单人避难席正常通关凭证（仅限模拟场内生效，严禁物理纸质跨界）；陆沉让渡生还路径后由单元 01 祁霁入席留存。"
 
 - id: TTI-023
   name: 静默产线双源检修日志本

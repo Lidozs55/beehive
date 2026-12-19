@@ -24,7 +24,7 @@ TIER_TO_WEAR_KEY: dict[str, str] = {
     "高等": "tier3_high",
 }
 
-REAL_ONLY_RUNE_ACTIONS = frozenset({"acquire", "repair", "modify", "destroy"})
+REAL_ONLY_RUNE_ACTIONS = frozenset({"acquire", "repair", "modify"})
 
 
 @dataclass

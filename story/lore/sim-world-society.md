@@ -1,6 +1,6 @@
 # 模拟世界：社会、制度、生活纹理与0号档案
 
-> **定位**：《蜂巢》模拟世界纯散文世界观纹理 SSOT（整合自原模拟世界 9 份散文设定）。数值常量、实体清单与正式决策见 `data/constants.yaml`、`data/entities/` 与 `data/decisions.yaml`。
+> **定位**：《蜂巢》模拟世界纯散文世界观纹理 SSOT（整合自原模拟世界 9 份散文设定）。数值常量、实体清单与正式决策见 `data/world/constants.yaml`、`data/world/entities/` 与 `data/config/decisions.yaml`。
 
 ## 一、社会总览：人们为什么愿意生活在这里
 

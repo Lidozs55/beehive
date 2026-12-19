@@ -2,7 +2,7 @@
 from pathlib import Path
 import pytest
 
-from engine.sim.rune_board import (
+from tools.rune_board_sim.rune_board import (
     DIRS,
     BoardSlot,
     CellSpec,
@@ -19,7 +19,7 @@ from engine.loader import load_world
 
 pytestmark = pytest.mark.sim
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_honeycomb_board_l3_geometry():
@@ -182,7 +182,7 @@ def test_simulate_slots_group_a_with_real_world_runes():
 
 def test_cross_sector_port_shorting_rejected():
     """Active outflow port pointing into an adjacent cell of a different sector must be rejected."""
-    from engine.sim.rune_board import DIRS
+    from tools.rune_board_sim.rune_board import DIRS
     board = HoneycombBoard(side_len=3)
     pair = None
     for ch1 in board.sector_cells:
@@ -212,7 +212,7 @@ def test_cross_sector_port_shorting_rejected():
 
 def test_l4_board_default_intake_limit_scales_with_side_len():
     """For L>=4 boards, default max_central_intakes_per_sector should scale to side_len."""
-    from engine.sim.rune_board import DIRS
+    from tools.rune_board_sim.rune_board import DIRS
     board4 = HoneycombBoard(side_len=4)
     ch = "精神"
     borders = sorted(board4.border_cells(ch))
@@ -239,7 +239,7 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
     b_cells = sorted(board.border_cells("精神"))
     # Pick a non-border interior cell adjacent to two border cells in 精神 sector
     interior = sorted(board.sector_cells["精神"] - board.border_cells("精神"))
-    from engine.sim.rune_board import DIRS, opposite_dir
+    from tools.rune_board_sim.rune_board import DIRS, opposite_dir
     chosen = None
     for ic in interior:
         adj_b = []
@@ -259,7 +259,7 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
                     for oi in range(len(rem_dirs)):
                         for oj in range(oi + 1, len(rem_dirs)):
                             ports = sorted([d1, d2, rem_dirs[oi], rem_dirs[oj]])
-                            from engine.sim.rune_board import classify_port_pattern
+                            from tools.rune_board_sim.rune_board import classify_port_pattern
                             if classify_port_pattern(ports) == pat:
                                 chosen = (ic, d1, nb1, d2, nb2, ports)
                                 break
@@ -299,7 +299,7 @@ def test_medium_runes_coherent_relay_bonus_and_scoring():
 def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
     """Verify positive power gains stack additively, negative cooldown reductions stack multiplicatively, sector scoping, DAG cycle detection, and char_state stock check."""
     from pathlib import Path
-    from engine.sim.rune_board import (
+    from tools.rune_board_sim.rune_board import (
         BoardSlot,
         DIRS,
         HoneycombBoard,
@@ -313,7 +313,7 @@ def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
     from engine.loader import load_world
     from engine.timeline import CharacterState, RuneInstanceState
 
-    world = load_world(Path(__file__).resolve().parents[1])
+    world = load_world(Path(__file__).resolve().parents[2])
     board = HoneycombBoard(side_len=3)
 
     # 1. Stock rejection via simulate_slots
@@ -407,7 +407,7 @@ def test_v43a_granted_capabilities_and_eci():
     """Verify granted_capabilities deduplication and ECI scaling on active rune boards."""
     world = load_world(REPO_ROOT)
     board = HoneycombBoard(side_len=3)
-    from engine.sim.rune_board import DIRS
+    from tools.rune_board_sim.rune_board import DIRS
 
     b_cells = sorted(board.border_cells("精神"))
     c0, c1 = b_cells[0], b_cells[1]
@@ -442,7 +442,7 @@ def test_v43a_thermal_warnings_for_uncooled_and_cooled_element_runes():
     """Verify high-heat Element runes warn without adjacent cooling and clear when adjacent to RN-059."""
     world = load_world(REPO_ROOT)
     board = HoneycombBoard(side_len=3)
-    from engine.sim.rune_board import DIRS
+    from tools.rune_board_sim.rune_board import DIRS
 
     elem_borders = sorted(board.border_cells("元素"))
     # Find two adjacent border cells in the 元素 sector
@@ -492,7 +492,7 @@ def test_v44_unbalanced_multi_sector_reporting_and_zero_positional_buff():
     """Verify unbalanced 3-sector assembly reports factual engineering notes with zero artificial positional buffs."""
     world = load_world(REPO_ROOT)
     board = HoneycombBoard(side_len=3)
-    from engine.sim.rune_board import DIRS
+    from tools.rune_board_sim.rune_board import DIRS
 
     def pick_border_slot(channel: str, rid: str, idx: int = 0, avoid_nb=None):
         borders = sorted(board.border_cells(channel))
