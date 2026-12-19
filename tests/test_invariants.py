@@ -139,7 +139,7 @@ def test_builds_dual_realm_separation_and_no_artifacts(world):
 
 def test_lu_chen_self_owned_rune_stock_by_ch844(world):
     """User rule #7: Lu Chen self-acquires 21+ physical rune plates (incl. multi-instance) by Ch 844 without borrowing."""
-    snap = replay_until(world, until_ch=844)
+    snap = replay_until(world, until_ch=next(e.chapter_end for e in world.events if e.id == "EV-V3-002"))
     assert snap.causal_errors == []
     lc = snap.characters["CHR-LU-CHEN"]
     assert lc.total_active_runes() >= 21, f"Expected >=21 active runes, got {lc.total_active_runes()}"

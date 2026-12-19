@@ -55,7 +55,8 @@
   difficulty_factor: 1.0
   slot_label: 上卷 Phase 1 ② · W9
   roster_summary: 陆沉、贺骁（初遇）、冯远、梁萤、孙逸、何竞
-  master_summary: 光学成像规则×舆论公审反杀：造雾消像免碎镜反伤+跳弹绕镜压制，用金丝雀陷阱与反向3秒切片诱何竞签连带担保被公审处决；零碎镜触发 `IT-203` 并埋下 `F-7-2`
+  master_summary: 光学成像规则×舆论公审反杀：造雾消像免碎镜反伤+跳弹绕镜压制，用金丝雀陷阱与反向3秒切片诱何竞签连带担保被公审处决；零碎镜触发
+    `IT-203` 并埋下 `F-7-2`
   temp_items:
   - TTI-005
   participants:
@@ -76,7 +77,8 @@
   difficulty_factor: 1.0
   slot_label: 上卷 Phase 1 ③ · W14
   roster_summary: 陆沉、姜黎（初遇）、文青（初遇）、于沛、杜垣、陶芸
-  master_summary: 悲壮无内鬼合作本×声学工程：6人暴雨无声同步拉闸，患旧肺伤老电工杜垣压不住咳嗽主动塞回木楔退入暗渠引走哑兽真死，震撼姜黎首次免费公开全城路线，文青＋陆沉以固体传声＋水柱阻尼腔开锁；埋下 `F-7-3`
+  master_summary: 悲壮无内鬼合作本×声学工程：6人暴雨无声同步拉闸，患旧肺伤老电工杜垣压不住咳嗽主动塞回木楔退入暗渠引走哑兽真死，震撼姜黎首次免费公开全城路线，文青＋陆沉以固体传声＋水柱阻尼腔开锁；埋下
+    `F-7-3`
   temp_items:
   - TTI-007
   participants:
@@ -97,7 +99,8 @@
   difficulty_factor: 1.2
   slot_label: 上卷 Phase 1 ⑤ · W22
   roster_summary: 陆沉、沈知薇（蜂后局部匹配重逢）、乔慎、顾环、石铮、程业
-  master_summary: 票务有限状态机卡Bug×金丝雀反杀：假票号抓内鬼+`IT-203`盲文页当庭撕碎剪辑音频，构造零元补票死锁瘫痪垄断，车顶互换编号牌借脱钩规则甩死黑票车霸，急弯拉住程业全员生还、陆沈首次牵手；埋下 `F-7-4`
+  master_summary: 票务有限状态机卡Bug×金丝雀反杀：假票号抓内鬼+`IT-203`盲文页当庭撕碎剪辑音频，构造零元补票死锁瘫痪垄断，车顶互换编号牌借脱钩规则甩死黑票车霸，急弯拉住程业全员生还、陆沈首次牵手；埋下
+    `F-7-4`
   temp_items:
   - TTI-008
   - TTI-009
@@ -118,7 +121,8 @@
   difficulty_factor: 1.4
   slot_label: 上卷 Phase 1 ⑥ · W26
   roster_summary: 陆沉＋5 陌生人 vs 仇明化身（不占席）
-  master_summary: 不对称反猎杀×临接位带宽爆破：裸装零情报卡，从0.1s帧率迟滞反推远程低带宽串流，造高熵粒子流打爆仇明带宽，借自动标定炮台＋`IT-061`凝滞箍绝杀夺 `RN-011`；误判 `F-7-5`
+  master_summary: 不对称反猎杀×临接位带宽爆破：裸装零情报卡，从0.1s帧率迟滞反推远程低带宽串流，造高熵粒子流打爆仇明带宽，借自动标定炮台＋`IT-061`凝滞箍绝杀夺
+    `RN-011`；误判 `F-7-5`
   temp_items:
   - TTI-010
   participants:
@@ -160,7 +164,8 @@
   difficulty_factor: 1.5
   slot_label: 中卷 V2 · W42
   roster_summary: 陆沉＋5 陌生工蜂（宋栩、叶旻、林漱、岑朔、罗芷）
-  master_summary: 连坐稳态两难＋首次惨胜逃生：无影潜行者逆向学习陆沉步态逼至耗材打空濒死，叶旻主动带电拉爆主供电支路虚拟死亡劈出 3 秒血路，陆沉低评价惨胜逃生；宋栩拒撤代签自噬转 Phase 3，立下不代签铁律
+  master_summary: 连坐稳态两难＋首次惨胜逃生：无影潜行者逆向学习陆沉步态逼至耗材打空濒死，叶旻主动带电拉爆主供电支路虚拟死亡劈出 3 秒血路，陆沉低评价惨胜逃生；宋栩拒撤代签自噬转
+    Phase 3，立下不代签铁律
   temp_items:
   - TTI-013
   - TTI-014
@@ -180,7 +185,8 @@
   difficulty_factor: 1.8
   slot_label: 中卷 V6 · W74
   roster_summary: 陆沉＋沈知薇（2 人卡青铜队）vs 裴坤（灰雾队）vs 靳燃（红灯队）
-  master_summary: 规则失控下与虎谋皮灰度结盟＋情感听证：典当行失控清场迫使陆沉与疯狗宿敌靳燃背靠背硬扛 12 小时，契约最后 30 秒互捅触发 `IT-104` 碎刀反杀，反借孢子罩拖垮裴坤；当庭凭私人记忆细节共拒永生抵押正式确立关系
+  master_summary: 规则失控下与虎谋皮灰度结盟＋情感听证：典当行失控清场迫使陆沉与疯狗宿敌靳燃背靠背硬扛 12 小时，契约最后 30 秒互捅触发 `IT-104`
+    碎刀反杀，反借孢子罩拖垮裴坤；当庭凭私人记忆细节共拒永生抵押正式确立关系
   temp_items:
   - TTI-019
   - TTI-020
@@ -191,28 +197,29 @@
   - CHR-PEI-KUN
   deprecated_names: []
   prose_path: story/trials/T09_old_redemption_street.md
-- id: T10_archive_burning_tower
-  name: 零点零一秒的和平·焚档塔
+- id: T10_crimson_bay
+  name: 赤日湾：五星通缉
   volume: 2
   phase: 2
   week: W66
   event_id: EV-V2-004B
   team_structure: 1队×6人=6人（V5 高难经典6人机制场③；模拟组队卡冷却期末轮 2/2 纯单排，全陌生5人）
   total_participants: 6
-  rounds_or_duration: 99层双态切换熔断倒计时（白昼焚毁态与黑夜警备态切换间存在 0.01 秒硬件互锁死区）
+  rounds_or_duration: 72小时热带罪恶大都会开放劫案窗口（动态 1–5 星全城通缉围剿机制）
   difficulty_factor: 1.7
   slot_label: 中卷 V5 · W66
   roster_summary: 陆沉（单排冷却期 2/2）＋5 陌生工蜂（祝衡、苏敏、康予等）
-  master_summary: 无反派纯硬件状态机竞态＋模拟场零战损超频风洞：物理断格残盘盲解；EMP 黑障下用 `IT-204` 听继电器预励磁，以 `IT-074` 电磁铆钉卡死 0.01s 双态光闸造 45 秒死机真空，首次在模拟场无损耗超频试炸投影符文板破重盾，用“进门先试内开”抢出
-    `TTI-017` 孤证
+  master_summary: 热带艳阳大都会劫案×多方黑吃黑×跨海大桥超频冲卡：借金融洗钱链与假警报挑唆帮派和敌对工蜂小队互咬，凭“进门先试内开”识破金库假逃生通道抢出
+    TTI-017 离线异常码原件；五星重装封锁跨海大桥时，陆沉赌无长后效性首次在模拟场放手超频炸毁投影符文板硬穿封锁，但结算后蜂后按实战报废规则直接没收对应实体符文板
   temp_items:
   - TTI-017
   - TTI-018
   participants:
   - CHR-LU-CHEN
   deprecated_names:
-  - 焚档塔（旧12人双队草案，已按中卷大纲修正为1队×6人单排高压熔断塔）
-  prose_path: story/trials/T10_archive_burning_tower.md
+  - 零点零一秒的和平·焚档塔
+  - 焚档塔
+  prose_path: story/trials/T10_crimson_bay.md
 - id: T11_counter_tide
   name: 逆潮站（终期考核）
   volume: 2
@@ -221,11 +228,11 @@
   event_id: EV-V2-005
   team_structure: 12队×6人=72人（V7 终期考核；每6公民周汇总一期攒池开场；蜂后启动“协调者编配实验”将主角六人正式同编入单元00）
   total_participants: 72
-  rounds_or_duration: 168真实小时封闭巨型灾变车站关站流程
+  rounds_or_duration: 21天超大世界观濒危盆地沙盘（外围三城邦＋能源干线＋中心逆潮总枢纽）
   difficulty_factor: 2.2
   slot_label: 中卷 V7 终期 · W82
   roster_summary: 主角六人（单元 00 协调者编配实验）＋单元 01 祁霁等 72 人
-  master_summary: 72人大逃杀与制度终极博弈：8.3% 避难席上界，周衡钻井听继电器盲探联锁死角，陆沉让渡凭证予祁霁并单人入缓冲区验证；1通关/71转任，陆贺埋下信任裂痕
+  master_summary: 80章21天超大世界观多阵营终期大沙盘：72名工蜂分散投入三座濒危城邦与干线势力纵横合流，末期逆潮淹没外围逼向 8.3% 避难席总枢纽；周衡钻井听继电器盲探联锁死角，陆沉让渡凭证予祁霁并单人入缓冲区验证；1通关/71转任，陆贺埋下信任裂痕
   temp_items:
   - TTI-021
   - TTI-022
@@ -251,7 +258,8 @@
   difficulty_factor: 1.4
   slot_label: 中卷 V1 · W34
   roster_summary: 陆沉 vs 严恪（`BLD-01` 初交锋）＋4 陌生工蜂
-  master_summary: 港口走私商战×双界跨模连招首秀：审计保单＋流体气压识破严恪抢占的高地棺材仓，做空仓单顺手帮敌封缝，首秀 `IT+SK+RN-001` 跨模连招压下泄洪闸引发水锤顶爆高地仓
+  master_summary: 港口走私商战×双界跨模连招首秀：审计保单＋流体气压识破严恪抢占的高地棺材仓，做空仓单顺手帮敌封缝，首秀 `IT+SK+RN-001`
+    跨模连招压下泄洪闸引发水锤顶爆高地仓
   temp_items:
   - TTI-012
   participants:
@@ -273,7 +281,8 @@
   difficulty_factor: 1.6
   slot_label: 中卷 V3 · W50
   roster_summary: 主角六人双 3 人卡意外撞车 vs 暗市掮客莫轻（`BLD-15`）
-  master_summary: 双线硬隔离＋乙线队友封神破局本：第三夜细线螺丝互认，第四夜甲线毒气封锁失能，乙线姜黎识破莫轻假音频、周衡半截粉笔识破活棺材检修舱徒手撬旁通阀、贺骁兜底，陆沉放弃控制欲盲信周衡粉笔暗号同步泄压；回收 `F-SYS-0`
+  master_summary: 双线硬隔离＋乙线队友封神破局本：第三夜细线螺丝互认，第四夜甲线毒气封锁失能，乙线姜黎识破莫轻假音频、周衡半截粉笔识破活棺材检修舱徒手撬旁通阀、贺骁兜底，陆沉放弃控制欲盲信周衡粉笔暗号同步泄压；回收
+    `F-SYS-0`
   temp_items:
   - TTI-023
   - TTI-024

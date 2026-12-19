@@ -161,9 +161,9 @@
   gravity_g: 1.0
   notes: 海下 1,200 米对称甲乙双沉箱、中央双向平衡管与三座黑箱外挂压舱箱，中卷 V4 主场景。
 - id: LOC-TRIAL-TOWER
-  name: 九十九层钢铁焚档塔（试炼空间）
+  name: 赤日湾热带海滨大都会（试炼空间）
   realm: trial
-  zone: T10_archive_burning_tower
+  zone: T10_crimson_bay
   gravity_g: 1.0
   notes: 自下而上逐层熔断的九十九层密闭钢铁档案塔，白昼焚毁态与黑夜警备态切换间存在 0.01 秒硬件互锁死区，中卷 V5 主场景。
 - id: LOC-TRIAL-STREET

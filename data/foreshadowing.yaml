@@ -5,7 +5,7 @@
   reinforced_events:
   - EV-V1-003
   payoff_event: EV-V2-003
-  truth_revealed_ch: 430
+  truth_revealed_ch: 436
   truth_author_only: 入门场结算遗留的异常维护索引片，实为蜂巢底层试炼实例调度日志的残片，在中卷 V3《静默产线七昼夜》由陆沉与文青交叉解码回收。
   character_beliefs:
   - character_id: CHR-LU-CHEN
@@ -18,7 +18,7 @@
   - 112
   - 245
   - 315
-  last_reinforced_ch: 315
+  last_reinforced_ch: 322
 - id: F-CLK-1
   title: 168h 空白冻结周缝隙与跨周试炼不对称阶梯函数推导（孤例启发＋论坛多样本验证）
   evidence_tier: E2
@@ -26,7 +26,7 @@
   reinforced_events:
   - EV-V2-003
   payoff_event: EV-V3-003B
-  truth_revealed_ch: 560
+  truth_revealed_ch: 570
   truth_author_only: 蜂巢为将一亿载体脑平均功耗压至 7W（运行周 12W 与冻结周 2W 交替），每运行 168h 即全体冻结 168h，故试炼窗口容积呈不对称阶梯函数：0~168h（≤7天）占1个冻结周蒸发0周；168~504h（7<T≤21天，无论10/14/21天）跨1运行周+前后2冻结周蒸发1周；504~840h（21<T≤35天）跨2运行周+3冻结周蒸发2周（每多跨1运行周容积+336h）。中卷
     V3 产线日志与湖畔推演印证时间倍率，下卷听证与深层核查彻底闭环回收。
   character_beliefs:
@@ -53,12 +53,12 @@
   - 640
   - 720
   - 840
-  last_reinforced_ch: 840
+  last_reinforced_ch: 890
 - id: F-LAB0-1
   title: 0号实验室封存索引与陆沉十年失眠身世线
   evidence_tier: E2
   planted_event: EV-V1-001
-  last_reinforced_ch: 880
+  last_reinforced_ch: 930
   reinforced_chs:
   - 147
   - 290
@@ -67,7 +67,7 @@
   - 760
   - 880
   payoff_event: EV-V3-004
-  truth_revealed_ch: 987
+  truth_revealed_ch: 1005
   truth_author_only: 0号实验室负责人许雁设计的是针对高压维护者的纯生物载体适配方案（六城各一名儿童后继者，行政伪记为“基因污染例外”，含太湖城陆沉与终南城同批天才谢澄
     CHR-XIE-CHENG）；陆沉亲生父母陆启原、陈雨禾仅签过终战前“备份”监护附录，不知蜂巢且未获载体席，十年失眠主因系接口适配偏差。
   character_beliefs:
@@ -97,9 +97,9 @@
   title: 论坛 Phase 2 老号沉寂断层与“公民接入停止 ≠ 生命支持停止”
   evidence_tier: E2
   planted_ch: 48
-  last_reinforced_ch: 560
+  last_reinforced_ch: 570
   payoff_event: EV-V2-005
-  truth_revealed_ch: 700
+  truth_revealed_ch: 750
   truth_author_only: Phase 2 虚拟死亡（含终期考核失利）不会销毁载体脑，而是切断模拟世界公民接入并在真实前哨的同一副真实躯体中醒来，职业转任进入
     Phase 3（约 2,800 人常驻生产社会）。
   character_beliefs:
@@ -110,7 +110,7 @@
   - character_id: CHR-LU-CHEN
     from_ch: 556
     to_ch: 699
-    belief: 凭 V5《焚档塔》冷硬状态码异常与论坛老号断层隐约推演出“失利未必真死”，但正文不向读者明牌揭秘，且未实证前仍保留 ~30% 赌命风险。
+    belief: 凭 V5《赤日湾：五星通缉》冷硬状态码异常与论坛老号断层隐约推演出“失利未必真死”，但正文不向读者明牌揭秘，且未实证前仍保留 ~30% 赌命风险。
   - character_id: CHR-SHEN-ZHIWEI
     from_ch: 560
     to_ch: 699
@@ -131,10 +131,10 @@
 - id: F-SYS-2
   title: 大一寒假反常提前交接与离场预备案
   evidence_tier: E1
-  planted_ch: 400
-  last_reinforced_ch: 615
+  planted_ch: 406
+  last_reinforced_ch: 620
   payoff_event: EV-V2-005
-  truth_revealed_ch: 564
+  truth_revealed_ch: 572
   truth_author_only: 陆沉早于 V11 春节返乡时便通过双界账本与老号断层推演到模拟层随时可能被迫永久断联，提前办妥弹性休学/封闭科研预备案与家人自动续期，至
     W82 逆潮站切断公民身份时彻底生效。
   character_beliefs:
@@ -154,10 +154,10 @@
 - id: F-REAL-1
   title: R2 霜线类猿耐热残片与蜂后非晶态隐藏回购机制
   evidence_tier: E1
-  planted_ch: 335
-  last_reinforced_ch: 390
-  target_payoff_ch: 455
-  truth_revealed_ch: 390
+  planted_ch: 340
+  last_reinforced_ch: 395
+  target_payoff_ch: 460
+  truth_revealed_ch: 395
   resolved_ch: null
   truth_author_only: 蜂后科研线在回收舱内运行未公开的非晶态稀缺/孤本样本动态回购池（饱和折价锁），浅区常见废件已饱和，仅未建档新地貌类猿残片或完整高阶生物器官触发暴击收购，陆沉借此打破纯挖晶成长死局。
   character_beliefs:
@@ -176,7 +176,7 @@
   planted_event: EV-V1-001
   reinforced_events:
   - EV-V1-002
-  truth_revealed_ch: 866
+  truth_revealed_ch: 916
   resolved_ch: null
   truth_author_only: 全书最高母题“第七 = 能量（宇宙本底能量 / 宇宙背景辐射微温底噪）”的开篇诗性投影：六是宇宙稳定数，不存在第七个神明王座；能量总量恒定、永不归零，耗散后化作铺满宇宙的微温底噪。老宅里被抹去户籍却仍在餐桌留有余温的第七副空瓷碗，正是这一宇宙铁律的微小缩影。
   character_beliefs:
@@ -197,15 +197,15 @@
   - 640
   - 770
   - 845
-  last_reinforced_ch: 845
+  last_reinforced_ch: 895
   payoff_event: EV-V3-003A
 - id: F-7-2
   title: 《镜城》绝对静止一瞬的边缘微光与触感迟拍
   evidence_tier: E0
   planted_ch: 68
-  last_reinforced_ch: 830
-  target_payoff_ch: 915
-  truth_revealed_ch: 915
+  last_reinforced_ch: 880
+  target_payoff_ch: 965
+  truth_revealed_ch: 965
   resolved_ch: null
   truth_author_only: 当规则成像与常规感官信号在瞬时归零的缝隙里，陆沉首次捕捉到一丝关不掉的微弱本底余温与边缘微光；此时仅默记为异常感官毛边，尚未联想到六神之外的宇宙本底能量（第七底噪）。
   character_beliefs:
@@ -230,9 +230,9 @@
   title: 《无声之城》绝对静音场中关不掉的低频背景嗡鸣
   evidence_tier: E0
   planted_ch: 106
-  last_reinforced_ch: 460
-  target_payoff_ch: 520
-  truth_revealed_ch: 520
+  last_reinforced_ch: 468
+  target_payoff_ch: 528
+  truth_revealed_ch: 528
   resolved_ch: null
   truth_author_only: 当一切常规声波被静默规则强行清零时，陆沉仍隐约听见一丝无源、无方位的低频背景嗡鸣——并非哑兽线索，而是宇宙本底能量在绝对静默下永不归零的微弱底噪回响。
   character_beliefs:
@@ -248,7 +248,7 @@
 - id: F-7-4
   title: 《零点列车》撤销虚假第七终点后的异样本底牵引
   evidence_tier: E0
-  last_reinforced_ch: 430
+  last_reinforced_ch: 436
   resolved_ch: null
   truth_author_only: “第七终点站”只是剧本虚构的站名，宇宙里本就不存在第七个神明王座；但在指令彻底清空、规则回归空白的一刹那，陆沉仍感到 1–2
     秒无名本底微震，属于信号清空瞬间对宇宙本底底噪的微弱感应。
@@ -271,9 +271,9 @@
 - id: F-7-5
   title: 《三号场》0.3 秒停顿与“第七超自然触发”证伪
   evidence_tier: E1
-  last_reinforced_ch: 615
+  last_reinforced_ch: 625
   payoff_event: EV-V3-001
-  truth_revealed_ch: 730
+  truth_revealed_ch: 780
   truth_author_only: 上卷《三号场》中出现的 0.3 秒空窗并非陆沉触发了神秘力量，而是仇明远程执行件换路时的物理间隙，下卷前哨由仇明亲口验板证伪——打破主角自我神化，确立实证边界。
   character_beliefs:
   - character_id: CHR-LU-CHEN
@@ -291,8 +291,8 @@
   title: R1 初入真实·六神转换膜与“神力皆有能量总账”初感
   evidence_tier: E1
   planted_ch: 274
-  last_reinforced_ch: 385
-  target_payoff_ch: 388
+  last_reinforced_ch: 390
+  target_payoff_ch: 394
   truth_revealed_ch: 276
   resolved_ch: null
   truth_author_only: 初入真实荒野时，陆沉先排除常规显示与设备干扰，同时首次直面真实界初等符文结构——所有六神符文都只是把中央通用晶能转化为各系神明专用能的转换器，六神并非凭空创能，埋下“能量高于六神形态”的底层伏笔。
@@ -305,10 +305,10 @@
 - id: F-7-7
   title: R3 磁岩死寂·六神低阶符文失声与无源微温底噪
   evidence_tier: E1
-  planted_ch: 388
-  last_reinforced_ch: 515
-  target_payoff_ch: 520
-  truth_revealed_ch: 520
+  planted_ch: 394
+  last_reinforced_ch: 520
+  target_payoff_ch: 528
+  truth_revealed_ch: 528
   resolved_ch: null
   truth_author_only: 强磁暴遮蔽定位并令常规低阶符文短暂失声的绝对死寂中，陆沉脱屏静默时再次清晰捕捉到与上卷同源、不属于任何一位神明的低频背景微震与余温——首次实证它不是模拟软件毛边，而是真实宇宙本身永不归零的本底底噪。
   character_beliefs:
@@ -320,10 +320,10 @@
 - id: F-7-8
   title: R4 峡谷工坊·类猿五神失衡废片与中央无名源头猜想
   evidence_tier: E1
-  planted_ch: 450
-  last_reinforced_ch: 815
-  target_payoff_ch: 915
-  truth_revealed_ch: 520
+  planted_ch: 456
+  last_reinforced_ch: 865
+  target_payoff_ch: 965
+  truth_revealed_ch: 528
   resolved_ch: null
   truth_author_only: 类猿先民只掌握五神（不知第六“繁育”），始终拼不拢闭合六角环；陆沉在整理成组类猿失败石片并改刻旧板时，发现不同通道顺序泄荷后残留的微弱热耗散并不归属任何一神，首次萌生“六神只是河道，真正流经一切的是中央第七本底（能量）”的猜想。
   character_beliefs:
@@ -343,10 +343,10 @@
 - id: F-7-9
   title: R5 母树潮滩·排除“第七位善神/神明偏爱”幻想
   evidence_tier: E1
-  planted_ch: 516
-  last_reinforced_ch: 522
-  target_payoff_ch: 522
-  truth_revealed_ch: 522
+  planted_ch: 522
+  last_reinforced_ch: 528
+  target_payoff_ch: 528
+  truth_revealed_ch: 528
   resolved_ch: null
   truth_author_only: 借蜂后租借的繁育对照样片做严密盲化对照，确认那股宇宙本底底噪毫无意志、不分善恶、不回应任何祈祷——彻底否定“第七位隐藏善神”或“天选祝福”的幻想。
   character_beliefs:
@@ -358,10 +358,10 @@
 - id: F-7-10
   title: R5 母树潮滩后期·人类合拢六神与三符共鸣切过中央第七区
   evidence_tier: E1
-  planted_ch: 520
-  last_reinforced_ch: 770
-  target_payoff_ch: 915
-  truth_revealed_ch: 915
+  planted_ch: 526
+  last_reinforced_ch: 820
+  target_payoff_ch: 965
+  truth_revealed_ch: 965
   resolved_ch: null
   truth_author_only: 类猿因缺“繁育”永远跨不出这一步；人类补齐第六神后，陆沉首次发现双符无异象，唯有跨“精神/繁育/力量”三神持续转接、三条神明通道交汇切过符文板正中央（第七区）时，六神转换膜会出现一瞬集体噤声，直接透出一丝未经任何神明过滤的原始宇宙本底能量与背景辐射微温。
   character_beliefs:
@@ -376,8 +376,8 @@
 - id: F-7-11
   title: R6 矿脉暗层·触碰本底能量的规则震颤与失稳红线
   evidence_tier: E1
-  last_reinforced_ch: 815
-  truth_revealed_ch: 578
+  last_reinforced_ch: 865
+  truth_revealed_ch: 590
   resolved_ch: null
   truth_author_only: 在空洞化古矿脉深处，陆沉尝试拉长三神共鸣边缘接触，瞬间遭遇非线性能耗失控与令人脊背发凉的局部规则震颤，果断主动停机止损——确立“能量总量恒定、绝不可向宇宙底噪无节制抽水”的死红线。
   character_beliefs:
@@ -394,10 +394,10 @@
 - id: F-7-12
   title: 下卷·类猿五神遗迹“回流口”碑文与能源枯竭史
   evidence_tier: E2
-  planted_ch: 812
-  last_reinforced_ch: 820
-  target_payoff_ch: 915
-  truth_revealed_ch: 820
+  planted_ch: 862
+  last_reinforced_ch: 870
+  target_payoff_ch: 965
+  truth_revealed_ch: 870
   resolved_ch: null
   truth_author_only: 类猿先民虽不知第六“繁育”、从未合拢六角环，但在巨型晶矿枯竭与五神宏符文排热的漫长历史里，早已察觉神力用尽终将耗散归流；姜黎公开纠错并退还早年错译收益——古老符号不是“神明许诺归来”，而是老匠师刻下的“返回端/回流口”（神力耗尽终归宇宙本底，绝非神谕降临）。
   character_beliefs:
@@ -413,9 +413,9 @@
 - id: F-7-13
   title: 下卷听证·旧警报中继主板常规工程鉴伪（与“第七”彻底脱钩）
   evidence_tier: E2
-  last_reinforced_ch: 860
+  last_reinforced_ch: 910
   payoff_event: EV-V3-003B
-  truth_revealed_ch: 915
+  truth_revealed_ch: 965
   truth_author_only: 纯粹的前哨常规工程与政治取证（与“第七 = 能量/宇宙底噪”彻底脱钩）：保守派篡改旧警报中继主板固件并抹平软件日志，陆照、沈知薇与文青在陆沉不在场的隔离工位上，借双台便携双通道验板仪与冷备日志交叉比对，抓出固件校验和异常与物理跳线改写铁证，当庭击穿保守派伪造深空警报政变。
   character_beliefs:
   - character_id: CHR-LU-CHEN
@@ -441,9 +441,9 @@
   title: 下卷·三符共鸣镜像体“陆照”的独立人格分叉
   evidence_tier: E1
   planted_event: EV-V3-003A
-  last_reinforced_ch: 920
+  last_reinforced_ch: 970
   payoff_event: EV-V3-005
-  truth_revealed_ch: 920
+  truth_revealed_ch: 970
   truth_author_only: 七区蜂巢符文板（L=3 密铺，无需额外底座）均位 A 三符共鸣（RN-011/RN-022/RN-033）于 Ch 845
     生成的镜像体陆照虽可随时合分且双向主控，但在分开经历后迅速产生独立体征节律与价值分叉；这是人格连续性问题，不用于证明自由意志物理起源。陆照在沈知薇独立建档支持下主动选择不再合并，并在散热危机与尾声以独立个体走向荒野分巢线。
   character_beliefs:
@@ -464,13 +464,13 @@
 - id: F-7-15
   title: 下卷听证前·底噪放大抽能试验反噬与陆沉当场拉闸冻停
   evidence_tier: E2
-  last_reinforced_ch: 888
+  last_reinforced_ch: 938
   payoff_event: EV-V3-003A2
-  truth_revealed_ch: 888
+  truth_revealed_ch: 938
   truth_author_only: 听证公审前夕，部分激进者企图绕过六神限制、强行放大宇宙背景底噪来逆熵抽能以打破蜂巢能源死局；陆沉亲自做受控阶跃试验即撞上局部规则失稳、周边六神符文集体跳断、真身神经剧痛反噬，更在宇宙背景辐射里扯出一瞬刺眼的灯塔级尖峰，遂当场拉闸彻底冻停——文明不断扩张与宇宙能量总量恒定之间没有免费捷径，绝不能拿一亿公民当赌注。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 885
+    from_ch: 935
     to_ch: 1024
     belief: 强行放大宇宙底噪只会撕裂局部稳态并在深空背景辐射里点亮灯塔，我亲手拉闸冻停了试验：人类只能在能量守恒的铁律里靠工程与克制活下去。
   status: open
@@ -479,10 +479,10 @@
 - id: F-7-16
   title: 下卷终局·深空剪影偏转与宇宙能量总账悬念
   evidence_tier: E2
-  planted_ch: 815
-  last_reinforced_ch: 960
+  planted_ch: 865
+  last_reinforced_ch: 995
   payoff_event: EV-V3-005
-  truth_revealed_ch: 815
+  truth_revealed_ch: 865
   truth_author_only: 文明会不断增长和扩张，但宇宙中的能量总量保持不变——深空清除者作为六神秩序的高阶使用者，其冷酷清扫直指宇宙能量总账的争夺与监控；尾声里深空剪影在宇宙背景辐射的微温中微微偏转方向，究竟是被底噪放大那一瞬惊动，还是他们自己也在死死盯着永不归零的第七底噪，保留开放宇宙张力。
   character_beliefs:
   - character_id: CHR-LU-CHEN

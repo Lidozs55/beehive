@@ -1,6 +1,6 @@
 # 中卷（Phase 2）六场模拟试炼配角池（下卷前哨落点唯一登记处）
 # 已统一口径更新中卷场次名（V1 赤锈季风：活潮港 / V2 无影回廊 / V3 静默产线七昼夜 /
-# V4 沉箱天平 / V5 零点零一秒的和平·焚档塔 / V6 红榜复核庭·旧日赎回街）。
+# V4 沉箱天平 / V5 赤日湾：五星通缉 / V6 红榜复核庭·旧日赎回街）。
 # 阶段性竞争者（严恪/莫轻/钟律/裴坤/靳燃）另见 data/characters/rivals/。
 
 # ---------------------------------------------------------------------------
@@ -170,40 +170,40 @@
   hooks: "善于隔着耐压观察窗捕捉对向细微动作。"
 
 # ---------------------------------------------------------------------------
-# T10_archive_burning_tower · V5 《零点零一秒的和平 · 焚档塔》（W66，6 人高压熔断塔）
+# T10_crimson_bay · V5 《赤日湾：五星通缉》（W66，热带罪恶大都会开放劫案）
 # ---------------------------------------------------------------------------
 - id: NPC-TAN-ZHI
   name: 谭致
   role: "民事调解员"
-  debut_trial: T10_archive_burning_tower
+  debut_trial: T10_crimson_bay
   fate: "清零执行官逼近时坚持按程序先暂停不可逆销毁操作；通关。"
   hooks: "在热浪与警报中仍习惯把收据整齐对折。"
 
 - id: NPC-SU-MIN
   name: 苏敏
   role: "档案助理"
-  debut_trial: T10_archive_burning_tower
+  debut_trial: T10_crimson_bay
   fate: "冒着底层焚毁热浪守住原始版本与完整签名链，为塔顶核验提供孤证；通关。"
   hooks: "爱给所有撤销件留碳纸副本；偏信息来源核验实操。"
 
 - id: NPC-KANG-YU
   name: 康予
   role: "物流申诉员"
-  debut_trial: T10_archive_burning_tower
+  debut_trial: T10_crimson_bay
   fate: "为避免受害者隐私随卷宗公开而先销毁原件、跳过封存移交，导致本人核验链断裂，虚拟失败转 Phase 3（动机可理解，程序代价仍在）。"
   hooks: "总是着急在倒计时前得到一个痛快结论。"
 
 - id: NPC-ZHU-HENG
   name: 祝衡
   role: "设备销售"
-  debut_trial: T10_archive_burning_tower
+  debut_trial: T10_crimson_bay
   fate: "初时主张只保有利证据，被陆沉指出逻辑矛盾后折返火区取回不利原件并补签；通关（不要求认同陆沉全部主张）。"
   hooks: "最讨厌退款与承认自己算错。"
 
 - id: NPC-LIANG-XIU
   name: 梁修
   role: "数据抄录员"
-  debut_trial: T10_archive_burning_tower
+  debut_trial: T10_crimson_bay
   fate: "被纠正后顶住清零执行官追剿，重新建立起三时间戳完整时序；通关。"
   hooks: "早期容易混淆原始登记与裁定签发日期。"
 
