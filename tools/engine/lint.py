@@ -136,8 +136,8 @@ def lint_markdown_files(
             if in_code_fence:
                 continue
 
-            # L1-A: Deprecated terms (skip writing guide meta-examples)
-            if not is_writing_guide:
+            # L1-A: Deprecated terms (enforce on WRITING_CRAFT.md too; skip WORKFLOW.md CLI runbook)
+            if rel != WORKFLOW_REL:
                 for dep in world.glossary.deprecated_terms:
                     if re.search(dep.pattern, line):
                         diags.append(
