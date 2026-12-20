@@ -70,8 +70,8 @@ deprecated_terms:
   adr_id: ADR-010
   severity: err
 - pattern: 私人备装柜|真实界备装库
-  reason: 第二阶段工蜂没有私人备装柜，备装空间仅有一个商店，其余物品随身携带
-  replacement: 前哨商店与随身携带
+  reason: 第二阶段工蜂没有私人备装柜，也不前往前哨；备装仅通过蜂巢内虚拟面板商店购买/出售并直接作用于随身携带的装备
+  replacement: 蜂巢虚拟面板商店直接作用于随身携带装备
   adr_id: ADR-001
   severity: err
 - pattern: 卧室[^\n]{0,16}试激发|私下试技
