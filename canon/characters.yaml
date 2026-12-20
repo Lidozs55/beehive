@@ -1,0 +1,469 @@
+- id: CHR-CEN-DU
+  tier: ally
+  name: 岑渡
+  role: 拾遗会技术与存活派代表（46岁器材修复者）
+  faction: 拾遗会（技术与存活派）
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: spare_parts_inventory
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/cen_du.md
+- id: CHR-CHENG-LI
+  tier: faction
+  name: 程砺
+  role: 前哨效率派“铆钉队”队长（33岁）
+  faction: 前哨效率派·铆钉队
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: yield_and_claim_charts
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-004
+  - ADR-006
+  - ADR-008
+  prose_path: manuscript/characters/cheng_li.md
+- id: CHR-CHI-KE
+  tier: key
+  name: 迟客
+  role: 蜂后同心外场镜像（低权限地面真值传感器 / 静默保种先遣身）
+  faction: 独立（与蜂后立场高度一致）
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: minimal_physical_traces
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 全知救世主式剧透
+  decisions:
+  - ADR-001
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/chi_ke.md
+- id: CHR-FENG-YUAN
+  tier: ally
+  name: 冯远
+  role: 上卷《镜城》核心同行者（38岁建筑测绘员 / 空间结构排障）
+  faction: 独立工蜂
+  initial_phase: 1
+  initial_phase_mod8: null
+  paper_policy: field_sketch_and_dimensions
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-004
+  - ADR-007
+  prose_path: manuscript/characters/feng_yuan.md
+- id: CHR-HE-XIAO
+  tier: core
+  name: 贺骁
+  role: 男二（行动承伤 / 战术退路决策者）
+  faction: 主角六人组
+  initial_phase: 1
+  initial_phase_mod8: 2
+  paper_policy: personal_pocket_notebook
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 无脑热血莽夫式口号
+  decisions:
+  - ADR-004
+  - ADR-005
+  - ADR-006
+  - ADR-008
+  prose_path: manuscript/characters/he_xiao.md
+- id: CHR-JI-QIN
+  tier: ally
+  name: 季芩
+  role: 前哨医院轮值负责人（41岁 / 沈知薇专业导师与边界）
+  faction: 前哨医疗系统
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: clinical_waiting_lists_and_charts
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 嫉妒年轻天才式老套桥段
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/ji_qin.md
+- id: CHR-JIANG-LI
+  tier: core
+  name: 姜黎
+  role: 女二（情报交易 / 公开信誉制度构建者）
+  faction: 主角六人组
+  initial_phase: 1
+  initial_phase_mod8: 2
+  paper_policy: graded_ledger_with_expiry
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 读心术式全知判定
+  decisions:
+  - ADR-002
+  - ADR-003
+  - ADR-004
+  - ADR-005
+  - ADR-006
+  - ADR-008
+  prose_path: manuscript/characters/jiang_li.md
+- id: CHR-JIN-RAN
+  tier: rival
+  name: 靳燃
+  role: 阶段性对手 / 高危赌徒与致命荒野猎杀者（外号“红筹”）
+  faction: 独立亡命工蜂 / 荒野猎杀者
+  initial_phase: 1
+  initial_phase_mod8: null
+  paper_policy: none
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-002
+  - ADR-004
+  - ADR-007
+  prose_path: manuscript/characters/jin_ran.md
+- id: CHR-LIN-YUE
+  tier: key
+  name: 林越
+  role: 陆沉童年挚友（西郊生态农场生物育种与无人农机调优）
+  faction: 公民世界（模拟日常锚点）
+  initial_phase: 0
+  initial_phase_mod8: null
+  paper_policy: workshop_maintenance_notes
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/lin_yue.md
+- id: CHR-LU-CHEN
+  tier: core
+  name: 陆沉
+  role: 主角（超人思维 / 规则猎手）
+  faction: 主角六人组
+  initial_phase: 0
+  initial_phase_mod8: 6
+  paper_policy: brain_only
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 无消耗发光式超能力
+  decisions:
+  - ADR-001
+  - ADR-002
+  - ADR-003
+  - ADR-004
+  - ADR-005
+  - ADR-006
+  - ADR-008
+  - ADR-009
+  prose_path: manuscript/characters/lu_chen.md
+- id: CHR-LU-ZHAO
+  tier: core
+  name: 陆照
+  role: 独立镜像（三符共鸣双核分体 / 独立人格）
+  faction: 主角六人组
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: brain_and_shared_two_column
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 工具人备用身体式自我矮化
+  decisions:
+  - ADR-001
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/lu_zhao.md
+- id: CHR-MO-QING
+  tier: rival
+  name: 莫轻
+  role: 阶段性对手 / 暗市情报与声纹诈骗掮客（外号“空壳莫”/“千面邮差”）
+  faction: 独立暗市掮客
+  initial_phase: 1
+  initial_phase_mod8: null
+  paper_policy: forged_voice_and_notary_packs
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-002
+  - ADR-004
+  - ADR-007
+  prose_path: manuscript/characters/mo_qing.md
+- id: CHR-PEI-KUN
+  tier: rival
+  name: 裴坤
+  role: 阶段性对手 / 拾骨灰产前线放贷与拆件执行手（外号“冷秤”）
+  faction: 前哨灰产·拾骨网络（前线执行层）
+  initial_phase: 1
+  initial_phase_mod8: null
+  paper_policy: caliper_and_collateral_slips
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-001
+  - ADR-003
+  - ADR-004
+  prose_path: manuscript/characters/pei_kun.md
+- id: CHR-QI-JI
+  tier: key
+  name: 祁霁
+  role: 前哨负债小队成员 / 主角团编外挚友（28岁，逆潮站唯一正常通关者）
+  faction: 前哨负债小队（编外挚友）
+  initial_phase: 2
+  initial_phase_mod8: null
+  paper_policy: terminal_acceptance_receipt
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/qi_ji.md
+- id: CHR-QI-MO
+  tier: rival
+  name: 齐漠
+  role: 势力对手（前哨“拾骨”灰产链顶层操盘手 / 制度缝隙抹号销赃总渠）
+  faction: 前哨灰产·拾骨网络
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: shadow_badge_and_debt_ledgers
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 脸谱化恶霸台词
+  decisions:
+  - ADR-001
+  - ADR-003
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/qi_mo.md
+- id: CHR-QIAO-YAN
+  tier: ally
+  name: 乔砚
+  role: 拾遗会渐进公开派代表（43岁前档案核验员）
+  faction: 拾遗会（渐进公开派）
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: archived_rejected_drafts
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/qiao_yan.md
+- id: CHR-QIU-MING
+  tier: key
+  name: 仇明（邵闻川）
+  role: Phase 3 资深探索者（三号场化身操盘者 / 旧符文原主）
+  faction: 前哨资深探索者
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: mission_logs_only
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 壮烈师父挡刀式台词
+  decisions:
+  - ADR-001
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/qiu_ming.md
+- id: CHR-QUEEN
+  tier: core
+  name: 蜂后
+  role: 蜂巢最高决策者（改造人原型 0-0，终局唯一命名“零”，非超级AI）
+  faction: 蜂巢中枢
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: physical_calibration_samples
+  forbidden_speech_patterns:
+  - 全知全能神明宣言
+  - 廉价情绪崩溃求原谅
+  - 代码编号直呼
+  decisions:
+  - ADR-001
+  - ADR-003
+  - ADR-004
+  - ADR-007
+  - ADR-008
+  prose_path: manuscript/characters/queen.md
+- id: CHR-SHEN-ZHIWEI
+  tier: core
+  name: 沈知薇
+  role: 女一（生物医学 / 临床证据线）
+  faction: 主角六人组
+  initial_phase: 0
+  initial_phase_mod8: 2
+  paper_policy: paper_two_column
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 廉价吃醋嫉妒镜像
+  decisions:
+  - ADR-004
+  - ADR-005
+  - ADR-006
+  - ADR-008
+  - ADR-009
+  prose_path: manuscript/characters/shen_zhiwei.md
+- id: CHR-SUPER-AI
+  tier: key
+  name: 超级AI
+  role: 蜂巢执行调度副脑（无独立最高政策授权）
+  faction: 蜂巢中枢
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: system_logs_and_models
+  forbidden_speech_patterns:
+  - 幕后觉醒大反派独白
+  decisions:
+  - ADR-004
+  - ADR-007
+  - ADR-008
+  prose_path: manuscript/characters/super_ai.md
+- id: CHR-TAO-LIE
+  tier: faction
+  name: 陶烈
+  role: 拾遗会明灯派代表（35岁前哨出勤记录员）
+  faction: 拾遗会（明灯派）
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: casualty_and_debt_ledgers
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 嗜血反派式狂笑宣言
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/tao_lie.md
+- id: CHR-WEN-QING
+  tier: core
+  name: 文青
+  role: 核心队友（传感器校准 / 能源与散热中枢 / 独立物理复验者）
+  faction: 主角六人组
+  initial_phase: 1
+  initial_phase_mod8: 6
+  paper_policy: error_logged_maintenance_book
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 无权限万能黑客式破译
+  decisions:
+  - ADR-004
+  - ADR-005
+  - ADR-006
+  - ADR-008
+  prose_path: manuscript/characters/wen_qing.md
+- id: CHR-XIE-CHENG
+  tier: key
+  name: 谢澄
+  role: 0号实验室同批天才（终南城样本 / 均位B三符共鸣持有者）
+  faction: 前哨独立高阶先驱（非派系附庸）
+  initial_phase: 2
+  initial_phase_mod8: 3
+  paper_policy: mental_model_and_minimal_field_notes
+  forbidden_speech_patterns:
+  - 偏执反派式理念说教
+  - 天选孤傲中二病
+  - 破坏偶遇频率的强行空降救场
+  decisions:
+  - ADR-001
+  - ADR-004
+  - ADR-011
+  - ADR-012
+  prose_path: manuscript/characters/xie_cheng.md
+- id: CHR-XU-CI
+  tier: ally
+  name: 许慈
+  role: 前哨保障派“灰鹭队”协调者（37岁）
+  faction: 前哨保障派·灰鹭队
+  initial_phase: 3
+  initial_phase_mod8: null
+  paper_policy: triage_and_supply_ledgers
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/xu_ci.md
+- id: CHR-XU-YAN
+  tier: ally
+  name: 许雁（及0号档案/亲属锚点）
+  role: 0号载体适配方案负责人（含陆沉亲生/养父母背景锚点）
+  faction: 蜂巢历史研发档案
+  initial_phase: 0
+  initial_phase_mod8: null
+  paper_policy: archive_adaptation_records
+  forbidden_speech_patterns:
+  - 神选血统宿命论
+  decisions:
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/xu_yan.md
+- id: CHR-YAN-KE
+  tier: rival
+  name: 严恪
+  role: 阶段性对手 / 效率派精密精英（代号“标尺”）
+  faction: 前哨效率派·铆钉队
+  initial_phase: 1
+  initial_phase_mod8: null
+  paper_policy: quantitative_schedule_sheets
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-002
+  - ADR-003
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/yan_ke.md
+- id: CHR-ZHONG-LV
+  tier: rival
+  name: 钟律
+  role: 阶段性对手 / 极端秩序教条与前哨铁面守门人（外号“铁尺”）
+  faction: 前哨治安与合规巡查线
+  initial_phase: 1
+  initial_phase_mod8: null
+  paper_policy: regulation_manual_with_errata
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  decisions:
+  - ADR-001
+  - ADR-004
+  - ADR-008
+  prose_path: manuscript/characters/zhong_lv.md
+- id: CHR-ZHOU-HENG
+  tier: core
+  name: 周衡
+  role: 核心队友（结构排障 / 假安全识破者 / 现实刹车片）
+  faction: 主角六人组
+  initial_phase: 1
+  initial_phase_mod8: 4
+  paper_policy: chalk_and_field_marks
+  forbidden_speech_patterns:
+  - 技能名直呼
+  - 代码编号直呼
+  - 老大哥式牺牲让座独白
+  decisions:
+  - ADR-004
+  - ADR-005
+  - ADR-006
+  - ADR-008
+  prose_path: manuscript/characters/zhou_heng.md

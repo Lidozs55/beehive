@@ -1,44 +1,51 @@
-# Beehive（《蜂巢》）
+# 《蜂巢》（Beehive）
 
-《蜂巢》1,024 章长篇硬核规则流 / 科幻奇幻小说的单一事实源（SSOT）仓库与校验引擎。
+硬科幻 × 无限流长篇小说（规划 **1,024 章**，三卷 **240 / 514 / 270 章** 与三阶段一一对齐）的创作仓库与轻量单源正典引擎。
 
-## 资产域架构
+## 四域目录结构
 
-| 顶层目录 | 资产性质 | 维护规则 |
-| :--- | :--- | :--- |
-| `data/world/` | **世界客观设定 SSOT**（物理/能源/经济常量 `constants.yaml`、地点、角色表、NPC 池 `npcs/`、全局实体 `entities/`） | 纯世界事实；`gear.yaml` 通过 `mirror_of` 引用 `items.yaml` |
-| `data/narrative/` | **叙事与时间线账本**（分卷事件 `events/`、试炼元数据 `trials.yaml`、场内临时道具 `trial_temp_items.yaml`、伏笔链 `foreshadowing.yaml`） | `trials.yaml` 仅绑定 `event_id`，章号、周次与参与人物均由事件账本单向派生，实现真零双写 |
-| `data/config/` | **元治理与工程配置**（项目配置 `project.yaml`、架构决策 `decisions.yaml`、禁用词表 `glossary.yaml`） | 与世界观事实物理分离，避免污染设定文件 |
-| `story/` | **纯人工创作文本**（`lore/` 世界观散文、`characters/` 角色小传、`trials/` 试炼剧本、`outlines/` 全书与分卷大纲、`chapters/` 正文） | 人写给人读，不含机器注入宏；大纲与试炼解耦，由引擎在 `dist/reader/` 合成阅读版 |
-| `docs/` | **元写作手册与待办清单**（`WRITING_GUIDE.md`、`BACKLOG.md`） | 与作品本体域分离 |
-| `dist/` *(gitignored)* | **全自动编译只读视图**（L0 导航与基线卡、L1 领域总览与动态大纲目录、L2 实体目录、`reader/` 合成阅读大纲） | 由 `beehive build` 本地按需生成，不入 Git 版本控制 |
-| `engine/` & `tests/` | **模块化校验、时间线重放、防漂移 Lint、证据聚合与编译引擎**（含 `engine/templates/` 编译文案模板） | 路径统一由 `engine/paths.py` 管理；内置卷章数漂移门禁 |
-| `tools/rune_board_sim/` | **独立六边形符文盘物理拓扑仿真器与单测** | 与核心写作引擎完全解耦，按需运行 `pytest -m sim -v` |
+- **`manuscript/`**：纯人工创作区（写作时只需关注这里）
+  - `chapters/`：正文草稿（写作期仅需章节号、标题、视角、状态极简头）
+  - `outlines/`：全书总纲（`master.md`）与按卷分组的大纲及细纲（`vol1/`、`vol2/`、`vol3/`）
+  - `worldbuilding/`：世界观与社会设定散文
+  - `characters/`：人物小传
+  - `trials/`：按卷分组的试炼详设（`vol1/`、`vol2/`）
+- **`canon/`**：唯一结构化正典层（纯 YAML，严禁在其他文档手抄重复总表）
+  - `constants.yaml`：硬物理常数、能源与经济模型、项目默认值、编译说明与剧情核心硬件
+  - `glossary.yaml`：术语与已废除旧设定机械拦截红线表
+  - `characters.yaml`、`locations.yaml`、`npcs/`、`entities/`、`narrative/`
+- **`docs/`**：流程、写作技法与架构决策归档（`WRITING_CRAFT.md`、`WORKFLOW.md`、`decisions.yaml`、`BACKLOG.md`）
+- **`tools/`**：全部 Python 工程代码统一收口
+  - `tools/engine/`：校验器、时间线推演、反漂移扫描、机械编译器与单元测试
+  - `tools/rune_board_sim/`：完全独立的六边形蜂巢符文板物理模拟器
+- **`dist/`**（已 `.gitignore`）：由 `beehive build` 从 `canon/` 机械编译生成的只读总览与通读大纲
 
-## 快速开始
+## 常用命令
 
 ```bash
 pip install -e ".[dev]"
 
-# 1. 一键全量校验（schema、外键、宏观稳态、卷章数一致性、时间线因果、章节、防漂移与严格 ID Lint）
-beehive check --strict-ids
+# 全量校验（数据结构、因果时间线、章节审计、旧设定与反漂移拦截）
+beehive check --strict-ids --strict-drift --show-warnings
 
-# 2. 按需构建 dist/ 只读视图与 dist/reader/ 合成大纲（零源码回写）
+# 从 canon/ 机械编译 dist/ 全部只读视图与通读大纲
 beehive build
 
-# 3. 运行核心不变量单测（日常毫秒级）
+# 写作辅助查询
+beehive query snapshot --ch 30 --char CHR-LU-CHEN
+beehive query context-pack --ch 1 --pov CHR-LU-CHEN
+beehive query pacing
+beehive query trace --id RN-001
+beehive query char --id CHR-LU-CHEN
+beehive query foreshadow --at-ch 30
+beehive query dossier --topic 蜂后
+
+# 生成新章极简模板
+beehive chapter new --ch 2
+
+# 运行核心引擎测试
 pytest -v
 
-# 4. 按需运行符文盘物理拓扑模拟单测
-pytest -m sim -v
+# 独立运行符文板物理模拟器测试（与核心引擎完全解耦）
+pytest tools/rune_board_sim/test_rune_board.py -v
 ```
-
-## 常用写作与审计命令
-
-- 查看全书节奏覆盖与章节分布：`beehive query pacing`
-- 全仓证据一键聚合（防误诊）：`beehive query dossier --topic RN-011`
-- 生成新章骨架：`beehive chapter new --ch 2 --pov CHR-LU-CHEN`
-- 获取防剧透上下文简报：`beehive query context-pack --ch 1 --pov CHR-LU-CHEN`
-- 查询指定章节角色快照：`beehive query snapshot --ch 1 --char CHR-LU-CHEN`
-- 伏笔进度雷达：`beehive query foreshadow --at-ch 100`
-- 符文盘拓扑求解：`beehive sim board --group A --side-len 3`

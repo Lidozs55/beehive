@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "beehive-world-engine"
-version = "0.2.0"
+version = "0.3.0"
 description = "Data-driven SSOT worldbuilding, timeline replay, anti-drift linting, and reader-view builder for the novel Beehive."
 requires-python = ">=3.11"
 dependencies = [
@@ -13,7 +13,7 @@ dependencies = [
 ]
 
 [project.scripts]
-beehive = "engine.cli:main"
+beehive = "tools.engine.cli:main"
 
 [project.optional-dependencies]
 dev = [
@@ -21,12 +21,11 @@ dev = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["engine*", "tools*"]
+include = ["tools.engine*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["tests", "tools/rune_board_sim"]
+testpaths = ["tools/engine/tests"]
 markers = [
-    "sim: honeycomb rune board physics & topology simulator tests",
+    "sim: standalone honeycomb rune board physics & topology simulator tests",
 ]
-addopts = "-m 'not sim'"

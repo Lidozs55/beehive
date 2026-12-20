@@ -1,0 +1,279 @@
+physics:
+  lost_star_gravity_g: 1.15
+  sim_to_real_time_ratio: 2.0
+  orbital_year_real_weeks: 80
+  rationale: 1.15g 与 1:2 时间流速为全书硬科幻锚点，驱动真实界重力压迫与双界季节错位。
+energy:
+  total_consumption_gw: 1.84
+  crystal_supply_gw: 1.98
+  aux_supply_gw: 0.05
+  crystal_net_tj_per_kg: 0.544
+  ep_per_kg_standard_crystal: 200
+  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周方波脉冲，单点恒定 1.84 GW 低品位热羽流借天然温泉裂隙伪装并导入深层承压冷含水层热沉网（40
+    km 冷锻铁地脉为重力热虹吸衬里，非实心导热）；轨道清除者主判据为高能相干符文/电磁频谱通量，低品位热羽流降为次级交叉核验项。
+timeline:
+  total_chapters: 1024
+  volume_chapters:
+    vol1: 240
+    vol2: 514
+    vol3: 270
+  phase2_cycle_citizen_weeks: 8
+  team_card_cooldown_windows: 2
+  phase_alignment_mode: forward_cycle_align
+  phase_align_max_delta_weeks: 4
+  phase2_min_crystal_kg_per_2_missions: 2.2
+  elastic_volume_split: true
+  rationale: 保留 1,024 章全书总数仪式感，采用弹性分卷（240 / 514 / 270）：上卷 240 章、中卷 514 章（含 80 章 21 天《逆潮站》史诗收官）、下卷 270 章（含 36 章地脉抢渡与 18 章六边形房间终局），与底层事件账本严格一致。
+trials:
+  t_lock_hours: 28
+  t_preview_hours: 24
+  concurrent_instances_range: 120-180
+  ab_rule_variants_enabled: true
+economy:
+  three_ledgers_isolated: true
+  sim_rating_multipliers:
+    S: 2.0
+    A: 1.5
+    B: 1.0
+    C: 0.7
+    D: 0.3
+  sim_tier_price_bands:
+    items:
+      R0:
+      - 20
+      - 100
+      R1:
+      - 150
+      - 400
+      R2:
+      - 600
+      - 1400
+      R3:
+      - 2000
+      - 4500
+    skills:
+      R0:
+      - 50
+      - 120
+      R1:
+      - 120
+      - 300
+      R2:
+      - 400
+      - 900
+      R3:
+      - 1400
+      - 3000
+  real_team_cards:
+    2:
+      price_ep: 120
+      cap_kg_per_person:
+      - 2.2
+      - 2.4
+      anchor_access: mid_extended
+      primary_value: duo_coordination
+    3:
+      price_ep: 240
+      cap_kg_per_person:
+      - 2.4
+      - 2.6
+      anchor_access: mid_extended
+      primary_value: tri_balance
+    4:
+      price_ep: 450
+      cap_kg_per_person:
+      - 2.8
+      - 3.0
+      anchor_access: edge_high_risk
+      primary_value: balanced_ep_and_safety
+    5:
+      price_ep: 800
+      cap_kg_per_person:
+      - 3.1
+      - 3.3
+      anchor_access: edge_high_risk
+      primary_value: high_safety_margin
+    6:
+      price_ep: 1280
+      cap_kg_per_person:
+      - 3.4
+      - 3.6
+      anchor_access: top_high_purity_and_squad_channel
+      primary_value: safety_and_endgame_weight
+  sim_macro:
+    expected_r3_penetration_rate: 0.004
+  real_team_card_balance_principle: 以能量点卡费与 2 窗口普适冷却平衡六人极高战力系数：六人队可进高危矿区将高风险高收益压为中风险中人均收益；浅区受限于矿脉稀疏与徒步迁移效率而非击杀效率，团队无法靠人数提高单位时间覆盖面积，进单人可胜任区无法吃满高阶组队卡人均封顶，仅转为低风险零超额收益；整体数值自洽，不设现金垫付。
+  real_world_medical:
+    billing_model: actual_repair_energy_cost
+    basic_first_aid_ep: 0
+    old_monthly_interest_rate:
+    - 0.02
+    - 0.04
+    new_charter_simple_interest_cap: 0.01
+    rationale: 全书以能量为统一结算口径：真实界基础止血清创归公共兜底（0 EP），凡涉及实体组织/器官/肢体修复均按实际修复所需能量与生物质耗量连续折算能量点结算，不人为划分死板收费档位；余额不足转再生债（旧制月息 2%–4%，新约封顶
+      1% 单利并确立伤残拒单不断供），无伤不硬塞医疗戏。
+  real_wasteland_currency: 能晶（与提交给蜂巢系统的核心能源晶体同源，荒野无标营地直接流通）
+runes:
+  overclock_integrity_floor: 0.75
+  no_singleton_policy: true
+  lifecycle_price_ratios:
+    new:
+    - 1.0
+    - 1.0
+    official_refurb:
+    - 0.65
+    - 0.7
+    black_raw:
+    - 0.35
+    - 0.45
+    private_repair_fee:
+    - 0.15
+    - 0.2
+  steady_state:
+    annual_attrition_demand: 10918
+    annual_refurbish_supply: 6900
+    annual_official_refurbish: 5900
+    annual_black_repair: 1000
+    annual_permanent_loss: 4018
+    annual_new_fab_supply: 4018
+    annual_net_stock_delta: 0
+    annual_raw_substrate_mining_kg: 790
+    operative_avg_stock:
+      phase2_typical:
+      - 3
+      - 5
+      phase3_typical:
+      - 8
+      - 15
+      phase3_mean: 11
+      top_operative_resonance_target:
+      - 25
+      - 35
+    by_grade:
+      tier1_basic:
+        substrate_grade: M1
+        diegetic_ore_name: 碎脉石
+        mining_mode: low_noise_mechanical_with_guard_escort
+        annual_raw_mining_kg: 300
+        annual_new_fab: 2800
+        annual_official_refurbish: 4400
+        annual_black_repair: 700
+        annual_permanent_loss: 2800
+        annual_attrition_demand: 7900
+        typical_operative_stock:
+        - 6
+        - 12
+        notes: 独立 M1 碎脉石制件（浅区低噪机械采掘＋工蜂守卫/护航/排障衍生任务兜底），含边界转化膜；年新产严格对冲永久报废与战损。
+      tier2_medium:
+        substrate_grade: M2
+        diegetic_ore_name: 双脊石
+        mining_mode: hybrid_station_and_manual_extraction
+        annual_raw_mining_kg: 430
+        annual_new_fab: 1200
+        annual_official_refurbish: 1484
+        annual_black_repair: 298
+        annual_permanent_loss: 1200
+        annual_attrition_demand: 2982
+        typical_operative_stock:
+        - 2
+        - 5
+        notes: 独立 M2 双脊石制件（带三声学禁噪与带四强酸潮滩实行驻点轻机具＋工蜂混合精采/护卫），撑起 Phase 3 常规老兵 2–3 扇区构筑生态。
+      tier3_high:
+        substrate_grade: M3
+        diegetic_ore_name: 三心母晶
+        mining_mode: manual_nondestructive_extraction_only
+        annual_raw_mining_kg: 60
+        annual_new_fab: 18
+        annual_official_refurbish: 16
+        annual_black_repair: 2
+        annual_permanent_loss: 18
+        annual_attrition_demand: 36
+        hive_total_stock_range:
+        - 110
+        - 150
+        notes: 独立于 C4 储能晶的带五/带六 M3 三心母晶，严禁大型机械（防震裂晶核与热/电信号踩深空红线），仅由顶级工蜂小队手工无损剥离。
+  medium_coherent_relay:
+    power_gain_ratio:
+    - 1.2
+    - 1.3
+    cooldown_reduction_ratio:
+    - 0.15
+    - 0.25
+    phase_jitter_suppression: 0.35
+    pure_t1_hop_attenuation: 0.07
+    rationale: 中等符文（2进2出）既是独立高强度战术核心，又在汇流时完成双路相干锁定与能流整形，赋予下游链路 +20%–30% 功率增益、15%–25% 冷却缩减与 35% 相位抗扰；正向增益（如功率/攻击提高）线性加算，负向缩减（如减冷却）递减乘算（永不归零），且同一扇区严格满足
+      DAG 无环铁律，且能耗严格遵守能量守恒除以能量效率（常态额定功率下零日常磨损，仅战损物理击穿、工蜂阵亡遗失与主动超频过载驱动离散损耗）；纯初等串联每多跳 1 格产生约 7% 衰减与抖动累积。
+  realm_interop:
+    sim_rune_projection_enabled: true
+    sim_projection_requires_phase: 2
+    sim_projection_requires_real_ownership: true
+    sim_allowed_loadout_prefixes:
+    - IT-
+    - SK-
+    - RN-
+    real_allowed_loadout_prefixes:
+    - TG-
+    - RN-
+    real_world_sim_items_disabled: true
+    rationale: Phase 2 接入全躯体接入舱后，系统将工蜂真实界已登记标定的实体符文板以近似模型 1:1 映射至试炼场，故试炼场合法支持 IT-* + SK-* + RN-* 跨模连招；若在试炼场强行超频炸毁符文，工蜂视角下该符文永久报废灭失（蜂巢静默将对应实体板回收入深层工坊，以维持无破绽的真实感）；进入真实界后全部
+      IT-* 模拟道具失效，仅限 TG-* + RN-*。
+  substrate_independent_of_energy_crystal: true
+  dag_acyclic_required: true
+  gain_stacking_mode: additive_positive_multiplicative_negative
+  positive_gain_stacking: additive_same_tier
+  negative_reduction_stacking: multiplicative_asymptotic
+  energy_accounting: conservation_divided_by_efficiency
+  damage_and_refurb_rules:
+    shutdown_integrity_floor:
+      tier1_basic: 0.5
+      tier2_medium: 0.5
+      tier3_high: 0.6
+    max_refurb_cycles:
+      tier1_basic: 3
+      tier2_medium: 3
+      tier3_high: 2
+    permanent_efficiency_drop_per_refurb:
+      official_t1_t2: 0.06
+      official_t3: 0.08
+      black_t1_t2: 0.1
+      black_t3: 0.12
+    combat_or_overclock_damage_range:
+    - 0.03
+    - 0.09
+project:
+  protagonist_id: CHR-LU-CHEN
+  default_locations_by_volume:
+    1: LOC-SIM-TAIHU
+compiled_notes:
+  baseline_physics:
+  - '**蜂巢双周均值耗能 / 供能**：`{total_consumption_gw} GW` 均值耗能 vs `{crystal_supply_gw} GW`（晶体可调峰）+ `{aux_supply_gw} GW`（辅机）= `{total_supply_gw}
+    GW`（地下相变蓄热缓冲池削平运行/冻结周热羽流脉冲，地表维持恒定 `{total_consumption_gw} GW` 红外隐蔽排热）'
+  - '**时间流速**：模拟世界 `1` 公民年 = 真实世界 `2` 真实年（`1:2`）；Phase 2 为 `4` 公民周模拟 ↔ `4` 公民周真实（每 `8` 公民周 1 次真实外勤，组队合勤实行**周期向前对齐**）'
+  - '**真实界重力**：遗落之星地表重力 `{lost_star_gravity_g} g`'
+  - '**并发试炼实例**：单周并发 `{concurrent_instances_range}` 个独立实例，共用有限模糊压力词库并附带 A/B 规则微变体'
+  ledger_isolation:
+  - '**信用点**（模拟公民账户） ⊥ **蜂巢币**（模拟端试炼账户） ⊥ **能量点**（真实端晶体入库账户，`1 kg = {ep_per_kg_standard_crystal}` 点）。'
+  - '**彻底取消能量点→蜂巢币单向兑换**：零汇率、零跨界输血，模拟端与真实端完全独立闭环。'
+  sim_tier_descriptions:
+    R0: 基础工具与入门动作模板
+    R1: 常规主力战术件与过渡模板
+    R2: Build 核心引擎与配套拼图
+    R3: 破局底牌（仅 P2 高危 S 级极低概率刷新，防泛滥；严禁混入剧情核心件）
+  rune_lifecycle_notes:
+  - '**全新制式板（100%）**：蜂后深层洁净工坊常规量产初/中等板；高等（3 进 0 出）受独立 `M3` 三心母晶良率与能耗硬约束维持稀缺战略定位。'
+  - '**官方翻新板（{refurb_pct}）**：蜂后深层洁净工坊对战损裂板、超频残板与回收旧板执行放电泄荷与晶格退火修复，带基础质保（符文无认主设定，无需洗痕）。'
+  - '**黑市裸板（{black_pct}）+ 私人修复改刻（{repair_pct}）= 落地 `{landed_lo}%–{landed_hi}%`**：处理无登记战损/遗物黑板与非标改机。'
+  - '**双界连招边界**：Phase 2 接入符文盘后，**模拟世界内可使用 `IT-* + RN-*` 跨模连招**；进入**真实世界后模拟道具 `IT-*` 失效**，仅能使用 `TG-*` 实体装具与 `RN-*` 实体符文协同。'
+story_artifacts:
+- id: ART-02
+  name: 蜂后标准脉冲母模
+  diegetic_alias: 标准脉冲母模
+  realm: real
+  origin: 蜂后（原型 0-0）深层核心母机架构固有部件，属于蜂巢底座级控制硬件，严禁作为可交易道具或战利品商店上架。
+  summary: 蜂后用于全巢相干脉冲同步与广播校时的核心基准母模，下卷听证与散热危机中作为因果校验参照。
+  rationale: 按 ADR-011 严格排除于任何商店体系之外，回归真实界蜂巢固有架构件。
+sim_training_room:
+  daily_cap_rule: 模拟日常严格执行生活档封顶，超凡技能与三倍体能禁止在日常场景触发
+  access_mode: 蜂巢 AR 面板专属虚拟训练室入口
+  free_base_quota: 每名工蜂享有免费基础演练额度（保障基础战力与技能磨合）
+  paid_advanced_tier: 高阶环境模拟、特定敌对模型与专项协同对抗消耗蜂巢币
