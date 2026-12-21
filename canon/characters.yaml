@@ -12,7 +12,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/cen_du.md
+  prose_path: bible/characters/cen_du.md
 - id: CHR-CHENG-LI
   tier: faction
   name: 程砺
@@ -28,7 +28,7 @@
   - ADR-004
   - ADR-006
   - ADR-008
-  prose_path: manuscript/characters/cheng_li.md
+  prose_path: bible/characters/cheng_li.md
 - id: CHR-CHI-KE
   tier: key
   name: 迟客
@@ -45,7 +45,7 @@
   - ADR-001
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/chi_ke.md
+  prose_path: bible/characters/chi_ke.md
 - id: CHR-FENG-YUAN
   tier: ally
   name: 冯远
@@ -60,7 +60,7 @@
   decisions:
   - ADR-004
   - ADR-007
-  prose_path: manuscript/characters/feng_yuan.md
+  prose_path: bible/characters/feng_yuan.md
 - id: CHR-HE-XIAO
   tier: core
   name: 贺骁
@@ -78,7 +78,7 @@
   - ADR-005
   - ADR-006
   - ADR-008
-  prose_path: manuscript/characters/he_xiao.md
+  prose_path: bible/characters/he_xiao.md
 - id: CHR-JI-QIN
   tier: ally
   name: 季芩
@@ -94,7 +94,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/ji_qin.md
+  prose_path: bible/characters/ji_qin.md
 - id: CHR-JIANG-LI
   tier: core
   name: 姜黎
@@ -114,7 +114,7 @@
   - ADR-005
   - ADR-006
   - ADR-008
-  prose_path: manuscript/characters/jiang_li.md
+  prose_path: bible/characters/jiang_li.md
 - id: CHR-JIN-RAN
   tier: rival
   name: 靳燃
@@ -130,7 +130,7 @@
   - ADR-002
   - ADR-004
   - ADR-007
-  prose_path: manuscript/characters/jin_ran.md
+  prose_path: bible/characters/jin_ran.md
 - id: CHR-LIN-YUE
   tier: key
   name: 林越
@@ -145,7 +145,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/lin_yue.md
+  prose_path: bible/characters/lin_yue.md
 - id: CHR-LU-CHEN
   tier: core
   name: 陆沉
@@ -167,7 +167,7 @@
   - ADR-006
   - ADR-008
   - ADR-009
-  prose_path: manuscript/characters/lu_chen.md
+  prose_path: bible/characters/lu_chen.md
 - id: CHR-LU-ZHAO
   tier: core
   name: 陆照
@@ -184,7 +184,7 @@
   - ADR-001
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/lu_zhao.md
+  prose_path: bible/characters/lu_zhao.md
 - id: CHR-MO-QING
   tier: rival
   name: 莫轻
@@ -200,7 +200,7 @@
   - ADR-002
   - ADR-004
   - ADR-007
-  prose_path: manuscript/characters/mo_qing.md
+  prose_path: bible/characters/mo_qing.md
 - id: CHR-PEI-KUN
   tier: rival
   name: 裴坤
@@ -216,7 +216,7 @@
   - ADR-001
   - ADR-003
   - ADR-004
-  prose_path: manuscript/characters/pei_kun.md
+  prose_path: bible/characters/pei_kun.md
 - id: CHR-QI-JI
   tier: key
   name: 祁霁
@@ -231,7 +231,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/qi_ji.md
+  prose_path: bible/characters/qi_ji.md
 - id: CHR-QI-MO
   tier: rival
   name: 齐漠
@@ -249,7 +249,7 @@
   - ADR-003
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/qi_mo.md
+  prose_path: bible/characters/qi_mo.md
 - id: CHR-QIAO-YAN
   tier: ally
   name: 乔砚
@@ -264,7 +264,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/qiao_yan.md
+  prose_path: bible/characters/qiao_yan.md
 - id: CHR-QIU-MING
   tier: key
   name: 仇明（邵闻川）
@@ -281,7 +281,7 @@
   - ADR-001
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/qiu_ming.md
+  prose_path: bible/characters/qiu_ming.md
 - id: CHR-QUEEN
   tier: core
   name: 蜂后
@@ -300,7 +300,7 @@
   - ADR-004
   - ADR-007
   - ADR-008
-  prose_path: manuscript/characters/queen.md
+  prose_path: bible/characters/queen.md
 - id: CHR-SHEN-ZHIWEI
   tier: core
   name: 沈知薇
@@ -319,7 +319,7 @@
   - ADR-006
   - ADR-008
   - ADR-009
-  prose_path: manuscript/characters/shen_zhiwei.md
+  prose_path: bible/characters/shen_zhiwei.md
 - id: CHR-SUPER-AI
   tier: key
   name: 超级AI
@@ -334,7 +334,7 @@
   - ADR-004
   - ADR-007
   - ADR-008
-  prose_path: manuscript/characters/super_ai.md
+  prose_path: bible/characters/super_ai.md
 - id: CHR-TAO-LIE
   tier: faction
   name: 陶烈
@@ -350,7 +350,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/tao_lie.md
+  prose_path: bible/characters/tao_lie.md
 - id: CHR-WEN-QING
   tier: core
   name: 文青
@@ -368,7 +368,7 @@
   - ADR-005
   - ADR-006
   - ADR-008
-  prose_path: manuscript/characters/wen_qing.md
+  prose_path: bible/characters/wen_qing.md
 - id: CHR-XIE-CHENG
   tier: key
   name: 谢澄
@@ -386,7 +386,7 @@
   - ADR-004
   - ADR-011
   - ADR-012
-  prose_path: manuscript/characters/xie_cheng.md
+  prose_path: bible/characters/xie_cheng.md
 - id: CHR-XU-CI
   tier: ally
   name: 许慈
@@ -401,7 +401,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/xu_ci.md
+  prose_path: bible/characters/xu_ci.md
 - id: CHR-XU-YAN
   tier: ally
   name: 许雁（及0号档案/亲属锚点）
@@ -415,7 +415,7 @@
   decisions:
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/xu_yan.md
+  prose_path: bible/characters/xu_yan.md
 - id: CHR-YAN-KE
   tier: rival
   name: 严恪
@@ -432,7 +432,7 @@
   - ADR-003
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/yan_ke.md
+  prose_path: bible/characters/yan_ke.md
 - id: CHR-ZHONG-LV
   tier: rival
   name: 钟律
@@ -448,7 +448,7 @@
   - ADR-001
   - ADR-004
   - ADR-008
-  prose_path: manuscript/characters/zhong_lv.md
+  prose_path: bible/characters/zhong_lv.md
 - id: CHR-ZHOU-HENG
   tier: core
   name: 周衡
@@ -466,4 +466,4 @@
   - ADR-005
   - ADR-006
   - ADR-008
-  prose_path: manuscript/characters/zhou_heng.md
+  prose_path: bible/characters/zhou_heng.md

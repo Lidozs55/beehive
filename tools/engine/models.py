@@ -296,7 +296,7 @@ class TrialDoc(StrictModel):
     body_md: str = ""
 
     def extract_summary_block(self) -> str:
-        """Extract the `## 核心摘要` section from manuscript/trials/*.md for reader-view assembly."""
+        """Extract the `## 核心摘要` section from bible/trials/*.md for reader-view assembly."""
         m = _SUMMARY_SECTION_RE.search(self.body_md)
         return m.group(1).strip() if m else ""
 

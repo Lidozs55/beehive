@@ -209,8 +209,8 @@ def test_required_locations_bound_and_trials_event_bound(world):
 
 def test_chapter_doc_and_enriched_context_pack(world):
     """ChapterDoc parses chapters/ch_0001.md cleanly and context-pack injects location constraints."""
-    fm, body = load_frontmatter_md(ROOT / "manuscript" / "chapters" / "ch_0001.md")
-    cdoc = ChapterDoc(**fm, body_md=body, source_path="manuscript/chapters/ch_0001.md")
+    fm, body = load_frontmatter_md(ROOT / "chapters" / "ch_0001.md")
+    cdoc = ChapterDoc(**fm, body_md=body, source_path="chapters/ch_0001.md")
     assert cdoc.chapter == 1
     assert cdoc.pov in world.all_character_ids()
 
@@ -291,7 +291,7 @@ def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle(world):
 
 def test_lint_honors_err_severity_and_real_realm_sim_aliases(world, tmp_path):
     """Verify lint elevates severity: err deprecated terms to ERR and catches sim item aliases in real chapters."""
-    ch_dir = tmp_path / "manuscript" / "chapters"
+    ch_dir = tmp_path / "chapters"
     ch_dir.mkdir(parents=True)
     sample = ch_dir / "ch_0999.md"
     sample_item = next(
@@ -314,7 +314,7 @@ def test_lint_honors_err_severity_and_real_realm_sim_aliases(world, tmp_path):
 
 def test_anti_drift_gates_catch_residue_bare_ch_and_foreshadow_order(world, tmp_path):
     """Anti-false-green gates must catch legacy macro residue (ERR), bare chapter numbers, and V4.x footnotes."""
-    outline_dir = tmp_path / "manuscript" / "outlines"
+    outline_dir = tmp_path / "bible" / "outlines"
     outline_dir.mkdir(parents=True)
     sample = outline_dir / "01-test.md"
     sample.write_text(
@@ -383,7 +383,7 @@ def test_v4_engine_bugfixes_and_topic_dossier(world, tmp_path):
     assert s1.characters["CHR-LU-CHEN"].balances["hive_coin"] == s1_coins
     assert s1.characters["CHR-LU-CHEN"] is not s2.characters["CHR-LU-CHEN"]
 
-    ch_dir = tmp_path / "manuscript" / "chapters"
+    ch_dir = tmp_path / "chapters"
     ch_dir.mkdir(parents=True)
     (ch_dir / "ch_1020.md").write_text(
         "---\nchapter: 1020\ntitle: 尾声测试\nvolume: 3\nweek: W108\nrealm: real\n"

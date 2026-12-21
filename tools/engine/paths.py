@@ -1,9 +1,10 @@
-"""Centralized repository path layout for Beehive's 4 clean domains.
+"""Centralized repository path layout for Beehive's 5 clean domains.
 
 Domains:
-- ``manuscript/``: 100% human-authored prose (``chapters/``, ``outlines/``, ``worldbuilding/``, ``characters/``, ``trials/``)
-- ``canon/``: Pure YAML Single Source of Truth (``constants.yaml``, ``glossary.yaml``, ``characters.yaml``, ``locations.yaml``, ``entities/``, ``npcs/``, ``narrative/``)
-- ``docs/``: Process, craft & governance docs (``WRITING_CRAFT.md``, ``WORKFLOW.md``, ``decisions.yaml``, ``BACKLOG.md``)
+- ``chapters/``: Pure novel prose chapters (``ch_NNNN.md``)
+- ``bible/``: Story bible & planning prose (``outlines/``, ``worldbuilding/``, ``characters/``, ``trials/``)
+- ``canon/``: Pure YAML Single Source of Truth (``decisions.yaml``, ``constants.yaml``, ``glossary.yaml``, ``characters.yaml``, ``locations.yaml``, ``entities/``, ``npcs/``, ``narrative/``)
+- ``docs/``: Process & craft docs (``WRITING_CRAFT.md``, ``WORKFLOW.md``, ``BACKLOG.md``)
 - ``tools/``: All Python tooling consolidated under one roof (``tools/engine/`` + standalone ``tools/rune_board_sim/``)
 - ``dist/``: gitignored on-demand read-only views built mechanically by ``beehive build``
 """
@@ -16,12 +17,13 @@ CANON_REL = "canon"
 CANON_NARRATIVE_REL = "canon/narrative"
 DOCS_REL = "docs"
 
-MANUSCRIPT_REL = "manuscript"
-WORLDBUILDING_REL = "manuscript/worldbuilding"
-OUTLINES_REL = "manuscript/outlines"
-CHARACTERS_STORY_REL = "manuscript/characters"
-TRIALS_STORY_REL = "manuscript/trials"
-CHAPTERS_REL = "manuscript/chapters"
+BIBLE_REL = "bible"
+MANUSCRIPT_REL = "bible"  # legacy alias
+WORLDBUILDING_REL = "bible/worldbuilding"
+OUTLINES_REL = "bible/outlines"
+CHARACTERS_STORY_REL = "bible/characters"
+TRIALS_STORY_REL = "bible/trials"
+CHAPTERS_REL = "chapters"
 WRITING_CRAFT_REL = "docs/WRITING_CRAFT.md"
 WORKFLOW_REL = "docs/WORKFLOW.md"
 DIST_REL = "dist"

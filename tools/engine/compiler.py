@@ -36,12 +36,12 @@ def render_master_trials_table(world: WorldData) -> str:
 
 
 def render_outline_toc(root: Path) -> str:
-    """Dynamically compute LaTeX-style hierarchical section numbering from manuscript/outlines/*.md."""
+    """Dynamically compute LaTeX-style hierarchical section numbering from bible/outlines/*.md."""
     o_dir = outlines_dir(root)
     lines = [
         "# 全书大纲动态章节目录（L1 · 自动编号）",
         "",
-        "本目录由 `beehive build` 动态扫描 `manuscript/outlines/*.md` 的语义标题（`##` / `###`）实时计算层级编号。",
+        "本目录由 `beehive build` 动态扫描 `bible/outlines/*.md` 的语义标题（`##` / `###`）实时计算层级编号。",
         "",
     ]
     if not o_dir.exists():
@@ -122,7 +122,7 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
     index_lines = [
         "# 《蜂巢》世界观引擎总导航（L0）",
         "",
-        "本目录（`dist/`）由 `beehive build` 从 `canon/` 与 `manuscript/` 自动生成，已加入 `.gitignore`，严禁手工编辑。",
+        "本目录（`dist/`）由 `beehive build` 从 `canon/`、`bible/` 与 `chapters/` 自动生成，已加入 `.gitignore`，严禁手工编辑。",
         "",
         "## 数据源实时统计",
         f"- 决策记录（ADR）：**{len(world.decisions)}** 条（仅作作者决策回溯归档，不注入正文写作 Context Pack）",
@@ -136,7 +136,7 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
         "- **L1 领域总览**：`dist/overview/adr-decisions.md`、`dist/overview/economy-steady-state.md`、`dist/overview/character-matrix.md`、`dist/overview/foreshadowing-board.md`、`dist/overview/outline-toc.md`",
         "- **L2 分类目录**：`dist/catalog/items-and-skills.md`、`dist/catalog/runes-and-gear.md`、`dist/catalog/trials.md`",
         "- **通读拼装大纲**：`dist/reader/00-全书总纲.md` ~ `dist/reader/03-下卷大纲.md`",
-        "- **人工创作源码**：`manuscript/worldbuilding/`、`manuscript/outlines/`、`manuscript/characters/`、`manuscript/trials/`、`manuscript/chapters/`、`docs/WRITING_CRAFT.md`、`docs/WORKFLOW.md`",
+        "- **人工创作源码**：`bible/worldbuilding/`、`bible/outlines/`、`bible/characters/`、`bible/trials/`、`chapters/`、`docs/WRITING_CRAFT.md`、`docs/WORKFLOW.md`",
     ]
     put("00-INDEX.md", "\n".join(index_lines))
 

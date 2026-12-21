@@ -4,7 +4,8 @@
 
 ## 四域目录结构
 
-- **`manuscript/`**：纯人工创作区（写作时只需关注这里）
+- **`chapters/`**：纯正文手稿区（`ch_0001.md` ...）
+- **`bible/`**：大纲、世界观、人物卡与试炼详设（`outlines/`、`worldbuilding/`、`characters/`、`trials/`）
   - `chapters/`：正文草稿（写作期仅需章节号、标题、视角、状态极简头）
   - `outlines/`：全书总纲（`master.md`）与按卷分组的大纲及细纲（`vol1/`、`vol2/`、`vol3/`）
   - `worldbuilding/`：世界观与社会设定散文
@@ -14,7 +15,7 @@
   - `constants.yaml`：硬物理常数、能源与经济模型、项目默认值、编译说明与剧情核心硬件
   - `glossary.yaml`：术语与已废除旧设定机械拦截红线表
   - `characters.yaml`、`locations.yaml`、`npcs/`、`entities/`、`narrative/`
-- **`docs/`**：流程、写作技法与架构决策归档（`WRITING_CRAFT.md`、`WORKFLOW.md`、`decisions.yaml`、`BACKLOG.md`）
+- **`docs/`**：流程、写作技法与架构决策归档（`WRITING_CRAFT.md`、`WORKFLOW.md`、`BACKLOG.md`（架构决策 `decisions.yaml` 已归入 `canon/`））
 - **`tools/`**：全部 Python 工程代码统一收口
   - `tools/engine/`：校验器、时间线推演、反漂移扫描、机械编译器与单元测试
   - `tools/rune_board_sim/`：完全独立的六边形蜂巢符文板物理模拟器

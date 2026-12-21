@@ -80,9 +80,7 @@ def _load_list_by_id(path: Path, model_cls: type[BaseModel]) -> dict[str, Any]:
 def load_world(root: Path) -> WorldData:
     w_dir = canon_dir(root)
     n_dir = narrative_data_dir(root)
-    d_dir = docs_dir(root)
-
-    decisions = _load_list_by_id(d_dir / "decisions.yaml", DecisionRecord)
+    decisions = _load_list_by_id(w_dir / "decisions.yaml", DecisionRecord)
     glossary = GlossaryData.model_validate(load_yaml(w_dir / "glossary.yaml") or {})
     constants = load_yaml(w_dir / "constants.yaml") or {}
     project = constants.get("project") or {}

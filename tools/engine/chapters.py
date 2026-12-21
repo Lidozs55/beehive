@@ -19,7 +19,7 @@ def _strip_comments(text: str) -> str:
 
 
 def audit_chapters(world: WorldData, root: Path) -> list[Diagnostic]:
-    """Validate Stage 4 manuscript/chapters/ frontmatter, liveness, dual-realm isolation, body refs, and foreshadowing."""
+    """Validate Stage 4 chapters/ frontmatter, liveness, dual-realm isolation, body refs, and foreshadowing."""
     ch_dir = chapters_dir(root)
     if not ch_dir.exists():
         return []

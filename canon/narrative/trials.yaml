@@ -12,7 +12,7 @@
   master_summary: 4–5 轮紧凑循环；遵循公平入场原则不发剧情特供侦探道具，陆沉借老宅本土器物（防风煤油灯、火钳、纸角残页）与规则反杀佟泊，揭破第七席闻小满真相通关晋级 Phase 1
   temp_items: []
   deprecated_names: []
-  prose_path: manuscript/trials/vol1/T01_birthday.md
+  prose_path: bible/trials/vol1/T01_birthday.md
 - id: T02_honey_city
   name: 蜜城
   volume: 1
@@ -29,7 +29,7 @@
   - TTI-003
   - TTI-004
   deprecated_names: []
-  prose_path: manuscript/trials/vol1/T02_honey_city.md
+  prose_path: bible/trials/vol1/T02_honey_city.md
 - id: T03_mirror_city
   name: 镜城
   volume: 1
@@ -45,7 +45,7 @@
   temp_items:
   - TTI-005
   deprecated_names: []
-  prose_path: manuscript/trials/vol1/T03_mirror_city.md
+  prose_path: bible/trials/vol1/T03_mirror_city.md
 - id: T04_silent_city
   name: 无声之城
   volume: 1
@@ -61,7 +61,7 @@
   temp_items:
   - TTI-007
   deprecated_names: []
-  prose_path: manuscript/trials/vol1/T04_silent_city.md
+  prose_path: bible/trials/vol1/T04_silent_city.md
 - id: T05_zero_train
   name: 零点列车·白昼十二号站台
   volume: 1
@@ -78,7 +78,7 @@
   - TTI-008
   - TTI-009
   deprecated_names: []
-  prose_path: manuscript/trials/vol1/T05_zero_train.md
+  prose_path: bible/trials/vol1/T05_zero_train.md
 - id: T06_field_three
   name: 三号场
   volume: 1
@@ -94,7 +94,7 @@
   temp_items:
   - TTI-010
   deprecated_names: []
-  prose_path: manuscript/trials/vol1/T06_field_three.md
+  prose_path: bible/trials/vol1/T06_field_three.md
 - id: T07_caisson_balance
   name: 沉箱天平
   volume: 2
@@ -111,7 +111,7 @@
   - TTI-015
   - TTI-016
   deprecated_names: []
-  prose_path: manuscript/trials/vol2/T07_caisson_balance.md
+  prose_path: bible/trials/vol2/T07_caisson_balance.md
 - id: T08_no_shadow_corridor
   name: 无影回廊
   volume: 2
@@ -128,7 +128,7 @@
   - TTI-013
   - TTI-014
   deprecated_names: []
-  prose_path: manuscript/trials/vol2/T08_no_shadow_corridor.md
+  prose_path: bible/trials/vol2/T08_no_shadow_corridor.md
 - id: T09_old_redemption_street
   name: 红榜复核庭·旧日赎回街
   volume: 2
@@ -145,7 +145,7 @@
   - TTI-019
   - TTI-020
   deprecated_names: []
-  prose_path: manuscript/trials/vol2/T09_old_redemption_street.md
+  prose_path: bible/trials/vol2/T09_old_redemption_street.md
 - id: T10_crimson_bay
   name: 赤日湾：五星通缉
   volume: 2
@@ -164,7 +164,7 @@
   deprecated_names:
   - 零点零一秒的和平·焚档塔
   - 焚档塔
-  prose_path: manuscript/trials/vol2/T10_crimson_bay.md
+  prose_path: bible/trials/vol2/T10_crimson_bay.md
 - id: T11_counter_tide
   name: 逆潮站（终期考核）
   volume: 2
@@ -181,7 +181,7 @@
   - TTI-021
   - TTI-022
   deprecated_names: []
-  prose_path: manuscript/trials/vol2/T11_counter_tide.md
+  prose_path: bible/trials/vol2/T11_counter_tide.md
 - id: T12_winter_solstice
   name: 赤锈季风：活潮港
   volume: 2
@@ -199,7 +199,7 @@
   deprecated_names:
   - 双钟孤城：冬至（旧极寒方案，因与 T14 盐霜议会热力学撞车已彻底重构为热带锈雨废港）
   - 旧草案09
-  prose_path: manuscript/trials/vol2/T12_winter_solstice.md
+  prose_path: bible/trials/vol2/T12_winter_solstice.md
 - id: T13_silent_production_line
   name: 静默产线七昼夜
   volume: 2
@@ -217,7 +217,7 @@
   - TTI-024
   deprecated_names:
   - 旧草案11（已废弃淘汰，由正典V3静默产线七昼夜替代）
-  prose_path: manuscript/trials/vol2/T13_silent_production_line.md
+  prose_path: bible/trials/vol2/T13_silent_production_line.md
 - id: T14_salt_rime_council
   name: 盐霜议会·十三钟楼
   volume: 1
@@ -234,4 +234,4 @@
   - TTI-025
   - TTI-026
   deprecated_names: []
-  prose_path: manuscript/trials/vol1/T14_salt_rime_council.md
+  prose_path: bible/trials/vol1/T14_salt_rime_council.md

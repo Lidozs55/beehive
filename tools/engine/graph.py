@@ -403,7 +403,7 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
     """Aggregate all cross-repo evidence for an entity ID, character, trial, ADR, or keyword.
 
     Designed to prevent scattered-evidence misdiagnosis by collecting structured SSOT definitions,
-    related events/builds/foreshadowing, and prose mentions across canon/, manuscript/, and docs/ in one view.
+    related events/builds/foreshadowing, and prose mentions across canon/, bible/, chapters/, and docs/ in one view.
     """
     from tools.engine.paths import AUDIT_SCAN_DIRS
 
@@ -479,8 +479,8 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
             lines.append(f"- **涉及伏笔（{len(related_fs)}）**：" + "、".join(f"`{fid}`" for fid in related_fs))
         lines.append("")
 
-    # 3. Full-repo text grep across canon/, manuscript/, docs/
-    lines.append("## 三、全仓文本命中（canon/ · manuscript/ · docs/）")
+    # 3. Full-repo text grep across canon/, bible/, chapters/, docs/
+    lines.append("## 三、全仓文本命中（canon/ · bible/ · chapters/ · docs/）")
     scan_roots = list(AUDIT_SCAN_DIRS)
     total_files = 0
     total_lines = 0
@@ -505,7 +505,7 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
                 if len(hits) > max_hits_per_file:
                     lines.append(f"  - …其余 {len(hits) - max_hits_per_file} 处省略")
     if total_files == 0:
-        lines.append("- 未在 `canon/`、`manuscript/`、`docs/` 中检索到文本命中。")
+        lines.append("- 未在 `canon/`、`bible/`、`chapters/`、`docs/` 中检索到文本命中。")
     else:
         lines.append("")
         lines.append(f"> 共在 **{total_files}** 个文件命中 **{total_lines}** 处。")

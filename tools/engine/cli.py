@@ -287,7 +287,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_ch = sub.add_parser("chapter", help="Stage 4 chapter drafting scaffold")
     ch_sub = p_ch.add_subparsers(dest="chapter_cmd", required=True)
-    ch_new = ch_sub.add_parser("new", help="Scaffold manuscript/chapters/ch_NNNN.md prefilled from SSOT events")
+    ch_new = ch_sub.add_parser("new", help="Scaffold chapters/ch_NNNN.md prefilled from SSOT events")
     ch_new.add_argument("--ch", type=int, required=True)
     ch_new.add_argument("--pov", type=str, default=None)
     ch_new.add_argument("--title", type=str, default="")
