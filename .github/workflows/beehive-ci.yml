@@ -17,7 +17,7 @@ jobs:
       - name: Install package and dev dependencies
         run: pip install -e ".[dev]"
       - name: Full SSOT, timeline, chapter, and anti-drift check
-        run: beehive check --strict-ids
+        run: beehive check --strict-ids --strict-drift
       - name: Build dist/ read-only views and reader outlines
         run: beehive build
       - name: Run core invariant test suite
@@ -32,5 +32,5 @@ jobs:
           python-version: "3.11"
       - name: Install package and dev dependencies
         run: pip install -e ".[dev]"
-      - name: Run rune-board physics simulation tests
-        run: pytest -m sim -v
+      - name: Run standalone rune-board physics simulation tests
+        run: pytest tools/rune_board_sim/test_rune_board.py -v

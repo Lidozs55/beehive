@@ -15,7 +15,7 @@ from tools.rune_board_sim.rune_board import (
     simulate_board,
     simulate_slots,
 )
-from engine.loader import load_world
+from tools.engine.loader import load_world
 
 pytestmark = pytest.mark.sim
 
@@ -310,8 +310,8 @@ def test_rune_board_additive_power_multiplicative_cooldown_and_stock_check():
         simulate_board,
         simulate_slots,
     )
-    from engine.loader import load_world
-    from engine.timeline import CharacterState, RuneInstanceState
+    from tools.engine.loader import load_world
+    from tools.engine.timeline import CharacterState, RuneInstanceState
 
     world = load_world(Path(__file__).resolve().parents[2])
     board = HoneycombBoard(side_len=3)
