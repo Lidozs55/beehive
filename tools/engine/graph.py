@@ -384,7 +384,7 @@ def build_context_pack(
                 if beliefs
                 else "当前视角角色尚未形成明确假说（底层真相已锁定屏蔽）"
             )
-            lines.append(f"- **`{f.id}` {f.title}**（`{f.evidence_tier}`｜未揭晓）：{belief_text}")
+            lines.append(f"- **`{f.id}` [未揭晓伏笔，标题已按防剧透红线屏蔽]**（`{f.evidence_tier}`｜未揭晓）：{belief_text}")
     if not shown_any:
         lines.append("- 本章暂无已埋设伏笔。")
 
@@ -392,7 +392,10 @@ def build_context_pack(
     if radar_alerts:
         lines.extend(["", "## 四、伏笔节奏提醒（不涉未揭晓真相）"])
         for a in radar_alerts:
-            lines.append(f"- **[{a['level']}] `{a['id']}` {a['title']}**：{a['detail']}")
+            fs_obj = world.foreshadowing.get(a["id"])
+            t_ch = fs_obj.resolve_truth_revealed_ch(ev_map) if fs_obj else None
+            safe_title = a["title"] if (t_ch is not None and t_ch <= chapter) else "[未揭晓伏笔，标题已屏蔽]"
+            lines.append(f"- **[{a['level']}] `{a['id']}` {safe_title}**：{a['detail']}")
 
     return "\n".join(lines) + "\n"
 
@@ -400,7 +403,7 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
     """Aggregate all cross-repo evidence for an entity ID, character, trial, ADR, or keyword.
 
     Designed to prevent scattered-evidence misdiagnosis by collecting structured SSOT definitions,
-    related events/builds/foreshadowing, and prose mentions across data/, story/, and docs/ in one view.
+    related events/builds/foreshadowing, and prose mentions across canon/, manuscript/, and docs/ in one view.
     """
     from tools.engine.paths import AUDIT_SCAN_DIRS
 
@@ -476,8 +479,8 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
             lines.append(f"- **涉及伏笔（{len(related_fs)}）**：" + "、".join(f"`{fid}`" for fid in related_fs))
         lines.append("")
 
-    # 3. Full-repo text grep across data/, story/, docs/
-    lines.append("## 三、全仓文本命中（data/ · story/）")
+    # 3. Full-repo text grep across canon/, manuscript/, docs/
+    lines.append("## 三、全仓文本命中（canon/ · manuscript/ · docs/）")
     scan_roots = list(AUDIT_SCAN_DIRS)
     total_files = 0
     total_lines = 0
@@ -502,7 +505,7 @@ def build_topic_dossier(world: WorldData, root: Path, topic: str, *, max_hits_pe
                 if len(hits) > max_hits_per_file:
                     lines.append(f"  - …其余 {len(hits) - max_hits_per_file} 处省略")
     if total_files == 0:
-        lines.append("- 未在 `data/`、`story/` 中检索到文本命中。")
+        lines.append("- 未在 `canon/`、`manuscript/`、`docs/` 中检索到文本命中。")
     else:
         lines.append("")
         lines.append(f"> 共在 **{total_files}** 个文件命中 **{total_lines}** 处。")
