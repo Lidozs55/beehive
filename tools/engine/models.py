@@ -243,7 +243,7 @@ class Build(StrictModel):
 
 
 # ---------------------------------------------------------------------------
-# Characters & Trials (YAML metadata in data/, prose in story/)
+# Characters & Trials (YAML metadata in canon/, prose in bible/)
 # ---------------------------------------------------------------------------
 
 class CharacterDoc(StrictModel):

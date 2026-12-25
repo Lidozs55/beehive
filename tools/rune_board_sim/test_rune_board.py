@@ -142,7 +142,7 @@ def test_simulate_slots_group_a_with_real_world_runes():
     world = load_world(REPO_ROOT)
     board = HoneycombBoard(side_len=3)
 
-    # 按 (channel, port_pattern) 索引真实 data/entities/runes.yaml 中的初等符文
+    # 按 (channel, port_pattern) 索引真实 canon/entities/runes.yaml 中的初等符文
     real_t1_by_key = {}
     for r in world.runes.values():
         if r.grade == "初等":

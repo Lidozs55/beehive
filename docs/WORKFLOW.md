@@ -22,6 +22,6 @@
 ## 二、Stage 4 正文章节 Frontmatter 与日更校验流
 
 正文章节统一存放在 `chapters/`（命名 `ch_0001.md`、`ch_0002.md` ...），头部须带标准 YAML Frontmatter（`chapter, title, volume, week, realm, pov, location, characters_present, foreshadowing_touched, items_used, summary, cliffhanger, status`）：
-- 生成新章骨架：`beehive chapter new --ch 2 --pov CHR-LU-CHEN`
-- 获取防剧透硬状态上下文包：`beehive query context-pack --ch 1 --pov CHR-LU-CHEN`（文风语态与跨章长记忆由写作主控 Agent 管理）
-- 完稿校验：`beehive check --strict-ids`
+- 生成新章骨架：`uv run beehive chapter new --ch 2 --pov CHR-LU-CHEN`
+- 获取防剧透硬状态上下文包：`uv run beehive query context-pack --ch 1 --pov CHR-LU-CHEN`（文风语态与跨章长记忆由写作主控 Agent 管理）
+- 完稿校验：`uv run beehive check --strict-ids`

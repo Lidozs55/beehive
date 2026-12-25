@@ -18,7 +18,6 @@ CANON_NARRATIVE_REL = "canon/narrative"
 DOCS_REL = "docs"
 
 BIBLE_REL = "bible"
-MANUSCRIPT_REL = "bible"  # legacy alias
 WORLDBUILDING_REL = "bible/worldbuilding"
 OUTLINES_REL = "bible/outlines"
 CHARACTERS_STORY_REL = "bible/characters"
@@ -58,10 +57,6 @@ def narrative_data_dir(root: Path) -> Path:
 
 def docs_dir(root: Path) -> Path:
     return root / DOCS_REL
-
-
-def manuscript_dir(root: Path) -> Path:
-    return root / MANUSCRIPT_REL
 
 
 def worldbuilding_dir(root: Path) -> Path:
