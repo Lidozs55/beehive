@@ -609,7 +609,7 @@ def test_v43a_all_runes_have_capabilities_and_signature_skills_loaded(world):
 
 
 def test_cli_docs_reflect_real_parser():
-    """Anti-drift gate: every CLI command documented in README.md and docs/WRITING_GUIDE.md must parse cleanly."""
+    """Anti-drift gate: every CLI command documented in README.md and docs/WORKFLOW.md must parse cleanly."""
     parser = build_parser()
     cmd_re = re.compile(r"(?:^|\s|`)(?:beehive|python3 -m tools\.engine\.cli)\s+([^\n`|&]+)")
     doc_paths = [ROOT / "README.md", ROOT / "docs" / "WORKFLOW.md"]

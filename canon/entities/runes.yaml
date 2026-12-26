@@ -1,6 +1,6 @@
 - id: RN-001
-  name: 制式精神接口板
-  diegetic_alias: 精神接口板
+  name: 引念符
+  diegetic_alias: 引念符
   grade: 初等
   channel: 精神
   manufacturing_source: queen_fab
@@ -17,8 +17,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-002
-  name: 静噪滤波片
-  diegetic_alias: 静噪滤波片
+  name: 澄声符
+  diegetic_alias: 澄声符
   grade: 初等
   channel: 精神
   manufacturing_source: queen_fab
@@ -35,8 +35,8 @@
   is_cooling: false
   eci_weight: 1.0
 - id: RN-003
-  name: 航迹锚痕片
-  diegetic_alias: 航迹锚痕片
+  name: 溯迹符
+  diegetic_alias: 溯迹符
   grade: 初等
   channel: 精神
   manufacturing_source: queen_fab
@@ -53,8 +53,8 @@
   is_cooling: false
   eci_weight: 1.0
 - id: RN-004
-  name: 视场暂存片
-  diegetic_alias: 视场暂存片
+  name: 留影符
+  diegetic_alias: 留影符
   grade: 初等
   channel: 精神
   manufacturing_source: queen_fab
@@ -64,15 +64,16 @@
   price_refurb_ep: 315
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 将最近 5–10 秒内已进入视网膜的画面冻结并回放一帧或短片，供高速闪现后复核细节（强度1）。 风险：回放瞬间覆盖当前实时视野，新手在交火中乱按等于主动致盲 2 秒；连用三次以上诱发剧烈余像叠影与呕吐。
+  summary: 将最近 5–10 秒内已进入视网膜的画面冻结并回放一帧或短片，供高速闪现后复核细节（强度1）。 风险：回放瞬间覆盖当前实时视野，新手在交火中乱按等于主动致盲
+    2 秒；连用三次以上诱发剧烈余像叠影与呕吐。
   port_pattern: 邻
   granted_capability: 瞬态视觉帧冻结与细节回放
   heat_load: low
   is_cooling: false
   eci_weight: 1.1
 - id: RN-005
-  name: 幻扰剥离片
-  diegetic_alias: 幻扰剥离片
+  name: 破妄符
+  diegetic_alias: 破妄符
   grade: 初等
   channel: 精神
   manufacturing_source: queen_fab
@@ -89,8 +90,8 @@
   is_cooling: false
   eci_weight: 1.2
 - id: RN-006
-  name: 双轨并行板
-  diegetic_alias: 双轨并行板
+  name: 分念符
+  diegetic_alias: 分念符
   grade: 中等
   channel: 精神
   manufacturing_source: queen_fab
@@ -100,20 +101,21 @@
   price_refurb_ep: 615
   price_black_raw_ep: 370
   integrity_floor_overclock: 0.75
-  summary: 将单一意识流劈为两条独立处理线程，一路维持体术/载具操控，一路同步演算轨迹或操作另一枚符文（强度3）。 风险：神经带宽硬翻倍，一旦任一线程受突发惊吓崩落，双线程瞬间交叉死锁，导致人当场僵直 1–3 秒。
+  summary: 将单一意识流劈为两条独立处理线程，一路维持体术/载具操控，一路同步演算轨迹或操作另一枚符文（强度3）。 风险：神经带宽硬翻倍，一旦任一线程受突发惊吓崩落，双线程瞬间交叉死锁，导致人当场僵直
+    1–3 秒。
   port_pattern: 邻
   coherent_relay_bonus:
     power_gain_ratio: 1.218
     cooldown_reduction_ratio: 0.242
     phase_jitter_suppression: 0.37
-    downstream_synergy: 双轨并行板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+    downstream_synergy: 分念符双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
   granted_capability: 双线程并行意识与多符文同步操控
   heat_load: low
   is_cooling: false
   eci_weight: 3.2
 - id: RN-007
-  name: 念力微束板
-  diegetic_alias: 念力微束板
+  name: 凝丝符
+  diegetic_alias: 凝丝符
   grade: 中等
   channel: 精神
   manufacturing_source: queen_fab
@@ -129,14 +131,14 @@
     power_gain_ratio: 1.232
     cooldown_reduction_ratio: 0.228
     phase_jitter_suppression: 0.39
-    downstream_synergy: 念力微束板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+    downstream_synergy: 凝丝符双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
   granted_capability: 8米定向念力细束偏转与牵引
   heat_load: low
   is_cooling: false
   eci_weight: 3.3
 - id: RN-008
-  name: 主观变速板
-  diegetic_alias: 主观变速板
+  name: 刹那符
+  diegetic_alias: 刹那符
   grade: 中等
   channel: 精神
   manufacturing_source: queen_fab
@@ -152,14 +154,14 @@
     power_gain_ratio: 1.248
     cooldown_reduction_ratio: 0.212
     phase_jitter_suppression: 0.37
-    downstream_synergy: 主观变速板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+    downstream_synergy: 刹那符双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
   granted_capability: 高采样率慢帧子弹时间视野
   heat_load: low
   is_cooling: false
   eci_weight: 3.5
 - id: RN-009
-  name: 信标拓扑板
-  diegetic_alias: 信标拓扑板
+  name: 星网符
+  diegetic_alias: 星网符
   grade: 中等
   channel: 精神
   manufacturing_source: queen_fab
@@ -175,14 +177,14 @@
     power_gain_ratio: 1.262
     cooldown_reduction_ratio: 0.198
     phase_jitter_suppression: 0.39
-    downstream_synergy: 信标拓扑板双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
+    downstream_synergy: 星网符双路相干中继：双路相干锁相增强下游精神微操精度与带宽，显著抑制高负载抖动
   granted_capability: 12点物理信标空间拓扑超感网
   heat_load: low
   is_cooling: false
   eci_weight: 3.1
 - id: RN-010
-  name: 零点破障板
-  diegetic_alias: 零点破障板
+  name: 破障符
+  diegetic_alias: 破障符
   grade: 高等
   channel: 精神
   manufacturing_source: hybrid
@@ -198,8 +200,8 @@
   heat_load: low
   is_cooling: false
   eci_weight: 8.2
-- name: 旧符文·高等精神核心板
-  diegetic_alias: 精神核心板
+- name: 古纹·太初识符
+  diegetic_alias: 太初识符
   grade: 高等
   channel: 精神
   manufacturing_source: ape_relic
@@ -209,7 +211,8 @@
   price_refurb_ep: 2150
   price_black_raw_ep: 1280
   integrity_floor_overclock: 0.75
-  summary: 仇明战利品来源的远古类猿残损高等精神板，经陆沉峡谷工坊放电退火与改刻重建（晶格完整度 >=75% 无微裂纹，仅效率折损）；下卷用于三符共鸣与 BLD-33A 借类猿冷铁止震塔（加装现代人类仪器改造为宽频抑频锚点）持续压制高频电磁副产物，终局保留为理性抑频锚点。
+  summary: 仇明战利品来源的远古类猿残损高等精神板，经陆沉峡谷工坊放电退火与改刻重建（晶格完整度 >=75% 无微裂纹，仅效率折损）；下卷用于三符共鸣与
+    BLD-33A 借类猿冷铁止震塔（加装现代人类仪器改造为宽频抑频锚点）持续压制高频电磁副产物，终局保留为理性抑频锚点。
   rationale: 修正原符文系统.md 中 RN-011/022/033 编号错位；非宇宙孤品，而是稀缺古遗迹拆件。
   id: RN-011
   port_pattern: 均
@@ -218,8 +221,8 @@
   is_cooling: false
   eci_weight: 9.0
 - id: RN-012
-  name: 活体封口符
-  diegetic_alias: 活体封口符
+  name: 封血符
+  diegetic_alias: 封血符
   grade: 初等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -236,8 +239,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-013
-  name: 缓长保鲜片
-  diegetic_alias: 缓长保鲜片
+  name: 缓生符
+  diegetic_alias: 缓生符
   grade: 初等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -254,8 +257,8 @@
   is_cooling: false
   eci_weight: 1.0
 - id: RN-014
-  name: 群感标定签
-  diegetic_alias: 群感标定签
+  name: 聆群符
+  diegetic_alias: 聆群符
   grade: 初等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -272,8 +275,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-015
-  name: 定向促生符文
-  diegetic_alias: 催芽促根签
+  name: 催芽符
+  diegetic_alias: 催芽符
   grade: 初等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -290,8 +293,8 @@
   is_cooling: false
   eci_weight: 1.2
 - id: RN-016
-  name: 浅创愈膜贴
-  diegetic_alias: 浅创愈膜贴
+  name: 生肌符
+  diegetic_alias: 生肌符
   grade: 初等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -308,8 +311,8 @@
   is_cooling: false
   eci_weight: 1.2
 - id: RN-017
-  name: 伤创促愈板
-  diegetic_alias: 伤创促愈板
+  name: 愈创符
+  diegetic_alias: 愈创符
   grade: 中等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -325,14 +328,14 @@
     power_gain_ratio: 1.228
     cooldown_reduction_ratio: 0.223
     phase_jitter_suppression: 0.34
-    downstream_synergy: 伤创促愈板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+    downstream_synergy: 愈创符双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
   granted_capability: 浅中层生物组织加速再生与血管重排
   heat_load: low
   is_cooling: false
   eci_weight: 3.2
 - id: RN-018
-  name: 群驱导引板
-  diegetic_alias: 群驱导引板
+  name: 御群符
+  diegetic_alias: 御群符
   grade: 中等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -348,14 +351,14 @@
     power_gain_ratio: 1.242
     cooldown_reduction_ratio: 0.208
     phase_jitter_suppression: 0.36
-    downstream_synergy: 群驱导引板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+    downstream_synergy: 御群符双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
   granted_capability: 零智微虫孵化驱使与集群生物定向导引
   heat_load: low
   is_cooling: false
   eci_weight: 3.3
 - id: RN-019
-  name: 培养舱维稳板
-  diegetic_alias: 培养维稳板
+  name: 养源符
+  diegetic_alias: 养源符
   grade: 中等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -371,14 +374,14 @@
     power_gain_ratio: 1.258
     cooldown_reduction_ratio: 0.193
     phase_jitter_suppression: 0.34
-    downstream_synergy: 培养舱维稳板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+    downstream_synergy: 养源符双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
   granted_capability: 活体组织与特化菌群闭环维稳培育
   heat_load: low
   is_cooling: false
   eci_weight: 3.0
 - id: RN-020
-  name: 异化嫁接板
-  diegetic_alias: 异化嫁接板
+  name: 接骨符
+  diegetic_alias: 接骨符
   grade: 中等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -394,14 +397,14 @@
     power_gain_ratio: 1.272
     cooldown_reduction_ratio: 0.178
     phase_jitter_suppression: 0.36
-    downstream_synergy: 异化嫁接板双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
+    downstream_synergy: 接骨符双路相干中继：双路代谢稳态耦合加速下游生物质/活性响应，稳定温湿窗口
   granted_capability: 低排异组织形态改构与生物传感件活体接驳
   heat_load: low
   is_cooling: false
   eci_weight: 3.4
 - id: RN-021
-  name: 孢子拟态盘
-  diegetic_alias: 孢子拟态盘
+  name: 孢隐符
+  diegetic_alias: 孢隐符
   grade: 高等
   channel: 繁育
   manufacturing_source: hybrid
@@ -417,8 +420,8 @@
   heat_load: low
   is_cooling: false
   eci_weight: 8.2
-- name: 高等繁育接口板
-  diegetic_alias: 繁育接口板
+- name: 母源符
+  diegetic_alias: 母源符
   grade: 高等
   channel: 繁育
   manufacturing_source: queen_fab
@@ -428,7 +431,7 @@
   price_refurb_ep: 2400
   price_black_raw_ep: 1450
   integrity_floor_overclock: 0.75
-  summary: 蜂后深层洁净工坊受 M3 三心母晶与高能耗约束极少量制造的高等繁育板，陆沉凭母树潮滩合规记录向蜂后租借样片。
+  summary: 蜂后深层洁净工坊受 M3 三心母晶与高能耗约束极少量制造的母源符（类猿文明未解锁繁育系，故必为蜂巢出品）；下卷陆沉在深层酸雾磁暴死区前哨失联老兵遗骸中回收其战损残板并亲手退火修复。
   rationale: 修正原编号错位并取消孤品设定，归入蜂后深层洁净工坊战略级高纯晶限产件。
   id: RN-022
   port_pattern: 均
@@ -437,8 +440,8 @@
   is_cooling: false
   eci_weight: 9.0
 - id: RN-023
-  name: 姿态增稳器
-  diegetic_alias: 姿态增稳器
+  name: 定身符
+  diegetic_alias: 定身符
   grade: 初等
   channel: 力量
   manufacturing_source: queen_fab
@@ -455,8 +458,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-024
-  name: 缓冲垫符
-  diegetic_alias: 缓冲垫符
+  name: 卸力符
+  diegetic_alias: 卸力符
   grade: 初等
   channel: 力量
   manufacturing_source: queen_fab
@@ -473,8 +476,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-025
-  name: 撬纹力矩符
-  diegetic_alias: 撬纹力矩符
+  name: 借力符
+  diegetic_alias: 借力符
   grade: 初等
   channel: 力量
   manufacturing_source: queen_fab
@@ -491,8 +494,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-026
-  name: 后坐分散片
-  diegetic_alias: 后坐分散片
+  name: 散震符
+  diegetic_alias: 散震符
   grade: 初等
   channel: 力量
   manufacturing_source: queen_fab
@@ -509,8 +512,8 @@
   is_cooling: false
   eci_weight: 1.2
 - id: RN-027
-  name: 缓降制动符
-  diegetic_alias: 缓降制动符
+  name: 缓降符
+  diegetic_alias: 缓降符
   grade: 初等
   channel: 力量
   manufacturing_source: queen_fab
@@ -527,8 +530,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-028
-  name: 承载外架板
-  diegetic_alias: 承载外架板
+  name: 负岳符
+  diegetic_alias: 负岳符
   grade: 中等
   channel: 力量
   manufacturing_source: queen_fab
@@ -544,14 +547,14 @@
     power_gain_ratio: 1.258
     cooldown_reduction_ratio: 0.182
     phase_jitter_suppression: 0.33
-    downstream_synergy: 承载外架板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+    downstream_synergy: 负岳符双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
   granted_capability: 重装外架载荷导地与超人级爆发搬运
   heat_load: low
   is_cooling: false
   eci_weight: 3.1
 - id: RN-029
-  name: 冲击吸收板
-  diegetic_alias: 冲击吸收板
+  name: 噬冲符
+  diegetic_alias: 噬冲符
   grade: 中等
   channel: 力量
   manufacturing_source: queen_fab
@@ -567,14 +570,14 @@
     power_gain_ratio: 1.272
     cooldown_reduction_ratio: 0.168
     phase_jitter_suppression: 0.35
-    downstream_synergy: 冲击吸收板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+    downstream_synergy: 噬冲符双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
   granted_capability: 高能实体撞击动量吸收与震动排散
   heat_load: low
   is_cooling: false
   eci_weight: 3.4
 - id: RN-030
-  name: 基岩钎定板
-  diegetic_alias: 基岩钎定板
+  name: 镇岩符
+  diegetic_alias: 镇岩符
   grade: 中等
   channel: 力量
   manufacturing_source: queen_fab
@@ -590,14 +593,14 @@
     power_gain_ratio: 1.288
     cooldown_reduction_ratio: 0.152
     phase_jitter_suppression: 0.33
-    downstream_synergy: 基岩钎定板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+    downstream_synergy: 镇岩符双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
   granted_capability: 坚硬基岩瞬时剪切锚定与重击反冲支点
   heat_load: low
   is_cooling: false
   eci_weight: 3.2
 - id: RN-031
-  name: 爆发冲量符文
-  diegetic_alias: 蹬踏助跃板
+  name: 迸跃符
+  diegetic_alias: 迸跃符
   grade: 中等
   channel: 力量
   manufacturing_source: queen_fab
@@ -613,14 +616,14 @@
     power_gain_ratio: 1.3
     cooldown_reduction_ratio: 0.15
     phase_jitter_suppression: 0.35
-    downstream_synergy: 蹬踏助跃板双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
+    downstream_synergy: 迸跃符双路相干中继：双路动能汇流放大下游瞬时爆发峰值，并优化反冲接地泄压
   granted_capability: 双路机械冲量蓄能与定向瞬时释放（支持硬地蹬踏助跃、爆发冲拳与破甲突进）
   heat_load: low
   is_cooling: false
   eci_weight: 3.5
 - id: RN-032
-  name: 矢量折返板
-  diegetic_alias: 矢量折返板
+  name: 折势符
+  diegetic_alias: 折势符
   grade: 高等
   channel: 力量
   manufacturing_source: hybrid
@@ -636,8 +639,8 @@
   heat_load: low
   is_cooling: false
   eci_weight: 8.4
-- name: 高等力量接口板
-  diegetic_alias: 力量接口板
+- name: 巨力符
+  diegetic_alias: 巨力符
   grade: 高等
   channel: 力量
   manufacturing_source: queen_fab
@@ -647,7 +650,7 @@
   price_refurb_ep: 2280
   price_black_raw_ep: 1360
   integrity_floor_overclock: 0.75
-  summary: 中卷后期陆沉以低功耗维持器局部成果与公共能源抵押换取短期实物配额，在 L=3 七区蜂巢符文板均位 A 与 RN-011、RN-022 构成三符共鸣。
+  summary: 中卷后期陆沉以续脉微符局部成果与公共能源抵押换取短期实物配额，在 L=3 七区蜂巢符文板均位 A 与 RN-011、RN-022 构成三符共鸣。
   rationale: 修正原编号错位并取消孤品设定，归入蜂后深层洁净工坊战略级限产件。
   id: RN-033
   port_pattern: 均
@@ -656,8 +659,8 @@
   is_cooling: false
   eci_weight: 9.0
 - id: RN-034
-  name: 初等组织稳定器
-  diegetic_alias: 组织稳定器
+  name: 固脉符
+  diegetic_alias: 固脉符
   grade: 初等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -674,8 +677,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-035
-  name: 局部镇痛贴符
-  diegetic_alias: 局部镇痛符
+  name: 止痛符
+  diegetic_alias: 止痛符
   grade: 初等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -692,8 +695,8 @@
   is_cooling: false
   eci_weight: 1.0
 - id: RN-036
-  name: 防渗封层符
-  diegetic_alias: 防渗封层符
+  name: 隔蚀符
+  diegetic_alias: 隔蚀符
   grade: 初等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -710,8 +713,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-037
-  name: 强光/雪眩耐受片
-  diegetic_alias: 强光耐受片
+  name: 抗眩符
+  diegetic_alias: 抗眩符
   grade: 初等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -728,8 +731,8 @@
   is_cooling: false
   eci_weight: 1.0
 - id: RN-038
-  name: 抗震夹持符
-  diegetic_alias: 抗震夹持符
+  name: 镇器符
+  diegetic_alias: 镇器符
   grade: 初等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -746,8 +749,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-039
-  name: 局部护壁板
-  diegetic_alias: 局部护壁板
+  name: 立壁符
+  diegetic_alias: 立壁符
   grade: 中等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -763,14 +766,14 @@
     power_gain_ratio: 1.2
     cooldown_reduction_ratio: 0.202
     phase_jitter_suppression: 0.39
-    downstream_synergy: 局部护壁板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+    downstream_synergy: 立壁符双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
   granted_capability: 1平米刚性结构护壁硬抗弹片与冲击波
   heat_load: low
   is_cooling: false
   eci_weight: 3.4
 - id: RN-040
-  name: 恒温维生舱板
-  diegetic_alias: 恒温维生板
+  name: 温煦符
+  diegetic_alias: 温煦符
   grade: 中等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -786,14 +789,14 @@
     power_gain_ratio: 1.212
     cooldown_reduction_ratio: 0.188
     phase_jitter_suppression: 0.41
-    downstream_synergy: 恒温维生舱板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+    downstream_synergy: 温煦符双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
   granted_capability: 密闭双回路极端温压耐受与伤员维生
   heat_load: low
   is_cooling: false
   eci_weight: 3.0
 - id: RN-041
-  name: 缺氧/严寒耐受板
-  diegetic_alias: 严寒耐受板
+  name: 御寒符
+  diegetic_alias: 御寒符
   grade: 中等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -803,20 +806,21 @@
   price_refurb_ep: 730
   price_black_raw_ep: 435
   integrity_floor_overclock: 0.75
-  summary: 一路压低核心耗氧率、一路维持末梢血管舒张与神经传导，短时扩展人体在缺氧/低温下的行动窗口（强度3）。 风险：只延时不免疫！强撑超出临界点后会触发断崖式休克反噬，且关闭后 12 小时内体力与抗寒能力跌穿基线。
+  summary: 一路压低核心耗氧率、一路维持末梢血管舒张与神经传导，短时扩展人体在缺氧/低温下的行动窗口（强度3）。 风险：只延时不免疫！强撑超出临界点后会触发断崖式休克反噬，且关闭后
+    12 小时内体力与抗寒能力跌穿基线。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.228
     cooldown_reduction_ratio: 0.172
     phase_jitter_suppression: 0.39
-    downstream_synergy: 缺氧/严寒耐受板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+    downstream_synergy: 御寒符双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
   granted_capability: 压低核心耗氧与极寒缺氧环境生理耐受
   heat_load: low
   is_cooling: false
   eci_weight: 3.2
 - id: RN-042
-  name: 临时结构顶撑板
-  diegetic_alias: 结构顶撑板
+  name: 擎顶符
+  diegetic_alias: 擎顶符
   grade: 中等
   channel: 坚韧
   manufacturing_source: queen_fab
@@ -832,14 +836,14 @@
     power_gain_ratio: 1.242
     cooldown_reduction_ratio: 0.158
     phase_jitter_suppression: 0.41
-    downstream_synergy: 临时结构顶撑板双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
+    downstream_synergy: 擎顶符双路相干中继：双路冗余护盾整形提升下游承压阈值，降低瞬间过载击穿风险
   granted_capability: 塌方压应力导地与断梁小时级刚性顶撑
   heat_load: low
   is_cooling: false
   eci_weight: 3.3
 - id: RN-043
-  name: 逆冲硬化甲板
-  diegetic_alias: 逆冲硬化板
+  name: 玄甲符
+  diegetic_alias: 玄甲符
   grade: 高等
   channel: 坚韧
   manufacturing_source: hybrid
@@ -856,8 +860,8 @@
   is_cooling: false
   eci_weight: 8.5
 - id: RN-044
-  name: 传闻·“不灭椁”
-  diegetic_alias: 不灭椁板
+  name: 传闻·不灭椁符
+  diegetic_alias: 不灭椁符
   grade: 高等
   channel: 坚韧
   manufacturing_source: ape_relic
@@ -875,8 +879,8 @@
   is_cooling: false
   eci_weight: 9.0
 - id: RN-045
-  name: 情绪温标片
-  diegetic_alias: 情绪温标片
+  name: 察情符
+  diegetic_alias: 察情符
   grade: 初等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -893,8 +897,8 @@
   is_cooling: false
   eci_weight: 1.0
 - id: RN-046
-  name: 静心锚片
-  diegetic_alias: 静心锚片
+  name: 静心符
+  diegetic_alias: 静心符
   grade: 初等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -911,8 +915,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-047
-  name: 掩频贴符
-  diegetic_alias: 掩频贴符
+  name: 敛息符
+  diegetic_alias: 敛息符
   grade: 初等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -922,15 +926,15 @@
   price_refurb_ep: 290
   price_black_raw_ep: 175
   integrity_floor_overclock: 0.75
-  summary: 压低佩戴者自身情绪与注意力波动的外泄幅度，干扰敌方心灵探知或情绪温标片读取（强度1–2）。 风险：只能“降低外显”，不能彻底归零；面对高优先级心灵观察者时，刻意压平的“人工死水感”反而直接暴露自己在掩饰。
+  summary: 压低佩戴者自身情绪与注意力波动的外泄幅度，干扰敌方心灵探知或察情符读取（强度1–2）。 风险：只能“降低外显”，不能彻底归零；面对高优先级心灵观察者时，刻意压平的“人工死水感”反而直接暴露自己在掩饰。
   port_pattern: 间
   granted_capability: 压低情绪与注意外泄以反制心灵探知
   heat_load: low
   is_cooling: false
   eci_weight: 1.2
 - id: RN-048
-  name: 视线传讯签
-  diegetic_alias: 视线传讯签
+  name: 目语符
+  diegetic_alias: 目语符
   grade: 初等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -947,8 +951,8 @@
   is_cooling: false
   eci_weight: 1.1
 - id: RN-049
-  name: 示警唤念签
-  diegetic_alias: 示警唤念签
+  name: 警眠符
+  diegetic_alias: 警眠符
   grade: 初等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -965,8 +969,8 @@
   is_cooling: false
   eci_weight: 1.0
 - id: RN-050
-  name: 会谈屏蔽帘
-  diegetic_alias: 会谈屏蔽帘
+  name: 静域符
+  diegetic_alias: 静域符
   grade: 中等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -982,14 +986,14 @@
     power_gain_ratio: 1.208
     cooldown_reduction_ratio: 0.25
     phase_jitter_suppression: 0.35
-    downstream_synergy: 会谈屏蔽帘双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+    downstream_synergy: 静域符双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
   granted_capability: 20平米室内心灵情绪白噪屏蔽静区
   heat_load: low
   is_cooling: false
   eci_weight: 3.1
 - id: RN-051
-  name: 士气锚板
-  diegetic_alias: 士气锚板
+  name: 定军符
+  diegetic_alias: 定军符
   grade: 中等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -1005,14 +1009,14 @@
     power_gain_ratio: 1.222
     cooldown_reduction_ratio: 0.247
     phase_jitter_suppression: 0.37
-    downstream_synergy: 士气锚板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+    downstream_synergy: 定军符双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
   granted_capability: 6人自愿签约小队集体恐慌阻尼与士气维稳
   heat_load: low
   is_cooling: false
   eci_weight: 3.2
 - id: RN-052
-  name: 隔障简码板
-  diegetic_alias: 隔障简码板
+  name: 传心符
+  diegetic_alias: 传心符
   grade: 中等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -1028,14 +1032,14 @@
     power_gain_ratio: 1.238
     cooldown_reduction_ratio: 0.232
     phase_jitter_suppression: 0.35
-    downstream_synergy: 隔障简码板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+    downstream_synergy: 传心符双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
   granted_capability: 150米轻墙穿透自愿队友短语级战术简码
   heat_load: low
   is_cooling: false
   eci_weight: 3.2
 - id: RN-053
-  name: 注意偏置板
-  diegetic_alias: 注意偏置板
+  name: 引眸符
+  diegetic_alias: 引眸符
   grade: 中等
   channel: 心灵
   manufacturing_source: queen_fab
@@ -1051,14 +1055,14 @@
     power_gain_ratio: 1.252
     cooldown_reduction_ratio: 0.217
     phase_jitter_suppression: 0.37
-    downstream_synergy: 注意偏置板双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
+    downstream_synergy: 引眸符双路相干中继：双路低噪情绪/信号滤波缩短下游协同延迟，削弱交叉串扰
   granted_capability: 余光盲角瞬态幻影与1–2秒战术注意偏置（不读心）
   heat_load: low
   is_cooling: false
   eci_weight: 3.5
 - id: RN-054
-  name: 群噪失谐盘
-  diegetic_alias: 群噪失谐盘
+  name: 乱心符
+  diegetic_alias: 乱心符
   grade: 高等
   channel: 心灵
   manufacturing_source: hybrid
@@ -1075,8 +1079,8 @@
   is_cooling: false
   eci_weight: 8.3
 - id: RN-055
-  name: 传闻·“回声廊”
-  diegetic_alias: 回声廊板
+  name: 传闻·回声廊符
+  diegetic_alias: 回声廊符
   grade: 高等
   channel: 心灵
   manufacturing_source: ape_relic
@@ -1094,8 +1098,8 @@
   is_cooling: false
   eci_weight: 9.0
 - id: RN-056
-  name: 火元素基础符文
-  diegetic_alias: 爆燃火球符
+  name: 炽火符
+  diegetic_alias: 炽火符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1105,7 +1109,9 @@
   price_refurb_ep: 175
   price_black_raw_ep: 105
   integrity_floor_overclock: 0.75
-  summary: 火系底层基础符文，以 0.544 TJ/kg 高密度晶能激发局域热燃与膨胀（强度2）。具体用法取决于操控手法：可手头小半径蓄能后弹道抛射火球至 15–20 米（飞行期不额外耗能但留有闪避窗口），亦可贴身瞬发以极低晶耗压穿敌方反应窗，或用于近距引燃与热震加热。硬物理约束：远距强行扩容或制导时晶耗陡增；背板剧烈产废热，无邻接 RN-059 急冷导热符文严禁连发；密闭缺氧室威力骤降且易致窒息；宏场释放强红外暴露。
+  summary: 火系底层基础符文，以 0.544 TJ/kg 高密度晶能激发局域热燃与膨胀（强度2）。具体用法取决于操控手法：可手头小半径蓄能后弹道抛射火球至
+    15–20 米（飞行期不额外耗能但留有闪避窗口），亦可贴身瞬发以极低晶耗压穿敌方反应窗，或用于近距引燃与热震加热。硬物理约束：远距强行扩容或制导时晶耗陡增；背板剧烈产废热，无邻接
+    RN-059 汲寒符严禁连发；密闭缺氧室威力骤降且易致窒息；宏场释放强红外暴露。
   port_pattern: 间
   rationale: 火元素底层基础原语：兼容中距弹道火球、贴身近战瞬爆与热震破甲等多种衍生技法，严守能量、散热与氧气介质铁律。
   granted_capability: 火元素基础激发与局域燃爆（支持抛射火球、贴身瞬爆与热震加热）
@@ -1113,8 +1119,8 @@
   is_cooling: false
   eci_weight: 1.5
 - id: RN-057
-  name: 风元素基础符文
-  diegetic_alias: 涡流风切符
+  name: 疾风符
+  diegetic_alias: 疾风符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1132,8 +1138,8 @@
   is_cooling: false
   eci_weight: 1.3
 - id: RN-058
-  name: 水元素基础符文
-  diegetic_alias: 水冰符 / 相变冰棱符
+  name: 玄水符
+  diegetic_alias: 玄水符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1143,15 +1149,16 @@
   price_refurb_ep: 220
   price_black_raw_ep: 130
   integrity_floor_overclock: 0.75
-  summary: 水系底层基础符文，急抽环境水汽或随身水囊液态水，实现液态牵引与相变凝冰双态调控（强度2）。具体用法由操控手法决定：液态下可牵引高压水束、拉起阻热/导电水幕或湿润地面；急抽显热相变后可在 0.4 秒内凝结 2–3 枚冰棱弹道射出（15 米有效穿刺），亦可贴身瞬冻敌方护甲锁扣、液压关节或浅水表面。硬物理约束：强依赖水汽或自带水源，干燥荒漠无水即失效；相变凝冰时能量守恒决定背板同步释放等量排热，连发需防灼伤。
+  summary: 水系底层基础符文，急抽环境水汽或随身水囊液态水，实现液态牵引与相变凝冰双态调控（强度2）。具体用法由操控手法决定：液态下可牵引高压水束、拉起阻热/导电水幕或湿润地面；急抽显热相变后可在
+    0.4 秒内凝结 2–3 枚冰棱弹道射出（15 米有效穿刺），亦可贴身瞬冻敌方护甲锁扣、液压关节或浅水表面。硬物理约束：强依赖水汽或自带水源，干燥荒漠无水即失效；相变凝冰时能量守恒决定背板同步释放等量排热，连发需防灼伤。
   port_pattern: 邻
   rationale: 水元素底层基础原语：补齐水元素生态位并天然涵盖相变冰结，贯通控水、导电铺路、冰棱穿刺与贴身脆甲多种技法。
   granted_capability: 水元素基础操控与相变凝冰（支持水流牵引、水幕导电与凝冰穿刺脆化）
   heat_load: medium
   is_cooling: false
   eci_weight: 1.4
-- name: 急冷导热符文
-  diegetic_alias: 散热鳞片
+- name: 汲寒符
+  diegetic_alias: 汲寒符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1161,7 +1168,8 @@
   price_refurb_ep: 215
   price_black_raw_ep: 130
   integrity_floor_overclock: 0.75
-  summary: 元素热流调控的底层散热基石：定向导散邻格高热元素符文（RN-056/061/063/064/065）的背板废热防止热崩（强度2）。衍生用法包括：贴合湿布触发瞬态相变急冷蒸汽幕遮蔽光学与热成像（下卷 2.2 陆沉反杀靳燃名场面），或将邻格背板废热定向导流至金属刃面打贴身热震。
+  summary: 元素热流调控的底层散热基石：定向导散邻格高热元素符文（RN-056/061/063/064/065）的背板废热防止热崩（强度2）。衍生用法包括：贴合湿布触发瞬态相变急冷蒸汽幕遮蔽光学与热成像（下卷
+    2.2 陆沉反杀靳燃名场面），或将邻格背板废热定向导流至金属刃面打贴身热震。
   id: RN-059
   port_pattern: 间
   sub_role: 散热/辅助
@@ -1171,8 +1179,8 @@
   is_cooling: true
   eci_weight: 1.2
 - id: RN-060
-  name: 光暗基础符文
-  diegetic_alias: 瞬光暗幕符
+  name: 明晦符
+  diegetic_alias: 明晦符
   grade: 初等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1182,7 +1190,8 @@
   price_refurb_ep: 305
   price_black_raw_ep: 180
   integrity_floor_overclock: 0.75
-  summary: 光暗系底层基础符文，按背板极性切换双态：正向触发瞬时高流明强光爆闪致盲无防护视网膜，反向在 6 米半径内扭曲吸收散射光形成 3 秒低可见度暗幕（强度2）。老手亦可通过正反极性快切卡死防眩目镜（如 RN-037）的明暗切换盲窗。硬物理约束：暗幕不挡红外与声呐，强光爆闪在真实界同样暴露位置。
+  summary: 光暗系底层基础符文，按背板极性切换双态：正向触发瞬时高流明强光爆闪致盲无防护视网膜，反向在 6 米半径内扭曲吸收散射光形成 3 秒低可见度暗幕（强度2）。老手亦可通过正反极性快切卡死防眩目镜（如
+    RN-037）的明暗切换盲窗。硬物理约束：暗幕不挡红外与声呐，强光爆闪在真实界同样暴露位置。
   port_pattern: 对
   rationale: 光暗元素底层基础原语：兼顾突击闪爆、暗区掩护与反防闪节奏博弈。
   granted_capability: 光学辐射与折射双态调控（强光瞬爆致盲与6米半径短时光学暗幕）
@@ -1190,8 +1199,8 @@
   is_cooling: false
   eci_weight: 1.2
 - id: RN-061
-  name: 烈焰进阶符文
-  diegetic_alias: 烈焰爆轰板
+  name: 爆炎符
+  diegetic_alias: 爆炎符
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1201,7 +1210,8 @@
   price_refurb_ep: 670
   price_black_raw_ep: 400
   integrity_floor_overclock: 0.75
-  summary: 火系中等双路进阶符文（一路压缩富氧燃气核、一路高压引爆，强度4）。具体用法随流派分化：阵地炮台派（如文青）将其向 40–60 米抛射为爆心半径 6 米的大火球（顺负压进气口二次放大清场）；攻坚破障派则用于近距定向高温熔穿钢板与工事。硬物理约束：单发晶耗极高；背板废热剧烈必须紧邻 RN-059 急冷导热符文否则熔板反噬；强后坐反冲且宏场释放热信号百米可见。
+  summary: 火系中等双路进阶符文（一路压缩富氧燃气核、一路高压引爆，强度4）。具体用法随流派分化：阵地炮台派（如文青）将其向 40–60 米抛射为爆心半径
+    6 米的大火球（顺负压进气口二次放大清场）；攻坚破障派则用于近距定向高温熔穿钢板与工事。硬物理约束：单发晶耗极高；背板废热剧烈必须紧邻 RN-059 汲寒符否则熔板反噬；强后坐反冲且宏场释放热信号百米可见。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.26
@@ -1214,8 +1224,8 @@
   is_cooling: false
   eci_weight: 3.8
 - id: RN-062
-  name: 风暴进阶符文
-  diegetic_alias: 低压风涡板
+  name: 旋岚符
+  diegetic_alias: 旋岚符
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1225,7 +1235,8 @@
   price_refurb_ep: 725
   price_black_raw_ep: 430
   integrity_floor_overclock: 0.75
-  summary: 风系中等双路进阶符文（一路抽空靶心气压形成低压井、一路构建外缘旋流墙，强度3）。具体用法随距离与操控分化：30 米内非弹道远程耦合可维持 3 秒强低压风涡聚敌并打开向心负压进气口放大火势（文青标准连携）；压近至 1.2 米内瞬抽断能则可借外界大气压毫秒级回填打出无火光空化激波。硬物理约束：远距维持气压井的晶耗随作用距离显著上升；严格依赖大气介质，密闭巷道误算易回卷失控。
+  summary: 风系中等双路进阶符文（一路抽空靶心气压形成低压井、一路构建外缘旋流墙，强度3）。具体用法随距离与操控分化：30 米内非弹道远程耦合可维持 3
+    秒强低压风涡聚敌并打开向心负压进气口放大火势（文青标准连携）；压近至 1.2 米内瞬抽断能则可借外界大气压毫秒级回填打出无火光空化激波。硬物理约束：远距维持气压井的晶耗随作用距离显著上升；严格依赖大气介质，密闭巷道误算易回卷失控。
   port_pattern: 邻
   coherent_relay_bonus:
     power_gain_ratio: 1.24
@@ -1238,8 +1249,8 @@
   is_cooling: false
   eci_weight: 3.4
 - id: RN-063
-  name: 寒潮进阶符文
-  diegetic_alias: 极寒霜阵板
+  name: 凛霜符
+  diegetic_alias: 凛霜符
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1249,7 +1260,9 @@
   price_refurb_ep: 825
   price_black_raw_ep: 490
   integrity_floor_overclock: 0.75
-  summary: 水/冰系中等双路进阶符文（一路定向高功率抽离靶区显热、一路催化水汽过冷结晶与导流凝冰，强度3–4）。具体用法随流派分化：阵地派可在 10 米半径铺开极寒霜阵封路减速；近战派可压至 1.5 米内定点冻脆敌方外架锁扣与液压管，并把背板等量排热导入紧邻 RN-059 炸出蒸汽幕。硬物理约束：热力学第二定律决定前冰后热，必须紧邻 RN-059 急冷排散，否则反烧佩戴者。
+  summary: 水/冰系中等双路进阶符文（一路定向高功率抽离靶区显热、一路催化水汽过冷结晶与导流凝冰，强度3–4）。具体用法随流派分化：阵地派可在 10 米半径铺开极寒霜阵封路减速；近战派可压至
+    1.5 米内定点冻脆敌方外架锁扣与液压管，并把背板等量排热导入紧邻 RN-059 炸出蒸汽幕。硬物理约束：热力学第二定律决定前冰后热，必须紧邻 RN-059
+    急冷排散，否则反烧佩戴者。
   port_pattern: 间
   coherent_relay_bonus:
     power_gain_ratio: 1.25
@@ -1262,8 +1275,8 @@
   is_cooling: false
   eci_weight: 3.5
 - id: RN-064
-  name: 雷电进阶符文
-  diegetic_alias: 连锁电弧板
+  name: 奔雷符
+  diegetic_alias: 奔雷符
   grade: 中等
   channel: 元素
   manufacturing_source: queen_fab
@@ -1273,7 +1286,9 @@
   price_refurb_ep: 870
   price_black_raw_ep: 520
   integrity_floor_overclock: 0.75
-  summary: 雷电系中等双路进阶符文（一路建立高压电离/导通通道、一路泄放高密度晶能，强度4）。具体用法随介质与功率分化：常规可在 25 米内释放跳跃 3–5 个目标的连锁高压电弧击穿电子件与金属甲胄；配合水元素湿雾/积水与绝缘护膜（如 RN-036）可免去高昂空气电离耗能实现贴地绕盾逆导，或降频近距脉冲锁死外骨骼伺服。硬物理约束：严格服从最小电阻接地路径（自身涉水易反噬）、背板废热高须邻接 RN-059、宏场强 EMP 极易暴露坐标。
+  summary: 雷电系中等双路进阶符文（一路建立高压电离/导通通道、一路泄放高密度晶能，强度4）。具体用法随介质与功率分化：常规可在 25 米内释放跳跃 3–5
+    个目标的连锁高压电弧击穿电子件与金属甲胄；配合水元素湿雾/积水与绝缘护膜（如 RN-036）可免去高昂空气电离耗能实现贴地绕盾逆导，或降频近距脉冲锁死外骨骼伺服。硬物理约束：严格服从最小电阻接地路径（自身涉水易反噬）、背板废热高须邻接
+    RN-059、宏场强 EMP 极易暴露坐标。
   port_pattern: 对
   coherent_relay_bonus:
     power_gain_ratio: 1.27
@@ -1286,8 +1301,8 @@
   is_cooling: false
   eci_weight: 3.6
 - id: RN-065
-  name: 天穹雷暴符文
-  diegetic_alias: 天穹雷暴盘
+  name: 天雷符
+  diegetic_alias: 天雷符
   grade: 高等
   channel: 元素
   manufacturing_source: hybrid
@@ -1297,7 +1312,8 @@
   price_refurb_ep: 1740
   price_black_raw_ep: 1040
   integrity_floor_overclock: 0.75
-  summary: 雷风系高等三路合一符文，锚定高空电位差与大气电荷，在 80 米视野内引导受控高能天穹雷暴劈落，兼具毁灭级物理冲击、高温熔穿与全域电磁瘫痪（强度5，优先级5）。硬物理约束：需露天或高穹顶电荷介质；单次晶耗惊人且背板废热达物理极限（必须邻接多枚 RN-059/RN-CUSTOM-02 强冷）；真实界释放将触发百公里级电磁/热红外告警。
+  summary: 雷风系高等三路合一符文，锚定高空电位差与大气电荷，在 80 米视野内引导受控高能天穹雷暴劈落，兼具毁灭级物理冲击、高温熔穿与全域电磁瘫痪（强度5，优先级5）。硬物理约束：需露天或高穹顶电荷介质；单次晶耗惊人且背板废热达物理极限（必须邻接多枚
+    RN-059/RN-CUSTOM-02 强冷）；真实界释放将触发百公里级电磁/热红外告警。
   port_pattern: 偏
   rationale: 元素系高等终极宏尺度原语，兑现六系高等符文同格级的神明级伟力。
   granted_capability: 雷风宏尺度高空电位耦合与受控天穹雷暴引导（80米全域电磁毁伤）
@@ -1305,8 +1321,8 @@
   is_cooling: false
   eci_weight: 9.0
 - id: RN-066
-  name: 传闻·“潮汐井”
-  diegetic_alias: 潮汐井核心
+  name: 传闻·潮汐井符
+  diegetic_alias: 潮汐井符
   grade: 高等
   channel: 元素
   manufacturing_source: ape_relic
@@ -1316,7 +1332,8 @@
   price_refurb_ep: 2440
   price_black_raw_ep: 1455
   integrity_floor_overclock: 0.75
-  summary: 【遗迹传闻级·不可常规排期】传闻为远古前哨集中转换站级别的超大尺度元素能流调度核心，可统筹整片区域的风压、水汽、热流与雷电势能，亦是均位 B 同调三元共鸣的元素核心（强度6）。风险：极度罕见且热负荷恐怖，无整套散热阵列与三符共鸣稳压必致整板热崩。
+  summary: 【遗迹传闻级·不可常规排期】传闻为远古前哨集中转换站级别的超大尺度元素能流调度核心，可统筹整片区域的风压、水汽、热流与雷电势能，亦是均位 B
+    同调三元共鸣的元素核心（强度6）。风险：极度罕见且热负荷恐怖，无整套散热阵列与三符共鸣稳压必致整板热崩。
   rationale: 保留“潮汐井”传闻级高等元素核心定位，并与均位 B（坚韧+心灵+元素）三符共鸣严格对齐。
   port_pattern: 均
   granted_capability: 大尺度区域风热电要素统筹与均位B同调三元共鸣核心
@@ -1324,8 +1341,8 @@
   is_cooling: false
   eci_weight: 9.5
 - id: RN-CUSTOM-01
-  name: 陆沉改良·低功耗组织维持器
-  diegetic_alias: 低功耗维持板
+  name: 陆沉改刻·续脉微符
+  diegetic_alias: 续脉微符
   grade: 初等
   channel: 繁育
   manufacturing_source: protagonist_custom
@@ -1337,7 +1354,8 @@
   price_black_raw_ep: 150
   integrity_floor_overclock: 0.75
   summary: 陆沉在真实界工坊结合沈知薇生理数据自主研发改刻的繁育系专用小板，在受伤组织低功率维持工况下降低晶耗 8%–12%（因繁育系由蜂后新研发、未经类猿文明多年迭代，底纹仍有真实优化空间）。
-  rationale: 仅限真实界加工；繁育系属蜂后自研新通道而非类猿千年迭代成熟系，陆沉凭超人思维推导出受伤组织低功率维持脉冲占空比最优解（焊装封装交由文青/真实工坊落地），实现 8%–12% 晶体节流。
+  rationale: 仅限真实界加工；繁育系属蜂后自研新通道而非类猿千年迭代成熟系，陆沉凭超人思维推导出受伤组织低功率维持脉冲占空比最优解（焊装封装交由文青/真实工坊落地），实现
+    8%–12% 晶体节流。
   port_pattern: 邻
   sub_role: 医疗/维持
   granted_capability: 低晶耗创伤组织长效稳态维持
@@ -1345,8 +1363,8 @@
   is_cooling: false
   eci_weight: 1.3
 - id: RN-CUSTOM-02
-  name: 陆沉改刻·双路相变散热微板
-  diegetic_alias: 相变散热微板
+  name: 陆沉改刻·双流寒符
+  diegetic_alias: 双流寒符
   grade: 初等
   channel: 元素
   manufacturing_source: protagonist_custom
@@ -1357,7 +1375,8 @@
   price_refurb_ep: 240
   price_black_raw_ep: 145
   integrity_floor_overclock: 0.78
-  summary: 陆沉在真实界灰槽栈基于 RN-059 既有类猿元素底纹复刻、并嫁接磁暴领主驼峰基散热瓣与现代微通道热管封装制成的散热微板，专配七区蜂巢符文板元素区邻格导热耦合，靠外封装与新生物素材使短时峰值排热上限提升约 15%。
+  summary: 陆沉在真实界灰槽栈基于 RN-059 既有类猿元素底纹复刻、并嫁接磁暴领主驼峰基散热瓣与现代微通道热管封装制成的散热微板，专配七区蜂巢符文板元素区邻格导热耦合，靠外封装与新生物素材使短时峰值排热上限提升约
+    15%。
   rationale: 仅限真实界加工；元素系经类猿多年迭代底纹已近最优，本板不强行改写类猿元素底纹，而是走“纯复刻底纹＋外封装与领主散热素材嫁接”的工程特化路线。
   port_pattern: 间
   sub_role: 散热/辅助
@@ -1366,8 +1385,8 @@
   is_cooling: true
   eci_weight: 1.4
 - id: RN-CUSTOM-03
-  name: 陆沉改刻·窄带相位标定小板
-  diegetic_alias: 相位标定小板
+  name: 陆沉改刻·听潮微符
+  diegetic_alias: 听潮微符
   grade: 初等
   channel: 精神
   manufacturing_source: protagonist_custom

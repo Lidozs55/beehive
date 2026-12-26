@@ -186,13 +186,17 @@ def validate_world(world: WorldData, *, strict_foreshadow_order: bool = False) -
                 )
 
     for it in world.items.values():
+        if it.shop_shelf == "场景衍生" and it.price_hive_coin != 0:
+            err("SHOP-SHELF", f"Scenario drop {it.id} ({it.name}) must have price_hive_coin == 0", "canon/entities/items/")
+        elif it.shop_shelf != "场景衍生" and it.price_hive_coin <= 0:
+            err("SHOP-SHELF", f"Shop item {it.id} ({it.name}) on shelf {it.shop_shelf} must have price_hive_coin > 0", "canon/entities/items/")
         if "Phase 3" in it.unlock_rule:
-            err("ADR-011", f"shop item {it.id} ({it.name}) references Phase 3/story relic unlock_rule", "canon/entities/items.yaml")
+            err("ADR-011", f"shop item {it.id} ({it.name}) references Phase 3/story relic unlock_rule", "canon/entities/items/")
         if it.real_world_equivalent:
             for m in TG_REF_RE.finditer(it.real_world_equivalent):
                 tg_id = m.group(1)
                 if tg_id not in world.gear:
-                    err("FK-MISSING", f"Item {it.id} real_world_equivalent references unknown gear {tg_id}", "canon/entities/items.yaml")
+                    err("FK-MISSING", f"Item {it.id} real_world_equivalent references unknown gear {tg_id}", "canon/entities/items/")
 
     for r in world.runes.values():
         if r.parent_rune_id and r.parent_rune_id not in world.runes:

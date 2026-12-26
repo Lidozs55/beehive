@@ -1,0 +1,444 @@
+- id: IT-004
+  name: 制式 9mm 半自动手枪
+  diegetic_alias: 制式手枪
+  tier: R0
+  category: 热兵器/通用
+  price_hive_coin: 35
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 前哨配额制式半自动手枪＋计数实弹匣（清单外无补给）
+  summary: 15 发弹匣，50 米内稳定中近距直射火力与威慑 限制：弹药逐发计数消耗；枪声暴露位置；后坐与卡壳依赖实操排障
+  shop_shelf: 热能
+- id: IT-150
+  name: 便携阻燃隔热斗篷
+  diegetic_alias: 阻燃隔热斗篷
+  tier: R0
+  shop_shelf: 热能
+  category: 热能/防护
+  price_hive_coin: 60
+  consumable: false
+  unlock_rule: Phase 1 常驻 R0 货架
+  real_world_equivalent: null
+  summary: 多叠层芳纶与铝箔微孔复合阻燃隔热斗篷，可短时抵御明火掠烧、高温热辐射并提供基础热成像衰减，折叠后仅占半格携行位。
+  rationale: 填补热能货架 R0 档抗热防护空白，贴合非民用实战映射原则。
+- id: IT-130
+  name: 亚音速微声弹药包
+  diegetic_alias: 亚音速弹包
+  tier: R0
+  category: 弹药/潜行耗材
+  price_hive_coin: 65
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 前哨实装 TG-55 同型 1:1 练兵镜像：30 发减装药重弹头亚音速特化弹药（适配 9mm 手枪与 4.7mm
+    微声卡宾）
+  summary: 彻底消除弹头超音速音爆，配合微声卡宾（IT-122）或消音套件（IT-136）可将枪声压低至 15 米外难辨方向 限制：初速偏低导致 50 米外弹道下坠明显；对凯夫拉背心（IT-007）及以上护具穿透乏力
+  rationale: 构建特化弹药体系的 R0 入门耗材，让热武器在声学敏感试炼中具备合法战术入口。
+  shop_shelf: 热能
+- id: IT-131
+  name: 霰弹破门与非致命豆袋弹包
+  diegetic_alias: 破门豆袋弹
+  tier: R0
+  category: 弹药/突入耗材
+  price_hive_coin: 75
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 前哨实装 TG-56 同型 1:1 练兵镜像：12 号烧结锌粉破门弹 4 发＋凯夫拉铅粒豆袋痛击弹 4 发组合包
+  summary: 专配折叠短喷（IT-121）：破门弹抵近 10cm 击碎门锁铰链后瞬间粉化无跳弹误伤；豆袋弹 20 米内一发即可令无甲目标剧痛倒地实现活捉 限制：破门弹离口
+    3 米即失去杀伤力；豆袋弹对厚防刺服失效且近距击中头颈仍具致命风险
+  rationale: 赋予低阶霰弹枪鲜明的功能分化，满足破障突入与非致命拘束双场景需求。
+  shop_shelf: 热能
+- id: IT-024
+  name: 一次性散热贴与便携电池组
+  diegetic_alias: 散热贴电组
+  tier: R0
+  category: 供能/散热耗材
+  price_hive_coin: 85
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 相变吸热贴片包＋三防 20000mAh 磷酸铁锂移动电源
+  summary: 给过热装备紧急贴片降温，并为常规电子件提供备用直流电 限制：贴片吸热饱和即失效不可复用；电池低温掉电快，遭穿刺起火
+  shop_shelf: 热能
+- id: IT-121
+  name: 折叠短管战术霰弹枪
+  diegetic_alias: 折叠短喷
+  tier: R0
+  category: 热兵器/近战压制
+  price_hive_coin: 95
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 前哨实装 TG-49 同型 1:1 练兵镜像：12 号无托折叠泵动短管霰弹枪（4+1 发管仓，含基础鹿弹 8 发）
+  summary: 15 米内近距面杀伤与破门利器，折叠后可藏入外勤大衣，原生适配破门弹与豆袋弹（IT-131） 限制：20 米外散布急剧扩大；单发退壳装填耗时；枪声震耳且无抵肩时后坐极易震伤腕部
+  rationale: 补齐 R0 阶段除 9mm 手枪外的近距热武器梯队，为室内突入与破障提供低门槛高威慑选项。
+  shop_shelf: 热能
+- id: IT-132
+  name: 钨芯穿甲与破晶压电特化弹药组
+  diegetic_alias: 穿甲破晶弹
+  tier: R1
+  category: 弹药/穿甲耗材
+  price_hive_coin: 210
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 前哨实装 TG-38 同型 1:1 练兵镜像：30 发配组步枪/机枪弹（每 4 发钨合金穿甲弹配 1 发可见/近红外双模曳光弹）
+  summary: 显著提升卡宾、精步与机枪对掩体、防弹玻璃与中阶插板的击穿率，曳光尾迹可直观修正弹着点并为小队标定集火方位 限制：曳光弹道同时反向暴露射手掩体坐标；高硬钨芯过穿软目标时停止作用反而略逊普通弹
+  rationale: R1 中坚穿甲弹药，在破甲收益与位置暴露代价间形成硬核战术权衡。
+  shop_shelf: 热能
+- id: IT-036
+  name: 便携脉冲焊枪与切割头
+  diegetic_alias: 脉冲焊枪
+  tier: R1
+  category: 工程/改装
+  price_hive_coin: 230
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携式锂电逆变脉冲点焊/等离子微切割机
+  summary: 焊接封死铁门铰链或熔切薄钢板，兼作现场修补装备工具 限制：强弧光与高温极易暴露位置；耗电/耗气极快；裸眼直视致电光性眼炎
+  shop_shelf: 热能
+- id: IT-133
+  name: 导电拖丝与微爆破功能弹药包
+  diegetic_alias: 导电微爆弹
+  tier: R1
+  category: 弹药/战术耗材
+  price_hive_coin: 240
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 前哨实装 TG-57 同型 1:1 练兵镜像：碳纤导电拖丝低速弹 3 发＋延时穿窗微爆破榴弹 3 发（兼容下挂/四联榴弹筒）
+  summary: 导电拖丝弹命中掩体或积水后拉出 40 米隐蔽导丝，可直接衔接电弧或高压电击绕盾杀伤；微爆破弹穿透薄墙/玻璃后 0.3 秒内爆清场 限制：拖丝挂到铁丝网或锐角即拉断，雨天绝缘不良易反电射手；微爆破弹对钢筋混凝土承重墙无效
+  rationale: 强化热武器与元素/电子战术的跨模联动，避免枪械沦为单一数值白板。
+  shop_shelf: 热能
+- id: IT-136
+  name: 通用导轨声光抑焰消音套件
+  diegetic_alias: 消音抑焰套件
+  tier: R1
+  category: 挂件/隐蔽射击
+  price_hive_coin: 260
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 前哨实装 TG-58 同型 1:1 练兵镜像：快拆钛合金多孔抑焰消音筒＋快装防烫集壳袋套装
+  summary: 为制式手枪、快拆精步或轻机枪提供快速声光压制，消除夜间枪口焰并收集滚烫弹壳防止遗留物证与暴露热斑 限制：连射超 30 发消音筒外表升温至 250°C
+    以上成热像靶标；加装后枪长增加 16 cm 影响窄室灵活性
+  rationale: 补齐枪械改装模块，使热武器在潜行、取证与夜战流派中可按需微调声光热特征。
+  shop_shelf: 热能
+- id: IT-151
+  name: 轻量化相变防寒作训服
+  diegetic_alias: 相变防寒服
+  tier: R1
+  shop_shelf: 热能
+  category: 热能/低温防护
+  price_hive_coin: 270
+  consumable: false
+  unlock_rule: Phase 1 存活 >= 2 场或 B 级以上解锁
+  real_world_equivalent: null
+  summary: 内置微胶囊相变蓄热内衬与防风透湿外层的轻量化作训服，在 -35°C 极寒与低温相变袭击下维持核心体温与关节灵活度。
+  rationale: 补齐热能货架中低档防寒/抗低温相变防护装具空白。
+- id: IT-122
+  name: 无壳紧凑突击卡宾枪
+  diegetic_alias: 无壳卡宾
+  tier: R1
+  category: 热兵器/中距精准
+  price_hive_coin: 280
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 前哨实装 TG-46 同型 1:1 练兵镜像：4.7mm 无壳紧凑突击卡宾枪＋一体式折流消音管（30 发弹匣，无抛壳窗热迹）
+  summary: 兼顾中近距点射精度与低噪隐蔽，零抛壳设计不留弹壳物证，顶部/尾部导轨直接兼容 IT-047 泄压枪托与 IT-134 火控镜 限制：连续速射超
+    60 发无壳药室过热易自燃卡壳；常规穿甲弱，须配合亚音速或穿甲弹包发挥上限
+  rationale: 建立 R1 常规热武器主干，同时盘活既有的 IT-047 后坐力矢量泄压枪托与微声潜行战术。
+  shop_shelf: 热能
+- id: IT-051
+  name: 相变恒温内衬背心
+  diegetic_alias: 恒温内衬
+  tier: R1
+  category: 坚韧/耐受
+  price_hive_coin: 320
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 石蜡基相变微胶囊（PCM）控温内衬背心
+  summary: 在 -20°C 至 55°C 极端环境中维持核心体温稳定约 3 小时，减少失温与中暑 限制：蓄热/蓄冷饱和后变为闷热累赘；无法抵挡明火直烧与液氮直喷
+  shop_shelf: 热能
+- id: IT-134
+  name: 多频热像弹道火控瞄具
+  diegetic_alias: 多频火控镜
+  tier: R1
+  category: 挂件/火控引擎
+  price_hive_coin: 320
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 前哨实装 TG-43 同型 1:1 练兵镜像：导轨式激光测距＋气象/重力弹道解算＋热像边缘叠层光学瞄具
+  summary: 一键测距并实时解算风偏与提前量，在镜内标出修正瞄准点并穿透薄烟勾勒人体热轮廓，大幅抬升 IT-122/IT-123/IT-124 首发命中率；前置微孔偏振罩可大幅抑制镜头猫眼反光
+    限制：满电连续开启热像续航仅 5 小时；暴雨、浓烟下激光测距严重衰减；强电磁脉冲未屏蔽时解算芯片重启退化为普通光学镜
+  rationale: 建立狙击/反狙击闭环，使既有的 IT-095 光学瞄具反制激光镜在实战中拥有明确高价值猎物。
+  shop_shelf: 热能
+- id: IT-057
+  name: 铝热剂定点熔穿棒
+  diegetic_alias: 铝热熔穿棒
+  tier: R1
+  category: 元素/热能
+  price_hive_coin: 330
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 军用级铝热剂（氧化铁＋铝粉）破障熔穿棒
+  summary: 点燃后达 2200°C 高温，15 秒熔穿 15mm 钢板、重型门栓或销毁设备 限制：强光与灼热烟柱全场可见；点燃后不可熄灭，水浇反致蒸汽爆炸
+  shop_shelf: 热能
+- id: IT-058
+  name: 液氮速冻喷雾罐
+  diegetic_alias: 液氮喷雾罐
+  tier: R1
+  category: 元素/低温
+  price_hive_coin: 340
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携高压液态氮/超低温冷媒定向喷射罐
+  summary: 瞬间将金属锁芯、机械关节或地面水渍冻至脆化，配合敲击一击碎裂 限制：喷射距离仅 1.5 米；密闭空间大量喷射导致窒息；罐体受击易爆裂
+  shop_shelf: 热能
+- id: IT-123
+  name: 高稳态无壳精确射手步枪
+  diegetic_alias: 无壳精步
+  tier: R1
+  category: 热兵器/远程精准
+  price_hive_coin: 360
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 前哨实装 TG-37 同型 1:1 练兵镜像：6.5mm 快拆式半自动精确射手步枪（10 发弹匣，手提箱 30 秒拼装归零）
+  summary: 300 米内稳定首发命中的中远程点杀主力，标配全长战术导轨，可与 IT-047 泄压枪托、IT-095 反瞄镜及 IT-134 弹道火控镜无缝联动
+    限制：空枪重 4.1 kg（含 10 发满匣 4.42 kg）窄廊转身笨拙；拆装归零耗时 30 秒无法遭遇战瞬抽；连续快射超 40 发枪管热漂移明显，高膛压枪声传播超
+    1 公里
+  rationale: 补足狙击与精确射手流派在模拟端长期缺失的主战长枪载体，彻底激活 IT-047 与 IT-095 的协同生态。
+  shop_shelf: 热能
+- id: IT-142
+  name: 雷丝微电弧防卫枪
+  diegetic_alias: 雷丝电弧枪
+  tier: R1
+  category: 科幻热武/非致命控场
+  price_hive_coin: 380
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 前哨实装 TG-62 同型 1:1 练兵镜像：双路微细导电离子丝脉冲电弧发射器（射程 12 米，可换 4 发电容弹匣）
+  summary: 几乎无声无焰的非致命近距控场利器，击中后瞬间引发全身骨骼肌强直痉挛 5 秒，并可短时扰乱目标贴身未屏蔽电子瞄具与通讯器 限制：射程仅 12 米且易被厚绝缘外勤服或陶瓷板挡下；暴雨积水环境下可能沿水膜回路反电持枪者
+  rationale: 填补 R1 非致命科幻枪械空白，满足活捉、止暴与弱电干扰多用途需求。
+  shop_shelf: 热能
+- id: IT-062
+  name: 穿墙微振激光雷达
+  diegetic_alias: 穿墙微振仪
+  tier: R2
+  category: 精神/侦察引擎
+  price_hive_coin: 680
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 激光多普勒测振仪（LDV）远程声学监听装置
+  summary: 向门窗玻璃或薄隔板射出不可见激光，通过纳米级声振反射还原室内交谈与脚步 限制：遇厚混凝土/双层真空隔音玻璃失效；红外观测镜可发现其光束反向定位操作者
+  shop_shelf: 热能
+- id: IT-137
+  name: 弹匣余弹与膛温联动战术护木
+  diegetic_alias: 智能护木
+  tier: R2
+  category: 挂件/火力管控
+  price_hive_coin: 720
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-59 同型 1:1 练兵镜像：压电计数＋热电偶膛温监测导轨护木（支持骨传导震动警示与目镜 HUD
+    联动）
+  summary: 实时读取精确余弹与无壳药室临界温度，在枪管过热前 5 发通过握把微振预警并可选启用物理锁机防自燃炸膛，配合 SK-063 掌控对射节奏 限制：须与多光谱目镜（IT-147）或耳机配对才可看数值；遭强
+    EMP 冲击后传感器黑屏退化为普通护木
+  rationale: 将“无壳弹药室过热/弹药计数”世界观硬限制转化为可量化操作的战术微操件。
+  shop_shelf: 热能
+- id: IT-125
+  name: 多级电磁线圈手枪
+  diegetic_alias: 线圈手枪
+  tier: R2
+  category: 科幻热武/电磁直射
+  price_hive_coin: 780
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-51 同型 1:1 练兵镜像：三级微型电磁加速手枪＋高倍率超级电容握把（12 发 6mm 铁磁针弹）
+  summary: 零火药燃气、零枪口焰与极低发射噪声，拨钮可在“亚音速静音穿透”与“超音速破轻甲”两档间瞬切，真空与水下均可击发 限制：高功率档每发回充需 1.5
+    秒无法连泼；强 EMP 或磁暴（如 IT-093/IT-108）会直接烧毁驱动桥电路
+  rationale: R2 轻型科幻手枪代表，在密闭/真空/禁火或静音场景中提供传统火药枪不可替代的物理优势。
+  shop_shelf: 热能
+- id: IT-135
+  name: 单兵外骨骼稳姿炮架臂
+  diegetic_alias: 外骨骼炮架
+  tier: R2
+  category: 挂件/承力射击
+  price_hive_coin: 820
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-41 同型 1:1 练兵镜像：脊背腰托式三轴液压陀螺稳姿机械臂（兼容重型长枪、机枪与导轨步枪）
+  summary: 将重武器 80% 自重转移至髋腿骨骼，主动阻尼抵消 70% 连射枪口上跳，与 IT-047 泄压枪托联用可让单兵移动中稳控轻机枪泼水 限制：自重
+    3.1 kg 且展开体积偏大，严重限制卧姿贴地与钻行窄管；机械臂液压阀受损后会卡死射界角度
+  rationale: 盘活 IT-047 泄压枪托并解决重火力单兵机动的物理瓶颈，强化重火流派的硬科幻机械美学。
+  shop_shelf: 热能
+- id: IT-124
+  name: 轻量化聚合物弹链通用机枪
+  diegetic_alias: 轻量化机枪
+  tier: R2
+  category: 热兵器/火力压制
+  price_hive_coin: 880
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-50 同型 1:1 练兵镜像：聚合物弹壳轻量化 5.56mm 弹链通用机枪（100 发软弹箱，较传统机枪减重
+    35%）
+  summary: 单兵可携的持续饱和压制核心，200 米内泼水封死走廊与掩体探头窗；配 IT-047 泄压枪托或 IT-135 射界稳姿臂可实现移动短点射 限制：连射超
+    120 发枪管赤红精度崩塌须停火散热或换管；弹药消耗极快且热像仪下枪管亮如灯柱
+  rationale: 支撑“火力不足恐惧症”重火压制流派的核心引擎，验证肉身强化上限约 3 倍常人设定下饱和热火力的统治力。
+  shop_shelf: 热能
+- id: IT-138
+  name: 枪口激光指示与反猫眼蜂窝滤罩
+  diegetic_alias: 蜂窝滤罩组
+  tier: R2
+  category: 挂件/反狙防护
+  price_hive_coin: 940
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-60 同型 1:1 练兵镜像：偏振微孔反反光蜂窝镜罩＋双模近红外/可见脉冲激光目标指示器
+  summary: 蜂窝滤罩可削弱 90% 瞄具镜头猫眼回光，专门反制 IT-095 反瞄镜的自动激光锁毁；侧置指示器可静默照射 400 米内目标引导 IT-129
+    巡飞微弹 限制：加装蜂窝罩会损失约 25% 弱光进光量；近红外激光束在敌方夜视仪/多光谱目镜下清晰可见
+  rationale: 补全光学侦察与反狙击的“矛与盾”博弈链，让 IT-095、IT-134、IT-138、IT-129 环环相扣。
+  shop_shelf: 热能
+- id: IT-126
+  name: 智能拐角铰接卡宾枪
+  diegetic_alias: 拐角卡宾
+  tier: R2
+  category: 科幻热武/室内突入
+  price_hive_coin: 960
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-52 同型 1:1 练兵镜像：电控 60° 中段铰接卡宾枪＋枪口光纤微光观瞄屏（适配常规无壳弹匣）
+  summary: 人员完全藏于承重墙或掩体后即可左右 60° 探出枪管完成无伤拐角侦察与精确点射，室内巷战零风险压制死角 限制：铰接轴在大连发后坐下易出现归零漂移；枪口探出瞬间易被贴墙近战手反向抓管夺枪；遭强电磁干扰时观瞄屏黑屏
+  rationale: 强化 CQB 与双人协防流派的近未来战术感，突出“物理掩体博弈”而非单纯数值对拼。
+  shop_shelf: 热能
+- id: IT-079
+  name: 牺牲式热沉装甲片
+  diegetic_alias: 热沉装甲片
+  tier: R2
+  category: 坚韧/元素/转化引擎
+  price_hive_coin: 1000
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 碳化硅外层＋高焓熔盐相变快拆蓄热护板
+  summary: 挂于左臂或胸前，吸收火焰、激光或电击转化为内部相变核心高温蓄能 限制：蓄满 8 秒内不脱离即反向熔穿内衬烫伤主人；反利用：吸满敌方火攻后一键弹射甩回敌阵当高温燃烧弹
+  shop_shelf: 热能
+- id: IT-127
+  name: 四联模块化功能榴弹筒
+  diegetic_alias: 四联榴弹筒
+  tier: R2
+  category: 热兵器/面域控场
+  price_hive_coin: 1080
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-53 同型 1:1 练兵镜像：40mm 四管碳纤转轮低速榴弹发射器（含烟雾/震撼/破门基础配弹 4
+    发）
+  summary: 150 米内曲射越障打击掩体后目标，四管独立选发可混装烟雾、破障、导电拖丝与微爆破弹（IT-133），瞬间改写交火地形 限制：空重 3.8 kg
+    且再装填需 12 秒；15 米内引信未解除保险仅具钝击力；狭小低矮房间易误触顶棚反伤自身
+  rationale: 补齐中阶曲射与面域控场热武器，与多种功能弹药形成高自由度战术组合。
+  shop_shelf: 热能
+- id: IT-152
+  name: 便携偏转式热能防护罩
+  diegetic_alias: 热能偏转护罩
+  tier: R2
+  shop_shelf: 热能
+  category: 热能/能量护罩
+  price_hive_coin: 1120
+  consumable: false
+  unlock_rule: Phase 1 S 级定向刷新或 Phase 2 A 级以上配额解锁
+  real_world_equivalent: null
+  summary: 定向磁约束热等离子偏转屏障发生器，展开后在身前形成 120° 弧形高能热辐射与激光偏转护罩，可硬抗短时高能激光、喷火与热冲击波；单次续航极短，过载后需强制散热冷却，对纯实弹动能穿透偏转有限。
+  rationale: 补齐热能货架高阶能量防护罩定位，与动能护盾形成清晰分工。
+- id: IT-092
+  name: 真空内爆灭火手雷
+  diegetic_alias: 内爆灭火雷
+  tier: R2
+  category: 元素/爆破引擎
+  price_hive_coin: 1280
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 快速吸热脱氧负压内爆特种灭火弹
+  summary: 触发后 0.5 秒剧烈耗氧降温熄灭半径 5 米大火，同时制造向心负压拽倒掩体后目标并吸破门窗 限制：密闭小室投掷会连己方肺部一并抽空致短暂窒息；对非燃性物理投射物无阻挡
+  shop_shelf: 热能
+- id: IT-149
+  name: 肩扛式轻型多用途破甲火箭筒
+  diegetic_alias: 肩扛破甲筒
+  tier: R2
+  category: 热兵器/重型破障
+  price_hive_coin: 1280
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-40 同型 1:1 练兵镜像：碳纤发射筒＋串联聚能破甲弹与温压破障弹各 1 发（有效射程 220
+    米）
+  summary: 单兵重型破障与反重甲底牌，220 米内一发即可轰开厚混凝土工事或重创重甲目标，手感与尾焰安全规程完全对齐真实界 TG-40 限制：空重连双弹
+    4.8 kg；尾焰后喷危险区达 5 米，严禁在密闭室内或背靠墙壁处击发；巨响与强红外尾迹瞬间暴露坐标，装填耗时约 15 秒
+  rationale: 补全真实界 TG-40 在模拟商店的 1:1 练兵镜像，确保蜂后内外热武器库完全统一。
+  shop_shelf: 热能
+- id: IT-094
+  name: 相变冰霜地雷
+  diegetic_alias: 冰霜地雷
+  tier: R2
+  category: 元素/陷阱引擎
+  price_hive_coin: 1320
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 压缩二氧化碳/吸热盐复合瞬态致冷地雷
+  summary: 踩踏瞬间释放超冷吸热剂，0.5 秒冻结地面水汽形成极滑镜冰并脆化靴底与轻甲 限制：极度干燥沙漠环境冰层减半；联动：先泼水或配合消防喷淋可把整条走廊冻成死亡滑梯
+  shop_shelf: 热能
+- id: IT-095
+  name: 光学瞄具反制激光镜
+  diegetic_alias: 反瞄激光镜
+  tier: R2
+  category: 元素/精神/反狙引擎
+  price_hive_coin: 1320
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 主动光电对抗（DIRCM 便携版）光学镜头探测致盲仪
+  summary: 自动侦测 300 米内敌方光学镜头“猫眼效应”反光，毫秒级回射窄脉冲激光致盲或烧毁镜片 限制：遇普通玻璃反光易误触发暴露己方位置；对裸眼机械准星或金属盾后观察孔无效
+  shop_shelf: 热能
+- id: IT-097
+  name: 逆向热力学冷核匣
+  diegetic_alias: 双极冷核匣
+  tier: R3
+  category: 元素/双极底牌
+  price_hive_coin: 2100
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 超高功率多级帕尔贴/热泵瞬态热力学搬运器
+  summary: 启动后前端 2 米骤降至 -60°C 瞬冻脆化，后端同时喷出等量 +450°C 高压热浪，一器两用 限制：能量守恒绝不凭空造冷，操作者必须同时承受两端反推与极端温差，隔热手套仅撑
+    6 秒
+  shop_shelf: 热能
+- id: IT-148
+  name: 相变蓄热热匿自适应披风
+  diegetic_alias: 相变热匿披风
+  tier: R3
+  category: 防护/隐蔽底牌
+  price_hive_coin: 2350
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 前哨实装 TG-45 同型 1:1 练兵镜像：高焓相变蓄热内衬＋微棱镜低可视自适应散热披风（重 2.1 kg）
+  summary: 同时压制可见光对比度与人体长波红外辐射，10 分钟内将体表热特征压平至接近环境背景，直接克制热像火控镜（IT-134）与多光谱目镜（IT-147）
+    限制：相变蓄热上限仅 10 分钟，饱和后瞬间变身闷热保温层须立刻脱卸排热；高速奔跑时下摆飘动仍会暴露轮廓
+  rationale: R3 级高阶热隐蔽底牌，补全“热成像火控 vs 相变热匿”的硬科幻反制闭环。
+  shop_shelf: 热能
+- id: IT-128
+  name: 晶能脉冲电磁导轨步枪
+  diegetic_alias: 晶能导轨枪
+  tier: R3
+  category: 科幻热武/重穿甲引擎
+  price_hive_coin: 2850
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 前哨实装 TG-39 同型 1:1 练兵镜像：便携式晶能脉冲电磁导轨步枪（次口径 5mm 钨芯箭弹，初速 1600
+    m/s）
+  summary: 顶级单兵直瞄穿甲重器，一发即可洞穿厚混凝土墙、重型陶瓷插板与中阶局部护壁（RN-039），有效射程 600 米 限制：主机＋电容轨重 5.6
+    kg，单发充能 5 秒且连发 4 次导轨瞬时升温超 200°C 须停火冷却；每射 10 发必须停机更换烧蚀导轨衬片；满充电容特征在电磁探测仪下极为显眼
+  rationale: R3 硬科幻直射顶点，与一次性熔毁的 IT-102 脉冲炮形成“可持续精确重穿甲 vs 一次清场”的清晰分工。
+  shop_shelf: 热能
+- id: IT-129
+  name: 微型制导巡飞微弹发射器
+  diegetic_alias: 巡飞微弹匣
+  tier: R3
+  category: 科幻热武/精确打击底牌
+  price_hive_coin: 3400
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 前哨实装 TG-54 同型 1:1 练兵镜像：三联 40mm 折叠翼巡飞微弹发射匣＋手持图像/激光末制导终端（含
+    3 枚微弹）
+  summary: 发射滞空 90 秒、半径 500 米的低噪微弹，可绕过建筑拐角或钻窗精确打击掩体后高价值目标，支持 IT-138 激光指示器协同引导 限制：单枚战斗部仅等价轻型手雷，对重甲穿透有限；易被稠密烟幕、防空捕网与
+    IT-141 假频魔方切断图传致失控坠毁
+  rationale: R3 标志性近未来精准打击装备，将侦察、电子战与火力打击串成闭环博弈。
+  shop_shelf: 热能

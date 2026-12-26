@@ -1,0 +1,232 @@
+- id: IT-153
+  name: 广谱生物解毒注射笔
+  diegetic_alias: 生物解毒笔
+  tier: R0
+  shop_shelf: 其他
+  category: 其他/生物解毒
+  price_hive_coin: 65
+  consumable: true
+  unlock_rule: Phase 1 常驻 R0 货架
+  real_world_equivalent: null
+  summary: 单支装自动注射广谱螯合与中和剂，快速缓解常规神经毒素、酸雾灼伤与食源性中毒；注射后伴随 10 分钟轻度低血压与代谢倦怠。
+  rationale: 落实世界观【其他】货架多档位生物疗伤/解毒剂入门档（对应真实界繁育系辅助）。
+- id: IT-019
+  name: 止血带与壳聚糖止血粉
+  diegetic_alias: 止血带粉包
+  tier: R0
+  category: 急救/躯体耗材
+  price_hive_coin: 70
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: CAT 旋压式止血带＋壳聚糖急救止血粉包（医疗配额）
+  summary: 快速压迫四肢动脉大出血并促进创面凝血，争取后送时间 限制：一次性计数；止血带捆扎超 2 小时致肢体坏死；不恢复失血量
+  shop_shelf: 其他
+- id: IT-020
+  name: 躯体能量胶组
+  diegetic_alias: 能量胶
+  tier: R0
+  category: 恢复/躯体耗材
+  price_hive_coin: 75
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 高渗麦芽糊精电解质压缩能量胶（6 支装）
+  summary: 快速补充糖原与电解质，缓解剧烈奔袭后的躯体脱力与抽筋 限制：仅作用于躯体，零精神疲惫恢复；单次过量引起肠胃反胃
+  shop_shelf: 其他
+- id: IT-021
+  name: 外伤清创喷雾与弹力绷带
+  diegetic_alias: 清创喷雾
+  tier: R0
+  category: 急救/躯体耗材
+  price_hive_coin: 75
+  consumable: true
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 碘伏/氯己定便携喷雾＋自粘弹力加压绷带
+  summary: 清洗浅表创口防感染、加压包扎固定扭伤关节 限制：仅处理轻中度外伤，无法缝合深创或修复骨折；耗材用尽即无
+  shop_shelf: 其他
+- id: IT-155
+  name: 神经镇定与清醒滴剂
+  diegetic_alias: 清醒镇定滴剂
+  tier: R0
+  shop_shelf: 其他
+  category: 其他/精神稳态
+  price_hive_coin: 80
+  consumable: true
+  unlock_rule: Phase 1 常驻 R0 货架
+  real_world_equivalent: null
+  summary: 舌下速效微剂量神经调节滴剂，迅速压制耳鸣、晕眩、肾上腺素过载引发的手抖与恐慌；药效消退后有轻度困倦反噬。
+  rationale: 落实世界观【其他】货架多档位精神稳态/回神药剂入门档（对应真实界精神系辅助）。
+- id: IT-158
+  name: 基础肌纤维微调剂
+  diegetic_alias: 基础肌力微调剂
+  tier: R0
+  shop_shelf: 其他
+  category: 其他/生理强化
+  price_hive_coin: 100
+  consumable: true
+  unlock_rule: Phase 1 限购 2 支（受 3 倍常人生理上限与日常“生活档封顶”死锁）
+  real_world_equivalent: null
+  summary: 小幅渐进式肌纤维与骨密度微调剂，单支仅微量提升约 5%–8% 基础肌力底盘；躯体强化仍以各场试炼通关零散发放为主，商店直购合计仅占总提升的小半，且模拟日常严守“生活档封顶”。
+  rationale: 呼应世界观限购生理强化剂定位，严控单次增幅防止破坏试炼成长主轴。
+- id: IT-161
+  name: 基础试炼情报卡
+  diegetic_alias: 基础情报卡
+  tier: R1
+  shop_shelf: 其他
+  category: 其他/规则凭证
+  price_hive_coin: 150
+  consumable: true
+  unlock_rule: Phase 1 起 T-24h 备战窗口（周日 04:00 至周一 03:00）限量开放
+  real_world_equivalent: null
+  summary: 消耗型试炼备战情报凭证，核销后在 T-24h 备战窗口解锁当期试炼的基础环境参数与一条模糊压力词补充提示，不泄露核心谜底与对手名单。
+  rationale: 使上卷第 13 章弃买情报卡及后续备战采购在商品库中有完整实体对应。
+- id: IT-163
+  name: 模拟组队卡（基础 2 人位）
+  diegetic_alias: 模拟组队卡
+  tier: R1
+  shop_shelf: 其他
+  category: 其他/规则凭证
+  price_hive_coin: 150
+  consumable: true
+  unlock_rule: Phase 2 T-28h（周日 00:00）锁单生效；含 2 窗口普适冷却，扩编至 3–6 人时在锁单界面按阶梯补差价
+  real_world_equivalent: null
+  summary: 虚拟商店统一直售的 2 人基础组队凭证（150 币）；若需扩编为 3–6 人小队，无须另购独立卡种，只需在 T-28h 锁单界面按人数阶梯直接补足差价（如
+    3 人补至 300 币），所有参与者共用 2 窗口冷却期。
+  rationale: 严格落实作者原设：商店直售 2 人基础卡，加人扩编按阶梯补差价。
+- id: IT-154
+  name: 复合抗毒与血氧维稳血清
+  diegetic_alias: 复合抗毒血清
+  tier: R1
+  shop_shelf: 其他
+  category: 其他/生物解毒
+  price_hive_coin: 240
+  consumable: true
+  unlock_rule: Phase 1 存活 >= 2 场或 B 级以上解锁
+  real_world_equivalent: null
+  summary: 高活性人工血清与载氧微球混合剂，可压制高阶生物剧毒扩散并短时稳住急性失血休克血氧；单场试炼限用 2 支，超量会引发严重肝肾代谢负荷。
+  rationale: 落实世界观【其他】货架主力档生物抗毒与急性维稳耗材。
+- id: IT-156
+  name: 深层精神稳态回神针
+  diegetic_alias: 精神回神针
+  tier: R1
+  shop_shelf: 其他
+  category: 其他/精神稳态
+  price_hive_coin: 260
+  consumable: true
+  unlock_rule: Phase 1 存活 >= 2 场或 B 级以上解锁
+  real_world_equivalent: null
+  summary: 强效中枢突触稳态注射剂，可在试炼内迅速清除急性认知过载、光学/听觉幻象残影与轻度心灵干扰；单场限用 1 次，连续使用产生显著耐受衰减，绝不修复规则契约扣走的永久记忆。
+  rationale: 落实世界观【其他】货架主力档回神药剂并严守不修复永久记忆红线。
+- id: IT-162
+  name: 动态高阶试炼情报卡
+  diegetic_alias: 高阶情报卡
+  tier: R1
+  shop_shelf: 其他
+  category: 其他/规则凭证
+  price_hive_coin: 260
+  consumable: true
+  unlock_rule: Phase 2 T-24h 备战窗口限量开放（按场次体量动态浮动于 225–300 币）
+  real_world_equivalent: null
+  summary: 面向 12/18 人多队高压场与终期考核的动态情报凭证，提供关键环境红线、异常封账/规则周期预警或次级机制提示，绝不透支核心真相。
+  rationale: 对应中卷多队博弈场 225/300 币动态情报卡采购记录。
+- id: IT-050
+  name: 局域神经阻滞镇痛贴
+  diegetic_alias: 阻滞镇痛贴
+  tier: R1
+  category: 坚韧/维持
+  price_hive_coin: 290
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 利多卡因透皮控释微针镇痛贴片（医疗配额）
+  summary: 贴敷创口周边 15 秒起效，屏蔽剧痛维持 40 分钟战斗动作不走形 限制：绝不治疗伤势；无痛导致极易二次撕裂出血；药效过后痛觉加倍反扑
+  shop_shelf: 其他
+- id: IT-052
+  name: 骨骼外固定气囊夹板
+  diegetic_alias: 气囊夹板
+  tier: R1
+  category: 坚韧/急救
+  price_hive_coin: 330
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 真空负压颗粒定型急救骨折固定夹板
+  summary: 套住骨折肢体一键充气硬化，允许伤员咬牙完成短距撤离或单手操作 限制：充气过压阻断末梢血流；被利刃划破瞬间泄气失效；仍需正规医疗复位
+  shop_shelf: 其他
+- id: IT-159
+  name: 进阶神经反应微调剂
+  diegetic_alias: 神经反应微调剂
+  tier: R1
+  shop_shelf: 其他
+  category: 其他/生理强化
+  price_hive_coin: 360
+  consumable: true
+  unlock_rule: Phase 1/2 限购 2 支（受 3 倍常人生理上限死锁）
+  real_world_equivalent: null
+  summary: 小幅优化神经突触传导与心肺耐力的微调剂，单支仅微量提升约 8%–10% 反应速度与持续作战耐力；与试炼零散属性强化互补，商店直购总计远低于试炼主干成长。
+  rationale: 维持克制的小幅成长曲线，杜绝氪币一步登天。
+- id: IT-157
+  name: 强效脑波锚定安神匣
+  diegetic_alias: 脑波安神匣
+  tier: R2
+  shop_shelf: 其他
+  category: 其他/精神稳态
+  price_hive_coin: 780
+  consumable: true
+  unlock_rule: Phase 1 S 级定向刷新或 Phase 2 A 级以上配额解锁
+  real_world_equivalent: null
+  summary: 一次性闭环经颅微电与药剂复合安神匣，在高压精神污染或群体失谐冲击下强行拉回意识基线 30 秒；用后 24 小时神经反应轻度迟滞，绝不修复规则契约永久记忆缺口。
+  rationale: 落实世界观【其他】货架进阶档极限回神底牌。
+- id: IT-069
+  name: 创面加速桥接凝胶泵
+  diegetic_alias: 桥接凝胶泵
+  tier: R2
+  category: 繁育/坚韧/急救引擎
+  price_hive_coin: 800
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 便携光固化生物蛋白创面快速缝合泵
+  summary: 30 秒内用活性蛋白纤维强行拉合撕裂深创止血，保住战地行动能力 限制：剧烈抽干伤者体液与体温引发寒战，须立刻补液保温；高感染风险，战后必须拆开清创
+  shop_shelf: 其他
+- id: IT-081
+  name: 阈值锁定肾上腺素泵
+  diegetic_alias: 肾上腺素泵
+  tier: R2
+  category: 坚韧/绝境引擎
+  price_hive_coin: 1040
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 闭环体征监测自动微量肾上腺素/去甲肾上腺素注射泵
+  summary: 监测到失血休克或心率骤降时自动推注血管收缩剂与强心剂，强行续住 180 秒清醒行动力 限制：药效结束立刻陷入深度休克，无急救即死；反利用：主动手触发抢出最后三分钟拼命窗口
+  shop_shelf: 其他
+- id: IT-160
+  name: 高阶代谢平衡微调剂
+  diegetic_alias: 代谢平衡微调剂
+  tier: R2
+  shop_shelf: 其他
+  category: 其他/生理强化
+  price_hive_coin: 1050
+  consumable: true
+  unlock_rule: 终生限购 1 支（逼近并死锁 3 倍常人生理红线）
+  real_world_equivalent: null
+  summary: 高阶全维代谢与肌骨协同细调剂，仅作逼近 3 倍常人生理红线前的最后约 10% 细调补齐；触及 3 倍上限后任何强化剂均彻底失效并触发剧烈生理排异。
+  rationale: 锚定 3 倍常人生理死锁上限与克制的后期细调体验。
+- id: IT-104
+  name: 优先权借位仲裁卡
+  diegetic_alias: 借位仲裁卡
+  tier: R3
+  category: 模拟规则/奇袭底牌
+  price_hive_coin: 2800
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 真实界无直接对应，工程平替为“单次超压烧毁式高频脉冲过载适配夹”
+  summary: 模拟端特异件：单次将手中任意一件 R0/R1 常规道具的接口仲裁优先级强行拔高至 4，持续 5 秒 限制：5 秒结束该道具永久碎裂不可修复；不提升物理破坏力，仅用于击穿高优先级防护壳
+  shop_shelf: 其他
+- id: IT-107
+  name: 异化血晶再生注射器
+  diegetic_alias: 血晶再生针
+  tier: R3
+  category: 繁育/坚韧/续命底牌
+  price_hive_coin: 3100
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 高浓度重组凝血因子＋仿生血红蛋白战地强效急救针（高危医疗配额）
+  summary: 30 秒内强行刺激血小板与纤维蛋白聚合，封堵大动脉断裂与脏器内出血，拉回垂死战力 限制：引发 41°C 排异高烧与剧烈肌肉抽搐，严禁 72 小时内二次注射否则血栓猝死；绝不救脑死亡
+  shop_shelf: 其他

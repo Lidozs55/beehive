@@ -84,6 +84,7 @@ class Item(StrictModel):
     name: str
     diegetic_alias: str
     tier: Literal["R0", "R1", "R2", "R3"]
+    shop_shelf: Literal["动能", "热能", "道具", "其他", "场景衍生"]
     category: str
     price_hive_coin: int
     consumable: bool = False
@@ -243,7 +244,7 @@ class Build(StrictModel):
 
 
 # ---------------------------------------------------------------------------
-# Characters & Trials (YAML metadata in data/, prose in story/)
+# Characters & Trials (YAML metadata in canon/, prose in bible/)
 # ---------------------------------------------------------------------------
 
 class CharacterDoc(StrictModel):

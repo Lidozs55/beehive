@@ -259,20 +259,26 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
     # L1: Outline TOC
     put("overview/outline-toc.md", render_outline_toc(root))
 
-    # L2: Items & Skills
-    shop_items = [it for it in world.items.values() if it.price_hive_coin > 0]
-    scenario_items = [it for it in world.items.values() if it.price_hive_coin == 0]
+    # L2: Items & Skills (grouped by official virtual shop shelves)
+    scenario_items = [it for it in world.items.values() if it.shop_shelf == "场景衍生"]
     is_lines = [
-        "# 道具与技能预演模板目录（L2）",
+        "# 道具与技能预演模板目录（L2 · 按虚拟商店六大货架分栏）",
         "",
-        "## 模拟商店与练兵镜像道具（`IT-*` · 真实世界失效）",
-        "| ID | 名称 | 正文俗名 | 档位 | 蜂巢币 | 消耗品 | 真实界平替 |",
-        "|---|---|---|---|---:|---|---|",
     ]
-    for it in shop_items:
-        is_lines.append(
-            f"| `{it.id}` | {it.name} | {it.diegetic_alias} | `{it.tier}` | {it.price_hive_coin} | {'是' if it.consumable else '否'} | {it.real_world_equivalent or '-'} |"
+    for shelf in ("动能", "热能", "道具", "其他"):
+        shelf_items = [it for it in world.items.values() if it.shop_shelf == shelf]
+        is_lines.extend(
+            [
+                f"## 【{shelf}】货架（共 {len(shelf_items)} 件 · 真实世界失效）",
+                "| ID | 名称 | 正文俗名 | 档位 | 二级分类 | 蜂巢币 | 消耗品 | 真实界平替 |",
+                "|---|---|---|---|---|---:|---|---|",
+            ]
         )
+        for it in shelf_items:
+            is_lines.append(
+                f"| `{it.id}` | {it.name} | {it.diegetic_alias} | `{it.tier}` | {it.category} | {it.price_hive_coin} | {'是' if it.consumable else '否'} | {it.real_world_equivalent or '-'} |"
+            )
+        is_lines.append("")
     if scenario_items:
         is_lines.extend(
             [

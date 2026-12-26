@@ -30,27 +30,27 @@
       reason: Phase 3 首批 3 趟高纯外勤采晶与灰槽栈反杀伏击战利品折现
     - currency: energy_point
       amount: -180
-      reason: 自造 RN-CUSTOM-02 双路相变散热微板耗材
+      reason: 自造 RN-CUSTOM-02 双流寒符耗材
     - currency: energy_point
       amount: -520
-      reason: 黑市裸板购入 RN-019 培养舱维稳板（中等繁育·邻）并灰槽栈退火复原
+      reason: 黑市裸板购入 RN-019 养源符（中等繁育·邻）并灰槽栈退火复原
     - currency: energy_point
       amount: -410
-      reason: 黑市裸板购入 RN-029 冲击吸收板（中等力量·邻）并灰槽栈退火复原
+      reason: 黑市裸板购入 RN-029 噬冲符（中等力量·邻）并灰槽栈退火复原
     - currency: energy_point
       amount: -180
-      reason: 黑市裸板购入 RN-015 催芽促根签（初等繁育·对）
+      reason: 黑市裸板购入 RN-015 催芽符（初等繁育·对）
     - currency: energy_point
       amount: -180
-      reason: 黑市裸板购入 RN-026 后坐分散片（初等力量·间）
+      reason: 黑市裸板购入 RN-026 散震符（初等力量·间）
     - currency: energy_point
       amount: -180
-      reason: 黑市裸板购入 RN-027 缓降制动符（初等力量·对）
+      reason: 黑市裸板购入 RN-027 缓降符（初等力量·对）
     rune_changes:
     - rune_id: RN-CUSTOM-02
       action: acquire
       integrity_after: 0.95
-      notes: 基于 RN-059 与磁暴散热瓣改刻的微通道导热板
+      notes: 凭既有拆解记录与文青 RN-059 实板对照、结合磁暴散热瓣改刻的微通道导热板
     - rune_id: RN-019
       action: acquire
       integrity_after: 0.84
@@ -77,7 +77,7 @@
       amount: 3800
       reason: 旧队友断肢组织再生舱连带垫资医疗债（旧制月息 4% 滚雪球）
 - id: EV-V3-002
-  title: 山南圣城高原死战：RN-059 蒸汽幕首秀与贺骁弃外骨骼击杀靳燃
+  title: 山南圣城高原死战：文青 RN-059 蒸汽幕首秀与贺骁弃外骨骼击杀靳燃
   volume: 3
   chapter_start: 825
   chapter_end: 894
@@ -114,19 +114,19 @@
       reason: 山南高原前置 3 趟高纯采晶＋RN-CUSTOM-01 公共账技术折抵＋伏击战缴获
     - currency: energy_point
       amount: -180
-      reason: 黑市裸板购入 RN-013 缓长保鲜片（初等繁育·邻）
+      reason: 黑市裸板购入 RN-013 缓生符（初等繁育·邻）
     - currency: energy_point
       amount: -180
-      reason: 黑市裸板购入 RN-016 浅创愈膜贴（初等繁育·邻）
+      reason: 黑市裸板购入 RN-016 生肌符（初等繁育·邻）
     - currency: energy_point
       amount: -465
-      reason: 黑市裸板购入 RN-007 念力微束板（中等精神·间）作日常主力
+      reason: 黑市裸板购入 RN-007 凝丝符（中等精神·间）作日常主力
     - currency: energy_point
       amount: -525
       reason: 补齐 3 枚制式初等转接复件（RN-002 黑市 130 + RN-014 官翻 175 + RN-023 官翻 220）
     - currency: energy_point
       amount: -800
-      reason: 合规租借与成果抵押换取 RN-022（高等繁育）与 RN-033（高等力量）短期配额押金
+      reason: 缴纳深层酸雾死区高危打捞勘查准入与战损高等板复核退火耗材费（回收蜂巢制式战损 RN-022 并换取 RN-033 合法登记）
     rune_changes:
     - rune_id: RN-013
       action: acquire
@@ -155,12 +155,12 @@
     - rune_id: RN-022
       action: acquire
       integrity_after: 0.94
-      notes: 凭母树潮滩合规记录向蜂后租借高等繁育接口板样片
+      notes: 从深层酸雾磁暴死区前哨老兵遗骸中回收蜂巢制式战损母源符（原持有者因晶能枯竭+强酸窒息绝境阵亡），经陆沉亲手退火修通
     - rune_id: RN-033
       action: acquire
       integrity_after: 0.92
-      notes: 以低功耗维持器成果与公共账抵押换取高等力量接口板配额
-  summary: 0.62 atm 高原环境下沈知薇行使低氧医疗否决权；返程伏击战中陆沉首秀 RN-059 湿布蒸汽幕，贺骁弃毁损外骨骼以血肉之躯惨胜击杀靳燃（全书统一唯一结局）。
+      notes: 以续脉微符成果与公共账抵押换取巨力符配额
+  summary: 0.62 atm 高原环境下沈知薇行使低氧医疗否决权；返程伏击战中文青以精准炮台三段连携首秀 RN-059 湿布蒸汽幕，贺骁弃毁损外骨骼以血肉之躯惨胜击杀靳燃（全书统一唯一结局）。
 - id: EV-V3-003A
   title: 均位 A 生命三元三符共鸣诞生陆照与初幕独立磨合
   volume: 3

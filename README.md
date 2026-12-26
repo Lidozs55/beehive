@@ -2,11 +2,10 @@
 
 硬科幻 × 无限流长篇小说（规划 **1,024 章**，三卷 **240 / 514 / 270 章** 与三阶段一一对齐）的创作仓库与轻量单源正典引擎。
 
-## 四域目录结构
+## 五域目录结构
 
 - **`chapters/`**：纯正文手稿区（`ch_0001.md` ...）
 - **`bible/`**：大纲、世界观、人物卡与试炼详设（`outlines/`、`worldbuilding/`、`characters/`、`trials/`）
-  - `chapters/`：正文草稿（写作期仅需章节号、标题、视角、状态极简头）
   - `outlines/`：全书总纲（`master.md`）与按卷分组的大纲及细纲（`vol1/`、`vol2/`、`vol3/`）
   - `worldbuilding/`：世界观与社会设定散文
   - `characters/`：人物小传
@@ -24,7 +23,7 @@
 ## 常用命令
 
 ```bash
-pip install -e ".[dev]"
+uv sync --extra dev  # 或 pip install -e ".[dev]"
 
 # 全量校验（数据结构、因果时间线、章节审计、旧设定与反漂移拦截）
 beehive check --strict-ids --strict-drift --show-warnings

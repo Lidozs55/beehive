@@ -227,7 +227,7 @@ def resolve_slots(slots: Sequence[BoardSlot], world: Any) -> List[PlacedRune]:
     for slot in slots:
         rune = world.runes.get(slot.rune_id)
         if rune is None:
-            raise KeyError(f"{slot.rune_id}: 未在 data/entities/runes.yaml 中注册")
+            raise KeyError(f"{slot.rune_id}: 未在 canon/entities/runes.yaml 中注册")
         expected_ports = GRADE_PORT_COUNT[rune.grade]
         if (
             len(slot.ports) != expected_ports
@@ -280,12 +280,12 @@ def validate_placements_against_world(
     placements: Sequence[PlacedRune],
     world: Any,
 ) -> List[str]:
-    """校验摆盘中的每枚符文实体是否与 SSOT data/entities/runes.yaml 严格一致。"""
+    """校验摆盘中的每枚符文实体是否与 SSOT canon/entities/runes.yaml 严格一致。"""
     errors: List[str] = []
     for p in placements:
         rune = world.runes.get(p.rune_id)
         if rune is None:
-            errors.append(f"{p.rune_id}: 未在 data/entities/runes.yaml 中注册")
+            errors.append(f"{p.rune_id}: 未在 canon/entities/runes.yaml 中注册")
             continue
         if rune.channel != p.channel:
             errors.append(f"{p.rune_id}: channel 不一致（SSOT={rune.channel}, 摆盘={p.channel}）")

@@ -1,0 +1,339 @@
+- id: IT-001
+  name: 碳钢直刃战术刀
+  diegetic_alias: 战术直刀
+  tier: R0
+  category: 冷兵器/通用
+  price_hive_coin: 25
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 440C/D2 钢制一体龙骨战术直刀（出勤清单配领，需保养磨耗入账）
+  summary: 切削、破绳、防身与撬开轻型缝隙，重心居中易上手 限制：无护手防滑易割掌；卷刃后破甲力骤降；贴身受长兵器克制
+  shop_shelf: 动能
+- id: IT-003
+  name: 伸缩合金甩棍
+  diegetic_alias: 伸缩甩棍
+  tier: R0
+  category: 冷兵器/力量
+  price_hive_coin: 30
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 4142 合金钢机械阻力伸缩警棍
+  summary: 折叠便携、一甩锁定，提供中近距钝击与格挡反击距离 限制：锁止机构沾泥沙易卡死；对重护具穿透不足；收回需硬面顿击
+  shop_shelf: 动能
+- id: IT-005
+  name: 钢丝弹弓与钢珠包
+  diegetic_alias: 钢丝弹弓
+  tier: R0
+  category: 投射/潜行
+  price_hive_coin: 35
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 高弹扁皮筋战术弹弓与 8mm 轴承钢珠袋
+  summary: 无声中距抛射钢珠或小型诱饵物，用于击碎灯具、触发机关与骚扰 限制：杀伤力低，仅伤无护具要害；皮筋低温硬化衰减；蓄力占双手
+  shop_shelf: 动能
+- id: IT-007
+  name: 凯夫拉软质防刺背心
+  diegetic_alias: 防刺背心
+  tier: R0
+  category: 护具/坚韧
+  price_hive_coin: 45
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: IIIA 级芳纶纤维软质防弹防刺内衬背心
+  summary: 覆盖躯干前后，有效抵御 R0 冷兵器劈刺与低速手枪弹 限制：不防穿甲步枪弹与重钝击震荡；透气差导致出汗脱水加快
+  shop_shelf: 动能
+- id: IT-008
+  name: 复合护臂护胫套装
+  diegetic_alias: 护臂护胫
+  tier: R0
+  category: 护具/格斗
+  price_hive_coin: 45
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 碳纤增强聚碳酸酯战术护臂与护胫
+  summary: 保护前臂与小腿迎面骨，降低格挡钝击与翻越刮擦伤 限制：仅覆盖局部；关节处无防护；受高优先级重击直接碎裂
+  shop_shelf: 动能
+- id: IT-009
+  name: 防飞溅战术护目镜
+  diegetic_alias: 防溅护目镜
+  tier: R0
+  category: 护具/侦察
+  price_hive_coin: 50
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: ANSI Z87.1 级防雾聚碳酸酯护目镜
+  summary: 防风沙、碎屑、化学飞溅与基础防眩光 限制：剧烈运动温差易起雾需停手擦拭；镜片划花影响夜间视距
+  shop_shelf: 动能
+- id: IT-010
+  name: 防尘滤毒半面罩
+  diegetic_alias: 滤毒面罩
+  tier: R0
+  category: 护具/生存
+  price_hive_coin: 50
+  consumable: false
+  unlock_rule: Phase 1 公共货架常驻
+  real_world_equivalent: 双滤盒硅胶工业防毒防尘半面罩与替换滤芯
+  summary: 过滤粉尘、浓烟与常规刺激性气体，保障低氧烟尘区呼吸 限制：呼吸阻力增大加快体力消耗；滤芯按工时饱和失效；无法隔绝缺氧环境
+  shop_shelf: 动能
+- id: IT-033
+  name: 折叠防弹盾牌
+  diegetic_alias: 折叠防弹盾
+  tier: R1
+  category: 防护/掩体
+  price_hive_coin: 210
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 超高分子量聚乙烯（UHMWPE）折叠战术防弹盾
+  summary: 公文包形态 2 秒展开为半身硬质护盾，抵挡正面步枪弹与破片 限制：展开后重 6.5kg 严重拖慢移动；侧面与下肢暴露；抗不住重穿甲弹
+  shop_shelf: 动能
+- id: IT-049
+  name: 反应式吸能护胸板
+  diegetic_alias: 吸能护胸板
+  tier: R1
+  category: 坚韧/承伤
+  price_hive_coin: 280
+  consumable: true
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 碳化硼陶瓷＋铝蜂窝压溃吸能防弹插板
+  summary: 内置蜂窝压溃芯材，受高能重击时通过结构形变吞掉 60% 钝击动能 限制：一次性结构压溃，挨过一记重击即失去缓冲力需换芯；自重 3.2kg
+  shop_shelf: 动能
+- id: IT-045
+  name: 液压助推外骨骼护肘
+  diegetic_alias: 液压护肘
+  tier: R1
+  category: 力量/近战
+  price_hive_coin: 290
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携液压阻尼辅助上肢外骨骼护臂
+  summary: 在挥击、撬门或举重瞬间提供约 25% 额外爆发力矩，突破常态腕力瓶颈 限制：必须有稳固脚下支撑点，悬空挥击反作用力扭伤肩关节；连续触发过热自锁
+  shop_shelf: 动能
+- id: IT-046
+  name: 电磁缓冲减震靴垫
+  diegetic_alias: 减震靴垫
+  tier: R1
+  category: 力量/机动
+  price_hive_coin: 290
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 磁流变液自适应缓冲战术靴垫
+  summary: 吸收 6 米以内高处坠落冲击力，并降低疾跑脚步声响 限制：超出额定高度直接击穿缓震伤膝；涉深水短路后变为死重硬底
+  shop_shelf: 动能
+- id: IT-047
+  name: 后坐力矢量泄压枪托
+  diegetic_alias: 泄压枪托
+  tier: R1
+  category: 力量/射击
+  price_hive_coin: 300
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 液压缓冲矢量减震模块化战术枪托
+  summary: 将连发射击的纵向后坐分散至肩背支架，大幅收紧点射散布 限制：仅适配标准导轨长枪；连续速射超 60 发液压缸升温锁死
+  shop_shelf: 动能
+- id: IT-048
+  name: 棘轮倍力绞盘拉索
+  diegetic_alias: 倍力绞盘
+  tier: R1
+  category: 力量/工程
+  price_hive_coin: 300
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 便携式手摇棘轮滑轮组倍力牵引器
+  summary: 依靠 1:4 滑轮与单向棘轮，单人即可拽开卡死铁门或拉起坠坑队友 限制：必须找到承重锚点；拉拽速度慢；超载时钢丝崩断抽伤操作者
+  shop_shelf: 动能
+- id: IT-055
+  name: 白噪声专注隔离耳塞
+  diegetic_alias: 专注耳塞
+  tier: R1
+  category: 心灵/防护
+  price_hive_coin: 350
+  consumable: false
+  unlock_rule: Phase 1 常规货架刷新
+  real_world_equivalent: 主动降噪＋定制掩蔽声谱战术耳塞
+  summary: 发射定制粉红噪声覆盖外部洗脑低语、恐吓声波与情绪诱导广播 限制：同时隔绝大部分环境脚步声与队友口头提醒，易遭视觉死角偷袭
+  shop_shelf: 动能
+- id: IT-064
+  name: 空间坐标回弹锚
+  diegetic_alias: 回弹坐标锚
+  tier: R2
+  category: 精神/力量/位移引擎
+  price_hive_coin: 720
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 超高速高强聚乙烯丝绳弹射回拉卷扬器
+  summary: 钉入地面锚点并牵出微米高强丝，3 秒内一键超频卷扬沿原直线暴力抽回锚点，实现极限探头骗招 限制：抽回路径必须无障碍，撞墙即重伤；反利用：故意将锚钩挂在敌方掩体上借力把自己拉过去突袭
+  shop_shelf: 动能
+- id: IT-146
+  name: 快开碳化硼陶瓷半身射击掩体
+  diegetic_alias: 陶瓷射击掩体
+  tier: R2
+  category: 防护/战术工程
+  price_hive_coin: 760
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 前哨实装 TG-48 同型 1:1 练兵镜像：气动快开碳化硼陶瓷＋芳纶复合半身防弹掩体（折叠箱重 4.6 kg，展开
+    1.2×0.9 m）
+  summary: 1.5 秒落地弹开并自带稳定脚撑与双射击孔，在开阔走廊或荒野瞬间凭空造出可架设精步/机枪的防弹阵位 限制：仅防正面扇区直射，侧翼与曲射毫无遮挡；陶瓷层硬扛
+    3 发常规穿甲步枪弹后即粉化失效，展开后难以携带奔跑
+  rationale: 填补中阶可部署射击掩体空白，让无掩体交火区瞬间转化为阵地火力博弈场。
+  shop_shelf: 动能
+- id: IT-071
+  name: 脉冲催生荆棘线缆
+  diegetic_alias: 荆棘线缆
+  tier: R2
+  category: 繁育/力量/陷阱引擎
+  price_hive_coin: 840
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 镍钛形状记忆合金倒刺绊网＋高黏生物胶带
+  summary: 掷出后沿地面铺开记忆合金倒刺丝并覆以速凝粘胶，越挣扎越收紧 限制：布置需 3 秒展开窗口；联动：通电或遇火后记忆合金剧烈收缩，将封锁网变为绞杀陷阱
+  shop_shelf: 动能
+- id: IT-073
+  name: 动量蓄能打桩拳套
+  diegetic_alias: 打桩拳套
+  tier: R2
+  category: 力量/近战引擎
+  price_hive_coin: 880
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 惯性飞轮机械蓄能液压冲击臂铠
+  summary: 内置高速飞轮吸收格挡与冲刺动能，满能后单拳释放双倍冲击破盾破墙 限制：蓄满 10 秒不释放将过热灼伤手背；反利用：故意硬接敌方轻击快速攒能再反手砸地掀翻掩体
+  shop_shelf: 动能
+- id: IT-074
+  name: 电磁轨道铆钉枪
+  diegetic_alias: 电磁铆钉枪
+  tier: R2
+  category: 力量/元素/直射引擎
+  price_hive_coin: 920
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 便携二级线圈电磁加速工业铆钉发射器
+  summary: 超级电容瞬时放电将 10cm 钢铆钉加速至亚音速，可钉穿掩体或把敌方衣摆死死钉在墙上 限制：每发需充电散热 4 秒且枪管在热成像中极亮；联动：钉入墙体可瞬间搭出攀爬踏脚点
+  shop_shelf: 动能
+- id: IT-075
+  name: 矢量反冲喷气背包
+  diegetic_alias: 反冲喷射包
+  tier: R2
+  category: 力量/元素/机动引擎
+  price_hive_coin: 920
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 便携过氧化氢催化分解短脉冲姿态推进器
+  summary: 提供 3 次 0.6 秒高压冷气/燃剂短脉冲，实现空中折向、凌空跃窗或暴力破门冲撞 限制：尾焰温度极高会引燃身后可燃物并烧伤队友；反利用：贴身背对追兵开机，拿尾焰当近战喷火器
+  shop_shelf: 动能
+- id: IT-076
+  name: 剪切增稠液态护甲包
+  diegetic_alias: 液态护甲包
+  tier: R2
+  category: 力量/坚韧/防护引擎
+  price_hive_coin: 960
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 非牛顿剪切增稠液（STF）浸渍凯夫拉战术护甲
+  summary: 常态如紧身衣般柔软无声，遭遇子弹或重锤高速冲击瞬间硬化如陶瓷板 限制：致命罩门：慢速匕首捅刺、绞杀或低温冻结下几乎无防护；重击后需 1 秒复位软化
+  shop_shelf: 动能
+- id: IT-077
+  name: 重心偏移磁力配重块
+  diegetic_alias: 磁力配重块
+  tier: R2
+  category: 力量/反制引擎
+  price_hive_coin: 960
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 强钕磁吸＋双轴偏心陀螺扰动干扰块
+  summary: 投掷吸附在敌方铁质兵器、护盾或外骨骼上，内置偏心电机随机高频甩动彻底毁掉对方准星与挥砍节奏 限制：仅吸附铁磁体，对陶瓷/复合材料无效；电池仅够高频震动
+    25 秒
+  shop_shelf: 动能
+- id: IT-078
+  name: 链式动能抓索
+  diegetic_alias: 链式抓索
+  tier: R2
+  category: 力量/控场引擎
+  price_hive_coin: 1000
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 双向弹簧驱动高强钢缆棘轮收缩捕锁器
+  summary: 双头发射锚钩，中间棘轮瞬间收紧，把两个移动目标或掩体强行拉撞在一起 限制：需同时命中两个有效受力点；若对方体重远超己方，反拉会把使用者拖离掩体
+  shop_shelf: 动能
+- id: IT-082
+  name: 六边形展开式防爆伞
+  diegetic_alias: 六角防爆伞
+  tier: R2
+  category: 坚韧/阵地引擎
+  price_hive_coin: 1080
+  consumable: false
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 六棱碳化硼折叠快开单兵防爆冲击伞
+  summary: 单手 0.4 秒弹开六棱陶瓷复合重盾，正面硬吃破片雷、霰弹与强冲击波 限制：展开瞬间遮死己方视线，且受侧面强风/气流易掀翻；收拢耗时 5 秒
+  shop_shelf: 动能
+- id: IT-096
+  name: 超导储能电容刀鞘
+  diegetic_alias: 储能刀鞘
+  tier: R2
+  category: 元素/力量/兵器引擎
+  price_hive_coin: 1350
+  consumable: true
+  unlock_rule: Phase 1 A/S 级定向刷新或 Phase 2 常规配额
+  real_world_equivalent: 高频感应加热＋高压脉冲电容复合战术刀鞘
+  summary: 给入鞘金属刃注入高压静电荷或感应炽热，拔刀 3 秒内首击附带强电弧击穿或高温熔切 限制：超过 3 秒能量迅速漏散；若拔刀卡壳未出鞘，5 秒后热量反烧毁刀柄与腰带
+  shop_shelf: 动能
+- id: IT-098
+  name: 六边形共振分流板
+  diegetic_alias: 共振分流板
+  tier: R3
+  category: 坚韧/力量/折射底牌
+  price_hive_coin: 2200
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 六棱定向声学/电磁超材料能量分流折射板
+  summary: 承接单次高能直射冲击或元素束，按 120° 夹角拆分为三股沿板面折出，借力打力反杀侧翼 限制：入射角偏差超 5° 或超强度 5 立刻原地炸板伤及持盾者；散热冷却需
+    180 秒
+  shop_shelf: 动能
+- id: IT-145
+  name: 便携自动警戒哨戒机枪塔
+  diegetic_alias: 自动哨戒塔
+  tier: R3
+  category: 战术工程/阵地压制
+  price_hive_coin: 2650
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 前哨实装 TG-42 同型 1:1 练兵镜像：折叠三脚架双光谱自动哨戒机枪（4.7mm 无壳 150 发弹链，重
+    6.2 kg）
+  summary: 30 秒部署完成，独立封锁 100° 扇区 120 米内通道，自动识别敌我胸标芯片并实施精准三连发点射，单人即可守住双翼退路 限制：重 6.2
+    kg 极占负重；易被浓烟、热诱饵或替死傀儡（IT-112）骗空弹链；侧后方毫无装甲且断电即成废铁
+  rationale: R3 阵地防御与火力封锁巅峰造物，大幅拓宽工程流、控场流与重火流的战术维度。
+  shop_shelf: 动能
+- id: IT-105
+  name: 动量反转锚链
+  diegetic_alias: 反转锚链
+  tier: R3
+  category: 力量/换位底牌
+  price_hive_coin: 2900
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 闭路液压脉冲动量转移高强锚链
+  summary: 将使用者高空坠落或高速撞击承受的动量经液压储能链 100% 转嫁给另一端锁定的物体或敌人 限制：锚链长度限 8 米；若另一端固定在不可移动的承重墙上，反作用力将直接震碎使用者自身
+  shop_shelf: 动能
+- id: IT-109
+  name: 声学共振碎甲音叉
+  diegetic_alias: 碎甲音叉
+  tier: R3
+  category: 力量/元素/破甲底牌
+  price_hive_coin: 3300
+  consumable: false
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 自适应扫频压电高能机械共振破拆仪
+  summary: 贴靠重甲、防爆盾或混凝土柱扫频锁定固有共振频率，3 秒令脆性结构与陶瓷甲整体粉化崩裂 限制：必须贴身接触满 3 秒，极易遭近战反杀；对软质凯夫拉与液态护甲完全无效
+  shop_shelf: 动能
+- id: IT-112
+  name: 替死机械傀儡
+  diegetic_alias: 替死傀儡
+  tier: R3
+  category: 力量/心灵/替身底牌
+  price_hive_coin: 3600
+  consumable: true
+  unlock_rule: Phase 2 高危/多队 S 级极低概率刷新
+  real_world_equivalent: 碳纤骨架加热硅胶皮步态模拟诱饵机器人
+  summary: 折叠式轻量化仿生假人，15 秒展开后复刻主人体温、步态与手持件外形走完预设 30 米直线诱敌 限制：无法应答对话，受击倒地立刻露出碳纤骨架；重
+    4.8kg 极占背架空间
+  shop_shelf: 动能

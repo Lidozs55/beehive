@@ -28,7 +28,8 @@ from tools.engine.models import (
     WorldData,
     WorldEvent,
 )
-from tools.engine.paths import canon_dir, docs_dir, narrative_data_dir
+from tools.engine.config import COMPILED_NOTES, PROJECT_CONFIG
+from tools.engine.paths import canon_dir, narrative_data_dir
 
 
 FRONTMATTER_RE = re.compile(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", re.DOTALL)
@@ -83,18 +84,23 @@ def load_world(root: Path) -> WorldData:
     decisions = _load_list_by_id(w_dir / "decisions.yaml", DecisionRecord)
     glossary = GlossaryData.model_validate(load_yaml(w_dir / "glossary.yaml") or {})
     constants = load_yaml(w_dir / "constants.yaml") or {}
-    project = constants.get("project") or {}
-    compiled_notes = constants.get("compiled_notes") or {}
+    project = dict(PROJECT_CONFIG)
+    compiled_notes = dict(COMPILED_NOTES)
 
     locations = _load_list_by_id(w_dir / "locations.yaml", Location)
 
     ent_dir = w_dir / "entities"
-    items = _load_list_by_id(ent_dir / "items.yaml", Item)
-    story_artifacts = {
-        obj.id: obj
-        for entry in (constants.get("story_artifacts") or [])
-        for obj in (StoryArtifact.model_validate(entry),)
-    }
+    items: dict[str, Item] = {}
+    items_dir = ent_dir / "items"
+    if items_dir.exists():
+        for yp in sorted(items_dir.glob("*.yaml")):
+            for k, v in _load_list_by_id(yp, Item).items():
+                if k in items:
+                    raise ValueError(f"Duplicate Item ID {k}")
+                items[k] = v
+    else:
+        items = _load_list_by_id(ent_dir / "items.yaml", Item)
+    story_artifacts = _load_list_by_id(ent_dir / "artifacts.yaml", StoryArtifact)
     skills = _load_list_by_id(ent_dir / "skills.yaml", Skill)
     runes = _load_list_by_id(ent_dir / "runes.yaml", Rune)
     gear = _load_list_by_id(ent_dir / "gear.yaml", Gear)

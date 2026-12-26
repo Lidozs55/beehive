@@ -31,7 +31,7 @@
     - rune_id: RN-001
       action: acquire
       integrity_after: 1.0
-      notes: R1 正式工蜂首次出勤制式配发精神接口板
+      notes: R1 正式工蜂首次出勤制式配发引念符
     add_gear:
     - TG-61
   - character_id: CHR-SHEN-ZHIWEI
@@ -188,7 +188,7 @@
     currencies:
     - currency: hive_coin
       amount: -150
-      reason: 购入 SK-005 近距念力拨动（作精神接口板脉宽控制教材）
+      reason: 购入 SK-005 近距念力拨动（作引念符脉宽控制教材）
     - currency: hive_coin
       amount: -60
       reason: 购入 SK-002 静噪定向滤波（作次级精神板耳压标定教材）
@@ -233,13 +233,13 @@
       reason: R3 返舱触发 R2 非晶态高价值残片延迟回购暴击
     - currency: energy_point
       amount: -215
-      reason: 蜂后官翻线购入 RN-059 热流急冷鳞片（67% 官翻价）
+      reason: 蜂后官翻线购入 RN-059 汲寒符（67% 官翻价）
     - currency: energy_point
       amount: -165
       reason: 前哨军需窗购入 TG-18 航迹仪及机械表盘组
     - currency: energy_point
       amount: -130
-      reason: 黑市裸板购入 RN-002 静噪滤波片（初等精神·间）并自校准
+      reason: 黑市裸板购入 RN-002 澄声符（初等精神·间）并自校准
     add_gear:
     - TG-18
     rune_changes:
@@ -294,10 +294,10 @@
     currencies:
     - currency: hive_coin
       amount: -440
-      reason: 购入 SK-007 念力微束预演（作高等精神核心板束流衰减教材）
+      reason: 购入 SK-007 念力微束预演（作太初识符束流衰减教材）
     - currency: hive_coin
       amount: -240
-      reason: 购入 SK-044 急冷蒸汽幕与背板散热（作热流急冷鳞片防炸板与蒸汽幕教材）
+      reason: 购入 SK-044 急冷蒸汽幕与背板散热（作汲寒符防炸板与蒸汽幕教材）
     - currency: hive_coin
       amount: -300
       reason: V3《静默产线七昼夜》3 人模拟组队卡
@@ -335,10 +335,10 @@
       reason: 与文青合购 TG-08 便携双通道验板仪（全价 420 点各出 210 点）
     - currency: energy_point
       amount: -315
-      reason: 官翻线购入 RN-004 视场暂存片（官翻价 315 点）
+      reason: 官翻线购入 RN-004 留影符（官翻价 315 点）
     - currency: energy_point
       amount: -180
-      reason: 黑市裸板购入 RN-005 幻扰剥离片（初等精神·间）并退火复原
+      reason: 黑市裸板购入 RN-005 破妄符（初等精神·间）并退火复原
     - currency: energy_point
       amount: -120
       reason: R4 峡谷工坊退火改刻 RN-011 耗材
@@ -348,7 +348,7 @@
     - rune_id: RN-004
       action: acquire
       integrity_after: 0.92
-      notes: 蜂后官翻线购入视场暂存片（67% 官翻价）
+      notes: 蜂后官翻线购入留影符（67% 官翻价）
     - rune_id: RN-005
       action: acquire
       integrity_after: 0.86
@@ -427,10 +427,10 @@
       reason: 购入 TG-07 标准七区蜂巢符文板（L=3 密铺，133 格）
     - currency: energy_point
       amount: -250
-      reason: 自造低功耗组织维持器 RN-CUSTOM-01 耗材
+      reason: 自造续脉微符 RN-CUSTOM-01 耗材
     - currency: energy_point
       amount: -175
-      reason: 官翻线购入 RN-014 群感标定签（初等繁育·间）
+      reason: 官翻线购入 RN-014 聆群符（初等繁育·间）
     add_gear:
     - TG-07
     rune_changes:
@@ -471,9 +471,9 @@
       action: destroy
       instance_no: 1
       integrity_after: 0.0
-      notes: W66 陆沉尚无把握第二阶段试炼失利不会真死，面对跨海大桥五星重装围剿死局，为保命并抢出 TTI-017 忍痛超频拉爆急冷导热符文板硬穿防线；工蜂视角下符文当场炸毁永久灭失（底层由蜂巢静默回收入深层工坊以维持无缝真实感）
+      notes: W66 陆沉尚无把握第二阶段试炼失利不会真死，面对跨海大桥五星重装围剿死局，为保命并抢出 TTI-017 忍痛超频拉爆汲寒符板硬穿防线；工蜂视角下符文当场炸毁永久灭失（底层由蜂巢静默回收入深层工坊以维持无缝真实感）
   brief_start: 棕榈沙滩与霓虹跨海大桥的热带罪恶大都会，陆沉冷却期末轮 2/2 单排入局，72 小时金库夺证并面对 1–5 星全城动态围剿。
-  summary: 化用现代罪恶大都会劫案机制：陆沉借金融洗钱链与假警报挑唆帮派与敌对工蜂小队黑吃黑，夺取离线金库异常状态码原件 TTI-017；五星全城围剿封锁跨海大桥时，W66 陆沉尚无把握第二阶段试炼不真死，为绝境保命并带出关键异常码，忍痛超频炸毁急冷导热符文板（RN-059）硬穿装甲防线，在工蜂视角下永久损失该板（蜂巢静默回收实体板以防暴露虚实边界）。
+  summary: 化用现代罪恶大都会劫案机制：陆沉借金融洗钱链与假警报挑唆帮派与敌对工蜂小队黑吃黑，夺取离线金库异常状态码原件 TTI-017；五星全城围剿封锁跨海大桥时，W66 陆沉尚无把握第二阶段试炼不真死，为绝境保命并带出关键异常码，忍痛超频炸毁汲寒符板（RN-059）硬穿装甲防线，在工蜂视角下永久损失该板（蜂巢静默回收实体板以防暴露虚实边界）。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -542,13 +542,13 @@
       reason: R6 高纯矿区采晶（+150）＋RN-CUSTOM-01 受监管挂单与首批口碑定制收益（+750）
     - currency: energy_point
       amount: -145
-      reason: 黑市裸板购入 RN-003 航迹锚痕片（初等精神·对）并退火复原
+      reason: 黑市裸板购入 RN-003 溯迹符（初等精神·对）并退火复原
     - currency: energy_point
       amount: -370
-      reason: 黑市裸板购入 RN-006 双轨并行板（中等精神·邻）并退火复原
+      reason: 黑市裸板购入 RN-006 分念符（中等精神·邻）并退火复原
     - currency: energy_point
       amount: -175
-      reason: 黑市裸板购入 RN-012 活体封口符（初等繁育·对）并退火复原
+      reason: 黑市裸板购入 RN-012 封血符（初等繁育·对）并退火复原
     rune_changes:
     - rune_id: RN-003
       action: acquire
@@ -557,7 +557,7 @@
     - rune_id: RN-006
       action: acquire
       integrity_after: 0.85
-      notes: 陆沉首块中等主力板：双轨并行板，黑市裸板退火复原
+      notes: 陆沉首块中等主力板：分念符，黑市裸板退火复原
     - rune_id: RN-012
       action: acquire
       integrity_after: 0.86
@@ -651,16 +651,16 @@
       reason: R7 6 人卡 3.5 kg 梯度封顶高纯采晶＋领主晶核公允均分（队净 4,920 / 6，ADR-006）
     - currency: energy_point
       amount: -130
-      reason: R7 战后换装：黑市裸板购入 RN-023 姿态增稳器（初等力量·间）
+      reason: R7 战后换装：黑市裸板购入 RN-023 定身符（初等力量·间）
     - currency: energy_point
       amount: -145
-      reason: R7 战后换装：黑市裸板购入 RN-024 缓冲垫符（初等力量·对）
+      reason: R7 战后换装：黑市裸板购入 RN-024 卸力符（初等力量·对）
     - currency: energy_point
       amount: -160
-      reason: R7 战后换装：黑市裸板购入 RN-025 撬纹力矩符（初等力量·邻）
+      reason: R7 战后换装：黑市裸板购入 RN-025 借力符（初等力量·邻）
     - currency: energy_point
       amount: -180
-      reason: R7 战后换装：自造 RN-CUSTOM-03 窄带相位标定小板（废旧初等基板重刻耗材）
+      reason: R7 战后换装：自造 RN-CUSTOM-03 听潮微符（废旧初等基板重刻耗材）
     rune_changes:
     - rune_id: RN-023
       action: acquire
@@ -677,7 +677,7 @@
     - rune_id: RN-CUSTOM-03
       action: acquire
       integrity_after: 0.94
-      notes: 废旧 RN-001 基板自刻窄带相位标定小板
+      notes: 废旧 RN-001 基板自刻听潮微符
   brief_start: 主角六人首次合购 6 人满编卡激活高纯边缘矿区与编队信道，奔赴锈针坞死战。
   summary: 六人高协同合勤数据触发蜂后‘协调者编配实验’；陆沉战前均摊 220 点六人卡、战后净入 +820 点并花费 615 点补齐力量系初等三板与自刻 RN-CUSTOM-03（净结余 360 点，自持符文达 14 枚），休整 4 章切入终期考核。
 - id: EV-V2-005
@@ -721,6 +721,6 @@
     currencies:
     - currency: hive_coin
       amount: -520
-      reason: 战前购入 SK-022 力量短爆发·标准拍（作力量冲击吸收板力学泄压协同教材）
+      reason: 战前购入 SK-022 力量短爆发·标准拍（作力量噬冲符力学泄压协同教材）
     add_skills:
     - SK-022

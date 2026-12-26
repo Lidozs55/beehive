@@ -11,26 +11,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.11"
+          enable-cache: true
       - name: Install package and dev dependencies
-        run: pip install -e ".[dev]"
+        run: uv sync --frozen --extra dev
       - name: Full SSOT, timeline, chapter, and anti-drift check
-        run: beehive check --strict-ids --strict-drift
+        run: uv run beehive check --strict-ids --strict-drift
       - name: Build dist/ read-only views and reader outlines
-        run: beehive build
+        run: uv run beehive build
       - name: Run core invariant test suite
-        run: pytest -v
+        run: uv run pytest -v
 
   sim-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@v5
         with:
-          python-version: "3.11"
+          enable-cache: true
       - name: Install package and dev dependencies
-        run: pip install -e ".[dev]"
+        run: uv sync --frozen --extra dev
       - name: Run standalone rune-board physics simulation tests
-        run: pytest tools/rune_board_sim/test_rune_board.py -v
+        run: uv run pytest tools/rune_board_sim/test_rune_board.py -v

@@ -15,10 +15,7 @@ from pathlib import Path
 
 CANON_REL = "canon"
 CANON_NARRATIVE_REL = "canon/narrative"
-DOCS_REL = "docs"
 
-BIBLE_REL = "bible"
-MANUSCRIPT_REL = "bible"  # legacy alias
 WORLDBUILDING_REL = "bible/worldbuilding"
 OUTLINES_REL = "bible/outlines"
 CHARACTERS_STORY_REL = "bible/characters"
@@ -56,40 +53,12 @@ def narrative_data_dir(root: Path) -> Path:
     return root / CANON_NARRATIVE_REL
 
 
-def docs_dir(root: Path) -> Path:
-    return root / DOCS_REL
-
-
-def manuscript_dir(root: Path) -> Path:
-    return root / MANUSCRIPT_REL
-
-
-def worldbuilding_dir(root: Path) -> Path:
-    return root / WORLDBUILDING_REL
-
-
 def outlines_dir(root: Path) -> Path:
     return root / OUTLINES_REL
 
 
-def story_characters_dir(root: Path) -> Path:
-    return root / CHARACTERS_STORY_REL
-
-
-def story_trials_dir(root: Path) -> Path:
-    return root / TRIALS_STORY_REL
-
-
 def chapters_dir(root: Path) -> Path:
     return root / CHAPTERS_REL
-
-
-def writing_craft_path(root: Path) -> Path:
-    return root / WRITING_CRAFT_REL
-
-
-def workflow_path(root: Path) -> Path:
-    return root / WORKFLOW_REL
 
 
 def dist_dir(root: Path) -> Path:
