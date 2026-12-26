@@ -229,6 +229,10 @@ class Species(StrictModel):
     threat_tier: str
     crystal_yield_kg: str = ""
     summary: str = ""
+    physiology: str = ""
+    sensory_cues: str = ""
+    weaknesses: str = ""
+    counters: str = ""
 
 
 class Build(StrictModel):
