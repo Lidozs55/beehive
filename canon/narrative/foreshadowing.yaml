@@ -25,6 +25,7 @@
   planted_event: EV-V1-006B
   reinforced_events:
   - EV-V2-003
+  - EV-V2-003C
   - EV-V3-003B
   payoff_event: EV-V3-005
   truth_revealed_ch: 1007
@@ -54,6 +55,7 @@
   - 248
   - 340
   - 430
+  - 506
   - 560
   - 640
   - 720
