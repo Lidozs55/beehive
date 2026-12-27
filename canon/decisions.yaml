@@ -152,6 +152,7 @@
   - entities.trial_temp_items
   - events.vol1
   - outlines.vol1
+# 注：ADR-010 编号于早期合并重构时已跳过废弃，保留原序不重排。
 - id: ADR-011
   title: 信息可见性（认知边界）、主角超人思维定位与剧情核心件严禁入店铁律
   status: locked
@@ -208,3 +209,16 @@
   decision: 保留全书 1,024 章总数仪式感与 W0=2 月 15 日日历锚点，取消三卷 256/448/320 刚性配比，定案为严格对应三阶段的弹性分卷（上卷
     240 / 中卷 514 / 下卷 270）：中卷于第 754 章收束，下卷终局抢渡单元为 36 章（第 971–1006 章），六边形房间三问为 18 章（第
     1007–1024 章）。
+- id: ADR-014
+  title: 三阶段匹配铁律：Phase 1 纯随机、Phase 2 普遍性系统组队加权与 Phase 3 拼合六人队党争
+  status: locked
+  scope: trial
+  date: '2026-12-26'
+  rationale: 废除早期对个别场次“蜂后局部匹配干预”的措辞，统一为清晰的三阶段制度演化：Phase 1 严格纯随机分层匹配；Phase 2 起启用面向全体工蜂的普遍性系统组队加权，目的是让配合默契的小队顺利进入 Phase 3 承担真实界高危任务；该机制同时在 Phase 3 衍生出极具现实张力的群像冲突——部分六人小队系两个原有小团体临时拼盘凑满，进入真实界后因资源、风险与站队爆发六人内部党争。
+  impacts:
+  - constants.matching_policy
+  - trials.T05_zero_train
+  - bible/trials/vol2/T11_counter_tide.md
+  - bible/worldbuilding/panel_and_forum.md
+  - bible/outlines/vol2/outline.md
+  - bible/outlines/vol3/outline.md

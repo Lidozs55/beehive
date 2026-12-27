@@ -618,8 +618,10 @@ def simulate_board(
                 has_adj_cooling = True
                 break
         if not has_adj_cooling:
+            cooler_def = world.runes.get("RN-059") if world is not None else None
+            cooler_label = f"RN-059 {cooler_def.name}" if cooler_def is not None else "RN-059 汲寒符"
             res.thermal_warnings.append(
-                f"{p.rune_id}@{c}: 高热元素符文缺少相邻已激活散热符文（如 RN-059 热流急冷鳞片），连续施法将触发热力学第二定律背板废热过载"
+                f"{p.rune_id}@{c}: 高热元素符文缺少相邻已激活散热符文（如 {cooler_label}），连续施法将触发热力学第二定律背板废热过载"
             )
 
     # 8. 多扇区按需拼装工程提示（零人为位型数值增益，仅据实报告供能分流与单线程切频约束）
@@ -640,8 +642,10 @@ def simulate_board(
         activated_ids = {p.rune_id for p in res.activated.values()}
         has_group_b_sync = any("均位B" in r for r in res.resonances)
         if "RN-006" not in activated_ids and not has_group_b_sync:
+            dual_def = world.runes.get("RN-006") if world is not None else None
+            dual_label = f"RN-006 {dual_def.name}" if dual_def is not None else "RN-006 分念符"
             res.multi_sector_notes.append(
-                "多区操作未挂载 RN-006 双轨并行板（且未触发均位B同调）：跨扇区切换存在单线程切频空窗，需依赖固定肌肉记忆节拍或双板分兵化解。"
+                f"多区操作未挂载 {dual_label}（且未触发均位B同调）：跨扇区切换存在单线程切频空窗，需依赖固定肌肉记忆节拍或双板分兵化解。"
             )
 
     return res

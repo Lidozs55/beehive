@@ -67,12 +67,12 @@
   volume: 1
   phase: 1
   event_id: EV-V1-007
-  team_structure: 1队×6人（蜂后一次局部匹配干预，陆沉与沈知薇再次同场）
+  team_structure: 1队×6人（Phase 1 严格纯随机分层匹配，陆沉与沈知薇同梯队自然偶遇同场）
   total_participants: 6
   rounds_or_duration: 84小时精准倒计时（每整点抛弃末节车厢，车厢规则明牌）
   difficulty_factor: 1.2
   slot_label: 上卷 Phase 1 ⑤ · W22
-  roster_summary: 陆沉、沈知薇（蜂后局部匹配重逢）、乔慎、顾环、石铮、程业
+  roster_summary: 陆沉、沈知薇（同梯队随机偶遇）、乔慎、顾环、石铮、程业
   master_summary: 票务有限状态机卡Bug×金丝雀反杀：假票号抓内鬼+`IT-203`盲文页当庭撕碎剪辑音频，构造零元补票死锁瘫痪垄断，车顶互换编号牌借脱钩规则甩死黑票车霸，急弯拉住程业全员生还、陆沈首次牵手；埋下 `F-7-4`
   temp_items:
   - TTI-008
@@ -199,7 +199,7 @@
   deprecated_names:
   - 双钟孤城：冬至（旧极寒方案，因与 T14 盐霜议会热力学撞车已彻底重构为热带锈雨废港）
   - 旧草案09
-  prose_path: bible/trials/vol2/T12_winter_solstice.md
+  prose_path: bible/trials/vol2/T12_crimson_monsoon.md
 - id: T13_silent_production_line
   name: 静默产线七昼夜
   volume: 2

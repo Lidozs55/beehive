@@ -28,7 +28,7 @@ from tools.engine.models import (
     WorldData,
     WorldEvent,
 )
-from tools.engine.config import COMPILED_NOTES, PROJECT_CONFIG
+from tools.engine.config import load_project_config
 from tools.engine.paths import canon_dir, narrative_data_dir
 
 
@@ -84,22 +84,18 @@ def load_world(root: Path) -> WorldData:
     decisions = _load_list_by_id(w_dir / "decisions.yaml", DecisionRecord)
     glossary = GlossaryData.model_validate(load_yaml(w_dir / "glossary.yaml") or {})
     constants = load_yaml(w_dir / "constants.yaml") or {}
-    project = dict(PROJECT_CONFIG)
-    compiled_notes = dict(COMPILED_NOTES)
+    project, compiled_notes = load_project_config(root)
 
     locations = _load_list_by_id(w_dir / "locations.yaml", Location)
 
     ent_dir = w_dir / "entities"
     items: dict[str, Item] = {}
     items_dir = ent_dir / "items"
-    if items_dir.exists():
-        for yp in sorted(items_dir.glob("*.yaml")):
-            for k, v in _load_list_by_id(yp, Item).items():
-                if k in items:
-                    raise ValueError(f"Duplicate Item ID {k}")
-                items[k] = v
-    else:
-        items = _load_list_by_id(ent_dir / "items.yaml", Item)
+    for yp in sorted(items_dir.glob("*.yaml")):
+        for k, v in _load_list_by_id(yp, Item).items():
+            if k in items:
+                raise ValueError(f"Duplicate Item ID {k}")
+            items[k] = v
     story_artifacts = _load_list_by_id(ent_dir / "artifacts.yaml", StoryArtifact)
     skills = _load_list_by_id(ent_dir / "skills.yaml", Skill)
     runes = _load_list_by_id(ent_dir / "runes.yaml", Rune)

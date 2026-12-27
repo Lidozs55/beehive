@@ -243,3 +243,12 @@ runes:
     combat_or_overclock_damage_range:
     - 0.03
     - 0.09
+
+matching_policy:
+  phase1_mode: pure_random_stratified
+  phase1_local_intervention_allowed: false
+  phase2_mode: universal_system_team_weighting
+  phase2_weighting_goal: funnel_coordinated_squads_to_phase3
+  phase3_dispatch_self_determination: true
+  phase3_cobbled_squad_infighting_risk: high
+  rationale: Phase 1 严格纯随机分层匹配（零局部匹配干预）；Phase 2 起面向全体工蜂启用普遍性系统组队加权，引导默契小团体磨合成熟后进入 Phase 3，但在晋级死线与减员缺口下催生大量由两个小团体临时拼盘组成的六人小队，进入 Phase 3 真死与债息高压环境后极易爆发六人内部党争。
