@@ -101,17 +101,17 @@
   gravity_g: 1.0
   notes: 18:00 永暮天色、停电旧巷、三层砖木老宅，6 人入门场《生日快乐》主场景。
 - id: LOC-TRIAL-HONEY
-  name: 蜜城·六向蜂窝城邦（试炼空间）
+  name: 蜜城·晴空阶梯花城（试炼空间）
   realm: trial
   zone: T02_honey_city
   gravity_g: 1.0
-  notes: 垂直三层正六边形封闭城邦（上层假花园展厅、中层工坊街廊、下层冷凝排污管网通往城外北庭），T02 主场景。
+  notes: 晴空暖阳下的露天白石六边形阶梯花城（顶层玻璃假花穹、中层晒蜜工坊与敞亮印章大厅、下层阴凉冷凝排蜜暗渠通往城外北庭），T02 主场景。
 - id: LOC-TRIAL-MIRROR
-  name: 镜城·三环镜面司法古城（试炼空间）
+  name: 镜城·白昼天空之镜盐湖古城（试炼空间）
   realm: trial
   zone: T03_mirror_city
   gravity_g: 1.0
-  notes: 无星暗海中央的三环同心水银镜古城（外环千面回廊、中环听证广场与旧档案坊、核心城之心中央登记台），T03 主场景。
+  notes: 正午烈日与浅水盐湖中央的三环同心白石银镜古城（外环千面日光回廊、中环白昼听证广场与阴凉旧档案坊、核心城之心纯白石台），T03 主场景。
 - id: LOC-TRIAL-SILENT
   name: 无声之城·失声石砌水城（试炼空间）
   realm: trial
@@ -154,18 +154,18 @@
   zone: T13_silent_production_line
   gravity_g: 1.0
   notes: 封闭七昼夜的甲队上料质检线与乙队总装排程线，仅以传料窗隔绝相连，中卷 V3 众包沙盘主场景。
-- id: LOC-TRIAL-CAISSON
-  name: 深海1200米双联耐压沉箱（试炼空间）
+- id: LOC-TRIAL-STARWILD
+  name: 环星群岛·星野六契巡礼海域（试炼空间）
   realm: trial
-  zone: T07_caisson_balance
+  zone: T07_starwild_archipelago
   gravity_g: 1.0
-  notes: 海下 1,200 米对称甲乙双沉箱、中央双向平衡管与三座黑箱外挂压舱箱，中卷 V4 主场景。
+  notes: 碧海晴空下的五岛一圣屿开放世界（晴风双港、风车青野、赤燧火山口、琥珀潮礁与潮声灯塔港、云杉古林与雾瀑遗迹、中央星野圣桥与天穹竞技台），中卷 V4 主场景。
 - id: LOC-TRIAL-TOWER
   name: 赤日湾热带海滨大都会（试炼空间）
   realm: trial
   zone: T10_crimson_bay
   gravity_g: 1.0
-  notes: 自下而上逐层熔断的九十九层密闭钢铁档案塔，白昼焚毁态与黑夜警备态切换间存在 0.01 秒硬件互锁死区，中卷 V5 主场景。
+  notes: 棕榈沙滩、离岸金融中心离线金库、旧货码头与跨海悬索大桥构成的艳阳罪恶大都会，内置 1–5 星全城动态通缉围剿，中卷 V5 主场景。
 - id: LOC-TRIAL-STREET
   name: 旧日赎回街·万象当铺（试炼空间）
   realm: trial

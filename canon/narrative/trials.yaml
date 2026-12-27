@@ -20,11 +20,11 @@
   event_id: EV-V1-004
   team_structure: 1队×6人（Phase 1 首场正式模拟试炼，全陌生人随机编排）
   total_participants: 6
-  rounds_or_duration: 七个剧情日（人工穹顶昼夜，无标准时钟，第七日熄灯截止）
+  rounds_or_duration: 七个剧情日（晴空暖阳白石阶梯花城，无标准时钟，第七日日落封账钟截止）
   difficulty_factor: 1.0
   slot_label: 上卷 Phase 1 ① · W5
   roster_summary: 陆沉＋5 陌生人（邵开、罗芹、穆乔、赵成章、许简）
-  master_summary: 反乌托邦规训怪谈：借失名空壳生理异变识破假展厅，反用配额棘轮套杀邵开冲出北庭；确立 Phase 1 真死，结算掉落 `IT-202`
+  master_summary: 白日阳光反乌托邦规训怪谈：借大太阳下失名空壳生理异变与地下排蜜暗渠昼夜热压翻转识破顶层玻璃假花穹，反用配额棘轮套杀邵开冲出北庭；确立 Phase 1 真死，结算掉落 `IT-202`
   temp_items:
   - TTI-003
   - TTI-004
@@ -41,7 +41,7 @@
   difficulty_factor: 1.0
   slot_label: 上卷 Phase 1 ② · W9
   roster_summary: 陆沉、贺骁（初遇）、冯远、梁萤、孙逸、何竞
-  master_summary: 光学成像规则×舆论公审反杀：造雾消像免碎镜反伤+跳弹绕镜压制，用金丝雀陷阱与反向3秒切片诱何竞签连带担保被公审处决；零碎镜触发 `IT-203` 并埋下 `F-7-2`
+  master_summary: 白昼天空之镜浅水盐湖×光学成像规则枪战×舆论公审反杀：引地热蒸汽与烟雾罐造白障消像免碎镜反伤+白石柱跳弹绕镜压制，设金丝雀陷阱与逆光3秒切片诱何竞签连带担保被盲眼老瞿证伪当庭处决；零碎镜触发 `IT-203` 并埋下 `F-7-2`
   temp_items:
   - TTI-005
   deprecated_names: []
@@ -95,23 +95,24 @@
   - TTI-010
   deprecated_names: []
   prose_path: bible/trials/vol1/T06_field_three.md
-- id: T07_caisson_balance
-  name: 沉箱天平
+- id: T07_starwild_archipelago
+  name: 星野六契：灵屿巡礼
   volume: 2
   phase: 2
   event_id: EV-V2-003C
-  team_structure: 2队×6人=12人（V4 大型多队众包沙盘②；陆沉甲舱 vs 贺骁乙舱，模拟组队卡冷却期 1/2 纯单排异队偶遇）
+  team_structure: 2队×6人=12人（V4 开放世界双线巡礼长本；陆沉西线青岚路 vs 贺骁＋钟律东线赤潮路，模拟组队卡冷却期 1/2 纯单排异队偶遇）
   total_participants: 12
-  rounds_or_duration: 72小时深海高压双联耐压沉箱窗口
+  rounds_or_duration: 14个自然日（336h，环星群岛碧海晴空六宠巡礼，契合 F-CLK-1 蒸发 W58 整周）
   difficulty_factor: 1.6
-  slot_label: 中卷 V4 · W58
-  roster_summary: 陆沉（甲舱）vs 贺骁＋钟律（乙舱 `BLD-09`），冷却期 1/2 纯单排异队偶遇
-  master_summary: 深海高压囚徒困境：陆贺隔窗零语言默契，以绞盘拉索制造舱体物理倾斜力矩当场撞碎电子配重谎言迫钟律收盾；陆贺信任达顶峰
+  slot_label: 中卷 V4 · W58–W59
+  roster_summary: 陆沉（西线青岚路）vs 贺骁＋钟律（东线赤潮路 `BLD-09`），冷却期 1/2 纯单排异队偶遇
+  master_summary: 36章明朗开放世界六宠驯养冒险：训练家亲赴前线组建正规 6 宠阵容，陆贺于潮声港迎面重逢并打响痛快 6v6 排位赛、当面撞破治愈中心屏幕重复负载错账，各自独立取证后于星野圣桥并排摊出双岛实测样本与保活采样击穿钟律封桥条令；唐嵘顶阀虚拟死亡转 Phase 3，陆贺信任达全书顶峰
   temp_items:
   - TTI-015
   - TTI-016
-  deprecated_names: []
-  prose_path: bible/trials/vol2/T07_caisson_balance.md
+  deprecated_names:
+  - 沉箱天平
+  prose_path: bible/trials/vol2/T07_starwild_archipelago.md
 - id: T08_no_shadow_corridor
   name: 无影回廊
   volume: 2

@@ -9,7 +9,7 @@
   trial_id: T02_honey_city
   tier: R0
   consumable: true
-  summary: 《蜜城》下层冷凝排污滑槽旁拾获的水平区（N-04）出入凭条，与名牌背面暗码互证，直指城外真实北庭。
+  summary: 《蜜城》地下阴凉冷凝排蜜暗渠旁拾获的水平区（N-04）出入凭条，与名牌背面暗码互证，直指城外真实北庭。
 - id: TTI-005
   name: 旧档案坊第三人纸质卷宗副本
   trial_id: T03_mirror_city
@@ -65,17 +65,17 @@
   consumable: true
   summary: 《无影回廊》六座透明维生舱的实时血气与禁忌证复核卡，配合微电极探针当场拆穿体征伪造与错配急救。
 - id: TTI-015
-  name: 沉箱吊索张力实测标尺
-  trial_id: T07_caisson_balance
+  name: 环星灵脉双岛实测采样册
+  trial_id: T07_starwild_archipelago
   tier: R0
   consumable: true
-  summary: 《沉箱天平》外挂压舱箱吊索张力与舱体倾角实测记录，以物理力矩当场撞碎电子配重表谎言并迫使钟律收盾。
+  summary: 《星野六契：灵屿巡礼》东西双线独立采集的西线灵脉电导/无毒晶尘实测记录与东线地热堰坝排热铭牌抄件，于星野圣桥并排核验击穿假疫病封桥谎言并迫使钟律收盾。
 - id: TTI-016
-  name: 舱段配平个人责任页
-  trial_id: T07_caisson_balance
+  name: 巡礼六契印章护册
+  trial_id: T07_starwild_archipelago
   tier: R0
   consumable: true
-  summary: 《沉箱天平》每名参与者持有的独立阀门核验账页，须结清认领阀门真实读数方可随双舱同步上浮验收。
+  summary: 《星野六契：灵屿巡礼》每名训练家持有的联盟巡礼护照与道馆印章册，记录 6 宠契约状态与三枚岛屿驿站印章，须真实核验无造假方可登临天穹竞技台校准通关。
 - id: TTI-017
   name: 赤日湾离线金库封存账册与异常状态码原件
   trial_id: T10_crimson_bay

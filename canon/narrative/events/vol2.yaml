@@ -312,7 +312,7 @@
   title: R4 峡谷遗迹采晶、购入 TG-08/RN-004/RN-005 与改刻 RN-011
   volume: 2
   chapter_start: 439
-  chapter_end: 472
+  chapter_end: 470
   week: W54-W57
   realm: real
   event_type: mission
@@ -360,15 +360,15 @@
   brief_start: R4 峡谷外勤归来，陆沉与文青合购验板仪，着手逆向解析 RN-011。
   summary: 陆沉补齐 RN-004/RN-005，凭 TG-08 完成高等精神板 RN-011 的低应力退火改刻，精神系基础库存达 6 枚。
 - id: EV-V2-003C
-  title: V4《沉箱天平》：深海双舱零语言默契破盾
+  title: V4《星野六契：灵屿巡礼》：环星群岛六宠冒险与圣桥实证破盾
   volume: 2
-  chapter_start: 473
-  chapter_end: 500
-  week: W58
+  chapter_start: 471
+  chapter_end: 506
+  week: W58-W59
   realm: trial
   event_type: trial
-  trial_id: T07_caisson_balance
-  location_id: LOC-TRIAL-CAISSON
+  trial_id: T07_starwild_archipelago
+  location_id: LOC-TRIAL-STARWILD
   participants:
   - CHR-LU-CHEN
   - CHR-HE-XIAO
@@ -378,29 +378,29 @@
     currencies:
     - currency: hive_coin
       amount: 1450
-      reason: V4《沉箱天平》A/S 级结算
-  brief_start: 海下 1,200 米双联耐压沉箱，冷却期 1/2 单排的陆沉与贺骁隔窗异队偶遇。
-  summary: 陆沉与贺骁零语言隔窗协同，借绞盘拉索制造舱体物理倾斜力矩撞碎电子配重谎言迫钟律收盾，陆贺信任达全书顶峰（模拟卡冷却 2→1）。
+      reason: V4《星野六契：灵屿巡礼》14日双线开放世界 S 级结算
+  brief_start: 碧海晴空的环星群岛，冷却期 1/2 单排的陆沉与贺骁分落东西双线巡礼路线，携标准 6 宠踏上 14 日冒险。
+  summary: 陆沉与贺骁于潮声港迎面重逢并打响痛快 6v6 联盟排位赛，当面撞破治愈中心屏幕重复负载错账；各自回外岛独立取证后于星野圣桥并排摊出双岛实测样本与保活采样，击穿钟律《隔离检疫条令》程序前提并双线共成校准通关（蒸发 W58 整周，模拟卡冷却 2→1），陆贺信任达全书顶峰。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
     - currency: hive_coin
       amount: -160
-      reason: 购入 SK-011 缓长保鲜控窗（作繁育维稳板温湿耦合教材）
+      reason: 购入 SK-011 缓长保鲜控窗（兼作野外树果/生态样本保鲜与繁育维稳板温湿耦合教材）
     - currency: hive_coin
       amount: -225
       reason: V4 基础环境情报卡（Phase 2 1.5× 12人池：150×1.5×1.5）
     - currency: hive_coin
-      amount: -300
-      reason: 战前购入 IT-048 棘轮倍力绞盘拉索（深海沉箱倾覆破盾）
+      amount: -280
+      reason: 战前购入 IT-044 低温保活采样封装筒（封存西线云杉灵脉活体无毒样本破盾）
     add_skills:
     - SK-011
     add_items:
-    - IT-048
+    - IT-044
 - id: EV-V2-004
   title: R5 母树潮滩采晶、购入 TG-07 蜂巢板与自造 RN-CUSTOM-01
   volume: 2
-  chapter_start: 501
+  chapter_start: 507
   chapter_end: 532
   week: W62-W65
   realm: real
