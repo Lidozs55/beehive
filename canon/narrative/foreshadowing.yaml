@@ -101,7 +101,7 @@
 - id: F-SYS-1
   title: 论坛 Phase 2 老号沉寂断层与“公民接入停止 ≠ 生命支持停止”
   evidence_tier: E2
-  planted_ch: 48
+  planted_ch: 41
   last_reinforced_ch: 570
   payoff_event: EV-V2-005
   truth_revealed_ch: 750
@@ -109,7 +109,7 @@
     名精英同时消失触发丰裕之城统计异常，蜂巢为其挂载 6–24 个月有限期“削峰填谷”过渡替身（稳态仅 600–1,200 个，绝非终身维护），且随系统接管更多日常细节出错率逐步递减，直至体面淡出。该黑箱真相严密封锁至六边形房间三问。
   character_beliefs:
   - character_id: CHR-LU-CHEN
-    from_ch: 48
+    from_ch: 41
     to_ch: 555
     belief: 论坛资深 Phase 2 账号存在无法用意外率解释的成批沉寂断层，稳态后段藏着未知黑洞，但具体形态无从预知。
   - character_id: CHR-LU-CHEN
