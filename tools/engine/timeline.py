@@ -66,9 +66,7 @@ class CharacterState:
     skills: set[str] = field(default_factory=set)
     gear: dict[str, int] = field(default_factory=dict)
     runes: dict[str, list[RuneInstanceState]] = field(default_factory=dict)
-    phase_mod8: int | None = None
-    sim_card_cooldown: int = 0
-    real_card_cooldown: int = 0
+    last_reset: tuple[str, str] | None = None
 
     def active_rune_instances(self, rune_id: str) -> list[RuneInstanceState]:
         return [r for r in self.runes.get(rune_id, []) if r.status == "active"]
@@ -104,9 +102,7 @@ class CharacterState:
                     rid: [inst.to_dict() for inst in rlist]
                     for rid, rlist in self.runes.items()
                 },
-                "phase_mod8": self.phase_mod8,
-                "sim_card_cooldown": self.sim_card_cooldown,
-                "real_card_cooldown": self.real_card_cooldown,
+                "last_reset": self.last_reset,
             }
         )
         return payload
@@ -126,7 +122,6 @@ def init_character_states(world: WorldData) -> dict[str, CharacterState]:
             character_id=cid,
             name=c.name,
             phase=c.initial_phase,
-            phase_mod8=c.initial_phase_mod8,
         )
     for nid, n in world.npcs.items():
         states[nid] = CharacterState(character_id=nid, name=n.name)
@@ -143,7 +138,6 @@ def _apply_effects(
     effects: list[EventEffect],
     states: dict[str, CharacterState],
     errors: list[str],
-    used_cards_in_event: dict[tuple[str, str], bool],
 ) -> None:
     forbidden_currencies = REALM_FORBIDDEN_CURRENCIES.get(ev.realm, set())
     wear_rules = _wear_rules(world)
@@ -310,27 +304,6 @@ def _apply_effects(
         if eff.set_status is not None:
             st.status = eff.set_status
 
-        if eff.team_card_used == "sim":
-            if st.sim_card_cooldown > 0:
-                errors.append(
-                    f"Cooldown error at {ev.id}: {eff.character_id} used sim team card while on cooldown ({st.sim_card_cooldown})"
-                )
-            st.sim_card_cooldown = 2
-            used_cards_in_event[(ev.id, f"{eff.character_id}:sim")] = True
-        elif eff.team_card_used == "real":
-            if st.real_card_cooldown > 0:
-                errors.append(
-                    f"Cooldown error at {ev.id}: {eff.character_id} used real team card while on cooldown ({st.real_card_cooldown})"
-                )
-            st.real_card_cooldown = 2
-            used_cards_in_event[(ev.id, f"{eff.character_id}:real")] = True
-
-        if eff.phase_align_week is not None:
-            if st.phase < 2:
-                errors.append(
-                    f"Phase align error at {ev.id}: {eff.character_id} is Phase {st.phase} (< 2)"
-                )
-            st.phase_mod8 = eff.phase_align_week % 8
 
 
 class TimelineReplayer:
@@ -340,7 +313,6 @@ class TimelineReplayer:
         self.world = world
         self.states = init_character_states(world)
         self.errors: list[str] = []
-        self._used_cards: dict[tuple[str, str], bool] = {}
         self._actions: list[tuple[int, int, int, WorldEvent]] = []
         for idx, ev in enumerate(world.events):
             self._actions.append((ev.chapter_start, 0, idx, ev))
@@ -385,21 +357,25 @@ class TimelineReplayer:
                     )
             if ev.entry_effects:
                 _apply_effects(
-                    self.world, ev, ev.entry_effects, self.states, self.errors, self._used_cards
+                    self.world, ev, ev.entry_effects, self.states, self.errors
                 )
             return
 
         if ev.effects:
             _apply_effects(
-                self.world, ev, ev.effects, self.states, self.errors, self._used_cards
+                self.world, ev, ev.effects, self.states, self.errors
             )
 
+        # Historical events include downtime and bystanders. Record only explicit
+        # teams at settlement, without inventing dates for unlogged tasks.
+        for team in ev.card_teams:
+            for member in team:
+                if member not in self.states:
+                    self.errors.append(f"Unknown card member {member} at {ev.id}")
+                    continue
+                self.states[member].last_reset = (ev.id, "sim" if ev.event_type == "trial" else "real")
+
         if ev.event_type == "trial":
-            for pid in ev.participants:
-                st = self.states.get(pid)
-                if st and st.status != "dead" and st.sim_card_cooldown > 0:
-                    if not self._used_cards.get((ev.id, f"{pid}:sim"), False):
-                        st.sim_card_cooldown -= 1
             if ev.trial_id and ev.trial_id in self.world.trials:
                 trial_tti_ids = set(self.world.trials[ev.trial_id].temp_items)
                 for pid in ev.participants:
@@ -409,12 +385,6 @@ class TimelineReplayer:
                                 self.errors.append(
                                     f"TTI leak at {ev.id}: {pid} still holds trial temp item {tid} after {ev.trial_id} ended"
                                 )
-        elif ev.event_type == "mission":
-            for pid in ev.participants:
-                st = self.states.get(pid)
-                if st and st.status != "dead" and st.real_card_cooldown > 0:
-                    if not self._used_cards.get((ev.id, f"{pid}:real"), False):
-                        st.real_card_cooldown -= 1
 
 
 def replay_until(

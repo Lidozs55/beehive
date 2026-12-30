@@ -9,18 +9,28 @@ energy:
   aux_supply_gw: 0.05
   crystal_net_tj_per_kg: 0.544
   ep_per_kg_standard_crystal: 200
-  rationale: 2.03 GW 供能与 1.84 GW 耗能均为双周周期均值（冻结周功耗极低，晶体支持可调峰供能）；蜂巢依托地下相变蓄热缓冲池削平运行周/冻结周方波脉冲，单点恒定
-    1.84 GW 低品位热羽流借天然温泉裂隙伪装并导入深层承压冷含水层热沉网（40 km 冷锻铁地脉为重力热虹吸衬里，非实心导热）；轨道清除者主判据为高能相干符文/电磁频谱通量，低品位热羽流降为次级交叉核验项。
+  brain_mean_gw: 0.70
+  nutrient_efficiency: 0.70
+  compute_peak_gw: 0.80
+  compute_mean_gw: 0.50
+  utilities_gw: 0.34
+  crystal_raw_tj_per_kg: 0.8
+  crystal_heat_fraction: 0.02
+  crystal_residual_fraction: 0.30
+  heat_rejection_design_gw: 2.10
+  thermal_buffer_tj: 500
+  thermal_exchange_gw: 0.90
+  rationale: 双周均值可供 2.03 GW，实用 1.84 GW，未解耦晶体入库。计入解耦热后约
+    1.893 GW 低品位热羽流借天然温泉裂隙伪装并导入深层承压冷含水层热沉网（40 km 冷锻铁地脉为重力热虹吸衬里，非实心导热）；轨道清除者主判据为高能相干符文/电磁频谱通量，低品位热羽流降为次级交叉核验项。
 timeline:
   total_chapters: 1024
   volume_chapters:
     vol1: 240
     vol2: 514
     vol3: 270
-  phase2_cycle_citizen_weeks: 8
-  team_card_cooldown_windows: 2
-  phase_alignment_mode: forward_cycle_align
-  phase_align_max_delta_weeks: 4
+  task_interval_citizen_weeks: [3, 4, 5]
+  task_interval_weights: [1, 2, 1]
+  phase_alignment_mode: reset_on_completion
   phase2_min_crystal_kg_per_2_missions: 2.2
   elastic_volume_split: true
   rationale: 保留 1,024 章全书总数仪式感，采用弹性分卷（240 / 514 / 270）：上卷 240 章、中卷 514 章（含 80 章 21
@@ -103,7 +113,7 @@ economy:
       primary_value: safety_and_endgame_weight
   sim_macro:
     expected_r3_penetration_rate: 0.004
-  real_team_card_balance_principle: 以能量点卡费与 2 窗口普适冷却平衡六人极高战力系数：六人队可进高危矿区将高风险高收益压为中风险中人均收益；浅区受限于矿脉稀疏与徒步迁移效率而非击杀效率，团队无法靠人数提高单位时间覆盖面积，进单人可胜任区无法吃满高阶组队卡人均封顶，仅转为低风险零超额收益；整体数值自洽，不设现金垫付。
+  real_team_card_balance_principle: 以能量点卡费与 任务恢复约束平衡六人极高战力系数：六人队可进高危矿区将高风险高收益压为中风险中人均收益；浅区受限于矿脉稀疏与徒步迁移效率而非击杀效率，团队无法靠人数提高单位时间覆盖面积，进单人可胜任区无法吃满高阶组队卡人均封顶，仅转为低风险零超额收益；整体数值自洽，不设现金垫付。
   real_world_medical:
     billing_model: actual_repair_energy_cost
     basic_first_aid_ep: 0
@@ -251,4 +261,4 @@ matching_policy:
   phase2_weighting_goal: funnel_coordinated_squads_to_phase3
   phase3_dispatch_self_determination: true
   phase3_cobbled_squad_infighting_risk: high
-  rationale: Phase 1 严格纯随机分层匹配（零局部匹配干预）；Phase 2 起面向全体工蜂启用普遍性系统组队加权，引导默契小团体磨合成熟后进入 Phase 3，但在晋级死线与减员缺口下催生大量由两个小团体临时拼盘组成的六人小队，进入 Phase 3 真死与债息高压环境后极易爆发六人内部党争。
+  rationale: Phase 1 对未锁定席位严格纯随机分层匹配（零局部匹配干预）；Phase 2 起面向全体工蜂启用普遍性系统组队加权，引导默契小团体磨合成熟后进入 Phase 3，但在晋级死线与减员缺口下催生大量由两个小团体临时拼盘组成的六人小队，进入 Phase 3 真死与债息高压环境后极易爆发六人内部党争。

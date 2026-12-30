@@ -100,12 +100,12 @@
   volume: 2
   phase: 2
   event_id: EV-V2-003C
-  team_structure: 2队×6人=12人（V4 开放世界双线巡礼长本；陆沉西线青岚路 vs 贺骁＋钟律东线赤潮路，模拟组队卡冷却期 1/2 纯单排异队偶遇）
+  team_structure: 2队×6人=12人（V4 开放世界双线巡礼长本；陆沉西线青岚路 vs 贺骁＋钟律东线赤潮路，纯单排异队偶遇）
   total_participants: 12
   rounds_or_duration: 18个自然日（432h，环星群岛碧海晴空六宠巡礼，契合 F-CLK-1 7<T≤21 平台期蒸发 W58 整周）
   difficulty_factor: 1.6
   slot_label: 中卷 V4 · W58–W59
-  roster_summary: 陆沉（西线青岚路）vs 贺骁＋钟律（东线赤潮路 `BLD-09`），冷却期 1/2 纯单排异队偶遇
+  roster_summary: 陆沉（西线青岚路）vs 贺骁＋钟律（东线赤潮路 `BLD-09`），纯单排异队偶遇
   master_summary: 36章明朗开放世界六宠驯养冒险：训练家亲赴前线携初始幼体与正规 6 宠阵容闯荡环星群岛，陆贺于第 9–10 日潮声港迎面重逢并打响痛快 6v6 排位赛、当面撞破治愈中心汇总屏站点编码错位挂账；各自回外岛独立取证后于第 17 日星野圣桥并排摊出双岛实测样本与保活采样击穿东岸矿业派假疫病通报与钟律《联盟检疫条令》；唐嵘于第 15 日窄廊顶阀虚拟死亡转 Phase 3，陆贺信任达全书顶峰
   temp_items:
   - TTI-015
@@ -135,7 +135,7 @@
   volume: 2
   phase: 2
   event_id: EV-V2-005A
-  team_structure: 3队×6人=18人（V6 大型多队众包沙盘③；冷却结束，陆沉与沈知薇于 T-28h 购置 2 人付费模拟组队卡编入青铜队）
+  team_structure: 3队×6人=18人（V6 大型多队众包沙盘③；陆沉与沈知薇于 T-28h 购置 2 人付费模拟组队卡编入青铜队）
   total_participants: 18
   rounds_or_duration: 72小时赛博古董街区开放混战（第三日强制开启《红榜复核庭》公开质证）
   difficulty_factor: 1.8
@@ -152,12 +152,12 @@
   volume: 2
   phase: 2
   event_id: EV-V2-004B
-  team_structure: 1队×6人=6人（V5 高难经典6人机制场③；模拟组队卡冷却期末轮 2/2 纯单排，全陌生5人）
+  team_structure: 1队×6人=6人（V5 高难经典6人机制场③；纯单排，全陌生5人）
   total_participants: 6
   rounds_or_duration: 72小时热带罪恶大都会开放劫案窗口（动态 1–5 星全城通缉围剿机制）
   difficulty_factor: 1.7
   slot_label: 中卷 V5 · W66
-  roster_summary: 陆沉（单排冷却期 2/2）＋5 陌生工蜂（祝衡、苏敏、康予等）
+  roster_summary: 陆沉（单排）＋5 陌生工蜂（祝衡、苏敏、康予等）
   master_summary: 热带艳阳大都会劫案×多方黑吃黑×跨海大桥舍板求生：借金融洗钱链与假警报挑唆帮派和敌对工蜂小队互咬，凭“进门先试内开”识破金库假逃生通道抢出 TTI-017 离线异常码原件；五星重装封锁跨海大桥时，W66 陆沉尚无把握第二阶段不真死，为保命带出关键异常码忍痛超频炸毁汲寒符板硬穿封锁，工蜂视角下该板永久灭失（蜂巢静默回收实体板防露馅）
   temp_items:
   - TTI-017
@@ -206,7 +206,7 @@
   volume: 2
   phase: 2
   event_id: EV-V2-003
-  team_structure: 2队×6人=12人（V3 大型多队众包沙盘①；两支3人付费模拟组队卡意外撞车，六人同步触发2次模拟窗口冷却）
+  team_structure: 2队×6人=12人（V3 大型多队众包沙盘①；两支3人付费模拟组队卡意外撞车，两队分别重排）
   total_participants: 12
   rounds_or_duration: 七昼夜封闭双工业产线（168小时极端睡眠剥夺与良品率考核）
   difficulty_factor: 1.6
@@ -230,7 +230,7 @@
   difficulty_factor: 1.3
   slot_label: 上卷 Phase 1 ④ · W17–W18
   roster_summary: 陆沉＋5 陌生人（谢临川、温如许、庞岳、季微、陈安）
-  master_summary: 21天宪政沙盘×能源反垄断政变：暗修三号老井发供暖期权，用 `IT-202` 蜡封章偷15秒并网触发联席否决与机械联锁宪章，借季微亲签条例冷血反锁；出本凭脑内未外显意图＋冷归档双锁识破7天无缝托管，推出7天周期不连续时间（`F-CLK-1`）
+  master_summary: 21天宪政沙盘×能源反垄断政变：暗修三号老井发供暖期权，用 `IT-202` 蜡封章偷15秒并网触发联席否决与机械联锁宪章，借季微亲签条例冷血反锁；出本核对7天行政缺席和跨周记录，推出7天周期不连续时间（`F-CLK-1`）
   temp_items:
   - TTI-025
   - TTI-026

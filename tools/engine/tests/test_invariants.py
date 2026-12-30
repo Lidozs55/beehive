@@ -218,8 +218,8 @@ def test_chapter_doc_and_enriched_context_pack(world):
     assert "场景物理与社会硬约束" in pack
 
 
-def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle(world):
-    """Verify participant-only cooldown ticks, realm ledger isolation, medical_debt >= 0, and refurb limits."""
+def test_timeline_replayer_card_reset_isolation_and_refurb_lifecycle(world):
+    """Verify participant-only card resets, realm ledger isolation, medical_debt >= 0, and refurb limits."""
     replayer = TimelineReplayer(world)
     for ch in (1, 100, 205, 500, 704, 1024):
         s_inc = replayer.advance_to(ch, include_settlement=True)
@@ -238,8 +238,8 @@ def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle(world):
             week="W1",
             realm="trial",
             event_type="trial",
-            participants=["CHR-LU-CHEN"],
-            entry_effects=[EventEffect(character_id="CHR-LU-CHEN", team_card_used="sim")],
+            participants=["CHR-LU-CHEN", "CHR-SHEN-ZHIWEI"],
+            card_teams=[["CHR-LU-CHEN", "CHR-SHEN-ZHIWEI"]],
         ),
         WorldEvent(
             id="EV-TEST-2",
@@ -281,7 +281,7 @@ def test_timeline_replayer_cooldown_isolation_and_refurb_lifecycle(world):
         ),
     ]
     snap_after_other = replay_until(test_world, 4)
-    assert snap_after_other.characters["CHR-LU-CHEN"].sim_card_cooldown == 2
+    assert snap_after_other.characters["CHR-LU-CHEN"].last_reset == ("EV-TEST-1", "sim")
     snap_end = replay_until(test_world, 6)
     err_text = "\n".join(snap_end.causal_errors)
     assert "Ledger isolation error" in err_text

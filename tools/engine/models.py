@@ -258,7 +258,6 @@ class CharacterDoc(StrictModel):
     role: str
     faction: str
     initial_phase: int = 0
-    initial_phase_mod8: int | None = None
     paper_policy: str = ""
     forbidden_speech_patterns: list[str] = Field(default_factory=list)
     forbidden_keywords: list[str] = Field(default_factory=list)
@@ -336,11 +335,10 @@ class EventEffect(StrictModel):
     rune_changes: list[RuneStateDelta] = Field(default_factory=list)
     set_phase: int | None = None
     set_status: Literal["active", "injured", "retired", "dead", "independent"] | None = None
-    team_card_used: Literal["sim", "real"] | None = None
-    phase_align_week: int | None = None
 
 
 class WorldEvent(StrictModel):
+    card_teams: list[list[str]] = Field(default_factory=list)
     id: str
     title: str
     volume: Literal[1, 2, 3]
@@ -360,6 +358,14 @@ class WorldEvent(StrictModel):
 
     @model_validator(mode="after")
     def validate_chapter_order(self) -> "WorldEvent":
+        seen = set()
+        for team in self.card_teams:
+            if self.event_type not in ("trial", "mission") or not 2 <= len(team) <= 6:
+                raise ValueError("Team card requires a task and 2–6 members")
+            for member in team:
+                if member in seen or member not in self.participants:
+                    raise ValueError(f"Invalid card member {member} at {self.id}")
+                seen.add(member)
         if self.chapter_end < self.chapter_start:
             raise ValueError(f"Event {self.id}: chapter_end < chapter_start")
         return self

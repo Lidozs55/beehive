@@ -20,7 +20,7 @@ deprecated_terms:
   adr_id: ADR-007
 - pattern: 半固定试配
   reason: 已废除的免费组队旧机制
-  replacement: T-28h 付费阶梯组队卡（2 窗口冷却）
+  replacement: T-28h 付费阶梯组队卡（完成后重置）
   adr_id: ADR-002
 - pattern: 24[–-]48\s*小时预告
   reason: 已废除的旧预告窗口口径

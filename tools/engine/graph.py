@@ -339,12 +339,9 @@ def build_context_pack(
         ]
         if st.balances.get("medical_debt", 0):
             meta_bits.append(f"医疗债 `{st.balances['medical_debt']}`")
-        if st.phase_mod8 is not None and st.phase >= 2:
-            meta_bits.append(f"真实外勤相位 `mod8={st.phase_mod8}`")
-        if st.sim_card_cooldown > 0 or st.real_card_cooldown > 0:
-            meta_bits.append(
-                f"组队卡冷却 `sim:{st.sim_card_cooldown} / real:{st.real_card_cooldown}`"
-            )
+        if st.last_reset:
+            event, kind = st.last_reset
+            meta_bits.append(f"最近组队重置 {event}（{kind}）")
 
         lines.append(f"- **{st.name} (`{cid}`)**｜" + "｜".join(meta_bits))
         lines.append(f"  - 模拟背包（正文俗名）：{inv_str}")
