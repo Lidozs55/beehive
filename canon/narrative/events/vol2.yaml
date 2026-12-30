@@ -514,7 +514,7 @@
   entry_effects: []
   effects: []
 - id: EV-V2-004C
-  title: R6 高纯矿区主力换装与首块中等主干 RN-006 上盘
+  title: R6 深窟晶冢主力换装与首块中等主干 RN-006 上盘
   volume: 2
   chapter_start: 578
   chapter_end: 602
@@ -538,7 +538,7 @@
     currencies:
     - currency: energy_point
       amount: 900
-      reason: R6 高纯矿区采晶（+150）＋RN-CUSTOM-01 受监管挂单与首批口碑定制收益（+750）
+      reason: R6 深窟晶冢剥采（+150）＋RN-CUSTOM-01 受监管挂单与首批口碑定制收益（+750）
     - currency: energy_point
       amount: -145
       reason: 黑市裸板购入 RN-003 溯迹符（初等精神·对）并退火复原
@@ -571,7 +571,7 @@
       reason: 购入 TG-03 轻型外骨骼助力架
     add_gear:
     - TG-03
-  brief_start: R6 高纯矿区主力换装，全队为终期前最后冲刺补齐实体装具与中等符文主干。
+  brief_start: R6 深窟晶冢主力换装，全队为终期前最后冲刺补齐实体装具与中等符文主干。
   summary: 陆沉上盘首块中等相干主干 RN-006 与初等板 RN-003、RN-012（补齐此前赤日湾跨海大桥超频炸毁的 1 枚空缺后净持 10 枚，账面结余 375 点以备 R7 六人卡），贺骁换装 TG-03
     轻型外骨骼。强磁暴数据延迟窗中与谢澄小队野外短暂照面，零寒暄默契分流兽潮；谢澄瞥见 TG-07 走线淡问一句“你选了生命三元？”，确立中期理性对照锚点。
   entry_effects: []
@@ -676,7 +676,7 @@
       action: acquire
       integrity_after: 0.94
       notes: 废旧 RN-001 基板自刻听潮微符
-  brief_start: 主角六人首次合购 6 人满编卡激活高纯边缘矿区与编队信道，奔赴锈针坞死战。
+  brief_start: 主角六人首次合购 6 人满编卡激活高纯边缘猎区与编队信道，奔赴锈针坞死战。
   summary: 六人高协同合勤数据触发蜂后‘协调者编配实验’；陆沉战前均摊 220 点六人卡、战后净入 +820 点并花费 615 点补齐力量系初等三板与自刻 RN-CUSTOM-03（净结余 360 点，自持符文达 14 枚），休整 4 章切入终期考核。
 - id: EV-V2-005
   title: V7《逆潮站》80 章 21 天超大世界观终期考核与全员转入 Phase 3

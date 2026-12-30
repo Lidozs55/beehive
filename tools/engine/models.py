@@ -70,7 +70,7 @@ class Location(StrictModel):
     gravity_g: float = 1.0
     transit_notes: str = ""
     paper_policy: str = ""
-    mining_cap_kg: float | None = None
+    harvest_cap_kg: float | None = None
     notes: str = ""
     required_in_events: bool = False
 
