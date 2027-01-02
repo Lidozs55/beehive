@@ -38,7 +38,7 @@
   - NPC-XIAOYUAN
   - NPC-TONG-BO
   foreshadowing_refs:
-  - F-SYS-0
+  - F-LAB0-1
   - F-7-1
   effects:
   - character_id: CHR-LU-CHEN
@@ -60,7 +60,7 @@
     add_skills:
     - SK-SIG-02
   brief_start: 六名陌生人被拉入永暮雾宅，极简面板亮起首轮倒计时，撒谎将被抽走记忆。
-  summary: 第 3 章诱敌入规则绞刑架并借老宅本土器物与实证迫使佟泊撒谎触发规则反杀；第 8 章通关晋级 Phase 1，获 200 蜂巢币与残缺索引票（F-SYS-0）。
+  summary: 第 3 章诱敌入规则绞刑架并借老宅本土器物与实证迫使佟泊撒谎触发规则反杀；第 7 章结算 200 蜂巢币和生日蛋糕。蜂后查看通关日志，读者得知改造身份。第 8 章探索面板。
 - id: EV-V1-003
   title: 首次开屏休整、重逢陈闻礼与《蜜城》前首购备战
   volume: 1
@@ -74,8 +74,6 @@
   - CHR-LU-CHEN
   - CHR-SHEN-ZHIWEI
   - NPC-CHEN-WENLI
-  foreshadowing_refs:
-  - F-SYS-0
   effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -283,8 +281,10 @@
   - CHR-XIE-CHENG
   - CHR-HE-XIAO
   - CHR-WEN-QING
+  - CHR-SHEN-ZHIWEI
+  foreshadowing_refs: [F-LAB0-1]
   brief_start: 高三分流笔试刚结束，陆沉在非遗茶室与姜黎建立离线协作，并在论坛并发变体复盘帖与终南城谢澄克制擦肩。
-  summary: 高三分流笔试落幕，陆沉与沈知薇在太湖图书馆热饮口偶遇文青查温漂、在预约训练馆与贺骁实战校对短板、在非遗茶室与姜黎建立离线协作，并在论坛与终南城谢澄克制擦肩；账面 960 币明确采取“半数留待 T-24h 按词精准下单＋半数蓄
+  summary: 陆沉与沈知薇因试炼与灾史记载的差异查询灾前资料，发现采购年份疑点。高三分流笔试落幕，陆沉与沈知薇在太湖图书馆热饮口偶遇文青查温漂、在预约训练馆与贺骁实战校对短板、在非遗茶室与姜黎建立离线协作，并在论坛与终南城谢澄克制擦肩；账面 960 币明确采取“半数留待 T-24h 按词精准下单＋半数蓄
     R2 技能”的前瞻保留策略。
 - id: EV-V1-006B
   title: 《盐霜议会·十三钟楼》21天跨周长试炼
@@ -305,7 +305,6 @@
   - NPC-CHEN-AN
   foreshadowing_refs:
   - F-CLK-1
-  - F-LAB0-1
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -350,6 +349,7 @@
   - CHR-JIANG-LI
   - CHR-WEN-QING
   foreshadowing_refs:
+  - F-LAB0-1
   - F-CLK-1
   effects:
   - character_id: CHR-LU-CHEN
@@ -358,7 +358,7 @@
       amount: -325
       reason: 休整⑤向论坛 L1/L2 调取历年跨周试炼归档帖与训练馆体能复盘费用
   brief_start: 模拟躯体虽在回归瞬间无消耗复位，但夏至 34°C 酷暑中醒来的陆沉发现整整一个公民周（W17）被蒸发。
-  summary: 行政缺席记录确认本人离线整周；陆沉联合沈知薇与姜黎清洗论坛跨周样本，绘出 (T, n) 不对称阶梯图推出 168h 冻结周缝隙（F-CLK-1）；支付调档与复盘费后余额维持 1,205 币。
+  summary: 行政缺席记录确认本人离线整周；陆沉联合沈知薇与姜黎清洗论坛跨周样本，绘出 (T, n) 不对称阶梯图推出 168h 冻结周缝隙（F-CLK-1）；支付调档与复盘费后余额维持 1,205 币。陆沉错过陆遥的活动。赴雄安预登记时循采购记录查到封存索引。
 - id: EV-V1-007
   title: 《零点列车 · 白昼十二号站台》高难度协同破局（S 级通关）
   volume: 1

@@ -119,11 +119,11 @@
   consumable: true
   summary: 《静默产线七昼夜》甲乙两线跨窗传递的纸质良品率与温漂复测账册，文青在此确立“误判必公开入账”铁律。
 - id: TTI-024
-  name: 产线底层调度帧头残录
+  name: 产线调度日志节选
   trial_id: T13_silent_production_line
   tier: R1
   consumable: true
-  summary: 《静默产线七昼夜》甲线后台截获的异常调度帧头，与 W0 残缺索引票（F-SYS-0）交叉解码后揭破分布式真人众包沙盘真相。
+  summary: 甲线留存的断料时点、库存共享状态与匿名实例分组。须与实测工况核对才可推断众包用途。
 - id: TTI-025
   name: 十三钟楼实测压力图谱
   trial_id: T14_salt_rime_council

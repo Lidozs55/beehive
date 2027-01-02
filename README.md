@@ -2,7 +2,7 @@
 
 硬科幻 × 无限流长篇小说（规划 **1,024 章**，三卷 **240 / 514 / 270 章** 与三阶段一一对齐）的创作仓库与轻量单源正典引擎。
 
-本轮世界观调整见 [决议与跨文档待办](docs/WORLD_REVIEW.md)。[人口与生产](bible/worldbuilding/population.md) 可用 `python -m tools.engine.population` 复算。
+总纲首轮决议和未决项见 [总纲审查记录](docs/OUTLINE_REVIEW.md)。世界观调整见 [决议与跨文档待办](docs/WORLD_REVIEW.md)。[人口与生产](bible/worldbuilding/population.md) 可用 `python -m tools.engine.population` 复算。
 
 ## 五域目录结构
 

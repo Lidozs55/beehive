@@ -1,24 +1,3 @@
-- id: F-SYS-0
-  title: 《生日快乐》异常维护代码（残缺索引票）
-  evidence_tier: E1
-  planted_ch: 8
-  reinforced_events:
-  - EV-V1-003
-  payoff_event: EV-V2-003
-  truth_revealed_ch: 436
-  truth_author_only: 入门场结算遗留的异常维护索引片，实为蜂巢底层试炼实例调度日志的残片，在中卷 V3《静默产线七昼夜》由陆沉与文青交叉解码回收。
-  character_beliefs:
-  - character_id: CHR-LU-CHEN
-    from_ch: 8
-    to_ch: 429
-    belief: 一张无法在常规商城核销的异常结算凭证，说明试炼系统背后存在非神明的人工维护层。
-  status: open
-  resolved_ch: null
-  reinforced_chs:
-  - 112
-  - 245
-  - 315
-  last_reinforced_ch: 322
 - id: F-CLK-1
   title: 168h 空白冻结周缝隙与跨周试炼不对称阶梯函数推导（孤例启发＋论坛多样本验证）
   evidence_tier: E2
@@ -62,7 +41,7 @@
   - 840
   last_reinforced_ch: 890
 - id: F-LAB0-1
-  title: 0号实验室封存索引与陆沉十年失眠身世线
+  title: 0号实验室儿童适配与封存索引
   evidence_tier: E2
   planted_event: EV-V1-001
   last_reinforced_ch: 930
@@ -75,8 +54,7 @@
   - 880
   payoff_event: EV-V3-004
   truth_revealed_ch: 1005
-  truth_author_only: 0号实验室负责人许雁设计的是针对高压维护者的纯生物载体适配方案（六城各一名儿童后继者，行政伪记为“基因污染例外”，含太湖城陆沉与终南城同批天才谢澄 CHR-XIE-CHENG）；陆沉亲生父母陆启原、陈雨禾仅签过终战前“备份”监护附录，不知蜂巢且未获载体席，十年失眠与宇宙底噪直感本质源于高大脑敏感度/活跃度（0
-    号实验室同批次及高敏感个体通用机制，非主角特权）。
+  truth_author_only: 第7章由监控日志向读者揭示改造。许雁为高难任务从适配合格的儿童中随机选六人，方案相同，六城各一人（含陆沉与谢澄），行政伪记为“基因污染例外”。高神经活跃度兼有加工优势与本底敏感、失眠代价。雨夜是独立的家庭记忆。陆启原、陈雨禾只签备份附录，未获载体席。
   character_beliefs:
   - character_id: CHR-LU-CHEN
     from_ch: 1
@@ -89,7 +67,7 @@
   - character_id: CHR-LU-CHEN
     from_ch: 615
     to_ch: 986
-    belief: 结合中卷 V6 交叉核对结果，确认0号实验室档案中存在“基因污染”例外冲突，直指非公开生物载体适配筛选项目。
+    belief: 复核庭核对适配目录和行政例外后，怀疑自己也在其中，尚无名单佐证。
   - character_id: CHR-SHEN-ZHIWEI
     from_ch: 155
     to_ch: 614

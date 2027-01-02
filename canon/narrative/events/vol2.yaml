@@ -159,7 +159,7 @@
       amount: 320
       reason: W34 首次真实界外勤采晶入库（R2 合勤前结存）
 - id: EV-V2-002B
-  title: V2《无影回廊》：熄灯密室拆穿伪装体征与不代签底线
+  title: V2《无影回廊》：识破伪装、误判封闸与叶旻断电救人
   volume: 2
   chapter_start: 353
   chapter_end: 378
@@ -175,11 +175,11 @@
     currencies:
     - currency: hive_coin
       amount: 900
-      reason: V2《无影回廊》A/S 级结算（消耗尽 IT-201 生日蛋糕）
+      reason: V2《无影回廊》惨胜结算（消耗尽 IT-201 生日蛋糕）
     remove_items:
     - IT-201
   brief_start: 纯白无影灯手术回廊，每两小时全黑熄灯十五分钟，陆沉零熟人单排入局。
-  summary: 陆沉借重亮瞬间毛细血管充盈残影拆穿宋栩 IT-088 假死贴片、当众触发无影灯制裁，确立‘算清最优解也无权替人代签’底线。
+  summary: 陆沉识破宋栩假死贴片，顾及供氧连坐暂缓揭发。他选择快速转运，防了弃岗却没留够封闸后的复位时间。叶旻断电救人，虚拟死亡转任，陆沉低评价生还。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -251,7 +251,7 @@
   brief_start: R3 磁岩外勤返舱，陆沉迎来 R2 残片复检回购并开始搭建初等精神符文库。
   summary: R2 非晶态残片延迟回购暴击入账 +480 EP；陆沉购入官翻 RN-059、TG-18 与黑市裸板 RN-002。返舱交接与训练馆合练中周衡凭工程盾位与“进门先试内开”排险赢得全队认可，于 V3（W50）前正式汇入核心圈令主角六人组成型。
 - id: EV-V2-003
-  title: V3《静默产线七昼夜》：双 3 人卡撞车互认与回收 F-SYS-0
+  title: V3《静默产线七昼夜》双线互认与众包沙盘
   volume: 2
   chapter_start: 409
   chapter_end: 438
@@ -270,7 +270,6 @@
   - CHR-ZHOU-HENG
   - CHR-MO-QING
   foreshadowing_refs:
-  - F-SYS-0
   - F-CLK-1
   effects:
   - character_id: CHR-LU-CHEN
@@ -286,7 +285,7 @@
   - character_id: CHR-HE-XIAO
   - character_id: CHR-ZHOU-HENG
   brief_start: 两支 3 人组队卡意外撞车七昼夜封闭双产线，在极端睡眠剥夺中展开盲盒谍战。
-  summary: 六人借细线螺丝与两栏笔迹惊艳隔窗互认、联手语音钓鱼逼退莫轻，并解码产线帧头揭破真人众包沙盘真相、正式回收 F-SYS-0（两队分别重排）。
+  summary: 两线隔窗互认、反制假音频并同步泄压。文青与陆沉交叉核对温差、调度日志和实例差异，识别众包沙盘。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -591,6 +590,8 @@
   - CHR-SHEN-ZHIWEI
   - CHR-JIN-RAN
   - CHR-PEI-KUN
+  foreshadowing_refs: [F-LAB0-1]
+  summary: 复核庭拒绝记忆抵押，雨夜确立关系。另核适配目录与行政例外冲突，陆沉开始怀疑自己卷入计划。
   effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -713,7 +714,7 @@
   - character_id: CHR-WEN-QING
     set_phase: 3
   brief_start: 72 人巨型灾变车站《逆潮站》开场，主角六人被蜂后正式同编入单元 00。
-  summary: 单元 00 全员托举单元 01 祁霁成为全场唯一正常通关者（1 通关 / 71 转任，零真实毁脑）；本场结束即永久切断丰裕之城公民接入、长驻真实前哨（寒假预备案无缝生效）；陆沉单人入核心缓冲区验证，苏醒廊道内陆贺埋下信任裂痕，全员正式步入 Phase 3。
+  summary: 五人知情为陆沉争得凭证，陆沉未经重新商议转交祁霁，自己入缓冲区。祁霁唯一通关，另 71 人失利，全员转入真实前哨。贺骁在苏醒廊道质疑谁有权改动共同安排。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:

@@ -517,7 +517,7 @@ def test_ssot_runes_and_chinese_lint_and_foreshadow_radar(world):
         for a in foreshadow_radar(world, max(ev.chapter_end for ev in world.events))
         if a["level"] == "OVERDUE"
     }
-    assert "F-SYS-0" in overdue_ids and "F-7-16" not in overdue_ids
+    assert "F-SYS-1" in overdue_ids and "F-7-16" not in overdue_ids
 
 
 def test_rune_computed_fields_and_ssot_derivation(world):
