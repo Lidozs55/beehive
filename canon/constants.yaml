@@ -21,7 +21,7 @@ energy:
   thermal_buffer_tj: 500
   thermal_exchange_gw: 0.90
   rationale: 双周均值可供 2.03 GW，实用 1.84 GW，未解耦晶体入库。计入解耦热后约
-    1.893 GW 低品位热羽流借天然温泉裂隙伪装并导入深层承压冷含水层热沉网（40 km 冷锻铁地脉为重力热虹吸衬里，非实心导热）；轨道清除者主判据为高能相干符文/电磁频谱通量，低品位热羽流降为次级交叉核验项。
+    1.893 GW 低品位热羽流借天然温泉裂隙伪装并导入深层承压冷含水层热沉网（40 km 冷锻铁地脉为重力热虹吸衬里，非实心导热）；轨道清除者主判据为有组织的符文能量活动，电磁频谱辅助核验，低品位热羽流降为次级交叉核验项。
 timeline:
   total_chapters: 1024
   volume_chapters:
@@ -38,10 +38,11 @@ timeline:
 trials:
   t_lock_hours: 28
   t_preview_hours: 24
-  concurrent_instances_range: 120-180
+  instance_sizing: demand_by_stage
   ab_rule_variants_enabled: true
 economy:
-  three_ledgers_isolated: true
+  three_ledgers_isolated: true  # 官方接口
+  private_cross_ledger_barter: true
   sim_rating_multipliers:
     S: 2.0
     A: 1.5
@@ -262,3 +263,28 @@ matching_policy:
   phase3_dispatch_self_determination: true
   phase3_cobbled_squad_infighting_risk: high
   rationale: Phase 1 对未锁定席位严格纯随机分层匹配（零局部匹配干预）；Phase 2 起面向全体工蜂启用普遍性系统组队加权，引导默契小团体磨合成熟后进入 Phase 3，但在晋级死线与减员缺口下催生大量由两个小团体临时拼盘组成的六人小队，进入 Phase 3 真死与债息高压环境后极易爆发六人内部党争。
+
+# 旧账复算参数，非当期录取配额。开篇存量与流量分开维护。
+population:
+  opening:
+    phase1: 12959
+    phase2: 1192
+    outpost_workers: 2800
+    support_roles_fte: 240
+  reference_cohort:
+    entrants_per_citizen_year: 226800
+    entry_pass: [2, 6]
+    phase1_survival: [4, 6]
+    phase1_trials: 10
+    review_pass: 0.95
+    real_missions: 9
+    real_loss_rate: 0.03
+    sim_transfer_rate: 0.05
+  terminal:
+    seats: 72
+    interval_citizen_weeks: 6
+  production:
+    trips_per_fte_real_year: 13
+    mean_delivery_kg: 3.275
+    # 各档人次占比、每人次死亡概率
+    risk_mix: [[0.28, 0.002], [0.35, 0.006], [0.24, 0.018], [0.10, 0.045], [0.03, 0.10]]

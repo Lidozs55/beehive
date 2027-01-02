@@ -147,13 +147,12 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
         "aux_supply_gw": macro.aux_supply_gw,
         "total_supply_gw": macro.total_supply_gw,
         "lost_star_gravity_g": world.constants["physics"]["lost_star_gravity_g"],
-        "concurrent_instances_range": world.constants["trials"]["concurrent_instances_range"],
         "ep_per_kg_standard_crystal": world.constants["energy"]["ep_per_kg_standard_crystal"],
     }
     base_lines = ["# 《蜂巢》世界观基线卡（自动编译版）", "", "## 核心硬物理与能源锚点"]
     for tpl in notes.get("baseline_physics", []):
         base_lines.append(f"- {tpl.format_map(fmt_ctx)}")
-    base_lines.extend(["", "## 三本账绝对物理隔离铁律（ADR-003）"])
+    base_lines.extend(["", "## 三账官方隔离与民间交换（ADR-003）"])
     for tpl in notes.get("ledger_isolation", []):
         base_lines.append(f"- {tpl.format_map(fmt_ctx)}")
     base_lines.extend(["", "## 已锁定核心 ADR 清单（仅作作者回溯，不注入正文写作简报）"])
@@ -195,7 +194,7 @@ def render_docs(world: WorldData, root: Path) -> dict[str, str]:
     econ_lines = [
         "# 经济公式与符文近稳态总览（L1）",
         "",
-        "## 1. 模拟端动态收益与价带（蜂巢币 · 绝对物理隔离）",
+        "## 1. 模拟端动态收益与价带（蜂巢币 · 官方账本隔离）",
         f"- **动态收益公式**：`单场蜂巢币 = 基础池奖 × 难度/体量系数 × 个人评级倍率（{mult_str}）`",
         "- **动态卡片定价**：`卡价 = 基础价 × 阶段系数（P1 1.0× / P2 1.5×）× 体量系数（6人 1.0× / 12人 1.5× / 18人 2.0×）`",
         "",
