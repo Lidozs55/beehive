@@ -591,7 +591,6 @@
   - CHR-JIN-RAN
   - CHR-PEI-KUN
   foreshadowing_refs: [F-LAB0-1]
-  summary: 复核庭拒绝记忆抵押，雨夜确立关系。另核适配目录与行政例外冲突，陆沉开始怀疑自己卷入计划。
   effects:
   - character_id: CHR-LU-CHEN
     currencies:
@@ -604,7 +603,7 @@
     - IT-202
   - character_id: CHR-SHEN-ZHIWEI
   brief_start: 霓虹雨夜 18 人三方古董街混战，陆沉与沈知薇购 2 人卡共入青铜队。
-  summary: 陆沈反制靳燃与裴坤，当庭凭私人记忆细节共拒永生抵押契约，雨夜闸口正式确立亲密关系与‘风险透明告知’约定。
+  summary: 陆沈反制靳燃与裴坤，当庭凭私人记忆细节共拒永生抵押契约，雨夜闸口正式确立亲密关系与‘风险透明告知’约定。两人另核适配目录与行政例外冲突，陆沉开始怀疑自己卷入计划。
   entry_effects:
   - character_id: CHR-LU-CHEN
     currencies:
